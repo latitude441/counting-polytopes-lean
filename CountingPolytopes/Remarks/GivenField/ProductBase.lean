@@ -16,7 +16,7 @@ The space `Sp m` of the vectors with the constant, the two functions of each of 
 Direct computation. For `ker_dim`: the forms are independent, because their table on the given vectors is triangular.
 
 === FIDELITY
-A step of the proof of `even_dimensions` in `GivenFieldCount.lean`, which is Theorem 8.4 of the paper for even `d`. The printed proof takes the same way; nobody has compared this module with it line by line. No published result is assumed. The paper has these objects for regular polygons in Section 7; here the columns are the columns of an arithmetic system.
+A step of the proof of `even_dimensions` in `GivenFieldCount.lean`, which is Theorem 6.2 of the paper for even `d`. The printed proof takes the same way; nobody has compared this module with it line by line. No published result is assumed. The paper has these objects for regular polygons in Section 5; here the columns are the columns of an arithmetic system.
 -/
 
 open Module

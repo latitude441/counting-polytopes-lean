@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import CountingPolytopes.Remarks.SimplexExcess
 
 /-!
-# Section 2 of "Projective uniqueness and the number of convex polytopes": the pyramid, and the second construction is the dual of the printed vertex sum
+# Section 7 of "Projective uniqueness and the number of convex polytopes": the pyramid, and the second construction is the dual of the printed vertex sum
 
 === HAND PROOF
 A polytope with the vertex vectors `v` is described by the cone of `v`, and its dual by the cone of the forms that are nonnegative on it.
@@ -15,18 +15,18 @@ Vertex sum. Compose the forms of the first prism with `(x,y,t) ↦ (x,t)` and th
 the two images meet only in the multiples of `t`: a form in both does not depend on `x` and not on `y`. All forms are positive at one common point. So they are two copies of the duals with one common vertex, in spaces that meet in this
 point: this is the vertex sum. Its dual is the cone `x_i ≥ 0`, `y_j ≥ 0`, `t ≥ 0`, `∑ x_i ≥ t`, `∑ y_j ≥ t`. For a point of this cone put `c_ij = t x_i y_j / (X Y)`. Then `∑_j c_ij = t x_i / X ≤ x_i`, `∑_i c_ij = t y_j / Y ≤ y_j` and
 `∑ c_ij = t`. So the point is `∑ (x_i - ∑_j c_ij)(e_i,0,0) + ∑ (y_j - ∑_i c_ij)(0,f_j,0) + ∑ c_ij (e_i,f_j,1)`.
-Pyramid. Lemma 2.3.
+Pyramid. Lemma 2.1.
 
 === FIDELITY
-(1) Printed text (Section 2): "For a,b≥2 consider the prisms over simplices of dimensions a-1 and b-1. Take the vertex sum of their duals at the vertices that correspond to a base of each prism, and take its dual. This is a projectively unique
+(1) Printed text (Section 7): "For a,b≥2 consider the prisms over simplices of dimensions a-1 and b-1. Take the vertex sum of their duals at the vertices that correspond to a base of each prism, and take its dual. This is a projectively unique
 polytope with a+b+ab vertices and dimension a+b [McM, Section 6], so its excess is ab-1." and "The vertex sum of P and Q at a vertex of P and a vertex of Q is the convex hull of copies of P and Q whose affine spans meet in exactly one point,
 and this point is the chosen vertex of both copies." Lean: `second_construction`. The polytope with the vertex vectors `SimplexExcess.second a b` is the one of `SimplexExcess.second_excess` (dimension, number of vertices, projective uniqueness).
 Polytopes are given by vertex vectors and cones: `Cone v` is the set of the nonnegative combinations, and the dual of the polytope of the forms `f` is the set where all `f` are nonnegative. In this form "affine spans meet in exactly one
 point" is "linear spans meet in the line of the common vector".
-(2) Printed text (Section 2): "a pyramid over a projectively unique polytope is projectively unique (Lemma 2.3 [...]), and it has the same excess as its base." Lean: `pyramid_excess_printed`, for each pyramid `w` over `v`.
+(2) Printed text (Section 7): "a pyramid over a projectively unique polytope is projectively unique (Lemma 2.1 [...]), and it has the same excess as its base." Lean: `pyramid_excess_printed`, for each pyramid `w` over `v`.
 Reader verdicts:
-- `CountingPolytopes.SecondConstruction.second_construction`: SAME, Section 2, the second construction: In the language of cones: prisms, duals joined in one common line, the dual cone, projectively unique, dimension a+b, a+b+ab vertices, excess ab-1, for a,b >= 2.
-- `CountingPolytopes.SecondConstruction.pyramid_excess_printed`: SAME, Section 2, a pyramid keeps the excess: Each pyramid over a projectively unique polytope is one again and has the same excess; a pyramid exists.
+- `CountingPolytopes.SecondConstruction.second_construction`: SAME, Section 7, the second construction: In the language of cones: prisms, duals joined in one common line, the dual cone, projectively unique, dimension a+b, a+b+ab vertices, excess ab-1, for a,b >= 2.
+- `CountingPolytopes.SecondConstruction.pyramid_excess_printed`: SAME, Section 7, a pyramid keeps the excess: Each pyramid over a projectively unique polytope is one again and has the same excess; a pyramid exists.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
 -/
 

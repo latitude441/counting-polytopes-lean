@@ -14,7 +14,7 @@ import Mathlib
 The determinant of the designated cells is a polynomial in the columns. It is not zero, because it is not zero at the centres of the clusters. For a cell with a fresh column the bordered determinant is, as a polynomial in this column, of degree two with a coefficient of the square that is not zero. The number of these polynomials and their degrees are bounded, so a point of the product of the finite sets is a zero of none (`choose_point`). For the second statement, a tuple with the same form uses only columns of the first tuple, and there are at most `2m+e` of them for each of the `m(2m+e)` places.
 
 === FIDELITY
-A step of the proof of `even_dimensions` in `GivenFieldCount.lean`, which is Theorem 8.4 of the paper for even `d`. The printed proof takes the same way; nobody has compared this module with it line by line. No published result is assumed.
+A step of the proof of `even_dimensions` in `GivenFieldCount.lean`, which is Theorem 6.2 of the paper for even `d`. The printed proof takes the same way; nobody has compared this module with it line by line. No published result is assumed.
 -/
 
 namespace UniquePolytopes.Generic

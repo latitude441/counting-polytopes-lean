@@ -7,7 +7,7 @@ import CountingPolytopes.Remarks.Duals
 /-!
 # Hand proof and fidelity statement
 
-"Projective uniqueness and the number of convex polytopes", first paragraph of Section 5: the direct sum of k polygons with n vertices each.
+"Projective uniqueness and the number of convex polytopes", first paragraph of Section 3: the direct sum of k polygons with n vertices each.
 
 === HAND PROOF
 A form g on ℝ × ℝ^d that is ≥ 0 at the vectors (1, v_i) and is not 0 has g(1, 0) > 0 if 0 is an interior point of the polytope (`centre_pos`): the function y ↦ g(1, y) is ≥ 0 on the polytope; if it were 0 at y = 0, it would be linear and ≥ 0 near 0, so 0.
@@ -21,8 +21,8 @@ So there are n^k facets.
 
 === STATEMENTS AND FIDELITY
 Reader verdicts:
-- `CountingPolytopes.DirectSum.direct_sum`: SAME, Section 5, the first paragraph: Any k polygons with n vertices each, with the origin in the interior of each one; k = 1 is also allowed.
-- `CountingPolytopes.DirectSum.polygon_edges`: WEAKER, Section 5, the first paragraph: Only the case k = 1. `direct_sum` gives the rest.
+- `CountingPolytopes.DirectSum.direct_sum`: SAME, Section 3, the first paragraph: Any k polygons with n vertices each, with the origin in the interior of each one; k = 1 is also allowed.
+- `CountingPolytopes.DirectSum.polygon_edges`: WEAKER, Section 3, the first paragraph: Only the case k = 1. `direct_sum` gives the rest.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 Printed: "A direct sum of k polygons with n vertices each has kn vertices and n^k facets."
 * sumPoint v (l, j) : the vertex j of the polygon l, placed in the l-th plane of ℝ^(2k); the coordinate (l, c) has the index `finProdFinEquiv (l, c)`.
@@ -379,7 +379,7 @@ theorem polygon_edges {u : ι → Fin 2 → ℝ} (hu : IsPolytope u) : facetNumb
 
 end
 
-/-- **Section 5, first paragraph.** The direct sum of `k` polygons with `n` vertices each, with the common interior point 0, is a polytope of dimension `2k` with `kn` vertices
+/-- **Section 3, first paragraph.** The direct sum of `k` polygons with `n` vertices each, with the common interior point 0, is a polytope of dimension `2k` with `kn` vertices
 and exactly `n^k` facets. -/
 theorem direct_sum (hk : 1 ≤ k) (v : Fin k → Fin n → Fin 2 → ℝ) (hv : ∀ l, IsPolytope (v l)) (h0 : ∀ l, (0 : Fin 2 → ℝ) ∈ interior (convexHull ℝ (Set.range (v l)))) :
     IsPolytope (sumPoint v) ∧ Nat.card (Fin k × Fin n) = k * n ∧ facetNumber (sumPoint v) = n ^ k := by

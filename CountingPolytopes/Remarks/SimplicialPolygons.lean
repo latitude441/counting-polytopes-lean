@@ -16,7 +16,7 @@ The free sum of regular polygons: its forms and cells
 4. So the zeros of a form H ≠ 0, H ≥ 0, on each polygon are at most two neighbours. So they are on one cell (`cover`). A cell has at most 2k polygon vertices (`pv_card`).
 
 === STATEMENTS AND FIDELITY
-An auxiliary module: the statements are steps of the proof of Theorem 7.11 and Proposition 7.10. They were not read by an independent reader.
+An auxiliary module: the statements are steps of the proof of Theorem 5.11 and Proposition 5.10. They were not read by an independent reader.
 * All lemmas are auxiliary. The regular n-gon l has the vertices pv l j, j a residue modulo n, and TT t is the form of the cell t.
 -/
 

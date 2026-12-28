@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import CountingPolytopes.Remarks.TableObjects
 
 /-!
-# Section 4.2: two values that show F21 and F22 are not the form 0
+# Section 9.2: two values that show F21 and F22 are not the form 0
 
 === HAND PROOF
 Expansion.

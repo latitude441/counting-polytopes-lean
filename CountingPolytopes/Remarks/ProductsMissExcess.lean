@@ -8,7 +8,7 @@ import Mathlib.NumberTheory.Bertrand
 /-!
 # The products of two simplices do not give every small excess
 
-"Projective uniqueness and the number of convex polytopes", Section 2, "The excess". The printed sentences are:
+"Projective uniqueness and the number of convex polytopes", Section 7, "The excess". The printed sentences are:
 
 "The product of simplices of dimensions $a$ and $b$ is the dual of their direct sum. So it is projectively
 unique; it has dimension $a+b$ and excess $ab$. In small dimensions the products do not give every small
@@ -24,10 +24,10 @@ and they have the other excesses from 1 to 12. The second construction has the e
 Reading of "small": the next two paragraphs of the print treat the excesses 1 to 12 in dimensions at
 most 7. "The products" are the products of two simplices of the sentence before. No published theorem is assumed.
 Reader verdicts:
-- `CountingPolytopes.ProductsMissExcess.product_excesses_to_twelve`: STRONGER, Section 2, "In small dimensions the products do not give every small excess, and a second construction supplies the missing ones": Of the excesses 1 to 12, the products with a+b <= 7 give all but 7 and 11. The paper does not print the list 7, 11. The excess is written as the number ab, and no polytope is named.
-- `CountingPolytopes.ProductsMissExcess.products_miss_seven_eleven`: STRONGER, Section 2, "In small dimensions the products do not give every small excess, and a second construction supplies the missing ones": In dimension at most 7 the products, and the pyramids over them, do not have the excesses 7 and 11. Added: the two values, the bound 7 and the pyramids. It counts vertices and dimensions.
-- `CountingPolytopes.ProductsMissExcess.products_miss_an_excess`: STRONGER, Section 2, "In small dimensions the products do not give every small excess, and a second construction supplies the missing ones": The same for each bound D >= 1, with a missing number e, D < e <= 2D. For D <= 7 the number e = 2D is larger than each product, so for these D this theorem alone shows no gap; the two theorems above do.
-- `CountingPolytopes.ProductsMissExcess.second_supplies_missing`: WEAKER, Section 2, "In small dimensions the products do not give every small excess, and a second construction supplies the missing ones": Projectively unique polytopes with the excess 7 in dimension 6 and the excess 11 in dimension 7. Missing: that they come from the second construction. `ProductsMissExcess.second_construction_supplies_missing` has this.
+- `CountingPolytopes.ProductsMissExcess.product_excesses_to_twelve`: STRONGER, Section 7, "In small dimensions the products do not give every small excess, and a second construction supplies the missing ones": Of the excesses 1 to 12, the products with a+b <= 7 give all but 7 and 11. The paper does not print the list 7, 11. The excess is written as the number ab, and no polytope is named.
+- `CountingPolytopes.ProductsMissExcess.products_miss_seven_eleven`: STRONGER, Section 7, "In small dimensions the products do not give every small excess, and a second construction supplies the missing ones": In dimension at most 7 the products, and the pyramids over them, do not have the excesses 7 and 11. Added: the two values, the bound 7 and the pyramids. It counts vertices and dimensions.
+- `CountingPolytopes.ProductsMissExcess.products_miss_an_excess`: STRONGER, Section 7, "In small dimensions the products do not give every small excess, and a second construction supplies the missing ones": The same for each bound D >= 1, with a missing number e, D < e <= 2D. For D <= 7 the number e = 2D is larger than each product, so for these D this theorem alone shows no gap; the two theorems above do.
+- `CountingPolytopes.ProductsMissExcess.second_supplies_missing`: WEAKER, Section 7, "In small dimensions the products do not give every small excess, and a second construction supplies the missing ones": Projectively unique polytopes with the excess 7 in dimension 6 and the excess 11 in dimension 7. Missing: that they come from the second construction. `ProductsMissExcess.second_construction_supplies_missing` has this.
 A separate reader read the Lean statements and their definitions alone, without the proofs, and then compared them with the printed text.
 `second_construction_supplies_missing` has both halves of the sentence and names the second construction. A separate reader found it the same as that sentence.
 `prime_ne_mul` is a step; it states no printed sentence.

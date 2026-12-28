@@ -15,7 +15,7 @@ import Library.AlgebraicReal.Point
 One number field for all numbers of vertices
 
 === HAND PROOF
-1. The polytopes ℋ_n of Section 3 have the vertex vectors Pt(H, D, s). These are polynomial vectors with integer coefficients in three numbers H, D, s that do not depend on n; the chain vertices come from the recursion σ_{k+1} = (1 - Db, a + (H + D) b). So over each field L that contains H, D, s all vectors are over L (`Pt_mem`).
+1. The polytopes ℋ_n of Section 8 have the vertex vectors Pt(H, D, s). These are polynomial vectors with integer coefficients in three numbers H, D, s that do not depend on n; the chain vertices come from the recursion σ_{k+1} = (1 - Db, a + (H + D) b). So over each field L that contains H, D, s all vectors are over L (`Pt_mem`).
 2. The conditions on H, D, s are three polynomial equations and bounds with rational numbers. A finite system of polynomial equations and strict inequalities over ℤ that has a real solution has a solution in real algebraic numbers (`PT4.Face.alg_point`). So H, D, s can be chosen algebraic (`alg_sol`).
 3. A polytope with homogeneous vertex coordinates in L has a projective image with coordinates in L: a rational form that is positive at all vertices gives the chart (`descend`).
 4. For N = 21 and N = 22 take a projectively unique 4-polytope. Its type has a realization with algebraic coordinates (`alg_real`).
@@ -24,10 +24,10 @@ One number field for all numbers of vertices
 
 === STATEMENTS AND FIDELITY
 Reader verdicts:
-- `CountingPolytopes.OneField.one_field`: SAME, Proposition 4.10: One number field in R, chosen before d and N, for all d >= 4 and N >= d+17.
+- `CountingPolytopes.OneField.one_field`: SAME, Proposition 9.10: One number field in R, chosen before d and N, for all d >= 4 and N >= d+17.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
-Printed text (Proposition 4.10): "There is a number field $L\subset\RR$ such that for each $d\ge4$ and each $N\ge d+17$ there is a projectively unique $d$-polytope with exactly $N$ vertices and with all vertex coordinates in $L$."
-Difference from the text: the proof takes algebraic coordinates for 21 and 22 vertices from the general theorem on polynomial systems, and the paper takes the field of Proposition 4.9.
+Printed text (Proposition 9.10): "There is a number field $L\subset\RR$ such that for each $d\ge4$ and each $N\ge d+17$ there is a projectively unique $d$-polytope with exactly $N$ vertices and with all vertex coordinates in $L$."
+Difference from the text: the proof takes algebraic coordinates for 21 and 22 vertices from the general theorem on polynomial systems, and the paper takes the field of Proposition 9.9.
 * one_field : there is a subfield K of ℝ of finite degree over ℚ so that for each d ≥ 4 and each N ≥ d + 17 there is a projectively unique d-polytope with exactly N vertices and with all vertex coordinates in K. The field K does not depend on d or N. The degree of K is not stated. No hypothesis.
 -/
 

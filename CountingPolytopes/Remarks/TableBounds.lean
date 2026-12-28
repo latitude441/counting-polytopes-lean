@@ -13,7 +13,7 @@ import CountingPolytopes.Remarks.LabelledTypes
 === HAND PROOF
 Let d ≥ 4, let t(d,N) be the number of the types without labels of all d-polytopes with N vertices, and u(d,N) the number of those that are projectively unique.
 Row 1. The theorem of Padrol, Philippe and Santos gives at least (N!)^(d-2-o(1)) labelled types. Each type has at most N! labellings. So t(d,N) ≥ N^((d-3-ε)N) for large N (`TypeBounds.larger_bound`).
-Row 2. This is Theorem 1.2 (`TypeBounds.lower`).
+Row 2. This is Theorem 1.1 (`TypeBounds.lower`).
 Row 3. The theorem of Alon gives at most N^((d²+ε)N) labelled types. Each type has at least N!/N^d labelled types. So t(d,N) ≤ N^((d²-1+ε)N) for large N (`Labelled.types_upper`). The two files count with two definitions; the counts are equal, because both take the sets of the vertex sets of the faces (`labelled_eq`) and the classes of combinatorial equivalence (`types_eq`).
 The table puts d = 4, …, 11 into d-3, d(⌊d/2⌋-1) and d²-1.
 
@@ -22,7 +22,7 @@ Reader verdicts:
 - `CountingPolytopes.TableBounds.table_1_1_bounds`: SAME, Table 1.1 with its caption: All 24 numbers agree and stand as constants in the bounds; the first and the last row count all d-polytopes, the second row the projectively unique ones. The first and the last row assume the two theorems that the paper cites for them.
 - `CountingPolytopes.TableBounds.bounds`: SAME, Table 1.1, the three formulas: The three bounds for each d >= 4, with the same two cited theorems for the first and the last row and none for the second.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-Printed (caption of Table 1.1): "Constants c in bounds N^((c±ε)N) for types without labels. The first two rows are lower bounds and the last one is an upper bound. The first and the last row concern all d-polytopes; the second row concerns projectively unique ones." Rows: "d-3, from [PPS]"; "d(⌊d/2⌋-1), Theorem 1.2"; "d²-1, from [Al]".
+Printed (caption of Table 1.1): "Constants c in bounds N^((c±ε)N) for types without labels. The first two rows are lower bounds and the last one is an upper bound. The first row counts all d-polytopes; it is the bound of [PPS] for labelled types, divided by N!. The second row holds for the projectively unique types and, by Theorem 5.11, also for the simplicial ones. The last row is an upper bound for all d-polytopes; it follows from the theorem of Alon and Proposition 5.6." Rows: "d-3, from [PPS]"; "d(⌊d/2⌋-1), Theorem 1.1"; "d²-1, from [Al]".
 * bounds : the three bounds for each d ≥ 4.
 * table : the eight printed columns (d, row 1, row 2, row 3).
 * table_1_1_bounds : for each printed column, each ε > 0 and all large N the three bounds with the printed numbers.

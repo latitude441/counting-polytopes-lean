@@ -9,10 +9,10 @@ import Library.CapsAllDims.CoreGen
 /-!
 # Hand proof and fidelity statement
 
-Definition 5.2 of "Projective uniqueness and the number of convex polytopes": the printed form and the kernel form
+Definition 3.2 of "Projective uniqueness and the number of convex polytopes": the printed form and the kernel form
 
 === HAND PROOF
-Printed: Definition 5.2. Vectors w_1, ..., w_M with h > 0 are admissible if the following holds. The hole of w_m is the set of the cells s with T_s(w_m) < 0. A cell is valid if it is in no hole of a pair cap or of one of the w_m. (i) The holes of w_1, ..., w_M are not empty, they are contained in Ω, and they are disjoint. (ii) For each m there are d valid cells with independent forms that are 0 at w_m. (iii) If δ = 1, then there are two of these vectors, (y; u; h) and (y'; u'; h'), with u, u' ≠ 0 and with y, y' independent, such that the following holds for each of them and for each sign σ. The forms h - Σ a_(t_l) · y_l on ℝ^(2k+1), for the valid cells (t, σ) whose forms are 0 at the vector, have rank 2k.
+Printed: Definition 3.2. Vectors w_1, ..., w_M with h > 0 are admissible if the following holds. The hole of w_m is the set of the cells s with T_s(w_m) < 0. A cell is valid if it is in no hole of a pair cap or of one of the w_m. (i) The holes of w_1, ..., w_M are not empty, they are contained in Ω, and they are disjoint. (ii) For each m there are d valid cells with independent forms that are 0 at w_m. (iii) If δ = 1, then there are two of these vectors, (y; u; h) and (y'; u'; h'), with u, u' ≠ 0 and with y, y' independent, such that the following holds for each of them and for each sign σ. The forms h - Σ a_(t_l) · y_l on ℝ^(2k+1), for the valid cells (t, σ) whose forms are 0 at the vector, have rank 2k.
 
 The library writes (ii) and the rank in (iii) with kernels: the common kernel of the forms is the line of the vector. The two ways are the same by this fact.
 Fact. Let V be a real space of dimension d + 1, w ≠ 0 a vector of V, and S a set of forms on V that are 0 at w. The common kernel of S is the line of w if and only if S contains d independent forms.
@@ -21,7 +21,7 @@ Proof. Let W be the span of S. Then dim W + dim ker W = d + 1, where ker W is th
 For (ii) apply the fact to V, the space of the listed vectors, and to w_m. This vector is not 0 because h > 0. For (iii) apply it to ℝ^(2k+1) with d replaced by 2k. By T_(t,σ)(y; u; h) = T_t(y; h - σu), the forms T_t of the cells (t, σ) in question are 0 at the vector (y; h - σu). This vector is not 0 because y ≠ 0.
 
 === STATEMENTS
-* AdmPE, AdmPO : Definition 5.2 as it is printed, for d = 2k and for d = 2k + 1, with k = m + 1. * LkP : the condition on a linking cap in (iii).
+* AdmPE, AdmPO : Definition 3.2 as it is printed, for d = 2k and for d = 2k + 1, with k = m + 1. * LkP : the condition on a linking cap in (iii).
 * admE_iff, admO_iff : the printed form is equivalent to the kernel form `AdmE`, `AdmO` of the library. The other statements of this paper use the kernel form.
 * ker_line, ker_iff : the fact above.
 Notes. `Fr t` says that t is in the free region Ω. `Vl w t` and `Vlo w s` say that a cell is valid: it is in no hole of a pair cap, and no form of the cell is negative at one of the w_m. In (iii) "rank 2k" is stated as: 2k of these forms are independent. A larger rank is not possible, because the forms are 0 at a vector that is not 0. For odd d Lean writes a vector (y; u; h) in the coordinates ((y; h - u), 2u). So `(w a).2 ≠ 0` says u ≠ 0, and the height condition is 2h > 0.
@@ -81,7 +81,7 @@ theorem ker_iff {V σ : Type} [AddCommGroup V] [Module ℝ V] [FiniteDimensional
 
 variable {n m : ℕ} {κ : Type}
 
-/-- **Definition 5.2 as it is printed, even `d = 2k`, `k = m + 1`.** `Vl w t` says that the cell `t` is valid -/
+/-- **Definition 3.2 as it is printed, even `d = 2k`, `k = m + 1`.** `Vl w t` says that the cell `t` is valid -/
 structure AdmPE (n : ℕ) {m : ℕ} {κ : Type} (w : κ → Sp (m + 1)) : Prop where
   height : ∀ a, 0 < (w a).2
   hole_ne : ∀ a, ∃ t : Ce (m + 1) n, TT t (w a) < 0
@@ -93,7 +93,7 @@ structure AdmPE (n : ℕ) {m : ℕ} {κ : Type} (w : κ → Sp (m + 1)) : Prop w
 def LkP (n : ℕ) {m : ℕ} {κ : Type} (w : κ → Sp (m + 1) × ℝ) (a : κ) : Prop :=
   (w a).2 ≠ 0 ∧ ∀ b : Bool, ∃ s : Fin (2 * (m + 1)) → Ce (m + 1) n, (∀ i, Vlo w (s i, b) ∧ TO (s i, b) (w a) = 0) ∧ LinearIndependent ℝ (fun i => TT (s i))
 
-/-- **Definition 5.2 as it is printed, odd `d = 2k + 1`.** -/
+/-- **Definition 3.2 as it is printed, odd `d = 2k + 1`.** -/
 structure AdmPO (n : ℕ) {m : ℕ} {κ : Type} (w : κ → Sp (m + 1) × ℝ) : Prop where
   height : ∀ a, 0 < 2 * (w a).1.2 + (w a).2
   hole_ne : ∀ a, ∃ s : Ce (m + 1) n × Bool, TO s (w a) < 0
@@ -102,7 +102,7 @@ structure AdmPO (n : ℕ) {m : ℕ} {κ : Type} (w : κ → Sp (m + 1) × ℝ) :
   rim : ∀ a, ∃ s : Fin (2 * (m + 1) + 1) → Ce (m + 1) n × Bool, (∀ i, Vlo w (s i) ∧ TO (s i) (w a) = 0) ∧ LinearIndependent ℝ (fun i => TO (s i))
   link : ∃ a b : κ, LkP n w a ∧ LkP n w b ∧ LinearIndependent ℝ ![(w a).1.1, (w b).1.1]
 
-/-- the kernel form of Definition 5.2 in the library and the printed form are the same, even `d` -/
+/-- the kernel form of Definition 3.2 in the library and the printed form are the same, even `d` -/
 theorem admE_iff (w : κ → Sp (m + 1)) : AdmE n w ↔ AdmPE n w := by
   have key : ∀ a, 0 < (w a).2 → ((∀ x : Sp (m + 1), (∀ t : Ce (m + 1) n, Vl w t → TT t (w a) = 0 → TT t x = 0) → ∃ r : ℝ, x = r • w a) ↔
       ∃ s : Fin (2 * (m + 1)) → Ce (m + 1) n, (∀ i, Vl w (s i) ∧ TT (s i) (w a) = 0) ∧ LinearIndependent ℝ (fun i => TT (s i))) := by
@@ -127,7 +127,7 @@ theorem lk_iff (w : κ → Sp (m + 1) × ℝ) (a : κ) (h0 : (w a).1.1 ≠ 0) : 
   · rintro ⟨u, h⟩
     exact ⟨u, k0.2 (h false), k1.2 (h true)⟩
 
-/-- the kernel form of Definition 5.2 in the library and the printed form are the same, odd `d` -/
+/-- the kernel form of Definition 3.2 in the library and the printed form are the same, odd `d` -/
 theorem admO_iff (w : κ → Sp (m + 1) × ℝ) : AdmO n w ↔ AdmPO n w := by
   have hfr : finrank ℝ (Sp (m + 1) × ℝ) = 2 * (m + 1) + 1 + 1 := by rw [Module.finrank_prod, CoreG.finrank_Sp, Module.finrank_self]
   have key : ∀ a, 0 < 2 * (w a).1.2 + (w a).2 → ((∀ x : Sp (m + 1) × ℝ, (∀ s : Ce (m + 1) n × Bool, Vlo w s → TO s (w a) = 0 → TO s x = 0) → ∃ r : ℝ, x = r • w a) ↔

@@ -7,7 +7,7 @@ import CountingPolytopes.Remarks.TypeBounds
 /-!
 # Hand proof and fidelity statement
 
-"Projective uniqueness and the number of convex polytopes": Table 1.1 and the sentence on one half (Section 1), and the eigenvectors of the path (Sections 6.3 and 9).
+"Projective uniqueness and the number of convex polytopes": Table 1.1 and the sentence on one half (Section 1), and the eigenvectors of the path (Sections 4.3 and 10).
 
 === HAND PROOF
 table_1_1. The 24 numbers are computed.
@@ -24,14 +24,14 @@ path_largest. Let Ax = κx with x ≠ 0. Let c be the largest of the numbers |x_
 Reader verdicts:
 - `CountingPolytopes.SmallRemarks.table_1_1`: WEAKER, Table 1.1: All 24 numbers agree. Missing: the claim of the caption that they are constants in bounds for numbers of types. `CountingPolytopes.TableBounds.table_1_1_bounds` has the bounds.
 - `CountingPolytopes.SmallRemarks.about_one_half`: SAME, Section 1, "about one half": The quotient of the two constants tends to 1/2 as d grows, which is the exact form of the printed words.
-- `CountingPolytopes.SmallRemarks.path_eigenvector`: SAME, Section 6.3, the proof of Lemma 6.4: h is positive, it has the eigenvalue 2cos(pi/n), this is the largest eigenvalue, and only it has a positive eigenvector.
-- `CountingPolytopes.SmallRemarks.path_eigenvector`: WEAKER, Section 9, "positivity selects this eigenvector": Missing: a positive eigenvector is a multiple of h. The theorem fixes only the eigenvalue. `CountingPolytopes.PathVector.positive_eigenvector_iff` has this.
+- `CountingPolytopes.SmallRemarks.path_eigenvector`: SAME, Section 4.3, the proof of Lemma 4.4: h is positive, it has the eigenvalue 2cos(pi/n), this is the largest eigenvalue, and only it has a positive eigenvector.
+- `CountingPolytopes.SmallRemarks.path_eigenvector`: WEAKER, Section 10, "positivity selects this eigenvector": Missing: a positive eigenvector is a multiple of h. The theorem fixes only the eigenvalue. `CountingPolytopes.PathVector.positive_eigenvector_iff` has this.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 Printed (Table 1.1): the rows d-3, d(⌊d/2⌋-1) and d²-1 for d = 4, …, 11.
 * table_1_1 : the three rows. `TypeBounds.constant d` is d(⌊d/2⌋-1).
-Printed (Section 1): "For large d it is about one half of the constant in the upper bound." The constant in the upper bound is d²-1.
+Printed (Section 1): "The quotient of the constants in the second and the third row tends to 1/2 as d grows". The two constants are d(⌊d/2⌋-1) and d²-1.
 * about_one_half : the quotient of the two constants tends to 1/2 for d → ∞.
-Printed (Section 6.3): "In other words, (h(1),…,h(n-1)) is a positive eigenvector of the adjacency matrix of a path with n-1 vertices, and only the largest eigenvalue 2cos(π/n) has such an eigenvector." Printed (Section 9): "the numbers h(1),…,h(n-1) are a positive eigenvector of the adjacency matrix of a path with n-1 vertices."
+Printed (Section 4.3): "In other words, (h(1),…,h(n-1)) is a positive eigenvector of the adjacency matrix of a path with n-1 vertices, and only the largest eigenvalue 2cos(π/n) has such an eigenvector." Printed (Section 10): "the numbers h(1),…,h(n-1) are a positive eigenvector of the adjacency matrix of a path with n-1 vertices."
 * path_eigenvector : for m = n - 1 ≥ 1 the vector h(j) = sin(jθ/2)/sin(θ/2), θ = 2π/n, is positive and is an eigenvector with the eigenvalue 2cos(π/n); each eigenvalue is at most 2cos(π/n) in absolute value; an eigenvalue with a positive eigenvector is 2cos(π/n). `SimpleGraph.pathGraph m` is the path with m vertices.
 -/
 
@@ -48,7 +48,7 @@ theorem table_1_1 :
     (List.map (fun d : ℕ => (d : ℝ) ^ 2 - 1) [4, 5, 6, 7, 8, 9, 10, 11] = [15, 24, 35, 48, 63, 80, 99, 120]) := by
   refine ⟨?_, ?_, ?_⟩ <;> norm_num [constant]
 
-/-- **"About one half".** The quotient of the constant of Theorem 1.2 and the constant `d² - 1` of the upper bound tends to `1/2`. -/
+/-- **"About one half".** The quotient of the constant of Theorem 1.1 and the constant `d² - 1` of the upper bound tends to `1/2`. -/
 theorem about_one_half : Tendsto (fun d : ℕ => constant d / ((d : ℝ) ^ 2 - 1)) atTop (𝓝 (1 / 2)) := by
   have hi : Tendsto (fun d : ℕ => ((d : ℝ))⁻¹) atTop (𝓝 0) := tendsto_inv_atTop_nhds_zero_nat
   have lim : ∀ c : ℝ, Tendsto (fun d : ℕ => ((d : ℝ) * (d - c) / 2) / ((d : ℝ) ^ 2 - 1)) atTop (𝓝 (1 / 2)) := by

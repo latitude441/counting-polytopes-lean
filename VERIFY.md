@@ -11,7 +11,7 @@ What you must trust, and what you need not:
 
 | Section | Content |
 |---|---|
-| 1 | The main theorems (26 Lean theorems for Theorems 1.1 and 1.2, Remark 1.3, display (1.1) and the results that Table 1.2 of the paper lists) |
+| 1 | The main theorems (26 Lean theorems for Theorems 1.1 and 1.2, Remark 1.3, display (1.2) and the results that Table 1.2 of the paper lists) |
 | 2 | The other statements of the paper: in the file [`VERIFY-OTHER.md`](VERIFY-OTHER.md) |
 | 3 | The definitions that the main theorems use (111); the 312 other ones are in `VERIFY-OTHER.md` |
 | 4 | Commit, toolchain and versions |
@@ -26,9 +26,13 @@ Each entry has the same eight parts: the informal statement, the Lean name, the 
 
 **1. Informal statement** (the printed text).
 
-> Let $d\ge4$. For each $N\ge d+17$ there is a projectively unique $d$-polytope with exactly $N$ vertices. For $d=4$ this is each $N\ge21$.
+> Let $d\ge4$ and $\varepsilon>0$. For all sufficiently large $N$ there are at least
+> \[
+> N^{\,(d(\lfloor d/2\rfloor-1)-\varepsilon)\,N}
+> \]
+> projectively unique $d$-polytopes with exactly $N$ vertices, no two of them combinatorially equivalent.
 
-**2. Lean theorem.** `CountingPolytopes.Solution.theorem_1_1`, in the file `CountingPolytopes/Solution.lean`. The same content with the definitions of `Library/`: `CountingPolytopes.thm_every` (`VERIFY-OTHER.md` uses these definitions).
+**2. Lean theorem.** `CountingPolytopes.Solution.theorem_1_1`, in the file `CountingPolytopes/Solution.lean`. The same content with the definitions of `Library/`: `CountingPolytopes.thm_count` (`VERIFY-OTHER.md` uses these definitions).
 
 **3. Exact Lean statement**, printed by Lean (with the option `pp.funBinderTypes`, which shows the types of bound variables, and for the longer names without the prefix of an open namespace; the commands of part 8 use the standard options, so they print the same statement in another layout):
 
@@ -36,76 +40,6 @@ Each entry has the same eight parts: the informal statement, the Lean name, the 
 theorem CountingPolytopes.Solution.theorem_1_1 : CountingPolytopes.Challenge.Theorem_1_1
 
 def CountingPolytopes.Challenge.Theorem_1_1 : Prop :=
-∀ (d : ℕ), 4 ≤ d → ∀ (N : ℕ), d + 17 ≤ N → ∃ (v : Fin N → Fin d → ℝ), IsPolytope v ∧ ProjectivelyUnique v
-```
-
-**4. The principal definitions, in words.** A polytope is given by the list of its vertices. `v : Fin N → Fin d → ℝ` is a list of `N` points of `ℝ^d`; `Fin N` holds the names `0, …, N - 1`, and `v i k` is the coordinate `k` of the point `i`.
-
-- *Polytope* (`IsPolytope v`): the points span `ℝ^d` as an affine space, and no point is in the convex hull of the others. So the list is the list of the vertices of a `d`-dimensional polytope, each vertex once, and the polytope has exactly `N` vertices.
-- *Face* (`IsFace v Z`): a set `Z` of names is a face if some affine function is `≥ 0` at all vertices and is `0` exactly at the vertices in `Z`. The empty set and the whole polytope are faces.
-- *Isomorphism of the face lattices* (`IsCombIso v w σ`): the bijection `σ` of the vertices carries faces to faces, in both directions.
-- *Projective map along `σ`* (`IsProjIso v w σ`): write the point `x` as the vector `(1, x)` of `ℝ × ℝ^d`. A linear bijection of this space carries `(1, v i)` to a positive multiple of `(1, w (σ i))`, for each `i`. The positive factors say that the projective map is defined on the whole polytope. Reflections are allowed.
-- *Projectively unique* (`ProjectivelyUnique v`): for each polytope `w` in `ℝ^d` and each isomorphism `σ` of the face lattices from `v` to `w`, a projective map along `σ` exists. This is the definition of the paper: the projective map respects the names of the vertices.
-
-The project definitions that the statement uses, with links to their Lean text in Section 3 (everything else is from Mathlib):
-
-- [`CountingPolytopes.Challenge.ProjectivelyUnique`](#def-countingpolytopes-challenge-projectivelyunique): `v` is projectively unique: each isomorphism from its face lattice to the face lattice of a polytope is induced by a projective map.
-- [`CountingPolytopes.Challenge.IsPolytope`](#def-countingpolytopes-challenge-ispolytope): `v` lists the vertices of a `d`-polytope in `ℝ^d`, each of them once: the points are in convex position, and they span `ℝ^d` affinely.
-- [`CountingPolytopes.Challenge.IsCombIso`](#def-countingpolytopes-challenge-iscombiso): The bijection `σ` of the vertices is an isomorphism of the face lattices.
-- [`CountingPolytopes.Challenge.IsProjIso`](#def-countingpolytopes-challenge-isprojiso): `σ` is induced by a projective map: a linear bijection of `ℝ × ℝ^d` carries each vector `(1, v i)` to a positive multiple of `(1, w (σ i))`.
-- [`CountingPolytopes.Challenge.IsFace`](#def-countingpolytopes-challenge-isface): `Z` is the set of the vertices of a face: an affine function `b + ∑ a_k y_k` is `≥ 0` at all vertices, and `Z` is the set where it is `0`.
-
-**5. Output of `#print axioms`:**
-
-```text
-'CountingPolytopes.Solution.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-**6. Hypotheses.**
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `4 ≤ d`
-  - `d + 17 ≤ N`
-
-So the theorem assumes no published result. The conditions above are those of the printed statement.
-
-**7. Commit and toolchain.** Release `counting-polytopes-v1` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
-
-**8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
-
-```bash
-cat > .lake/look.lean <<'EOF'
-import CountingPolytopes.Solution
-#check @CountingPolytopes.Solution.theorem_1_1
-#print CountingPolytopes.Challenge.Theorem_1_1
-#print axioms CountingPolytopes.Solution.theorem_1_1
-EOF
-lake env lean .lake/look.lean
-```
-
-**Hand proof.** In words, in the first comment of three files. `Library/TwentyOne/Main.lean` (theorem `PT4.T21.every_vertex_number_all_dim`): the polytopes with 21 and 22 vertices, the pyramids, and the end of the proof. `Library/Hub/Main.lean`: the family for `N ≥ d + 19`. `Solution.lean` applies the theorem of `Statements.lean`.
-
-**Differences from the print.** The printed sentence on `d = 4` is the case `d = 4`; it has no Lean theorem of its own.
-
-### 1.2 Theorem 1.2
-
-**1. Informal statement** (the printed text).
-
-> Let $d\ge4$ and $\varepsilon>0$. For all sufficiently large $N$ there are at least
-> \[
-> N^{\,(d(\lfloor d/2\rfloor-1)-\varepsilon)\,N}
-> \]
-> projectively unique $d$-polytopes with exactly $N$ vertices, no two of them combinatorially equivalent.
-
-**2. Lean theorem.** `CountingPolytopes.Solution.theorem_1_2`, in the file `CountingPolytopes/Solution.lean`. The same content with the definitions of `Library/`: `CountingPolytopes.thm_count` (`VERIFY-OTHER.md` uses these definitions).
-
-**3. Exact Lean statement**, printed by Lean:
-
-```lean
-theorem CountingPolytopes.Solution.theorem_1_2 : CountingPolytopes.Challenge.Theorem_1_2
-
-def CountingPolytopes.Challenge.Theorem_1_2 : Prop :=
 ∀ (d : ℕ),
   4 ≤ d →
     ∀ (ε : ℝ),
@@ -119,8 +53,13 @@ def CountingPolytopes.Challenge.Theorem_1_2 : Prop :=
                     ∀ (s t : Fin K), s ≠ t → ¬CombEquiv (v s) (v t)
 ```
 
-**4. The principal definitions, in words.** The words *polytope*, *face*, *isomorphism of the face lattices* and *projectively unique* are explained in Section 1.1. In addition:
+**4. The principal definitions, in words.** A polytope is given by the list of its vertices. `v : Fin N → Fin d → ℝ` is a list of `N` points of `ℝ^d`; `Fin N` holds the names `0, …, N - 1`, and `v i k` is the coordinate `k` of the point `i`.
 
+- *Polytope* (`IsPolytope v`): the points span `ℝ^d` as an affine space, and no point is in the convex hull of the others. So the list is the list of the vertices of a `d`-dimensional polytope, each vertex once, and the polytope has exactly `N` vertices.
+- *Face* (`IsFace v Z`): a set `Z` of names is a face if some affine function is `≥ 0` at all vertices and is `0` exactly at the vertices in `Z`. The empty set and the whole polytope are faces.
+- *Isomorphism of the face lattices* (`IsCombIso v w σ`): the bijection `σ` of the vertices carries faces to faces, in both directions.
+- *Projective map along `σ`* (`IsProjIso v w σ`): write the point `x` as the vector `(1, x)` of `ℝ × ℝ^d`. A linear bijection of this space carries `(1, v i)` to a positive multiple of `(1, w (σ i))`, for each `i`. The positive factors say that the projective map is defined on the whole polytope. Reflections are allowed.
+- *Projectively unique* (`ProjectivelyUnique v`): for each polytope `w` in `ℝ^d` and each isomorphism `σ` of the face lattices from `v` to `w`, a projective map along `σ` exists. This is the definition of the paper: the projective map respects the names of the vertices.
 - *Combinatorially equivalent* (`CombEquiv v w`): some bijection of the vertices is an isomorphism of the face lattices. The names of the vertices do not matter, so the theorem counts types without labels.
 - `v : Fin K → Fin N → Fin d → ℝ` is a list of `K` polytopes with `N` vertices each. The statement says that `K` is at least the printed number, that each `v t` is a projectively unique polytope, and that `v s` and `v t` are not combinatorially equivalent for `s ≠ t`.
 - `d / 2` between natural numbers is the quotient without remainder, `⌊d/2⌋`. The power is the power of real numbers.
@@ -138,7 +77,7 @@ The project definitions that the statement uses, with links to their Lean text i
 **5. Output of `#print axioms`:**
 
 ```text
-'CountingPolytopes.Solution.theorem_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountingPolytopes.Solution.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 **6. Hypotheses.**
@@ -157,6 +96,64 @@ So the theorem assumes no published result. The conditions above are those of th
 ```bash
 cat > .lake/look.lean <<'EOF'
 import CountingPolytopes.Solution
+#check @CountingPolytopes.Solution.theorem_1_1
+#print CountingPolytopes.Challenge.Theorem_1_1
+#print axioms CountingPolytopes.Solution.theorem_1_1
+EOF
+lake env lean .lake/look.lean
+```
+
+**Hand proof.** In words, in the first comment of `Library/CapsAllDims/Main.lean` (theorem `PT4.Dim.count_dim`). `Solution.lean` applies the theorem of `Statements.lean`. The comments of the other files of `Library/CapsAllDims/` have the proofs of the steps.
+
+### 1.2 Theorem 1.2
+
+**1. Informal statement** (the printed text).
+
+> Let $d\ge4$. For each $N\ge d+17$ there is a projectively unique $d$-polytope with exactly $N$ vertices. For $d=4$ this is each $N\ge21$.
+
+**2. Lean theorem.** `CountingPolytopes.Solution.theorem_1_2`, in the file `CountingPolytopes/Solution.lean`. The same content with the definitions of `Library/`: `CountingPolytopes.thm_every` (`VERIFY-OTHER.md` uses these definitions).
+
+**3. Exact Lean statement**, printed by Lean:
+
+```lean
+theorem CountingPolytopes.Solution.theorem_1_2 : CountingPolytopes.Challenge.Theorem_1_2
+
+def CountingPolytopes.Challenge.Theorem_1_2 : Prop :=
+∀ (d : ℕ), 4 ≤ d → ∀ (N : ℕ), d + 17 ≤ N → ∃ (v : Fin N → Fin d → ℝ), IsPolytope v ∧ ProjectivelyUnique v
+```
+
+**4. The principal definitions, in words.** The words *polytope*, *face*, *isomorphism of the face lattices* and *projectively unique* are explained in Section 1.1. `v : Fin N → Fin d → ℝ` is a list of exactly `N` points.
+
+The project definitions that the statement uses, with links to their Lean text in Section 3 (everything else is from Mathlib):
+
+- [`CountingPolytopes.Challenge.ProjectivelyUnique`](#def-countingpolytopes-challenge-projectivelyunique): `v` is projectively unique: each isomorphism from its face lattice to the face lattice of a polytope is induced by a projective map.
+- [`CountingPolytopes.Challenge.IsPolytope`](#def-countingpolytopes-challenge-ispolytope): `v` lists the vertices of a `d`-polytope in `ℝ^d`, each of them once: the points are in convex position, and they span `ℝ^d` affinely.
+- [`CountingPolytopes.Challenge.IsCombIso`](#def-countingpolytopes-challenge-iscombiso): The bijection `σ` of the vertices is an isomorphism of the face lattices.
+- [`CountingPolytopes.Challenge.IsProjIso`](#def-countingpolytopes-challenge-isprojiso): `σ` is induced by a projective map: a linear bijection of `ℝ × ℝ^d` carries each vector `(1, v i)` to a positive multiple of `(1, w (σ i))`.
+- [`CountingPolytopes.Challenge.IsFace`](#def-countingpolytopes-challenge-isface): `Z` is the set of the vertices of a face: an affine function `b + ∑ a_k y_k` is `≥ 0` at all vertices, and `Z` is the set where it is `0`.
+
+**5. Output of `#print axioms`:**
+
+```text
+'CountingPolytopes.Solution.theorem_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+**6. Hypotheses.**
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `4 ≤ d`
+  - `d + 17 ≤ N`
+
+So the theorem assumes no published result. The conditions above are those of the printed statement.
+
+**7. Commit and toolchain.** Release `counting-polytopes-v1` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+
+**8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
+
+```bash
+cat > .lake/look.lean <<'EOF'
+import CountingPolytopes.Solution
 #check @CountingPolytopes.Solution.theorem_1_2
 #print CountingPolytopes.Challenge.Theorem_1_2
 #print axioms CountingPolytopes.Solution.theorem_1_2
@@ -164,7 +161,9 @@ EOF
 lake env lean .lake/look.lean
 ```
 
-**Hand proof.** In words, in the first comment of `Library/CapsAllDims/Main.lean` (theorem `PT4.Dim.count_dim`). `Solution.lean` applies the theorem of `Statements.lean`. The comments of the other files of `Library/CapsAllDims/` have the proofs of the steps.
+**Hand proof.** In words, in the first comment of three files. `Library/TwentyOne/Main.lean` (theorem `PT4.T21.every_vertex_number_all_dim`): the polytopes with 21 and 22 vertices, the pyramids, and the end of the proof. `Library/Hub/Main.lean`: the family for `N ≥ d + 19`. `Solution.lean` applies the theorem of `Statements.lean`.
+
+**Differences from the print.** The printed sentence on `d = 4` is the case `d = 4`; it has no Lean theorem of its own.
 
 ### 1.3 Remark 1.3
 
@@ -219,18 +218,18 @@ lake env lean .lake/look.lean
 
 **Hand proof.** In words, in the comments of `CountingPolytopes/AllVertexNumbers.lean`. The files that it imports have the hand proofs of the lemmas.
 
-**Differences from the print.** The Lean proof is not the printed one. The paper derives the remark from published constructions; the Lean proof uses Theorem 1.1 and pyramids over prisms over simplices, and no published theorem. `CountingPolytopes.AllVertexNumbers.all_vertex_numbers` (`VERIFY-OTHER.md`) is the same statement for each `d ≥ 16`. This theorem has no copy in `Challenge.lean`, so the comparison program of Section 5 does not cover it. `check.sh` checks that it is proved and lists its axioms; it does not compare the statement. To check the statement, compare the output of part 8 with part 3; the hashes of Section 4 cover the statement and all definitions.
+**Differences from the print.** The Lean proof is not the printed one. The paper derives the remark from published constructions; the Lean proof uses Theorem 1.2 and pyramids over prisms over simplices, and no published theorem. `CountingPolytopes.AllVertexNumbers.all_vertex_numbers` (`VERIFY-OTHER.md`) is the same statement for each `d ≥ 16`. This theorem has no copy in `Challenge.lean`, so the comparison program of Section 5 does not cover it. `check.sh` checks that it is proved and lists its axioms; it does not compare the statement. To check the statement, compare the output of part 8 with part 3; the hashes of Section 4 cover the statement and all definitions.
 
-### 1.4 Display (1.1)
+### 1.4 Display (1.2)
 
 **1. Informal statement** (our words). Let `u(d, N)` be the number of types of projectively unique `d`-polytopes with `N` vertices. For each `d ≥ 4`, each `ε > 0` and all large `N` we have `N^((d(⌊d/2⌋ - 1) - ε)N) ≤ u(d, N) ≤ N^((d² - 1 + ε)N)`.
 
-**2. Lean theorem.** `CountingPolytopes.TypeBounds.display_1_1_printed`, in the file `CountingPolytopes/Remarks/Display11.lean`.
+**2. Lean theorem.** `CountingPolytopes.TypeBounds.display_1_2_printed`, in the file `CountingPolytopes/Remarks/Display12.lean`.
 
 **3. Exact Lean statement**, printed by Lean:
 
 ```lean
-theorem CountingPolytopes.TypeBounds.display_1_1_printed (alon : UniquePolytopes.Remark13.Alon_Theorem_5_1) (d : ℕ)
+theorem CountingPolytopes.TypeBounds.display_1_2_printed (alon : UniquePolytopes.Remark13.Alon_Theorem_5_1) (d : ℕ)
   (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) :
   ∃ (N0 : ℕ),
     ∀ (N : ℕ),
@@ -239,7 +238,7 @@ theorem CountingPolytopes.TypeBounds.display_1_1_printed (alon : UniquePolytopes
           ↑(UniquePolytopes.Remark13.uniqueNumber N d) ≤ ↑N ^ ((↑d ^ 2 - 1 + ε) * ↑N)
 ```
 
-**4. The principal definitions, in words.** The words *polytope*, *face*, *combinatorially equivalent* and *projectively unique* are explained in Sections 1.1 and 1.2. The names here are those of `Library/` (`PU6.IsPolytope` and so on); their text is the text in `Challenge.lean`, word for word up to the names. `uniqueNumber N d` is `u(d, N)`: take all lists of `N` points of `ℝ^d` that are the vertices of a polytope, put combinatorially equivalent ones in one class, and count the classes that have a projectively unique member. `labelledNumber N d` is the number of the labelled types, that is, of the different systems of faces.
+**4. The principal definitions, in words.** The words *polytope*, *face*, *combinatorially equivalent* and *projectively unique* are explained in Section 1.1. The names here are those of `Library/` (`PU6.IsPolytope` and so on); their text is the text in `Challenge.lean`, word for word up to the names. `uniqueNumber N d` is `u(d, N)`: take all lists of `N` points of `ℝ^d` that are the vertices of a polytope, put combinatorially equivalent ones in one class, and count the classes that have a projectively unique member. `labelledNumber N d` is the number of the labelled types, that is, of the different systems of faces.
 
 The project definitions that the statement uses, with links to their Lean text in Section 3 (everything else is from Mathlib):
 
@@ -260,7 +259,7 @@ The project definitions that the statement uses, with links to their Lean text i
 **5. Output of `#print axioms`:**
 
 ```text
-'CountingPolytopes.TypeBounds.display_1_1_printed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountingPolytopes.TypeBounds.display_1_2_printed' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 **6. Hypotheses.**
@@ -278,578 +277,18 @@ The paper cites the same theorem of Alon for the right inequality. The left ineq
 
 ```bash
 cat > .lake/look.lean <<'EOF'
-import CountingPolytopes.Remarks.Display11
-#check @CountingPolytopes.TypeBounds.display_1_1_printed
-#print axioms CountingPolytopes.TypeBounds.display_1_1_printed
+import CountingPolytopes.Remarks.Display12
+#check @CountingPolytopes.TypeBounds.display_1_2_printed
+#print axioms CountingPolytopes.TypeBounds.display_1_2_printed
 EOF
 lake env lean .lake/look.lean
 ```
 
-**Hand proof.** In words, in the comments of `CountingPolytopes/Remarks/Display11.lean`. The files that it imports have the hand proofs of the lemmas.
+**Hand proof.** In words, in the comments of `CountingPolytopes/Remarks/Display12.lean`. The files that it imports have the hand proofs of the lemmas.
 
 **Differences from the print.** This theorem has no copy in `Challenge.lean`, so the comparison program of Section 5 does not cover it. `check.sh` checks that it is proved and lists its axioms; it does not compare the statement. To check the statement, compare the output of part 8 with part 3; the hashes of Section 4 cover the statement and all definitions.
 
-### 1.5 Proposition 2.4
-
-**1. Informal statement** (the printed text).
-
-> Let $d\ge8$. For each $N\ge d+1$ there is a projectively unique $d$-polytope with exactly $N$ vertices.
-
-**2. Lean theorem.** `CountingPolytopes.FromEight.all_from_eight`, in the file `CountingPolytopes/Remarks/FromEight.lean`.
-
-**3. Exact Lean statement**, printed by Lean:
-
-```lean
-theorem CountingPolytopes.FromEight.all_from_eight (d : ℕ) (hd : 8 ≤ d) (N : ℕ) (hN : d + 1 ≤ N) :
-  ∃ (v : Fin N → Fin d → ℝ), PU6.IsPolytope v ∧ PU6.ProjectivelyUnique v
-```
-
-**4. The principal definitions, in words.** The words *polytope*, *face* and *projectively unique* are explained in Section 1.1. The names here are those of `Library/` (`PU6.IsPolytope` and so on); their text is the text in `Challenge.lean`, word for word up to the names.
-
-The project definitions that the statement uses, with links to their Lean text in Section 3 (everything else is from Mathlib):
-
-- [`PU6.ProjectivelyUnique`](#def-pu6-projectivelyunique): A polytope is projectively unique when the projective transformations act transitively on its realizations with labelled vertices: for each polytope `w` and each isomorphism `σ` of the face lattices, a projective transformation carries `v i` to `w (σ i)` for all `i`.
-- [`PU6.IsPolytope`](#def-pu6-ispolytope): `v` lists, without repetition, the vertices of a `d`-dimensional convex polytope in `ℝ^d`.
-- [`PU6.IsCombIso`](#def-pu6-iscombiso): The bijection `σ` of the vertices is an isomorphism of the face lattices: it carries faces to faces, in both directions.
-- [`PU6.IsProjIso`](#def-pu6-isprojiso): A projective transformation carries each vertex `v i` to the vertex `w (σ i)`: an invertible linear map of `ℝ × ℝ^d` carries the homogenized vertex `(1, v i)` to a positive multiple of the homogenized vertex `(1, w (σ i))`, for each `i`.
-- [`PU6.IsFace`](#def-pu6-isface): `Z` is the vertex set of a face of the polytope with vertices `v`: the set where a valid affine inequality is tight.
-
-**5. Output of `#print axioms`:**
-
-```text
-'CountingPolytopes.FromEight.all_from_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-**6. Hypotheses.**
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `8 ≤ d` (named `hd`)
-  - `d + 1 ≤ N` (named `hN`)
-
-So the theorem assumes no published result. The conditions above are those of the printed statement.
-
-**7. Commit and toolchain.** Release `counting-polytopes-v1` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
-
-**8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
-
-```bash
-cat > .lake/look.lean <<'EOF'
-import CountingPolytopes.Remarks.FromEight
-#check @CountingPolytopes.FromEight.all_from_eight
-#print axioms CountingPolytopes.FromEight.all_from_eight
-EOF
-lake env lean .lake/look.lean
-```
-
-**Hand proof.** In words, in the comments of `CountingPolytopes/Remarks/FromEight.lean`. The files that it imports have the hand proofs of the lemmas.
-
-**Differences from the print.** For some of the excesses 0 to 15 the Lean proof uses other numbers than Table 2.1. This theorem has no copy in `Challenge.lean`, so the comparison program of Section 5 does not cover it. `check.sh` checks that it is proved and lists its axioms; it does not compare the statement. To check the statement, compare the output of part 8 with part 3; the hashes of Section 4 cover the statement and all definitions.
-
-### 1.6 Proposition 4.9, the degree
-
-**1. Informal statement** (the printed text). This Lean theorem is the second sentence. `CountingPolytopes.LeastField.existsUnique_u` (`VERIFY-OTHER.md`) says that there is exactly one such `u`.
-
-> Let $u$ be the zero of the polynomial in (4.5) in the interval $(1,\frac54)$. The field $\mathbb{Q}(u)$ has degree ten over $\mathbb{Q}$. Let $P$ be a $4$-polytope that Lemma 2.2 gives for a realization of $\mathcal T_{21}$ or of $\mathcal T_{22}$. Then $\mathbb{Q}(u)$ is the least field of $P$.
-
-**2. Lean theorem.** `CountingPolytopes.LeastField.degree`, in the file `CountingPolytopes/Remarks/LeastField.lean`.
-
-**3. Exact Lean statement**, printed by Lean:
-
-```lean
-theorem CountingPolytopes.LeastField.degree {u : ℝ} (h : CountingPolytopes.LeastField.IsU u) : Module.finrank ℚ ↥ℚ⟮u⟯ = 10
-```
-
-**4. The principal definitions, in words.** `IsU u`: `u` is the zero of the polynomial in (4.5) in the interval `(1, 5/4)`. `IsPolytopeOf T v`: `v` is a 4-polytope that Lemma 2.2 gives for a realization of the incidence table `T`. `table21` and `table22` are the tables of Section 4. `ℚ⟮u⟯` is the field `ℚ(u)`.
-
-The project definitions that the statement uses, with links to their Lean text in Section 3 (everything else is from Mathlib):
-
-- [`CountingPolytopes.LeastField.IsU`](#def-countingpolytopes-leastfield-isu): `u` is a zero of the polynomial (4.5) in the interval `(1, 5/4)`.
-
-**5. Output of `#print axioms`:**
-
-```text
-'CountingPolytopes.LeastField.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-**6. Hypotheses.**
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `CountingPolytopes.LeastField.IsU u` (named `h`)
-
-So the theorem assumes no published result. The conditions above are those of the printed statement.
-
-**7. Commit and toolchain.** Release `counting-polytopes-v1` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
-
-**8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
-
-```bash
-cat > .lake/look.lean <<'EOF'
-import CountingPolytopes.Remarks.LeastField
-#check @CountingPolytopes.LeastField.degree
-#print axioms CountingPolytopes.LeastField.degree
-EOF
-lake env lean .lake/look.lean
-```
-
-**Hand proof.** In words, in the comments of `CountingPolytopes/Remarks/LeastField.lean`. The files that it imports have the hand proofs of the lemmas.
-
-**Differences from the print.** This theorem has no copy in `Challenge.lean`, so the comparison program of Section 5 does not cover it. `check.sh` checks that it is proved and lists its axioms; it does not compare the statement. To check the statement, compare the output of part 8 with part 3; the hashes of Section 4 cover the statement and all definitions.
-
-### 1.7 Proposition 4.9, 21 vertices
-
-**1. Informal statement** (the printed text). This Lean theorem is the last sentence for `𝒯₂₁`.
-
-> Let $u$ be the zero of the polynomial in (4.5) in the interval $(1,\frac54)$. The field $\mathbb{Q}(u)$ has degree ten over $\mathbb{Q}$. Let $P$ be a $4$-polytope that Lemma 2.2 gives for a realization of $\mathcal T_{21}$ or of $\mathcal T_{22}$. Then $\mathbb{Q}(u)$ is the least field of $P$.
-
-**2. Lean theorem.** `CountingPolytopes.LeastField.least_field_21`, in the file `CountingPolytopes/Remarks/LeastField.lean`.
-
-**3. Exact Lean statement**, printed by Lean:
-
-```lean
-theorem CountingPolytopes.LeastField.least_field_21 {u : ℝ} (hu : CountingPolytopes.LeastField.IsU u) :
-  (∃ (v : { v : ℕ // v < 21 } → Fin 4 → ℝ),
-      CountingPolytopes.LeastField.IsPolytopeOf CountingPolytopes.PrintedTables.table21 v) ∧
-    ∀ (v : { v : ℕ // v < 21 } → Fin 4 → ℝ),
-      CountingPolytopes.LeastField.IsPolytopeOf CountingPolytopes.PrintedTables.table21 v →
-        PU6.ProjectivelyUnique v ∧
-          ∀ (L : Subfield ℝ),
-            (∃ (κ : Type) (x : Fintype κ) (w : κ → Fin 4 → ℝ),
-                PU6.IsPolytope w ∧ PU6.CombEquiv v w ∧ ∀ (i : κ) (j : Fin 4), w i j ∈ L) ↔
-              ℚ⟮u⟯.toSubfield ≤ L
-```
-
-**4. The principal definitions, in words.** The words *polytope*, *face* and *projectively unique* are explained in Section 1.1. The names here are those of `Library/` (`PU6.IsPolytope` and so on); their text is the text in `Challenge.lean`, word for word up to the names. `IsU u`: `u` is the zero of the polynomial in (4.5) in the interval `(1, 5/4)`. `IsPolytopeOf T v`: `v` is a 4-polytope that Lemma 2.2 gives for a realization of the incidence table `T`. `table21` and `table22` are the tables of Section 4. `ℚ⟮u⟯` is the field `ℚ(u)`. The least field is written out as in Section 4.6 of the paper: for each subfield `L` of `ℝ`, some polytope of the same combinatorial type has all vertex coordinates in `L` if and only if `L` contains the field.
-
-The project definitions that the statement uses, with links to their Lean text in Section 3 (everything else is from Mathlib):
-
-- [`CountingPolytopes.PrintedTables.table21`](#def-countingpolytopes-printedtables-table21): The table `𝒯₂₁`: 21 vertices and 25 rows.
-- [`CountingPolytopes.LeastField.IsPolytopeOf`](#def-countingpolytopes-leastfield-ispolytopeof): `v` is a polytope of the table `T`: its vertices are the points of a realization of `T` in an affine chart.
-- [`PU6.CombEquiv`](#def-pu6-combequiv): Combinatorial equivalence.
-- [`PU6.ProjectivelyUnique`](#def-pu6-projectivelyunique): A polytope is projectively unique when the projective transformations act transitively on its realizations with labelled vertices: for each polytope `w` and each isomorphism `σ` of the face lattices, a projective transformation carries `v i` to `w (σ i)` for all `i`.
-- [`CountingPolytopes.LeastField.IsU`](#def-countingpolytopes-leastfield-isu): `u` is a zero of the polynomial (4.5) in the interval `(1, 5/4)`.
-- [`PT4.T21.F21`](#def-pt4-t21-f21): The numbers of the 25 rows of the table `𝒯₂₁`: all numbers from 0 to 24.
-- [`PU6.IsPolytope`](#def-pu6-ispolytope): `v` lists, without repetition, the vertices of a `d`-dimensional convex polytope in `ℝ^d`.
-- [`PT4.T21.Tab`](#def-pt4-t21-tab): The rows of the table `𝒯₂₁`.
-- [`CountingPolytopes.PrintedTables.listTable`](#def-countingpolytopes-printedtables-listtable): The table with the vertices `0, …, nv - 1`, the rows `f` in the list `fs`, and `v` on `f` if `v` is in the list number `f` of `T`.
-- [`Short.Table.IncidenceTable`](#def-short-table-incidencetable): An incidence table: `V` is the set of the vertices, `F` is the index set of the rows, and `T f` is the set of the vertices on the row `f`.
-- [`CountingPolytopes.PrintedTables.tableOf`](#def-countingpolytopes-printedtables-tableof): The incidence table with the vertices `a` with `okA a`, the rows `b` with `okB b`, and `a` on `b` if `I b a`.
-- [`Short.Table.Realization`](#def-short-table-realization): A realization of the table `T` in `ℝ^(d+1)`: a vector `x v` for each vertex and a linear form `h f` for each row.
-- [`PU6.IsCombIso`](#def-pu6-iscombiso): The bijection `σ` of the vertices is an isomorphism of the face lattices: it carries faces to faces, in both directions.
-- [`PU6.IsFace`](#def-pu6-isface): `Z` is the vertex set of a face of the polytope with vertices `v`: the set where a valid affine inequality is tight.
-- [`PU6.IsProjIso`](#def-pu6-isprojiso): A projective transformation carries each vertex `v i` to the vertex `w (σ i)`: an invertible linear map of `ℝ × ℝ^d` carries the homogenized vertex `(1, v i)` to a positive multiple of the homogenized vertex `(1, w (σ i))`, for each `i`.
-
-**5. Output of `#print axioms`:**
-
-```text
-'CountingPolytopes.LeastField.least_field_21' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-**6. Hypotheses.**
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `CountingPolytopes.LeastField.IsU u` (named `hu`)
-
-So the theorem assumes no published result. The conditions above are those of the printed statement.
-
-**7. Commit and toolchain.** Release `counting-polytopes-v1` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
-
-**8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
-
-```bash
-cat > .lake/look.lean <<'EOF'
-import CountingPolytopes.Remarks.LeastField
-#check @CountingPolytopes.LeastField.least_field_21
-#print axioms CountingPolytopes.LeastField.least_field_21
-EOF
-lake env lean .lake/look.lean
-```
-
-**Hand proof.** In words, in the comments of `CountingPolytopes/Remarks/LeastField.lean`. The files that it imports have the hand proofs of the lemmas.
-
-**Differences from the print.** Lean says more: such a polytope exists, and each of them is projectively unique. This theorem has no copy in `Challenge.lean`, so the comparison program of Section 5 does not cover it. `check.sh` checks that it is proved and lists its axioms; it does not compare the statement. To check the statement, compare the output of part 8 with part 3; the hashes of Section 4 cover the statement and all definitions.
-
-### 1.8 Proposition 4.9, 22 vertices
-
-**1. Informal statement** (the printed text). This Lean theorem is the last sentence for `𝒯₂₂`.
-
-> Let $u$ be the zero of the polynomial in (4.5) in the interval $(1,\frac54)$. The field $\mathbb{Q}(u)$ has degree ten over $\mathbb{Q}$. Let $P$ be a $4$-polytope that Lemma 2.2 gives for a realization of $\mathcal T_{21}$ or of $\mathcal T_{22}$. Then $\mathbb{Q}(u)$ is the least field of $P$.
-
-**2. Lean theorem.** `CountingPolytopes.LeastField.least_field_22`, in the file `CountingPolytopes/Remarks/LeastField.lean`.
-
-**3. Exact Lean statement**, printed by Lean:
-
-```lean
-theorem CountingPolytopes.LeastField.least_field_22 {u : ℝ} (hu : CountingPolytopes.LeastField.IsU u) :
-  (∃ (v : { v : ℕ // v < 22 } → Fin 4 → ℝ),
-      CountingPolytopes.LeastField.IsPolytopeOf CountingPolytopes.PrintedTables.table22 v) ∧
-    ∀ (v : { v : ℕ // v < 22 } → Fin 4 → ℝ),
-      CountingPolytopes.LeastField.IsPolytopeOf CountingPolytopes.PrintedTables.table22 v →
-        PU6.ProjectivelyUnique v ∧
-          ∀ (L : Subfield ℝ),
-            (∃ (κ : Type) (x : Fintype κ) (w : κ → Fin 4 → ℝ),
-                PU6.IsPolytope w ∧ PU6.CombEquiv v w ∧ ∀ (i : κ) (j : Fin 4), w i j ∈ L) ↔
-              ℚ⟮u⟯.toSubfield ≤ L
-```
-
-**4. The principal definitions, in words.** The words *polytope*, *face* and *projectively unique* are explained in Section 1.1. The names here are those of `Library/` (`PU6.IsPolytope` and so on); their text is the text in `Challenge.lean`, word for word up to the names. `IsU u`: `u` is the zero of the polynomial in (4.5) in the interval `(1, 5/4)`. `IsPolytopeOf T v`: `v` is a 4-polytope that Lemma 2.2 gives for a realization of the incidence table `T`. `table21` and `table22` are the tables of Section 4. `ℚ⟮u⟯` is the field `ℚ(u)`. The least field is written out as in Section 4.6 of the paper: for each subfield `L` of `ℝ`, some polytope of the same combinatorial type has all vertex coordinates in `L` if and only if `L` contains the field.
-
-The project definitions that the statement uses, with links to their Lean text in Section 3 (everything else is from Mathlib):
-
-- [`CountingPolytopes.LeastField.IsPolytopeOf`](#def-countingpolytopes-leastfield-ispolytopeof): `v` is a polytope of the table `T`: its vertices are the points of a realization of `T` in an affine chart.
-- [`PU6.CombEquiv`](#def-pu6-combequiv): Combinatorial equivalence.
-- [`PU6.ProjectivelyUnique`](#def-pu6-projectivelyunique): A polytope is projectively unique when the projective transformations act transitively on its realizations with labelled vertices: for each polytope `w` and each isomorphism `σ` of the face lattices, a projective transformation carries `v i` to `w (σ i)` for all `i`.
-- [`CountingPolytopes.LeastField.IsU`](#def-countingpolytopes-leastfield-isu): `u` is a zero of the polynomial (4.5) in the interval `(1, 5/4)`.
-- [`PT4.T21.F22`](#def-pt4-t21-f22): The numbers of the 24 rows of the table `𝒯₂₂`: all numbers from 0 to 24 except 21.
-- [`CountingPolytopes.PrintedTables.table22`](#def-countingpolytopes-printedtables-table22): The table `𝒯₂₂`: 22 vertices and 24 rows.
-- [`PU6.IsPolytope`](#def-pu6-ispolytope): `v` lists, without repetition, the vertices of a `d`-dimensional convex polytope in `ℝ^d`.
-- [`Short.Table.Realization`](#def-short-table-realization): A realization of the table `T` in `ℝ^(d+1)`: a vector `x v` for each vertex and a linear form `h f` for each row.
-- [`Short.Table.IncidenceTable`](#def-short-table-incidencetable): An incidence table: `V` is the set of the vertices, `F` is the index set of the rows, and `T f` is the set of the vertices on the row `f`.
-- [`PU6.IsCombIso`](#def-pu6-iscombiso): The bijection `σ` of the vertices is an isomorphism of the face lattices: it carries faces to faces, in both directions.
-- [`PU6.IsFace`](#def-pu6-isface): `Z` is the vertex set of a face of the polytope with vertices `v`: the set where a valid affine inequality is tight.
-- [`PU6.IsProjIso`](#def-pu6-isprojiso): A projective transformation carries each vertex `v i` to the vertex `w (σ i)`: an invertible linear map of `ℝ × ℝ^d` carries the homogenized vertex `(1, v i)` to a positive multiple of the homogenized vertex `(1, w (σ i))`, for each `i`.
-- [`CountingPolytopes.PrintedTables.listTable`](#def-countingpolytopes-printedtables-listtable): The table with the vertices `0, …, nv - 1`, the rows `f` in the list `fs`, and `v` on `f` if `v` is in the list number `f` of `T`.
-- [`PT4.T21.Tab22`](#def-pt4-t21-tab22): The rows of the table `𝒯₂₂`: the table `𝒯₂₁` with the vertex 21 on the rows 14, 18, 22, 24; the row 21 is not used.
-- [`CountingPolytopes.PrintedTables.tableOf`](#def-countingpolytopes-printedtables-tableof): The incidence table with the vertices `a` with `okA a`, the rows `b` with `okB b`, and `a` on `b` if `I b a`.
-
-**5. Output of `#print axioms`:**
-
-```text
-'CountingPolytopes.LeastField.least_field_22' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-**6. Hypotheses.**
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `CountingPolytopes.LeastField.IsU u` (named `hu`)
-
-So the theorem assumes no published result. The conditions above are those of the printed statement.
-
-**7. Commit and toolchain.** Release `counting-polytopes-v1` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
-
-**8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
-
-```bash
-cat > .lake/look.lean <<'EOF'
-import CountingPolytopes.Remarks.LeastField
-#check @CountingPolytopes.LeastField.least_field_22
-#print axioms CountingPolytopes.LeastField.least_field_22
-EOF
-lake env lean .lake/look.lean
-```
-
-**Hand proof.** In words, in the comments of `CountingPolytopes/Remarks/LeastField.lean`. The files that it imports have the hand proofs of the lemmas.
-
-**Differences from the print.** Lean says more: such a polytope exists, and each of them is projectively unique. This theorem has no copy in `Challenge.lean`, so the comparison program of Section 5 does not cover it. `check.sh` checks that it is proved and lists its axioms; it does not compare the statement. To check the statement, compare the output of part 8 with part 3; the hashes of Section 4 cover the statement and all definitions.
-
-### 1.9 Proposition 4.10
-
-**1. Informal statement** (the printed text).
-
-> There is a number field $L\subset\RR$ such that for each $d\ge4$ and each $N\ge d+17$ there is a projectively unique $d$-polytope with exactly $N$ vertices and with all vertex coordinates in $L$.
-
-**2. Lean theorem.** `CountingPolytopes.OneField.one_field`, in the file `CountingPolytopes/Remarks/OneField.lean`.
-
-**3. Exact Lean statement**, printed by Lean:
-
-```lean
-theorem CountingPolytopes.OneField.one_field :
-  ∃ (K : Subfield ℝ),
-    FiniteDimensional ℚ ↥K ∧
-      ∀ (d : ℕ),
-        4 ≤ d →
-          ∀ (N : ℕ),
-            d + 17 ≤ N →
-              ∃ (v : Fin N → Fin d → ℝ),
-                PU6.IsPolytope v ∧ PU6.ProjectivelyUnique v ∧ ∀ (i : Fin N) (j : Fin d), v i j ∈ K
-```
-
-**4. The principal definitions, in words.** The words *polytope*, *face* and *projectively unique* are explained in Section 1.1. The names here are those of `Library/` (`PU6.IsPolytope` and so on); their text is the text in `Challenge.lean`, word for word up to the names. `FiniteDimensional ℚ K` (Mathlib): the subfield `K` of `ℝ` has finite degree over `ℚ`, so it is a number field.
-
-The project definitions that the statement uses, with links to their Lean text in Section 3 (everything else is from Mathlib):
-
-- [`PU6.ProjectivelyUnique`](#def-pu6-projectivelyunique): A polytope is projectively unique when the projective transformations act transitively on its realizations with labelled vertices: for each polytope `w` and each isomorphism `σ` of the face lattices, a projective transformation carries `v i` to `w (σ i)` for all `i`.
-- [`PU6.IsPolytope`](#def-pu6-ispolytope): `v` lists, without repetition, the vertices of a `d`-dimensional convex polytope in `ℝ^d`.
-- [`PU6.IsCombIso`](#def-pu6-iscombiso): The bijection `σ` of the vertices is an isomorphism of the face lattices: it carries faces to faces, in both directions.
-- [`PU6.IsProjIso`](#def-pu6-isprojiso): A projective transformation carries each vertex `v i` to the vertex `w (σ i)`: an invertible linear map of `ℝ × ℝ^d` carries the homogenized vertex `(1, v i)` to a positive multiple of the homogenized vertex `(1, w (σ i))`, for each `i`.
-- [`PU6.IsFace`](#def-pu6-isface): `Z` is the vertex set of a face of the polytope with vertices `v`: the set where a valid affine inequality is tight.
-
-**5. Output of `#print axioms`:**
-
-```text
-'CountingPolytopes.OneField.one_field' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-**6. Hypotheses.**
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions in front of the statement: none. Lean lists none.
-
-So the theorem assumes no published result. The conditions above are those of the printed statement.
-
-**7. Commit and toolchain.** Release `counting-polytopes-v1` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
-
-**8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
-
-```bash
-cat > .lake/look.lean <<'EOF'
-import CountingPolytopes.Remarks.OneField
-#check @CountingPolytopes.OneField.one_field
-#print axioms CountingPolytopes.OneField.one_field
-EOF
-lake env lean .lake/look.lean
-```
-
-**Hand proof.** In words, in the comments of `CountingPolytopes/Remarks/OneField.lean`. The files that it imports have the hand proofs of the lemmas.
-
-**Differences from the print.** The paper takes the field of Proposition 4.9 for 21 and 22 vertices; the Lean proof takes algebraic coordinates from a general theorem on polynomial systems. This theorem has no copy in `Challenge.lean`, so the comparison program of Section 5 does not cover it. `check.sh` checks that it is proved and lists its axioms; it does not compare the statement. To check the statement, compare the output of part 8 with part 3; the hashes of Section 4 cover the statement and all definitions.
-
-### 1.10 Proposition 4.11 (a)
-
-**1. Informal statement** (the printed text). This Lean theorem is part (a).
-
-> Let $(H,D,s)$ be the triple in Lemma 3.4, and let $\omega=H-1$.
->
-> (a) The field $\mathbb Q(\omega)$ has degree $55$ over $\mathbb Q$, and it contains $D$ and $s$.
->
-> (b) Let $n\ge6$, and let $P$ be a $4$-polytope that Lemma 2.2 gives for a realization of $\mathcal H_n$. Then $\mathbb Q(\omega)$ is the least field of $P$.
->
-> (c) For each $d\ge4$ and each $N\ge d+19$ there is a projectively unique $d$-polytope with exactly $N$ vertices whose least field is $\mathbb Q(\omega)$.
-
-**2. Lean theorem.** `CountingPolytopes.HubField.hub_field`, in the file `CountingPolytopes/Remarks/HubLeastField.lean`.
-
-**3. Exact Lean statement**, printed by Lean:
-
-```lean
-theorem CountingPolytopes.HubField.hub_field {H D s : ℝ} (h1 : 1 < H) (h2 : 0 < D)
-  (h3 : 0 < H * (H + D) ^ 2 - 2 * H * D - D ^ 2) (e1 : PT4.HubN.E1 H D s = 0) (e2 : PT4.HubN.E2 H D s = 0)
-  (e3 : PT4.HubN.E3 H D s = 0) :
-  CountingPolytopes.HubField.IsOmega (H - 1) ∧ Module.finrank ℚ ↥ℚ⟮H - 1⟯ = 55 ∧ D ∈ ℚ⟮H - 1⟯ ∧ s ∈ ℚ⟮H - 1⟯
-```
-
-**4. The principal definitions, in words.** `IsOmega w`: `w > 0` is a zero of the polynomial of degree 55 with the coefficients of list (A5) (`R55`). `E1`, `E2`, `E3` are the polynomials `e₁`, `e₂`, `e₃` of Section 3. `hubTable n` is the incidence table `ℋ_n`. `ℚ⟮w⟯` is the field `ℚ(w)`, and `finrank ℚ` is the degree over `ℚ`.
-
-The project definitions that the statement uses, with links to their Lean text in Section 3 (everything else is from Mathlib):
-
-- [`PT4.HubN.E1`](#def-pt4-hubn-e1): First equation (y9 on the form of A0, A1, y7, y8).
-- [`PT4.HubN.E3`](#def-pt4-hubn-e3): Third equation (y12 on G1).
-- [`PT4.HubN.E2`](#def-pt4-hubn-e2): Second equation (y9 on G1 - G1(A0) alpha).
-- [`CountingPolytopes.HubField.IsOmega`](#def-countingpolytopes-hubfield-isomega): `ω` is a positive zero of the polynomial `R55` of degree 55.
-- [`PT4.HubN.c1`](#def-pt4-hubn-c1): The coefficient `c_1` in the parameters `H` and `D`, a polynomial.
-- [`PT4.HubN.c0`](#def-pt4-hubn-c0): The coefficient `c_0` in the parameters `H` and `D`, a polynomial written as a product.
-- [`PT4.HubN.c2`](#def-pt4-hubn-c2): The coefficients of the third equation (y12 on G1): E3 = c2 s^2 - c1 s - c0.
-- [`CountingPolytopes.HubField.R55`](#def-countingpolytopes-hubfield-r55): The polynomial `R` of degree 55 for the number `ω`; the entry number `i` is the coefficient of `X ^ i`.
-- [`PT4.HubN.evZ`](#def-pt4-hubn-evz): The value at a real number of the polynomial with the given list of integer coefficients; the constant term is first.
-
-**5. Output of `#print axioms`:**
-
-```text
-'CountingPolytopes.HubField.hub_field' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-**6. Hypotheses.**
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `1 < H` (named `h1`)
-  - `0 < D` (named `h2`)
-  - `0 < H * (H + D) ^ 2 - 2 * H * D - D ^ 2` (named `h3`)
-  - `PT4.HubN.E1 H D s = 0` (named `e1`)
-  - `PT4.HubN.E2 H D s = 0` (named `e2`)
-  - `PT4.HubN.E3 H D s = 0` (named `e3`)
-
-So the theorem assumes no published result. Some of the conditions above are additions of the Lean form; "Differences from the print" names them.
-
-**7. Commit and toolchain.** Release `counting-polytopes-v1` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
-
-**8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
-
-```bash
-cat > .lake/look.lean <<'EOF'
-import CountingPolytopes.Remarks.HubLeastField
-#check @CountingPolytopes.HubField.hub_field
-#print axioms CountingPolytopes.HubField.hub_field
-EOF
-lake env lean .lake/look.lean
-```
-
-**Hand proof.** In words, in the comments of `CountingPolytopes/Remarks/HubLeastField.lean`. The files that it imports have the hand proofs of the lemmas.
-
-**Differences from the print.** Lean has the statement for each triple with `H > 1`, `D > 0`, `Θ > 0` and `e₁ = e₂ = e₃ = 0`; the triple of Lemma 3.4 is one (`CountingPolytopes.lem_box`). This theorem has no copy in `Challenge.lean`, so the comparison program of Section 5 does not cover it. `check.sh` checks that it is proved and lists its axioms; it does not compare the statement. To check the statement, compare the output of part 8 with part 3; the hashes of Section 4 cover the statement and all definitions.
-
-### 1.11 Proposition 4.11 (b)
-
-**1. Informal statement** (the printed text). This Lean theorem is part (b).
-
-> Let $(H,D,s)$ be the triple in Lemma 3.4, and let $\omega=H-1$.
->
-> (a) The field $\mathbb Q(\omega)$ has degree $55$ over $\mathbb Q$, and it contains $D$ and $s$.
->
-> (b) Let $n\ge6$, and let $P$ be a $4$-polytope that Lemma 2.2 gives for a realization of $\mathcal H_n$. Then $\mathbb Q(\omega)$ is the least field of $P$.
->
-> (c) For each $d\ge4$ and each $N\ge d+19$ there is a projectively unique $d$-polytope with exactly $N$ vertices whose least field is $\mathbb Q(\omega)$.
-
-**2. Lean theorem.** `CountingPolytopes.HubField.least_field_hub`, in the file `CountingPolytopes/Remarks/HubLeastField.lean`.
-
-**3. Exact Lean statement**, printed by Lean:
-
-```lean
-theorem CountingPolytopes.HubField.least_field_hub {w : ℝ} (hw : CountingPolytopes.HubField.IsOmega w) {n : ℕ} (hn : 6 ≤ n) :
-  (∃ (v : { v : PT4.HubN.V // PT4.HubN.Ok n v } → Fin 4 → ℝ),
-      CountingPolytopes.LeastField.IsPolytopeOf (CountingPolytopes.PrintedTables.hubTable n) v) ∧
-    ∀ (v : { v : PT4.HubN.V // PT4.HubN.Ok n v } → Fin 4 → ℝ),
-      CountingPolytopes.LeastField.IsPolytopeOf (CountingPolytopes.PrintedTables.hubTable n) v →
-        PU6.ProjectivelyUnique v ∧
-          ∀ (L : Subfield ℝ),
-            (∃ (κ : Type) (x : Fintype κ) (y : κ → Fin 4 → ℝ),
-                PU6.IsPolytope y ∧ PU6.CombEquiv v y ∧ ∀ (i : κ) (j : Fin 4), y i j ∈ L) ↔
-              ℚ⟮w⟯.toSubfield ≤ L
-```
-
-**4. The principal definitions, in words.** The words *polytope*, *face* and *projectively unique* are explained in Section 1.1. The names here are those of `Library/` (`PU6.IsPolytope` and so on); their text is the text in `Challenge.lean`, word for word up to the names. `IsOmega w`: `w > 0` is a zero of the polynomial of degree 55 with the coefficients of list (A5) (`R55`). `E1`, `E2`, `E3` are the polynomials `e₁`, `e₂`, `e₃` of Section 3. `hubTable n` is the incidence table `ℋ_n`. `ℚ⟮w⟯` is the field `ℚ(w)`, and `finrank ℚ` is the degree over `ℚ`. `IsPolytopeOf T v`: `v` is a 4-polytope that Lemma 2.2 gives for a realization of the table `T`. The least field is written out as in Section 4.6 of the paper: for each subfield `L` of `ℝ`, some polytope of the same combinatorial type has all vertex coordinates in `L` if and only if `L` contains the field.
-
-The project definitions that the statement uses, with links to their Lean text in Section 3 (everything else is from Mathlib):
-
-- [`PT4.HubN.OkF`](#def-pt4-hubn-okf): The form with this name is present at the length `n`: `f i` for `i < 21`, `L k` for `1 ≤ k` and `2k + 2 ≤ n`, `M k` for `3 ≤ k` and `2k + 1 ≤ n`, `Om` always, `W` for even `n`, `U` for odd `n`.
-- [`PT4.HubN.V`](#def-pt4-hubn-v): The names of the points of the table of Section 3: `s i` for the fixed points `s_i`, `A k` and `Z k` for the points of the two chains.
-- [`CountingPolytopes.LeastField.IsPolytopeOf`](#def-countingpolytopes-leastfield-ispolytopeof): `v` is a polytope of the table `T`: its vertices are the points of a realization of `T` in an affine chart.
-- [`PT4.HubN.Ok`](#def-pt4-hubn-ok): The vertices and forms that are present at length n.
-- [`PU6.CombEquiv`](#def-pu6-combequiv): Combinatorial equivalence.
-- [`PU6.ProjectivelyUnique`](#def-pu6-projectivelyunique): A polytope is projectively unique when the projective transformations act transitively on its realizations with labelled vertices: for each polytope `w` and each isomorphism `σ` of the face lattices, a projective transformation carries `v i` to `w (σ i)` for all `i`.
-- [`PT4.HubN.F`](#def-pt4-hubn-f): The names of the linear forms of the table of Section 3: `f i` for the fixed forms `f_i`, `L k` and `M k` for the two chains of forms, and the closing forms `Om`, `W` and `U`.
-- [`CountingPolytopes.HubField.IsOmega`](#def-countingpolytopes-hubfield-isomega): `ω` is a positive zero of the polynomial `R55` of degree 55.
-- [`CountingPolytopes.PrintedTables.hubTable`](#def-countingpolytopes-printedtables-hubtable): The table `ℋ_n`.
-- [`PU6.IsPolytope`](#def-pu6-ispolytope): `v` lists, without repetition, the vertices of a `d`-dimensional convex polytope in `ℝ^d`.
-- [`Short.Table.Realization`](#def-short-table-realization): A realization of the table `T` in `ℝ^(d+1)`: a vector `x v` for each vertex and a linear form `h f` for each row.
-- [`Short.Table.IncidenceTable`](#def-short-table-incidencetable): An incidence table: `V` is the set of the vertices, `F` is the index set of the rows, and `T f` is the set of the vertices on the row `f`.
-- [`PU6.IsCombIso`](#def-pu6-iscombiso): The bijection `σ` of the vertices is an isomorphism of the face lattices: it carries faces to faces, in both directions.
-- [`PU6.IsFace`](#def-pu6-isface): `Z` is the vertex set of a face of the polytope with vertices `v`: the set where a valid affine inequality is tight.
-- [`PU6.IsProjIso`](#def-pu6-isprojiso): A projective transformation carries each vertex `v i` to the vertex `w (σ i)`: an invertible linear map of `ℝ × ℝ^d` carries the homogenized vertex `(1, v i)` to a positive multiple of the homogenized vertex `(1, w (σ i))`, for each `i`.
-- [`CountingPolytopes.HubField.R55`](#def-countingpolytopes-hubfield-r55): The polynomial `R` of degree 55 for the number `ω`; the entry number `i` is the coefficient of `X ^ i`.
-- [`PT4.HubN.evZ`](#def-pt4-hubn-evz): The value at a real number of the polynomial with the given list of integer coefficients; the constant term is first.
-- [`CountingPolytopes.PrintedTables.tableOf`](#def-countingpolytopes-printedtables-tableof): The incidence table with the vertices `a` with `okA a`, the rows `b` with `okB b`, and `a` on `b` if `I b a`.
-- [`PT4.HubS.Inc`](#def-pt4-hubs-inc): The table; the one difference to `HubN.Inc` is the point s 8 = y6 on Om for n < 8.
-- [`PT4.HubN.tS`](#def-pt4-hubn-ts): Fixed points on the fixed forms.
-- [`PT4.HubN.tZ`](#def-pt4-hubn-tz): Points Z_k on the fixed forms other than 2 and 3 (which hold all of them).
-- [`PT4.HubN.tA`](#def-pt4-hubn-ta): Points A_k on the fixed forms 2, 3, ...
-
-**5. Output of `#print axioms`:**
-
-```text
-'CountingPolytopes.HubField.least_field_hub' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-**6. Hypotheses.**
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `CountingPolytopes.HubField.IsOmega w` (named `hw`)
-  - `6 ≤ n` (named `hn`)
-
-So the theorem assumes no published result. Some of the conditions above are additions of the Lean form; "Differences from the print" names them.
-
-**7. Commit and toolchain.** Release `counting-polytopes-v1` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
-
-**8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
-
-```bash
-cat > .lake/look.lean <<'EOF'
-import CountingPolytopes.Remarks.HubLeastField
-#check @CountingPolytopes.HubField.least_field_hub
-#print axioms CountingPolytopes.HubField.least_field_hub
-EOF
-lake env lean .lake/look.lean
-```
-
-**Hand proof.** In words, in the comments of `CountingPolytopes/Remarks/HubLeastField.lean`. The files that it imports have the hand proofs of the lemmas.
-
-**Differences from the print.** `ω` is given as the positive zero of the polynomial, and part (a) joins it to `H - 1`. Lean says more: such a polytope exists, and each of them is projectively unique. This theorem has no copy in `Challenge.lean`, so the comparison program of Section 5 does not cover it. `check.sh` checks that it is proved and lists its axioms; it does not compare the statement. To check the statement, compare the output of part 8 with part 3; the hashes of Section 4 cover the statement and all definitions.
-
-### 1.12 Proposition 4.11 (c)
-
-**1. Informal statement** (the printed text). This Lean theorem has part (c).
-
-> Let $(H,D,s)$ be the triple in Lemma 3.4, and let $\omega=H-1$.
->
-> (a) The field $\mathbb Q(\omega)$ has degree $55$ over $\mathbb Q$, and it contains $D$ and $s$.
->
-> (b) Let $n\ge6$, and let $P$ be a $4$-polytope that Lemma 2.2 gives for a realization of $\mathcal H_n$. Then $\mathbb Q(\omega)$ is the least field of $P$.
->
-> (c) For each $d\ge4$ and each $N\ge d+19$ there is a projectively unique $d$-polytope with exactly $N$ vertices whose least field is $\mathbb Q(\omega)$.
-
-**2. Lean theorem.** `CountingPolytopes.HubField.least_fields`, in the file `CountingPolytopes/Remarks/HubFieldAllDimensions.lean`.
-
-**3. Exact Lean statement**, printed by Lean:
-
-```lean
-theorem CountingPolytopes.HubField.least_fields {u w : ℝ} (hu : CountingPolytopes.LeastField.IsU u)
-  (hw : CountingPolytopes.HubField.IsOmega w) :
-  Module.finrank ℚ ↥ℚ⟮u⟯ = 10 ∧
-    Module.finrank ℚ ↥ℚ⟮w⟯ = 55 ∧
-      ∀ (d : ℕ),
-        4 ≤ d →
-          (∀ (N : ℕ),
-              N = d + 17 ∨ N = d + 18 →
-                ∃ (v : Fin N → Fin d → ℝ),
-                  PU6.IsPolytope v ∧ PU6.ProjectivelyUnique v ∧ CountingPolytopes.HubField.IsLeastField v ℚ⟮u⟯) ∧
-            ∀ (N : ℕ),
-              d + 19 ≤ N →
-                ∃ (v : Fin N → Fin d → ℝ),
-                  PU6.IsPolytope v ∧ PU6.ProjectivelyUnique v ∧ CountingPolytopes.HubField.IsLeastField v ℚ⟮w⟯
-```
-
-**4. The principal definitions, in words.** The words *polytope*, *face* and *projectively unique* are explained in Section 1.1. The names here are those of `Library/` (`PU6.IsPolytope` and so on); their text is the text in `Challenge.lean`, word for word up to the names. `IsOmega w`: `w > 0` is a zero of the polynomial of degree 55 with the coefficients of list (A5) (`R55`). `E1`, `E2`, `E3` are the polynomials `e₁`, `e₂`, `e₃` of Section 3. `hubTable n` is the incidence table `ℋ_n`. `ℚ⟮w⟯` is the field `ℚ(w)`, and `finrank ℚ` is the degree over `ℚ`. `IsU u`: `u` is the number of Proposition 4.9. `IsLeastField v K`: `K` is the least field of `v`. The least field is written out as in Section 4.6 of the paper: for each subfield `L` of `ℝ`, some polytope of the same combinatorial type has all vertex coordinates in `L` if and only if `L` contains the field.
-
-The project definitions that the statement uses, with links to their Lean text in Section 3 (everything else is from Mathlib):
-
-- [`PU6.ProjectivelyUnique`](#def-pu6-projectivelyunique): A polytope is projectively unique when the projective transformations act transitively on its realizations with labelled vertices: for each polytope `w` and each isomorphism `σ` of the face lattices, a projective transformation carries `v i` to `w (σ i)` for all `i`.
-- [`CountingPolytopes.LeastField.IsU`](#def-countingpolytopes-leastfield-isu): `u` is a zero of the polynomial (4.5) in the interval `(1, 5/4)`.
-- [`CountingPolytopes.HubField.IsOmega`](#def-countingpolytopes-hubfield-isomega): `ω` is a positive zero of the polynomial `R55` of degree 55.
-- [`CountingPolytopes.HubField.IsLeastField`](#def-countingpolytopes-hubfield-isleastfield): `K` is the least field of the type of `v`: for each subfield `L` of `ℝ`, some polytope that is combinatorially equivalent to `v` has all vertex coordinates in `L` if and only if `K ⊆ L`.
-- [`PU6.IsPolytope`](#def-pu6-ispolytope): `v` lists, without repetition, the vertices of a `d`-dimensional convex polytope in `ℝ^d`.
-- [`PU6.IsCombIso`](#def-pu6-iscombiso): The bijection `σ` of the vertices is an isomorphism of the face lattices: it carries faces to faces, in both directions.
-- [`PU6.IsProjIso`](#def-pu6-isprojiso): A projective transformation carries each vertex `v i` to the vertex `w (σ i)`: an invertible linear map of `ℝ × ℝ^d` carries the homogenized vertex `(1, v i)` to a positive multiple of the homogenized vertex `(1, w (σ i))`, for each `i`.
-- [`PU6.IsFace`](#def-pu6-isface): `Z` is the vertex set of a face of the polytope with vertices `v`: the set where a valid affine inequality is tight.
-- [`CountingPolytopes.HubField.R55`](#def-countingpolytopes-hubfield-r55): The polynomial `R` of degree 55 for the number `ω`; the entry number `i` is the coefficient of `X ^ i`.
-- [`PT4.HubN.evZ`](#def-pt4-hubn-evz): The value at a real number of the polynomial with the given list of integer coefficients; the constant term is first.
-- [`PU6.CombEquiv`](#def-pu6-combequiv): Combinatorial equivalence.
-
-**5. Output of `#print axioms`:**
-
-```text
-'CountingPolytopes.HubField.least_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-**6. Hypotheses.**
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `CountingPolytopes.LeastField.IsU u` (named `hu`)
-  - `CountingPolytopes.HubField.IsOmega w` (named `hw`)
-
-So the theorem assumes no published result. Some of the conditions above are additions of the Lean form; "Differences from the print" names them.
-
-**7. Commit and toolchain.** Release `counting-polytopes-v1` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
-
-**8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
-
-```bash
-cat > .lake/look.lean <<'EOF'
-import CountingPolytopes.Remarks.HubFieldAllDimensions
-#check @CountingPolytopes.HubField.least_fields
-#print axioms CountingPolytopes.HubField.least_fields
-EOF
-lake env lean .lake/look.lean
-```
-
-**Hand proof.** In words, in the comments of `CountingPolytopes/Remarks/HubFieldAllDimensions.lean`. The files that it imports have the hand proofs of the lemmas.
-
-**Differences from the print.** `IsU u` and `IsOmega w` say which numbers `u` and `ω` are. The theorem adds the types with `d + 17` and `d + 18` vertices, with the least field `ℚ(u)` of Proposition 4.9. This theorem has no copy in `Challenge.lean`, so the comparison program of Section 5 does not cover it. `check.sh` checks that it is proved and lists its axioms; it does not compare the statement. To check the statement, compare the output of part 8 with part 3; the hashes of Section 4 cover the statement and all definitions.
-
-### 1.13 Theorem 6.1, even d
+### 1.5 Theorem 4.1, even d
 
 **1. Informal statement** (the printed text). This Lean theorem is the case of even `d`.
 
@@ -864,7 +303,7 @@ theorem CountingPolytopes.thm_rigid_even {n m : ℕ} [NeZero n] {κ : Type} (hn 
   (w : κ → PT4.Dim.Sp (m + 1)) (hw : PT4.Dim.AdmE n w) : PU6.HPoly (PT4.Dim.gd n w) ∧ PU6.HPU (PT4.Dim.gd n w)
 ```
 
-**4. The principal definitions, in words.** `k` is `m + 1`, and `Sp k` is the space `(ℝ²)^k × ℝ` of the paper for `d = 2k`; for `d = 2k + 1` the space is `Sp k × ℝ`. `gd n w` (even `d`) and `go n w` (odd `d`) are the listed vectors: the vertices of the polygons, for odd `d` the two apexes, the pair caps, and the vectors `w`. `AdmE n w` and `AdmO n w` are the conditions of Definition 5.2 (admissible vectors) in these coordinates. `HPoly x`: the vectors `x i` span the space, one linear form is positive at all of them, and each of them is on an exposed ray of its own, so they are the vertices of a polytope in vector form. `HPU x`: projective uniqueness in vector form; each other family with the same faces comes from `x` by a linear bijection and positive factors.
+**4. The principal definitions, in words.** `k` is `m + 1`, and `Sp k` is the space `(ℝ²)^k × ℝ` of the paper for `d = 2k`; for `d = 2k + 1` the space is `Sp k × ℝ`. `gd n w` (even `d`) and `go n w` (odd `d`) are the listed vectors: the vertices of the polygons, for odd `d` the two apexes, the pair caps, and the vectors `w`. `AdmE n w` and `AdmO n w` are the conditions of Definition 3.2 (admissible vectors) in these coordinates. `HPoly x`: the vectors `x i` span the space, one linear form is positive at all of them, and each of them is on an exposed ray of its own, so they are the vertices of a polytope in vector form. `HPU x`: projective uniqueness in vector form; each other family with the same faces comes from `x` by a linear bijection and positive factors.
 
 The project definitions that the statement uses, with links to their Lean text in Section 3 (everything else is from Mathlib):
 
@@ -938,9 +377,9 @@ lake env lean .lake/look.lean
 
 **Hand proof.** In words, in the comments of `CountingPolytopes/ShortProofs/Rigidity.lean`. This is the second proof (`Short.Cap.rigid_even_short`), along the printed one. The first proof is in `Library/CapsAllDims/Even.lean`. The files that it imports have the hand proofs of the lemmas.
 
-**Differences from the print.** The statement also contains Proposition 5.5 for even `d`: the listed vectors are the vertices of a polytope. The assumption that 3 does not divide `n` is written as: `3` is a unit modulo `n`. This theorem has no copy in `Challenge.lean`, so the comparison program of Section 5 does not cover it. `check.sh` checks that it is proved and lists its axioms; it does not compare the statement. To check the statement, compare the output of part 8 with part 3; the hashes of Section 4 cover the statement and all definitions.
+**Differences from the print.** The statement also contains Proposition 3.5 for even `d`: the listed vectors are the vertices of a polytope. The assumption that 3 does not divide `n` is written as: `3` is a unit modulo `n`. This theorem has no copy in `Challenge.lean`, so the comparison program of Section 5 does not cover it. `check.sh` checks that it is proved and lists its axioms; it does not compare the statement. To check the statement, compare the output of part 8 with part 3; the hashes of Section 4 cover the statement and all definitions.
 
-### 1.14 Theorem 6.1, odd d
+### 1.6 Theorem 4.1, odd d
 
 **1. Informal statement** (the printed text). This Lean theorem is the case of odd `d`.
 
@@ -955,7 +394,7 @@ theorem CountingPolytopes.thm_rigid_odd {n m : ℕ} [NeZero n] {κ : Type} (hn :
   (w : κ → PT4.Dim.Sp (m + 1) × ℝ) (hw : PT4.Dim.AdmO n w) : PU6.HPoly (PT4.Dim.go n w) ∧ PU6.HPU (PT4.Dim.go n w)
 ```
 
-**4. The principal definitions, in words.** `k` is `m + 1`, and `Sp k` is the space `(ℝ²)^k × ℝ` of the paper for `d = 2k`; for `d = 2k + 1` the space is `Sp k × ℝ`. `gd n w` (even `d`) and `go n w` (odd `d`) are the listed vectors: the vertices of the polygons, for odd `d` the two apexes, the pair caps, and the vectors `w`. `AdmE n w` and `AdmO n w` are the conditions of Definition 5.2 (admissible vectors) in these coordinates. `HPoly x`: the vectors `x i` span the space, one linear form is positive at all of them, and each of them is on an exposed ray of its own, so they are the vertices of a polytope in vector form. `HPU x`: projective uniqueness in vector form; each other family with the same faces comes from `x` by a linear bijection and positive factors.
+**4. The principal definitions, in words.** `k` is `m + 1`, and `Sp k` is the space `(ℝ²)^k × ℝ` of the paper for `d = 2k`; for `d = 2k + 1` the space is `Sp k × ℝ`. `gd n w` (even `d`) and `go n w` (odd `d`) are the listed vectors: the vertices of the polygons, for odd `d` the two apexes, the pair caps, and the vectors `w`. `AdmE n w` and `AdmO n w` are the conditions of Definition 3.2 (admissible vectors) in these coordinates. `HPoly x`: the vectors `x i` span the space, one linear form is positive at all of them, and each of them is on an exposed ray of its own, so they are the vertices of a polytope in vector form. `HPU x`: projective uniqueness in vector form; each other family with the same faces comes from `x` by a linear bijection and positive factors.
 
 The project definitions that the statement uses, with links to their Lean text in Section 3 (everything else is from Mathlib):
 
@@ -1033,9 +472,9 @@ lake env lean .lake/look.lean
 
 **Hand proof.** In words, in the comments of `CountingPolytopes/ShortProofs/Rigidity.lean`. This is the second proof (`Short.Cap.rigid_odd_short`), along the printed one. The first proof is in `Library/CapsAllDims/Odd.lean`. The files that it imports have the hand proofs of the lemmas.
 
-**Differences from the print.** The statement also contains Proposition 5.5 for odd `d`. This theorem has no copy in `Challenge.lean`, so the comparison program of Section 5 does not cover it. `check.sh` checks that it is proved and lists its axioms; it does not compare the statement. To check the statement, compare the output of part 8 with part 3; the hashes of Section 4 cover the statement and all definitions.
+**Differences from the print.** The statement also contains Proposition 3.5 for odd `d`. This theorem has no copy in `Challenge.lean`, so the comparison program of Section 5 does not cover it. `check.sh` checks that it is proved and lists its axioms; it does not compare the statement. To check the statement, compare the output of part 8 with part 3; the hashes of Section 4 cover the statement and all definitions.
 
-### 1.15 Proposition 7.6 (a)
+### 1.7 Proposition 5.6 (a)
 
 **1. Informal statement** (the printed text). This Lean theorem is part (a).
 
@@ -1059,7 +498,7 @@ theorem CountingPolytopes.Labelled.labelled_of_type {N d : ℕ} {v : Fin N → F
     ↑(Nat.card (CountingPolytopes.Labelled.LabelledTypes d N fun (w : Fin N → Fin d → ℝ) ↦ PU6.CombEquiv v w))
 ```
 
-**4. The principal definitions, in words.** The words *polytope*, *face*, *combinatorially equivalent* and *projectively unique* are explained in Sections 1.1 and 1.2. The names here are those of `Library/` (`PU6.IsPolytope` and so on); their text is the text in `Challenge.lean`, word for word up to the names. `LabelledTypes d N P` is the set of the labelled types of the `d`-polytopes with `N` vertices and the property `P`: two polytopes have the same labelled type if the same sets of names are faces. `Types d N P` is the set of the classes for combinatorial equivalence. Both sets are finite, and Lean proves this; `Nat.card` is the number of the elements.
+**4. The principal definitions, in words.** The words *polytope*, *face*, *combinatorially equivalent* and *projectively unique* are explained in Section 1.1. The names here are those of `Library/` (`PU6.IsPolytope` and so on); their text is the text in `Challenge.lean`, word for word up to the names. `LabelledTypes d N P` is the set of the labelled types of the `d`-polytopes with `N` vertices and the property `P`: two polytopes have the same labelled type if the same sets of names are faces. `Types d N P` is the set of the classes for combinatorial equivalence. Both sets are finite, and Lean proves this; `Nat.card` is the number of the elements.
 
 The project definitions that the statement uses, with links to their Lean text in Section 3 (everything else is from Mathlib):
 
@@ -1101,7 +540,7 @@ lake env lean .lake/look.lean
 
 **Differences from the print.** A type is given by one of its polytopes `v`, and its labelled types are those of the polytopes that are combinatorially equivalent to `v`. This theorem has no copy in `Challenge.lean`, so the comparison program of Section 5 does not cover it. `check.sh` checks that it is proved and lists its axioms; it does not compare the statement. To check the statement, compare the output of part 8 with part 3; the hashes of Section 4 cover the statement and all definitions.
 
-### 1.16 Proposition 7.6 (b)
+### 1.8 Proposition 5.6 (b)
 
 **1. Informal statement** (the printed text). This Lean theorem is part (b).
 
@@ -1128,7 +567,7 @@ theorem CountingPolytopes.Labelled.labelled_lower (d : ℕ) (hd : 4 ≤ d) (ε :
           ↑(Nat.card (CountingPolytopes.Labelled.LabelledTypes d N PU6.ProjectivelyUnique))
 ```
 
-**4. The principal definitions, in words.** The words *polytope*, *face*, *combinatorially equivalent* and *projectively unique* are explained in Sections 1.1 and 1.2. The names here are those of `Library/` (`PU6.IsPolytope` and so on); their text is the text in `Challenge.lean`, word for word up to the names. `LabelledTypes d N P` is the set of the labelled types of the `d`-polytopes with `N` vertices and the property `P`: two polytopes have the same labelled type if the same sets of names are faces. `Types d N P` is the set of the classes for combinatorial equivalence. Both sets are finite, and Lean proves this; `Nat.card` is the number of the elements.
+**4. The principal definitions, in words.** The words *polytope*, *face*, *combinatorially equivalent* and *projectively unique* are explained in Section 1.1. The names here are those of `Library/` (`PU6.IsPolytope` and so on); their text is the text in `Challenge.lean`, word for word up to the names. `LabelledTypes d N P` is the set of the labelled types of the `d`-polytopes with `N` vertices and the property `P`: two polytopes have the same labelled type if the same sets of names are faces. `Types d N P` is the set of the classes for combinatorial equivalence. Both sets are finite, and Lean proves this; `Nat.card` is the number of the elements.
 
 The project definitions that the statement uses, with links to their Lean text in Section 3 (everything else is from Mathlib):
 
@@ -1172,7 +611,7 @@ lake env lean .lake/look.lean
 
 **Differences from the print.** This theorem has no copy in `Challenge.lean`, so the comparison program of Section 5 does not cover it. `check.sh` checks that it is proved and lists its axioms; it does not compare the statement. To check the statement, compare the output of part 8 with part 3; the hashes of Section 4 cover the statement and all definitions.
 
-### 1.17 Proposition 7.6 (c)
+### 1.9 Proposition 5.6 (c)
 
 **1. Informal statement** (the printed text). This Lean theorem is part (c).
 
@@ -1208,7 +647,7 @@ theorem CountingPolytopes.Labelled.types_upper (d : ℕ)
           ↑N ^ ((↑d ^ 2 - 1 + ε) * ↑N)
 ```
 
-**4. The principal definitions, in words.** The words *polytope*, *face*, *combinatorially equivalent* and *projectively unique* are explained in Sections 1.1 and 1.2. The names here are those of `Library/` (`PU6.IsPolytope` and so on); their text is the text in `Challenge.lean`, word for word up to the names. `LabelledTypes d N P` is the set of the labelled types of the `d`-polytopes with `N` vertices and the property `P`: two polytopes have the same labelled type if the same sets of names are faces. `Types d N P` is the set of the classes for combinatorial equivalence. Both sets are finite, and Lean proves this; `Nat.card` is the number of the elements.
+**4. The principal definitions, in words.** The words *polytope*, *face*, *combinatorially equivalent* and *projectively unique* are explained in Section 1.1. The names here are those of `Library/` (`PU6.IsPolytope` and so on); their text is the text in `Challenge.lean`, word for word up to the names. `LabelledTypes d N P` is the set of the labelled types of the `d`-polytopes with `N` vertices and the property `P`: two polytopes have the same labelled type if the same sets of names are faces. `Types d N P` is the set of the classes for combinatorial equivalence. Both sets are finite, and Lean proves this; `Nat.card` is the number of the elements.
 
 The project definitions that the statement uses, with links to their Lean text in Section 3 (everything else is from Mathlib):
 
@@ -1252,7 +691,7 @@ lake env lean .lake/look.lean
 
 **Differences from the print.** This theorem has no copy in `Challenge.lean`, so the comparison program of Section 5 does not cover it. `check.sh` checks that it is proved and lists its axioms; it does not compare the statement. To check the statement, compare the output of part 8 with part 3; the hashes of Section 4 cover the statement and all definitions.
 
-### 1.18 Theorem 7.7
+### 1.10 Theorem 5.7
 
 **1. Informal statement** (the printed text).
 
@@ -1289,7 +728,7 @@ theorem CountingPolytopes.OneLeast.count_one_field (d : ℕ) (hd : 4 ≤ d) (ε 
                                       ∀ (z : Fin d → ℝ) (R : ℝ), ¬∀ (i : κ), ∑ j : Fin d, (w i j - z j) ^ 2 = R
 ```
 
-**4. The principal definitions, in words.** The words *polytope*, *face*, *combinatorially equivalent* and *projectively unique* are explained in Sections 1.1 and 1.2. The names here are those of `Library/` (`PU6.IsPolytope` and so on); their text is the text in `Challenge.lean`, word for word up to the names. `v : Fin K → Fin N → Fin d → ℝ` is a list of `K` polytopes with `N` vertices each, no two of them combinatorially equivalent, and `K` is at least the printed number. `d / 2` between natural numbers is `⌊d/2⌋`. `IsLeastField v K`: `K` is the least field of `v`. The least field is written out as in Section 4.6 of the paper: for each subfield `L` of `ℝ`, some polytope of the same combinatorial type has all vertex coordinates in `L` if and only if `L` contains the field. The degree `f` of the field is stated as `2 f + 1 = n`. The last clause is (b): no polytope of the type has all its vertices on a sphere with some centre `z`; `R` is the square of the radius.
+**4. The principal definitions, in words.** The words *polytope*, *face*, *combinatorially equivalent* and *projectively unique* are explained in Section 1.1. The names here are those of `Library/` (`PU6.IsPolytope` and so on); their text is the text in `Challenge.lean`, word for word up to the names. `v : Fin K → Fin N → Fin d → ℝ` is a list of `K` polytopes with `N` vertices each, no two of them combinatorially equivalent, and `K` is at least the printed number. `d / 2` between natural numbers is `⌊d/2⌋`. `IsLeastField v K`: `K` is the least field of `v`. The least field is written out as in Section 2 of the paper: for each subfield `L` of `ℝ`, some polytope of the same combinatorial type has all vertex coordinates in `L` if and only if `L` contains the field. The degree `f` of the field is stated as `2 f + 1 = n`. The last clause is (b): no polytope of the type has all its vertices on a sphere with some centre `z`; `R` is the square of the radius.
 
 The project definitions that the statement uses, with links to their Lean text in Section 3 (everything else is from Mathlib):
 
@@ -1333,7 +772,7 @@ lake env lean .lake/look.lean
 
 **Differences from the print.** This theorem has no copy in `Challenge.lean`, so the comparison program of Section 5 does not cover it. `check.sh` checks that it is proved and lists its axioms; it does not compare the statement. To check the statement, compare the output of part 8 with part 3; the hashes of Section 4 cover the statement and all definitions.
 
-### 1.19 Proposition 7.8
+### 1.11 Proposition 5.8
 
 **1. Informal statement** (the printed text).
 
@@ -1356,7 +795,7 @@ theorem CountingPolytopes.CountLaws.count_same_flags (d : ℕ) (hd : 4 ≤ d) (�
                   CountingPolytopes.SameFlags.flagVector (v t) = CountingPolytopes.SameFlags.flagVector (v t')
 ```
 
-**4. The principal definitions, in words.** The words *polytope*, *face*, *combinatorially equivalent* and *projectively unique* are explained in Sections 1.1 and 1.2. The names here are those of `Library/` (`PU6.IsPolytope` and so on); their text is the text in `Challenge.lean`, word for word up to the names. `v : Fin K → Fin N → Fin d → ℝ` is a list of `K` polytopes with `N` vertices each, no two of them combinatorially equivalent, and `K` is at least the printed number. `d / 2` between natural numbers is `⌊d/2⌋`. `flagVector v S`: the number of the chains of faces of `v` whose dimensions are exactly the elements of `S`, for each set `S` of dimensions from `0` to `d - 1`.
+**4. The principal definitions, in words.** The words *polytope*, *face*, *combinatorially equivalent* and *projectively unique* are explained in Section 1.1. The names here are those of `Library/` (`PU6.IsPolytope` and so on); their text is the text in `Challenge.lean`, word for word up to the names. `v : Fin K → Fin N → Fin d → ℝ` is a list of `K` polytopes with `N` vertices each, no two of them combinatorially equivalent, and `K` is at least the printed number. `d / 2` between natural numbers is `⌊d/2⌋`. `flagVector v S`: the number of the chains of faces of `v` whose dimensions are exactly the elements of `S`, for each set `S` of dimensions from `0` to `d - 1`.
 
 The project definitions that the statement uses, with links to their Lean text in Section 3 (everything else is from Mathlib):
 
@@ -1402,7 +841,7 @@ lake env lean .lake/look.lean
 
 **Differences from the print.** This theorem has no copy in `Challenge.lean`, so the comparison program of Section 5 does not cover it. `check.sh` checks that it is proved and lists its axioms; it does not compare the statement. To check the statement, compare the output of part 8 with part 3; the hashes of Section 4 cover the statement and all definitions.
 
-### 1.20 Theorem 7.9
+### 1.12 Theorem 5.9
 
 **1. Informal statement** (the printed text).
 
@@ -1427,7 +866,7 @@ theorem CountingPolytopes.SecondOrder.count_second_order (d : ℕ) (hd : 4 ≤ d
               ∀ (t t' : Fin K), t ≠ t' → ¬PU6.CombEquiv (v t) (v t')
 ```
 
-**4. The principal definitions, in words.** The words *polytope*, *face*, *combinatorially equivalent* and *projectively unique* are explained in Sections 1.1 and 1.2. The names here are those of `Library/` (`PU6.IsPolytope` and so on); their text is the text in `Challenge.lean`, word for word up to the names. `v : Fin K → Fin N → Fin d → ℝ` is a list of `K` polytopes with `N` vertices each, no two of them combinatorially equivalent, and `K` is at least the printed number. `d / 2` between natural numbers is `⌊d/2⌋`. `Real.log` is the natural logarithm. The bound for `log u(d, N)` is written as `K ≥ exp(…)`.
+**4. The principal definitions, in words.** The words *polytope*, *face*, *combinatorially equivalent* and *projectively unique* are explained in Section 1.1. The names here are those of `Library/` (`PU6.IsPolytope` and so on); their text is the text in `Challenge.lean`, word for word up to the names. `v : Fin K → Fin N → Fin d → ℝ` is a list of `K` polytopes with `N` vertices each, no two of them combinatorially equivalent, and `K` is at least the printed number. `d / 2` between natural numbers is `⌊d/2⌋`. `Real.log` is the natural logarithm. The bound for `log u(d, N)` is written as `K ≥ exp(…)`.
 
 The project definitions that the statement uses, with links to their Lean text in Section 3 (everything else is from Mathlib):
 
@@ -1469,7 +908,7 @@ lake env lean .lake/look.lean
 
 **Differences from the print.** The paper has the number `u(d, N)` of the types; Lean gives a list of `K` types, with `K` at least the bound. This theorem has no copy in `Challenge.lean`, so the comparison program of Section 5 does not cover it. `check.sh` checks that it is proved and lists its axioms; it does not compare the statement. To check the statement, compare the output of part 8 with part 3; the hashes of Section 4 cover the statement and all definitions.
 
-### 1.21 Proposition 7.10
+### 1.13 Proposition 5.10
 
 **1. Informal statement** (the printed text).
 
@@ -1493,7 +932,7 @@ theorem CountingPolytopes.ManyFacets.count_many_facets (d : ℕ) (hd : 4 ≤ d) 
                     ∀ (t : Fin K), c * ↑N ^ (d / 2) ≤ ↑(CountingPolytopes.ManyFacets.facets (v t))
 ```
 
-**4. The principal definitions, in words.** The words *polytope*, *face*, *combinatorially equivalent* and *projectively unique* are explained in Sections 1.1 and 1.2. The names here are those of `Library/` (`PU6.IsPolytope` and so on); their text is the text in `Challenge.lean`, word for word up to the names. `v : Fin K → Fin N → Fin d → ℝ` is a list of `K` polytopes with `N` vertices each, no two of them combinatorially equivalent, and `K` is at least the printed number. `d / 2` between natural numbers is `⌊d/2⌋`. `facets v`: the number of the faces of `v` of dimension `d - 1`.
+**4. The principal definitions, in words.** The words *polytope*, *face*, *combinatorially equivalent* and *projectively unique* are explained in Section 1.1. The names here are those of `Library/` (`PU6.IsPolytope` and so on); their text is the text in `Challenge.lean`, word for word up to the names. `v : Fin K → Fin N → Fin d → ℝ` is a list of `K` polytopes with `N` vertices each, no two of them combinatorially equivalent, and `K` is at least the printed number. `d / 2` between natural numbers is `⌊d/2⌋`. `facets v`: the number of the faces of `v` of dimension `d - 1`.
 
 The project definitions that the statement uses, with links to their Lean text in Section 3 (everything else is from Mathlib):
 
@@ -1538,7 +977,7 @@ lake env lean .lake/look.lean
 
 **Differences from the print.** This theorem has no copy in `Challenge.lean`, so the comparison program of Section 5 does not cover it. `check.sh` checks that it is proved and lists its axioms; it does not compare the statement. To check the statement, compare the output of part 8 with part 3; the hashes of Section 4 cover the statement and all definitions.
 
-### 1.22 Theorem 7.11, the first bound
+### 1.14 Theorem 5.11, the first bound
 
 **1. Informal statement** (the printed text). This Lean theorem is the first bound.
 
@@ -1564,7 +1003,7 @@ theorem CountingPolytopes.Simplicial.count_simplicial (d : ℕ) (hd : 4 ≤ d) :
               ∀ (t t' : Fin K), t ≠ t' → ¬PU6.CombEquiv (v t) (v t')
 ```
 
-**4. The principal definitions, in words.** The words *polytope*, *face*, *combinatorially equivalent* and *projectively unique* are explained in Sections 1.1 and 1.2. The names here are those of `Library/` (`PU6.IsPolytope` and so on); their text is the text in `Challenge.lean`, word for word up to the names. `v : Fin K → Fin N → Fin d → ℝ` is a list of `K` polytopes with `N` vertices each, no two of them combinatorially equivalent, and `K` is at least the printed number. `d / 2` between natural numbers is `⌊d/2⌋`. `IsSimplicial v`: the vertices of each face, except the whole polytope, are affinely independent.
+**4. The principal definitions, in words.** The words *polytope*, *face*, *combinatorially equivalent* and *projectively unique* are explained in Section 1.1. The names here are those of `Library/` (`PU6.IsPolytope` and so on); their text is the text in `Challenge.lean`, word for word up to the names. `v : Fin K → Fin N → Fin d → ℝ` is a list of `K` polytopes with `N` vertices each, no two of them combinatorially equivalent, and `K` is at least the printed number. `d / 2` between natural numbers is `⌊d/2⌋`. `IsSimplicial v`: the vertices of each face, except the whole polytope, are affinely independent.
 
 The project definitions that the statement uses, with links to their Lean text in Section 3 (everything else is from Mathlib):
 
@@ -1605,7 +1044,7 @@ lake env lean .lake/look.lean
 
 **Differences from the print.** This theorem has no copy in `Challenge.lean`, so the comparison program of Section 5 does not cover it. `check.sh` checks that it is proved and lists its axioms; it does not compare the statement. To check the statement, compare the output of part 8 with part 3; the hashes of Section 4 cover the statement and all definitions.
 
-### 1.23 Theorem 7.11, the last sentence
+### 1.15 Theorem 5.11, the last sentence
 
 **1. Informal statement** (the printed text). This Lean theorem is the last sentence.
 
@@ -1630,7 +1069,7 @@ theorem CountingPolytopes.Simplicial.count_simplicial_eps (d : ℕ) (hd : 4 ≤ 
               ∀ (t t' : Fin K), t ≠ t' → ¬PU6.CombEquiv (v t) (v t')
 ```
 
-**4. The principal definitions, in words.** The words *polytope*, *face*, *combinatorially equivalent* and *projectively unique* are explained in Sections 1.1 and 1.2. The names here are those of `Library/` (`PU6.IsPolytope` and so on); their text is the text in `Challenge.lean`, word for word up to the names. `v : Fin K → Fin N → Fin d → ℝ` is a list of `K` polytopes with `N` vertices each, no two of them combinatorially equivalent, and `K` is at least the printed number. `d / 2` between natural numbers is `⌊d/2⌋`. `IsSimplicial v`: the vertices of each face, except the whole polytope, are affinely independent.
+**4. The principal definitions, in words.** The words *polytope*, *face*, *combinatorially equivalent* and *projectively unique* are explained in Section 1.1. The names here are those of `Library/` (`PU6.IsPolytope` and so on); their text is the text in `Challenge.lean`, word for word up to the names. `v : Fin K → Fin N → Fin d → ℝ` is a list of `K` polytopes with `N` vertices each, no two of them combinatorially equivalent, and `K` is at least the printed number. `d / 2` between natural numbers is `⌊d/2⌋`. `IsSimplicial v`: the vertices of each face, except the whole polytope, are affinely independent.
 
 The project definitions that the statement uses, with links to their Lean text in Section 3 (everything else is from Mathlib):
 
@@ -1672,7 +1111,7 @@ lake env lean .lake/look.lean
 
 **Differences from the print.** This theorem has no copy in `Challenge.lean`, so the comparison program of Section 5 does not cover it. `check.sh` checks that it is proved and lists its axioms; it does not compare the statement. To check the statement, compare the output of part 8 with part 3; the hashes of Section 4 cover the statement and all definitions.
 
-### 1.24 Proposition 8.3, the first bound
+### 1.16 Proposition 6.1, the first bound
 
 **1. Informal statement** (the printed text). This Lean theorem is the count of the types with the least field `F`.
 
@@ -1700,7 +1139,7 @@ theorem CountingPolytopes.FieldTypes.types_with_field (d : ℕ) (hd : 4 ≤ d) (
               ∀ (t t' : Fin k), t ≠ t' → ¬PU6.CombEquiv (v t) (v t')
 ```
 
-**4. The principal definitions, in words.** The words *polytope*, *face*, *combinatorially equivalent* and *projectively unique* are explained in Sections 1.1 and 1.2. The names here are those of `Library/` (`PU6.IsPolytope` and so on); their text is the text in `Challenge.lean`, word for word up to the names. `v : Fin K → Fin N → Fin d → ℝ` is a list of `K` polytopes with `N` vertices each, no two of them combinatorially equivalent, and `K` is at least the printed number. `d / 2` between natural numbers is `⌊d/2⌋`. The least field is written out as in Section 4.6 of the paper: for each subfield `L` of `ℝ`, some polytope of the same combinatorial type has all vertex coordinates in `L` if and only if `L` contains the field.
+**4. The principal definitions, in words.** The words *polytope*, *face*, *combinatorially equivalent* and *projectively unique* are explained in Section 1.1. The names here are those of `Library/` (`PU6.IsPolytope` and so on); their text is the text in `Challenge.lean`, word for word up to the names. `v : Fin K → Fin N → Fin d → ℝ` is a list of `K` polytopes with `N` vertices each, no two of them combinatorially equivalent, and `K` is at least the printed number. `d / 2` between natural numbers is `⌊d/2⌋`. The least field is written out as in Section 2 of the paper: for each subfield `L` of `ℝ`, some polytope of the same combinatorial type has all vertex coordinates in `L` if and only if `L` contains the field.
 
 The project definitions that the statement uses, with links to their Lean text in Section 3 (everything else is from Mathlib):
 
@@ -1744,7 +1183,7 @@ lake env lean .lake/look.lean
 
 **Differences from the print.** A theorem of the companion paper (Proposition 11.6 there) is used; it is proved in this repository (`UniquePolytopes.Strength.field_count_four`), so it is not a hypothesis. This theorem has no copy in `Challenge.lean`, so the comparison program of Section 5 does not cover it. `check.sh` checks that it is proved and lists its axioms; it does not compare the statement. To check the statement, compare the output of part 8 with part 3; the hashes of Section 4 cover the statement and all definitions.
 
-### 1.25 Proposition 8.3, rational coordinates
+### 1.17 Proposition 6.1, rational coordinates
 
 **1. Informal statement** (the printed text). This Lean theorem is the case `F = ℚ`, with the last sentence.
 
@@ -1770,7 +1209,7 @@ theorem CountingPolytopes.FieldTypes.rational_types (d : ℕ) (hd : 4 ≤ d) (ε
               ∀ (t t' : Fin k), t ≠ t' → ¬PU6.CombEquiv (v t) (v t')
 ```
 
-**4. The principal definitions, in words.** The words *polytope*, *face*, *combinatorially equivalent* and *projectively unique* are explained in Sections 1.1 and 1.2. The names here are those of `Library/` (`PU6.IsPolytope` and so on); their text is the text in `Challenge.lean`, word for word up to the names. `v : Fin K → Fin N → Fin d → ℝ` is a list of `K` polytopes with `N` vertices each, no two of them combinatorially equivalent, and `K` is at least the printed number. `d / 2` between natural numbers is `⌊d/2⌋`. The list `q` has rational coordinates, and the same points in `ℝ^d` are a polytope of the type.
+**4. The principal definitions, in words.** The words *polytope*, *face*, *combinatorially equivalent* and *projectively unique* are explained in Section 1.1. The names here are those of `Library/` (`PU6.IsPolytope` and so on); their text is the text in `Challenge.lean`, word for word up to the names. `v : Fin K → Fin N → Fin d → ℝ` is a list of `K` polytopes with `N` vertices each, no two of them combinatorially equivalent, and `K` is at least the printed number. `d / 2` between natural numbers is `⌊d/2⌋`. The list `q` has rational coordinates, and the same points in `ℝ^d` are a polytope of the type.
 
 The project definitions that the statement uses, with links to their Lean text in Section 3 (everything else is from Mathlib):
 
@@ -1813,7 +1252,7 @@ lake env lean .lake/look.lean
 
 **Differences from the print.** This theorem has no copy in `Challenge.lean`, so the comparison program of Section 5 does not cover it. `check.sh` checks that it is proved and lists its axioms; it does not compare the statement. To check the statement, compare the output of part 8 with part 3; the hashes of Section 4 cover the statement and all definitions.
 
-### 1.26 Theorem 8.4
+### 1.18 Theorem 6.2
 
 **1. Informal statement** (the printed text).
 
@@ -1842,7 +1281,7 @@ theorem UniquePolytopes.Seg.every_dimension (d : ℕ) (hd : 4 ≤ d) (F : Subfie
               ∀ (t t' : Fin k), t ≠ t' → ¬UniquePolytopes.Challenge.CombEquiv (v t) (v t')
 ```
 
-**4. The principal definitions, in words.** The words *polytope*, *face*, *combinatorially equivalent* and *projectively unique* are explained in Sections 1.1 and 1.2. The names here are those of `Library/` (`UniquePolytopes.Challenge.IsPolytope` and so on); their text is the text in `Challenge.lean`, word for word up to the names. `v : Fin K → Fin N → Fin d → ℝ` is a list of `K` polytopes with `N` vertices each, no two of them combinatorially equivalent, and `K` is at least the printed number. `d / 2` between natural numbers is `⌊d/2⌋`. `HasRealizationOver v L`: some polytope of the type of `v` has all vertex coordinates in the subfield `L` of `ℝ`. So the last property says that `F` is the least field.
+**4. The principal definitions, in words.** The words *polytope*, *face*, *combinatorially equivalent* and *projectively unique* are explained in Section 1.1. The names here are those of `Library/` (`UniquePolytopes.Challenge.IsPolytope` and so on); their text is the text in `Challenge.lean`, word for word up to the names. `v : Fin K → Fin N → Fin d → ℝ` is a list of `K` polytopes with `N` vertices each, no two of them combinatorially equivalent, and `K` is at least the printed number. `d / 2` between natural numbers is `⌊d/2⌋`. `HasRealizationOver v L`: some polytope of the type of `v` has all vertex coordinates in the subfield `L` of `ℝ`. So the last property says that `F` is the least field.
 
 The project definitions that the statement uses, with links to their Lean text in Section 3 (everything else is from Mathlib):
 
@@ -1886,6 +1325,566 @@ lake env lean .lake/look.lean
 **Hand proof.** In words, in the comments of `CountingPolytopes/Remarks/GivenField/OddFieldCount.lean`. The files that it imports have the hand proofs of the lemmas.
 
 **Differences from the print.** The proof has two cases, which are theorems of their own (`VERIFY-OTHER.md`): `UniquePolytopes.Product.even_dimensions` and `UniquePolytopes.Seg.odd_dimensions`. The sentence on `F = ℚ` is the case `F = L = ℚ` of the last property. This theorem has no copy in `Challenge.lean`, so the comparison program of Section 5 does not cover it. `check.sh` checks that it is proved and lists its axioms; it does not compare the statement. To check the statement, compare the output of part 8 with part 3; the hashes of Section 4 cover the statement and all definitions.
+
+### 1.19 Proposition 7.3
+
+**1. Informal statement** (the printed text).
+
+> Let $d\ge8$. For each $N\ge d+1$ there is a projectively unique $d$-polytope with exactly $N$ vertices.
+
+**2. Lean theorem.** `CountingPolytopes.FromEight.all_from_eight`, in the file `CountingPolytopes/Remarks/FromEight.lean`.
+
+**3. Exact Lean statement**, printed by Lean:
+
+```lean
+theorem CountingPolytopes.FromEight.all_from_eight (d : ℕ) (hd : 8 ≤ d) (N : ℕ) (hN : d + 1 ≤ N) :
+  ∃ (v : Fin N → Fin d → ℝ), PU6.IsPolytope v ∧ PU6.ProjectivelyUnique v
+```
+
+**4. The principal definitions, in words.** The words *polytope*, *face* and *projectively unique* are explained in Section 1.1. The names here are those of `Library/` (`PU6.IsPolytope` and so on); their text is the text in `Challenge.lean`, word for word up to the names.
+
+The project definitions that the statement uses, with links to their Lean text in Section 3 (everything else is from Mathlib):
+
+- [`PU6.ProjectivelyUnique`](#def-pu6-projectivelyunique): A polytope is projectively unique when the projective transformations act transitively on its realizations with labelled vertices: for each polytope `w` and each isomorphism `σ` of the face lattices, a projective transformation carries `v i` to `w (σ i)` for all `i`.
+- [`PU6.IsPolytope`](#def-pu6-ispolytope): `v` lists, without repetition, the vertices of a `d`-dimensional convex polytope in `ℝ^d`.
+- [`PU6.IsCombIso`](#def-pu6-iscombiso): The bijection `σ` of the vertices is an isomorphism of the face lattices: it carries faces to faces, in both directions.
+- [`PU6.IsProjIso`](#def-pu6-isprojiso): A projective transformation carries each vertex `v i` to the vertex `w (σ i)`: an invertible linear map of `ℝ × ℝ^d` carries the homogenized vertex `(1, v i)` to a positive multiple of the homogenized vertex `(1, w (σ i))`, for each `i`.
+- [`PU6.IsFace`](#def-pu6-isface): `Z` is the vertex set of a face of the polytope with vertices `v`: the set where a valid affine inequality is tight.
+
+**5. Output of `#print axioms`:**
+
+```text
+'CountingPolytopes.FromEight.all_from_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+**6. Hypotheses.**
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `8 ≤ d` (named `hd`)
+  - `d + 1 ≤ N` (named `hN`)
+
+So the theorem assumes no published result. The conditions above are those of the printed statement.
+
+**7. Commit and toolchain.** Release `counting-polytopes-v1` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+
+**8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
+
+```bash
+cat > .lake/look.lean <<'EOF'
+import CountingPolytopes.Remarks.FromEight
+#check @CountingPolytopes.FromEight.all_from_eight
+#print axioms CountingPolytopes.FromEight.all_from_eight
+EOF
+lake env lean .lake/look.lean
+```
+
+**Hand proof.** In words, in the comments of `CountingPolytopes/Remarks/FromEight.lean`. The files that it imports have the hand proofs of the lemmas.
+
+**Differences from the print.** For some of the excesses 0 to 15 the Lean proof uses other numbers than Table 7.1. This theorem has no copy in `Challenge.lean`, so the comparison program of Section 5 does not cover it. `check.sh` checks that it is proved and lists its axioms; it does not compare the statement. To check the statement, compare the output of part 8 with part 3; the hashes of Section 4 cover the statement and all definitions.
+
+### 1.20 Proposition 9.9, the degree
+
+**1. Informal statement** (the printed text). This Lean theorem is the second sentence. `CountingPolytopes.LeastField.existsUnique_u` (`VERIFY-OTHER.md`) says that there is exactly one such `u`.
+
+> Let $u$ be the zero of the polynomial in (9.5) in the interval $(1,\frac54)$. The field $\mathbb{Q}(u)$ has degree ten over $\mathbb{Q}$. Let $P$ be a $4$-polytope that Lemma 7.2 gives for a realization of $\mathcal T_{21}$ or of $\mathcal T_{22}$. Then $\mathbb{Q}(u)$ is the least field of $P$.
+
+**2. Lean theorem.** `CountingPolytopes.LeastField.degree`, in the file `CountingPolytopes/Remarks/LeastField.lean`.
+
+**3. Exact Lean statement**, printed by Lean:
+
+```lean
+theorem CountingPolytopes.LeastField.degree {u : ℝ} (h : CountingPolytopes.LeastField.IsU u) : Module.finrank ℚ ↥ℚ⟮u⟯ = 10
+```
+
+**4. The principal definitions, in words.** `IsU u`: `u` is the zero of the polynomial in (9.5) in the interval `(1, 5/4)`. `IsPolytopeOf T v`: `v` is a 4-polytope that Lemma 7.2 gives for a realization of the incidence table `T`. `table21` and `table22` are the tables of Section 9. `ℚ⟮u⟯` is the field `ℚ(u)`.
+
+The project definitions that the statement uses, with links to their Lean text in Section 3 (everything else is from Mathlib):
+
+- [`CountingPolytopes.LeastField.IsU`](#def-countingpolytopes-leastfield-isu): `u` is a zero of the polynomial (9.5) in the interval `(1, 5/4)`.
+
+**5. Output of `#print axioms`:**
+
+```text
+'CountingPolytopes.LeastField.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+**6. Hypotheses.**
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `CountingPolytopes.LeastField.IsU u` (named `h`)
+
+So the theorem assumes no published result. The conditions above are those of the printed statement.
+
+**7. Commit and toolchain.** Release `counting-polytopes-v1` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+
+**8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
+
+```bash
+cat > .lake/look.lean <<'EOF'
+import CountingPolytopes.Remarks.LeastField
+#check @CountingPolytopes.LeastField.degree
+#print axioms CountingPolytopes.LeastField.degree
+EOF
+lake env lean .lake/look.lean
+```
+
+**Hand proof.** In words, in the comments of `CountingPolytopes/Remarks/LeastField.lean`. The files that it imports have the hand proofs of the lemmas.
+
+**Differences from the print.** This theorem has no copy in `Challenge.lean`, so the comparison program of Section 5 does not cover it. `check.sh` checks that it is proved and lists its axioms; it does not compare the statement. To check the statement, compare the output of part 8 with part 3; the hashes of Section 4 cover the statement and all definitions.
+
+### 1.21 Proposition 9.9, 21 vertices
+
+**1. Informal statement** (the printed text). This Lean theorem is the last sentence for `𝒯₂₁`.
+
+> Let $u$ be the zero of the polynomial in (9.5) in the interval $(1,\frac54)$. The field $\mathbb{Q}(u)$ has degree ten over $\mathbb{Q}$. Let $P$ be a $4$-polytope that Lemma 7.2 gives for a realization of $\mathcal T_{21}$ or of $\mathcal T_{22}$. Then $\mathbb{Q}(u)$ is the least field of $P$.
+
+**2. Lean theorem.** `CountingPolytopes.LeastField.least_field_21`, in the file `CountingPolytopes/Remarks/LeastField.lean`.
+
+**3. Exact Lean statement**, printed by Lean:
+
+```lean
+theorem CountingPolytopes.LeastField.least_field_21 {u : ℝ} (hu : CountingPolytopes.LeastField.IsU u) :
+  (∃ (v : { v : ℕ // v < 21 } → Fin 4 → ℝ),
+      CountingPolytopes.LeastField.IsPolytopeOf CountingPolytopes.PrintedTables.table21 v) ∧
+    ∀ (v : { v : ℕ // v < 21 } → Fin 4 → ℝ),
+      CountingPolytopes.LeastField.IsPolytopeOf CountingPolytopes.PrintedTables.table21 v →
+        PU6.ProjectivelyUnique v ∧
+          ∀ (L : Subfield ℝ),
+            (∃ (κ : Type) (x : Fintype κ) (w : κ → Fin 4 → ℝ),
+                PU6.IsPolytope w ∧ PU6.CombEquiv v w ∧ ∀ (i : κ) (j : Fin 4), w i j ∈ L) ↔
+              ℚ⟮u⟯.toSubfield ≤ L
+```
+
+**4. The principal definitions, in words.** The words *polytope*, *face* and *projectively unique* are explained in Section 1.1. The names here are those of `Library/` (`PU6.IsPolytope` and so on); their text is the text in `Challenge.lean`, word for word up to the names. `IsU u`: `u` is the zero of the polynomial in (9.5) in the interval `(1, 5/4)`. `IsPolytopeOf T v`: `v` is a 4-polytope that Lemma 7.2 gives for a realization of the incidence table `T`. `table21` and `table22` are the tables of Section 9. `ℚ⟮u⟯` is the field `ℚ(u)`. The least field is written out as in Section 2 of the paper: for each subfield `L` of `ℝ`, some polytope of the same combinatorial type has all vertex coordinates in `L` if and only if `L` contains the field.
+
+The project definitions that the statement uses, with links to their Lean text in Section 3 (everything else is from Mathlib):
+
+- [`CountingPolytopes.PrintedTables.table21`](#def-countingpolytopes-printedtables-table21): The table `𝒯₂₁`: 21 vertices and 25 rows.
+- [`CountingPolytopes.LeastField.IsPolytopeOf`](#def-countingpolytopes-leastfield-ispolytopeof): `v` is a polytope of the table `T`: its vertices are the points of a realization of `T` in an affine chart.
+- [`PU6.CombEquiv`](#def-pu6-combequiv): Combinatorial equivalence.
+- [`PU6.ProjectivelyUnique`](#def-pu6-projectivelyunique): A polytope is projectively unique when the projective transformations act transitively on its realizations with labelled vertices: for each polytope `w` and each isomorphism `σ` of the face lattices, a projective transformation carries `v i` to `w (σ i)` for all `i`.
+- [`CountingPolytopes.LeastField.IsU`](#def-countingpolytopes-leastfield-isu): `u` is a zero of the polynomial (9.5) in the interval `(1, 5/4)`.
+- [`PT4.T21.F21`](#def-pt4-t21-f21): The numbers of the 25 rows of the table `𝒯₂₁`: all numbers from 0 to 24.
+- [`PU6.IsPolytope`](#def-pu6-ispolytope): `v` lists, without repetition, the vertices of a `d`-dimensional convex polytope in `ℝ^d`.
+- [`PT4.T21.Tab`](#def-pt4-t21-tab): The rows of the table `𝒯₂₁`.
+- [`CountingPolytopes.PrintedTables.listTable`](#def-countingpolytopes-printedtables-listtable): The table with the vertices `0, …, nv - 1`, the rows `f` in the list `fs`, and `v` on `f` if `v` is in the list number `f` of `T`.
+- [`Short.Table.IncidenceTable`](#def-short-table-incidencetable): An incidence table: `V` is the set of the vertices, `F` is the index set of the rows, and `T f` is the set of the vertices on the row `f`.
+- [`CountingPolytopes.PrintedTables.tableOf`](#def-countingpolytopes-printedtables-tableof): The incidence table with the vertices `a` with `okA a`, the rows `b` with `okB b`, and `a` on `b` if `I b a`.
+- [`Short.Table.Realization`](#def-short-table-realization): A realization of the table `T` in `ℝ^(d+1)`: a vector `x v` for each vertex and a linear form `h f` for each row.
+- [`PU6.IsCombIso`](#def-pu6-iscombiso): The bijection `σ` of the vertices is an isomorphism of the face lattices: it carries faces to faces, in both directions.
+- [`PU6.IsFace`](#def-pu6-isface): `Z` is the vertex set of a face of the polytope with vertices `v`: the set where a valid affine inequality is tight.
+- [`PU6.IsProjIso`](#def-pu6-isprojiso): A projective transformation carries each vertex `v i` to the vertex `w (σ i)`: an invertible linear map of `ℝ × ℝ^d` carries the homogenized vertex `(1, v i)` to a positive multiple of the homogenized vertex `(1, w (σ i))`, for each `i`.
+
+**5. Output of `#print axioms`:**
+
+```text
+'CountingPolytopes.LeastField.least_field_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+**6. Hypotheses.**
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `CountingPolytopes.LeastField.IsU u` (named `hu`)
+
+So the theorem assumes no published result. The conditions above are those of the printed statement.
+
+**7. Commit and toolchain.** Release `counting-polytopes-v1` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+
+**8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
+
+```bash
+cat > .lake/look.lean <<'EOF'
+import CountingPolytopes.Remarks.LeastField
+#check @CountingPolytopes.LeastField.least_field_21
+#print axioms CountingPolytopes.LeastField.least_field_21
+EOF
+lake env lean .lake/look.lean
+```
+
+**Hand proof.** In words, in the comments of `CountingPolytopes/Remarks/LeastField.lean`. The files that it imports have the hand proofs of the lemmas.
+
+**Differences from the print.** Lean says more: such a polytope exists, and each of them is projectively unique. This theorem has no copy in `Challenge.lean`, so the comparison program of Section 5 does not cover it. `check.sh` checks that it is proved and lists its axioms; it does not compare the statement. To check the statement, compare the output of part 8 with part 3; the hashes of Section 4 cover the statement and all definitions.
+
+### 1.22 Proposition 9.9, 22 vertices
+
+**1. Informal statement** (the printed text). This Lean theorem is the last sentence for `𝒯₂₂`.
+
+> Let $u$ be the zero of the polynomial in (9.5) in the interval $(1,\frac54)$. The field $\mathbb{Q}(u)$ has degree ten over $\mathbb{Q}$. Let $P$ be a $4$-polytope that Lemma 7.2 gives for a realization of $\mathcal T_{21}$ or of $\mathcal T_{22}$. Then $\mathbb{Q}(u)$ is the least field of $P$.
+
+**2. Lean theorem.** `CountingPolytopes.LeastField.least_field_22`, in the file `CountingPolytopes/Remarks/LeastField.lean`.
+
+**3. Exact Lean statement**, printed by Lean:
+
+```lean
+theorem CountingPolytopes.LeastField.least_field_22 {u : ℝ} (hu : CountingPolytopes.LeastField.IsU u) :
+  (∃ (v : { v : ℕ // v < 22 } → Fin 4 → ℝ),
+      CountingPolytopes.LeastField.IsPolytopeOf CountingPolytopes.PrintedTables.table22 v) ∧
+    ∀ (v : { v : ℕ // v < 22 } → Fin 4 → ℝ),
+      CountingPolytopes.LeastField.IsPolytopeOf CountingPolytopes.PrintedTables.table22 v →
+        PU6.ProjectivelyUnique v ∧
+          ∀ (L : Subfield ℝ),
+            (∃ (κ : Type) (x : Fintype κ) (w : κ → Fin 4 → ℝ),
+                PU6.IsPolytope w ∧ PU6.CombEquiv v w ∧ ∀ (i : κ) (j : Fin 4), w i j ∈ L) ↔
+              ℚ⟮u⟯.toSubfield ≤ L
+```
+
+**4. The principal definitions, in words.** The words *polytope*, *face* and *projectively unique* are explained in Section 1.1. The names here are those of `Library/` (`PU6.IsPolytope` and so on); their text is the text in `Challenge.lean`, word for word up to the names. `IsU u`: `u` is the zero of the polynomial in (9.5) in the interval `(1, 5/4)`. `IsPolytopeOf T v`: `v` is a 4-polytope that Lemma 7.2 gives for a realization of the incidence table `T`. `table21` and `table22` are the tables of Section 9. `ℚ⟮u⟯` is the field `ℚ(u)`. The least field is written out as in Section 2 of the paper: for each subfield `L` of `ℝ`, some polytope of the same combinatorial type has all vertex coordinates in `L` if and only if `L` contains the field.
+
+The project definitions that the statement uses, with links to their Lean text in Section 3 (everything else is from Mathlib):
+
+- [`CountingPolytopes.LeastField.IsPolytopeOf`](#def-countingpolytopes-leastfield-ispolytopeof): `v` is a polytope of the table `T`: its vertices are the points of a realization of `T` in an affine chart.
+- [`PU6.CombEquiv`](#def-pu6-combequiv): Combinatorial equivalence.
+- [`PU6.ProjectivelyUnique`](#def-pu6-projectivelyunique): A polytope is projectively unique when the projective transformations act transitively on its realizations with labelled vertices: for each polytope `w` and each isomorphism `σ` of the face lattices, a projective transformation carries `v i` to `w (σ i)` for all `i`.
+- [`CountingPolytopes.LeastField.IsU`](#def-countingpolytopes-leastfield-isu): `u` is a zero of the polynomial (9.5) in the interval `(1, 5/4)`.
+- [`PT4.T21.F22`](#def-pt4-t21-f22): The numbers of the 24 rows of the table `𝒯₂₂`: all numbers from 0 to 24 except 21.
+- [`CountingPolytopes.PrintedTables.table22`](#def-countingpolytopes-printedtables-table22): The table `𝒯₂₂`: 22 vertices and 24 rows.
+- [`PU6.IsPolytope`](#def-pu6-ispolytope): `v` lists, without repetition, the vertices of a `d`-dimensional convex polytope in `ℝ^d`.
+- [`Short.Table.Realization`](#def-short-table-realization): A realization of the table `T` in `ℝ^(d+1)`: a vector `x v` for each vertex and a linear form `h f` for each row.
+- [`Short.Table.IncidenceTable`](#def-short-table-incidencetable): An incidence table: `V` is the set of the vertices, `F` is the index set of the rows, and `T f` is the set of the vertices on the row `f`.
+- [`PU6.IsCombIso`](#def-pu6-iscombiso): The bijection `σ` of the vertices is an isomorphism of the face lattices: it carries faces to faces, in both directions.
+- [`PU6.IsFace`](#def-pu6-isface): `Z` is the vertex set of a face of the polytope with vertices `v`: the set where a valid affine inequality is tight.
+- [`PU6.IsProjIso`](#def-pu6-isprojiso): A projective transformation carries each vertex `v i` to the vertex `w (σ i)`: an invertible linear map of `ℝ × ℝ^d` carries the homogenized vertex `(1, v i)` to a positive multiple of the homogenized vertex `(1, w (σ i))`, for each `i`.
+- [`CountingPolytopes.PrintedTables.listTable`](#def-countingpolytopes-printedtables-listtable): The table with the vertices `0, …, nv - 1`, the rows `f` in the list `fs`, and `v` on `f` if `v` is in the list number `f` of `T`.
+- [`PT4.T21.Tab22`](#def-pt4-t21-tab22): The rows of the table `𝒯₂₂`: the table `𝒯₂₁` with the vertex 21 on the rows 14, 18, 22, 24; the row 21 is not used.
+- [`CountingPolytopes.PrintedTables.tableOf`](#def-countingpolytopes-printedtables-tableof): The incidence table with the vertices `a` with `okA a`, the rows `b` with `okB b`, and `a` on `b` if `I b a`.
+
+**5. Output of `#print axioms`:**
+
+```text
+'CountingPolytopes.LeastField.least_field_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+**6. Hypotheses.**
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `CountingPolytopes.LeastField.IsU u` (named `hu`)
+
+So the theorem assumes no published result. The conditions above are those of the printed statement.
+
+**7. Commit and toolchain.** Release `counting-polytopes-v1` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+
+**8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
+
+```bash
+cat > .lake/look.lean <<'EOF'
+import CountingPolytopes.Remarks.LeastField
+#check @CountingPolytopes.LeastField.least_field_22
+#print axioms CountingPolytopes.LeastField.least_field_22
+EOF
+lake env lean .lake/look.lean
+```
+
+**Hand proof.** In words, in the comments of `CountingPolytopes/Remarks/LeastField.lean`. The files that it imports have the hand proofs of the lemmas.
+
+**Differences from the print.** Lean says more: such a polytope exists, and each of them is projectively unique. This theorem has no copy in `Challenge.lean`, so the comparison program of Section 5 does not cover it. `check.sh` checks that it is proved and lists its axioms; it does not compare the statement. To check the statement, compare the output of part 8 with part 3; the hashes of Section 4 cover the statement and all definitions.
+
+### 1.23 Proposition 9.10
+
+**1. Informal statement** (the printed text).
+
+> There is a number field $L\subset\RR$ such that for each $d\ge4$ and each $N\ge d+17$ there is a projectively unique $d$-polytope with exactly $N$ vertices and with all vertex coordinates in $L$.
+
+**2. Lean theorem.** `CountingPolytopes.OneField.one_field`, in the file `CountingPolytopes/Remarks/OneField.lean`.
+
+**3. Exact Lean statement**, printed by Lean:
+
+```lean
+theorem CountingPolytopes.OneField.one_field :
+  ∃ (K : Subfield ℝ),
+    FiniteDimensional ℚ ↥K ∧
+      ∀ (d : ℕ),
+        4 ≤ d →
+          ∀ (N : ℕ),
+            d + 17 ≤ N →
+              ∃ (v : Fin N → Fin d → ℝ),
+                PU6.IsPolytope v ∧ PU6.ProjectivelyUnique v ∧ ∀ (i : Fin N) (j : Fin d), v i j ∈ K
+```
+
+**4. The principal definitions, in words.** The words *polytope*, *face* and *projectively unique* are explained in Section 1.1. The names here are those of `Library/` (`PU6.IsPolytope` and so on); their text is the text in `Challenge.lean`, word for word up to the names. `FiniteDimensional ℚ K` (Mathlib): the subfield `K` of `ℝ` has finite degree over `ℚ`, so it is a number field.
+
+The project definitions that the statement uses, with links to their Lean text in Section 3 (everything else is from Mathlib):
+
+- [`PU6.ProjectivelyUnique`](#def-pu6-projectivelyunique): A polytope is projectively unique when the projective transformations act transitively on its realizations with labelled vertices: for each polytope `w` and each isomorphism `σ` of the face lattices, a projective transformation carries `v i` to `w (σ i)` for all `i`.
+- [`PU6.IsPolytope`](#def-pu6-ispolytope): `v` lists, without repetition, the vertices of a `d`-dimensional convex polytope in `ℝ^d`.
+- [`PU6.IsCombIso`](#def-pu6-iscombiso): The bijection `σ` of the vertices is an isomorphism of the face lattices: it carries faces to faces, in both directions.
+- [`PU6.IsProjIso`](#def-pu6-isprojiso): A projective transformation carries each vertex `v i` to the vertex `w (σ i)`: an invertible linear map of `ℝ × ℝ^d` carries the homogenized vertex `(1, v i)` to a positive multiple of the homogenized vertex `(1, w (σ i))`, for each `i`.
+- [`PU6.IsFace`](#def-pu6-isface): `Z` is the vertex set of a face of the polytope with vertices `v`: the set where a valid affine inequality is tight.
+
+**5. Output of `#print axioms`:**
+
+```text
+'CountingPolytopes.OneField.one_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+**6. Hypotheses.**
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+So the theorem assumes no published result. The conditions above are those of the printed statement.
+
+**7. Commit and toolchain.** Release `counting-polytopes-v1` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+
+**8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
+
+```bash
+cat > .lake/look.lean <<'EOF'
+import CountingPolytopes.Remarks.OneField
+#check @CountingPolytopes.OneField.one_field
+#print axioms CountingPolytopes.OneField.one_field
+EOF
+lake env lean .lake/look.lean
+```
+
+**Hand proof.** In words, in the comments of `CountingPolytopes/Remarks/OneField.lean`. The files that it imports have the hand proofs of the lemmas.
+
+**Differences from the print.** The paper takes the field of Proposition 9.9 for 21 and 22 vertices; the Lean proof takes algebraic coordinates from a general theorem on polynomial systems. This theorem has no copy in `Challenge.lean`, so the comparison program of Section 5 does not cover it. `check.sh` checks that it is proved and lists its axioms; it does not compare the statement. To check the statement, compare the output of part 8 with part 3; the hashes of Section 4 cover the statement and all definitions.
+
+### 1.24 Proposition 9.11 (a)
+
+**1. Informal statement** (the printed text). This Lean theorem is part (a).
+
+> Let $(H,D,s)$ be the triple in Lemma 8.4, and let $\omega=H-1$.
+>
+> (a) The field $\mathbb Q(\omega)$ has degree $55$ over $\mathbb Q$, and it contains $D$ and $s$.
+>
+> (b) Let $n\ge6$, and let $P$ be a $4$-polytope that Lemma 7.2 gives for a realization of $\mathcal H_n$. Then $\mathbb Q(\omega)$ is the least field of $P$.
+>
+> (c) For each $d\ge4$ and each $N\ge d+19$ there is a projectively unique $d$-polytope with exactly $N$ vertices whose least field is $\mathbb Q(\omega)$.
+
+**2. Lean theorem.** `CountingPolytopes.HubField.hub_field`, in the file `CountingPolytopes/Remarks/HubLeastField.lean`.
+
+**3. Exact Lean statement**, printed by Lean:
+
+```lean
+theorem CountingPolytopes.HubField.hub_field {H D s : ℝ} (h1 : 1 < H) (h2 : 0 < D)
+  (h3 : 0 < H * (H + D) ^ 2 - 2 * H * D - D ^ 2) (e1 : PT4.HubN.E1 H D s = 0) (e2 : PT4.HubN.E2 H D s = 0)
+  (e3 : PT4.HubN.E3 H D s = 0) :
+  CountingPolytopes.HubField.IsOmega (H - 1) ∧ Module.finrank ℚ ↥ℚ⟮H - 1⟯ = 55 ∧ D ∈ ℚ⟮H - 1⟯ ∧ s ∈ ℚ⟮H - 1⟯
+```
+
+**4. The principal definitions, in words.** `IsOmega w`: `w > 0` is a zero of the polynomial of degree 55 with the coefficients of list (A5) (`R55`). `E1`, `E2`, `E3` are the polynomials `e₁`, `e₂`, `e₃` of Section 8. `hubTable n` is the incidence table `ℋ_n`. `ℚ⟮w⟯` is the field `ℚ(w)`, and `finrank ℚ` is the degree over `ℚ`.
+
+The project definitions that the statement uses, with links to their Lean text in Section 3 (everything else is from Mathlib):
+
+- [`PT4.HubN.E1`](#def-pt4-hubn-e1): First equation (y9 on the form of A0, A1, y7, y8).
+- [`PT4.HubN.E3`](#def-pt4-hubn-e3): Third equation (y12 on G1).
+- [`PT4.HubN.E2`](#def-pt4-hubn-e2): Second equation (y9 on G1 - G1(A0) alpha).
+- [`CountingPolytopes.HubField.IsOmega`](#def-countingpolytopes-hubfield-isomega): `ω` is a positive zero of the polynomial `R55` of degree 55.
+- [`PT4.HubN.c1`](#def-pt4-hubn-c1): The coefficient `c_1` in the parameters `H` and `D`, a polynomial.
+- [`PT4.HubN.c0`](#def-pt4-hubn-c0): The coefficient `c_0` in the parameters `H` and `D`, a polynomial written as a product.
+- [`PT4.HubN.c2`](#def-pt4-hubn-c2): The coefficients of the third equation (y12 on G1): E3 = c2 s^2 - c1 s - c0.
+- [`CountingPolytopes.HubField.R55`](#def-countingpolytopes-hubfield-r55): The polynomial `R` of degree 55 for the number `ω`; the entry number `i` is the coefficient of `X ^ i`.
+- [`PT4.HubN.evZ`](#def-pt4-hubn-evz): The value at a real number of the polynomial with the given list of integer coefficients; the constant term is first.
+
+**5. Output of `#print axioms`:**
+
+```text
+'CountingPolytopes.HubField.hub_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+**6. Hypotheses.**
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `1 < H` (named `h1`)
+  - `0 < D` (named `h2`)
+  - `0 < H * (H + D) ^ 2 - 2 * H * D - D ^ 2` (named `h3`)
+  - `PT4.HubN.E1 H D s = 0` (named `e1`)
+  - `PT4.HubN.E2 H D s = 0` (named `e2`)
+  - `PT4.HubN.E3 H D s = 0` (named `e3`)
+
+So the theorem assumes no published result. Some of the conditions above are additions of the Lean form; "Differences from the print" names them.
+
+**7. Commit and toolchain.** Release `counting-polytopes-v1` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+
+**8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
+
+```bash
+cat > .lake/look.lean <<'EOF'
+import CountingPolytopes.Remarks.HubLeastField
+#check @CountingPolytopes.HubField.hub_field
+#print axioms CountingPolytopes.HubField.hub_field
+EOF
+lake env lean .lake/look.lean
+```
+
+**Hand proof.** In words, in the comments of `CountingPolytopes/Remarks/HubLeastField.lean`. The files that it imports have the hand proofs of the lemmas.
+
+**Differences from the print.** Lean has the statement for each triple with `H > 1`, `D > 0`, `Θ > 0` and `e₁ = e₂ = e₃ = 0`; the triple of Lemma 8.4 is one (`CountingPolytopes.lem_box`). This theorem has no copy in `Challenge.lean`, so the comparison program of Section 5 does not cover it. `check.sh` checks that it is proved and lists its axioms; it does not compare the statement. To check the statement, compare the output of part 8 with part 3; the hashes of Section 4 cover the statement and all definitions.
+
+### 1.25 Proposition 9.11 (b)
+
+**1. Informal statement** (the printed text). This Lean theorem is part (b).
+
+> Let $(H,D,s)$ be the triple in Lemma 8.4, and let $\omega=H-1$.
+>
+> (a) The field $\mathbb Q(\omega)$ has degree $55$ over $\mathbb Q$, and it contains $D$ and $s$.
+>
+> (b) Let $n\ge6$, and let $P$ be a $4$-polytope that Lemma 7.2 gives for a realization of $\mathcal H_n$. Then $\mathbb Q(\omega)$ is the least field of $P$.
+>
+> (c) For each $d\ge4$ and each $N\ge d+19$ there is a projectively unique $d$-polytope with exactly $N$ vertices whose least field is $\mathbb Q(\omega)$.
+
+**2. Lean theorem.** `CountingPolytopes.HubField.least_field_hub`, in the file `CountingPolytopes/Remarks/HubLeastField.lean`.
+
+**3. Exact Lean statement**, printed by Lean:
+
+```lean
+theorem CountingPolytopes.HubField.least_field_hub {w : ℝ} (hw : CountingPolytopes.HubField.IsOmega w) {n : ℕ} (hn : 6 ≤ n) :
+  (∃ (v : { v : PT4.HubN.V // PT4.HubN.Ok n v } → Fin 4 → ℝ),
+      CountingPolytopes.LeastField.IsPolytopeOf (CountingPolytopes.PrintedTables.hubTable n) v) ∧
+    ∀ (v : { v : PT4.HubN.V // PT4.HubN.Ok n v } → Fin 4 → ℝ),
+      CountingPolytopes.LeastField.IsPolytopeOf (CountingPolytopes.PrintedTables.hubTable n) v →
+        PU6.ProjectivelyUnique v ∧
+          ∀ (L : Subfield ℝ),
+            (∃ (κ : Type) (x : Fintype κ) (y : κ → Fin 4 → ℝ),
+                PU6.IsPolytope y ∧ PU6.CombEquiv v y ∧ ∀ (i : κ) (j : Fin 4), y i j ∈ L) ↔
+              ℚ⟮w⟯.toSubfield ≤ L
+```
+
+**4. The principal definitions, in words.** The words *polytope*, *face* and *projectively unique* are explained in Section 1.1. The names here are those of `Library/` (`PU6.IsPolytope` and so on); their text is the text in `Challenge.lean`, word for word up to the names. `IsOmega w`: `w > 0` is a zero of the polynomial of degree 55 with the coefficients of list (A5) (`R55`). `E1`, `E2`, `E3` are the polynomials `e₁`, `e₂`, `e₃` of Section 8. `hubTable n` is the incidence table `ℋ_n`. `ℚ⟮w⟯` is the field `ℚ(w)`, and `finrank ℚ` is the degree over `ℚ`. `IsPolytopeOf T v`: `v` is a 4-polytope that Lemma 7.2 gives for a realization of the table `T`. The least field is written out as in Section 2 of the paper: for each subfield `L` of `ℝ`, some polytope of the same combinatorial type has all vertex coordinates in `L` if and only if `L` contains the field.
+
+The project definitions that the statement uses, with links to their Lean text in Section 3 (everything else is from Mathlib):
+
+- [`PT4.HubN.OkF`](#def-pt4-hubn-okf): The form with this name is present at the length `n`: `f i` for `i < 21`, `L k` for `1 ≤ k` and `2k + 2 ≤ n`, `M k` for `3 ≤ k` and `2k + 1 ≤ n`, `Om` always, `W` for even `n`, `U` for odd `n`.
+- [`PT4.HubN.V`](#def-pt4-hubn-v): The names of the points of the table of Section 3: `s i` for the fixed points `s_i`, `A k` and `Z k` for the points of the two chains.
+- [`CountingPolytopes.LeastField.IsPolytopeOf`](#def-countingpolytopes-leastfield-ispolytopeof): `v` is a polytope of the table `T`: its vertices are the points of a realization of `T` in an affine chart.
+- [`PT4.HubN.Ok`](#def-pt4-hubn-ok): The vertices and forms that are present at length n.
+- [`PU6.CombEquiv`](#def-pu6-combequiv): Combinatorial equivalence.
+- [`PU6.ProjectivelyUnique`](#def-pu6-projectivelyunique): A polytope is projectively unique when the projective transformations act transitively on its realizations with labelled vertices: for each polytope `w` and each isomorphism `σ` of the face lattices, a projective transformation carries `v i` to `w (σ i)` for all `i`.
+- [`PT4.HubN.F`](#def-pt4-hubn-f): The names of the linear forms of the table of Section 3: `f i` for the fixed forms `f_i`, `L k` and `M k` for the two chains of forms, and the closing forms `Om`, `W` and `U`.
+- [`CountingPolytopes.HubField.IsOmega`](#def-countingpolytopes-hubfield-isomega): `ω` is a positive zero of the polynomial `R55` of degree 55.
+- [`CountingPolytopes.PrintedTables.hubTable`](#def-countingpolytopes-printedtables-hubtable): The table `ℋ_n`.
+- [`PU6.IsPolytope`](#def-pu6-ispolytope): `v` lists, without repetition, the vertices of a `d`-dimensional convex polytope in `ℝ^d`.
+- [`Short.Table.Realization`](#def-short-table-realization): A realization of the table `T` in `ℝ^(d+1)`: a vector `x v` for each vertex and a linear form `h f` for each row.
+- [`Short.Table.IncidenceTable`](#def-short-table-incidencetable): An incidence table: `V` is the set of the vertices, `F` is the index set of the rows, and `T f` is the set of the vertices on the row `f`.
+- [`PU6.IsCombIso`](#def-pu6-iscombiso): The bijection `σ` of the vertices is an isomorphism of the face lattices: it carries faces to faces, in both directions.
+- [`PU6.IsFace`](#def-pu6-isface): `Z` is the vertex set of a face of the polytope with vertices `v`: the set where a valid affine inequality is tight.
+- [`PU6.IsProjIso`](#def-pu6-isprojiso): A projective transformation carries each vertex `v i` to the vertex `w (σ i)`: an invertible linear map of `ℝ × ℝ^d` carries the homogenized vertex `(1, v i)` to a positive multiple of the homogenized vertex `(1, w (σ i))`, for each `i`.
+- [`CountingPolytopes.HubField.R55`](#def-countingpolytopes-hubfield-r55): The polynomial `R` of degree 55 for the number `ω`; the entry number `i` is the coefficient of `X ^ i`.
+- [`PT4.HubN.evZ`](#def-pt4-hubn-evz): The value at a real number of the polynomial with the given list of integer coefficients; the constant term is first.
+- [`CountingPolytopes.PrintedTables.tableOf`](#def-countingpolytopes-printedtables-tableof): The incidence table with the vertices `a` with `okA a`, the rows `b` with `okB b`, and `a` on `b` if `I b a`.
+- [`PT4.HubS.Inc`](#def-pt4-hubs-inc): The table; the one difference to `HubN.Inc` is the point s 8 = y6 on Om for n < 8.
+- [`PT4.HubN.tS`](#def-pt4-hubn-ts): Fixed points on the fixed forms.
+- [`PT4.HubN.tZ`](#def-pt4-hubn-tz): Points Z_k on the fixed forms other than 2 and 3 (which hold all of them).
+- [`PT4.HubN.tA`](#def-pt4-hubn-ta): Points A_k on the fixed forms 2, 3, ...
+
+**5. Output of `#print axioms`:**
+
+```text
+'CountingPolytopes.HubField.least_field_hub' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+**6. Hypotheses.**
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `CountingPolytopes.HubField.IsOmega w` (named `hw`)
+  - `6 ≤ n` (named `hn`)
+
+So the theorem assumes no published result. Some of the conditions above are additions of the Lean form; "Differences from the print" names them.
+
+**7. Commit and toolchain.** Release `counting-polytopes-v1` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+
+**8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
+
+```bash
+cat > .lake/look.lean <<'EOF'
+import CountingPolytopes.Remarks.HubLeastField
+#check @CountingPolytopes.HubField.least_field_hub
+#print axioms CountingPolytopes.HubField.least_field_hub
+EOF
+lake env lean .lake/look.lean
+```
+
+**Hand proof.** In words, in the comments of `CountingPolytopes/Remarks/HubLeastField.lean`. The files that it imports have the hand proofs of the lemmas.
+
+**Differences from the print.** `ω` is given as the positive zero of the polynomial, and part (a) joins it to `H - 1`. Lean says more: such a polytope exists, and each of them is projectively unique. This theorem has no copy in `Challenge.lean`, so the comparison program of Section 5 does not cover it. `check.sh` checks that it is proved and lists its axioms; it does not compare the statement. To check the statement, compare the output of part 8 with part 3; the hashes of Section 4 cover the statement and all definitions.
+
+### 1.26 Proposition 9.11 (c)
+
+**1. Informal statement** (the printed text). This Lean theorem has part (c).
+
+> Let $(H,D,s)$ be the triple in Lemma 8.4, and let $\omega=H-1$.
+>
+> (a) The field $\mathbb Q(\omega)$ has degree $55$ over $\mathbb Q$, and it contains $D$ and $s$.
+>
+> (b) Let $n\ge6$, and let $P$ be a $4$-polytope that Lemma 7.2 gives for a realization of $\mathcal H_n$. Then $\mathbb Q(\omega)$ is the least field of $P$.
+>
+> (c) For each $d\ge4$ and each $N\ge d+19$ there is a projectively unique $d$-polytope with exactly $N$ vertices whose least field is $\mathbb Q(\omega)$.
+
+**2. Lean theorem.** `CountingPolytopes.HubField.least_fields`, in the file `CountingPolytopes/Remarks/HubFieldAllDimensions.lean`.
+
+**3. Exact Lean statement**, printed by Lean:
+
+```lean
+theorem CountingPolytopes.HubField.least_fields {u w : ℝ} (hu : CountingPolytopes.LeastField.IsU u)
+  (hw : CountingPolytopes.HubField.IsOmega w) :
+  Module.finrank ℚ ↥ℚ⟮u⟯ = 10 ∧
+    Module.finrank ℚ ↥ℚ⟮w⟯ = 55 ∧
+      ∀ (d : ℕ),
+        4 ≤ d →
+          (∀ (N : ℕ),
+              N = d + 17 ∨ N = d + 18 →
+                ∃ (v : Fin N → Fin d → ℝ),
+                  PU6.IsPolytope v ∧ PU6.ProjectivelyUnique v ∧ CountingPolytopes.HubField.IsLeastField v ℚ⟮u⟯) ∧
+            ∀ (N : ℕ),
+              d + 19 ≤ N →
+                ∃ (v : Fin N → Fin d → ℝ),
+                  PU6.IsPolytope v ∧ PU6.ProjectivelyUnique v ∧ CountingPolytopes.HubField.IsLeastField v ℚ⟮w⟯
+```
+
+**4. The principal definitions, in words.** The words *polytope*, *face* and *projectively unique* are explained in Section 1.1. The names here are those of `Library/` (`PU6.IsPolytope` and so on); their text is the text in `Challenge.lean`, word for word up to the names. `IsOmega w`: `w > 0` is a zero of the polynomial of degree 55 with the coefficients of list (A5) (`R55`). `E1`, `E2`, `E3` are the polynomials `e₁`, `e₂`, `e₃` of Section 8. `hubTable n` is the incidence table `ℋ_n`. `ℚ⟮w⟯` is the field `ℚ(w)`, and `finrank ℚ` is the degree over `ℚ`. `IsU u`: `u` is the number of Proposition 9.9. `IsLeastField v K`: `K` is the least field of `v`. The least field is written out as in Section 2 of the paper: for each subfield `L` of `ℝ`, some polytope of the same combinatorial type has all vertex coordinates in `L` if and only if `L` contains the field.
+
+The project definitions that the statement uses, with links to their Lean text in Section 3 (everything else is from Mathlib):
+
+- [`PU6.ProjectivelyUnique`](#def-pu6-projectivelyunique): A polytope is projectively unique when the projective transformations act transitively on its realizations with labelled vertices: for each polytope `w` and each isomorphism `σ` of the face lattices, a projective transformation carries `v i` to `w (σ i)` for all `i`.
+- [`CountingPolytopes.LeastField.IsU`](#def-countingpolytopes-leastfield-isu): `u` is a zero of the polynomial (9.5) in the interval `(1, 5/4)`.
+- [`CountingPolytopes.HubField.IsOmega`](#def-countingpolytopes-hubfield-isomega): `ω` is a positive zero of the polynomial `R55` of degree 55.
+- [`CountingPolytopes.HubField.IsLeastField`](#def-countingpolytopes-hubfield-isleastfield): `K` is the least field of the type of `v`: for each subfield `L` of `ℝ`, some polytope that is combinatorially equivalent to `v` has all vertex coordinates in `L` if and only if `K ⊆ L`.
+- [`PU6.IsPolytope`](#def-pu6-ispolytope): `v` lists, without repetition, the vertices of a `d`-dimensional convex polytope in `ℝ^d`.
+- [`PU6.IsCombIso`](#def-pu6-iscombiso): The bijection `σ` of the vertices is an isomorphism of the face lattices: it carries faces to faces, in both directions.
+- [`PU6.IsProjIso`](#def-pu6-isprojiso): A projective transformation carries each vertex `v i` to the vertex `w (σ i)`: an invertible linear map of `ℝ × ℝ^d` carries the homogenized vertex `(1, v i)` to a positive multiple of the homogenized vertex `(1, w (σ i))`, for each `i`.
+- [`PU6.IsFace`](#def-pu6-isface): `Z` is the vertex set of a face of the polytope with vertices `v`: the set where a valid affine inequality is tight.
+- [`CountingPolytopes.HubField.R55`](#def-countingpolytopes-hubfield-r55): The polynomial `R` of degree 55 for the number `ω`; the entry number `i` is the coefficient of `X ^ i`.
+- [`PT4.HubN.evZ`](#def-pt4-hubn-evz): The value at a real number of the polynomial with the given list of integer coefficients; the constant term is first.
+- [`PU6.CombEquiv`](#def-pu6-combequiv): Combinatorial equivalence.
+
+**5. Output of `#print axioms`:**
+
+```text
+'CountingPolytopes.HubField.least_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+**6. Hypotheses.**
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `CountingPolytopes.LeastField.IsU u` (named `hu`)
+  - `CountingPolytopes.HubField.IsOmega w` (named `hw`)
+
+So the theorem assumes no published result. Some of the conditions above are additions of the Lean form; "Differences from the print" names them.
+
+**7. Commit and toolchain.** Release `counting-polytopes-v1` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+
+**8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
+
+```bash
+cat > .lake/look.lean <<'EOF'
+import CountingPolytopes.Remarks.HubFieldAllDimensions
+#check @CountingPolytopes.HubField.least_fields
+#print axioms CountingPolytopes.HubField.least_fields
+EOF
+lake env lean .lake/look.lean
+```
+
+**Hand proof.** In words, in the comments of `CountingPolytopes/Remarks/HubFieldAllDimensions.lean`. The files that it imports have the hand proofs of the lemmas.
+
+**Differences from the print.** `IsU u` and `IsOmega w` say which numbers `u` and `ω` are. The theorem adds the types with `d + 17` and `d + 18` vertices, with the least field `ℚ(u)` of Proposition 9.9. This theorem has no copy in `Challenge.lean`, so the comparison program of Section 5 does not cover it. `check.sh` checks that it is proved and lists its axioms; it does not compare the statement. To check the statement, compare the output of part 8 with part 3; the hashes of Section 4 cover the statement and all definitions.
 
 ## 2. The other statements of the paper
 
@@ -2130,7 +2129,7 @@ Uses: [`CountingPolytopes.Labelled.typeSetoid`](#def-countingpolytopes-labelled-
 ### File `CountingPolytopes/Remarks/LeastField.lean`
 
 <a id="def-countingpolytopes-leastfield-isu"></a>
-**`CountingPolytopes.LeastField.IsU`** (line 45). `u` is a zero of the polynomial (4.5) in the interval `(1, 5/4)`.
+**`CountingPolytopes.LeastField.IsU`** (line 45). `u` is a zero of the polynomial (9.5) in the interval `(1, 5/4)`.
 
 ```lean
 def CountingPolytopes.LeastField.IsU : ℝ → Prop :=
@@ -3363,8 +3362,8 @@ for f in check.sh lakefile.toml lake-manifest.json lean-toolchain Library Counti
 ec81f6784605ab1b2d41fd0c9d541189c3f8901a  lakefile.toml
 39993ff45149b9fdbcfec00f2ea0564ba5b5690c  lake-manifest.json
 2afd38716ad6182657562d3dac3c98461c1385f2  lean-toolchain
-b510bfd078153dee8f4eacf455272ce273b929b4  Library
-9ecd7e11c86abcbc749d92b03935ce0b1fed619d  CountingPolytopes
+e6b1433dfcd1630875b46fb598ddcc8d929873b2  Library
+266e04d2874f53c755d2c21fd834f163f644a790  CountingPolytopes
 ```
 
 If step 2 agrees, the Lean files, the settings and the check script are the ones that this guide describes, whatever the commit is. Run it before you build. Only the commit hash covers this guide, `README.md` and the licences.
@@ -3385,9 +3384,9 @@ bash check.sh CountingPolytopes
 
 The last line must be `CHECK PASS: CountingPolytopes`. The script builds the paper and its library, lists the axioms of 256 theorems, and compares the list with `CountingPolytopes/AXIOMS.txt`. It does not compare the statements with this guide. If somebody makes a statement weaker and Lean still accepts the proof, `check.sh` can pass. The hashes of Section 4 show such a change, and also the output of `#check` below.
 
-**What it costs.** We ran `check.sh` on the files of this release, on a busy shared Linux machine with 16 processors (8 threads for Lean), from an empty build folder, with the compiled Mathlib in place. It took 13 minutes and 50 seconds of wall time and 90 minutes of processor time, for 302 Lean files. An earlier run on the same machine, before the last small changes, took 28 minutes and 49 seconds, so the time depends much on the other work of the machine. The build folder has 2.8 GB. On top of this: 7.3 GB for the compiled Mathlib and its packages, and 3.1 GB for the Lean toolchain.
+**What it costs.** We ran `check.sh` on the files of this release, on a busy shared Linux machine with 32 processors (6 threads for Lean), from an empty build folder, with the compiled Mathlib in place. It took 18 minutes and 47 seconds of wall time and 97 minutes of processor time, for 302 Lean files. Earlier runs, before the last changes, took between 14 and 29 minutes, so the time depends much on the other work of the machine. The build folder has 2.6 GB. On top of this: 7.3 GB for the compiled Mathlib and its packages, and 3.1 GB for the Lean toolchain.
 
-**Memory and threads.** We saw up to 8.6 GB of memory for one Lean process, and about 36 GB for 7 processes at one time. The optional run of `leanchecker` (`VERIFY.md`, Section 5) takes 14 GB for one of its modules. A machine with 16 GB can fail. To set the number of threads, put it before the command: `LEAN_NUM_THREADS=8 bash check.sh CountingPolytopes` is the command of our run. A smaller number, for example `LEAN_NUM_THREADS=2`, runs fewer Lean processes at one time and needs less memory and more time.
+**Memory and threads.** In an earlier run we saw up to 8.6 GB of memory for one Lean process, and about 36 GB for 7 processes at one time. The optional run of `leanchecker` (`VERIFY.md`, Section 5) takes 14 GB for one of its modules. A machine with 16 GB can fail. To set the number of threads, put it before the command: `LEAN_NUM_THREADS=6 bash check.sh CountingPolytopes` is the command of our run. A smaller number, for example `LEAN_NUM_THREADS=2`, runs fewer Lean processes at one time and needs less memory and more time.
 
 **Look at one theorem yourself.** This prints the type, the statement and the axioms from the compiled files. `#check` writes the conditions of a theorem with `∀` and `→`, and Section 1 writes them as named arguments; the content must be the same.
 
@@ -3428,7 +3427,7 @@ unset LEAN_PATH
 lake comparator --config .lake/compare/comparator.json --challenge-from-export .lake/compare/VerifyChallenge.ndjson --solution-from-export .lake/compare/Solution.ndjson
 ```
 
-Our run ended with `Your solution is okay!` for the 2 theorems of `Solution.lean`. With a changed statement (`d + 16` in the place of `d + 17` in Theorem 1.1) the program refused, as it must. In this Lean version `lake comparator` runs on Linux only and needs the program `bwrap` (package `bubblewrap`). Our machine did not have `bwrap`, so we ran it with the option `--inadvisably-no-sandbox`. Lean itself then prints that the run is not trustworthy, because the sandbox protects the verdict against hostile files. Run it with the sandbox, as above. The program took 29 minutes and 31 seconds on the busy machine, and 36 minutes in an earlier run; the exported files need 0.7 GB of disk.
+We ran this comparison on the state of this repository just before the numbers of the theorems changed. That state had the same definitions, statements and proofs; the names of the two theorems were exchanged, and the comments had the numbers of the earlier version of the paper. We did not run it again on the present files. The run ended with `Your solution is okay!` for the 2 theorems of `Solution.lean`. With a changed statement (`d + 16` in the place of `d + 17` in Theorem 1.2) the program refused, as it must. In this Lean version `lake comparator` runs on Linux only and needs the program `bwrap` (package `bubblewrap`). Our machine did not have `bwrap`, so we ran it with the option `--inadvisably-no-sandbox`. Lean itself then prints that the run is not trustworthy, because the sandbox protects the verdict against hostile files. Run it with the sandbox, as above. The program took 29 minutes and 31 seconds on a busy machine, and 36 minutes in an earlier run; the exported files need 0.7 GB of disk.
 
 **Optional: run the kernel again on the compiled files.**
 
@@ -3439,7 +3438,7 @@ lake env bash -c '
   echo "END: $(wc -l < .lake/modules.txt) modules"'
 ```
 
-The command prints nothing until its end. We ran this program on each module of the list, 7 at the same time (`-P 7`); it refused none. This took 17 minutes, and one module alone took more than 6 minutes. With `-P 4`, as above, it takes longer. The module `Library.TwentyOne.RunC` alone needs 14 GB of memory. With less memory, use a smaller number after `-P`; `-P 1` checks one module at a time. As a test we gave it a file with a false theorem that was added without the kernel; it refused that file. The line `END:` must name 301 modules, and no line may start with `FAIL`. The list leaves out the module `CountingPolytopes.Remarks`, which has only imports, because `leanchecker` takes with a name also the modules in the folder of the same name. We checked a copy of it under another name, as below; the program did not refuse it.
+The command prints nothing until its end. We ran this program on each module of the list, six at the same time, one module per call; it refused none. This took 19 minutes, and one module alone took more than 6 minutes. With `-P 4`, as above, it takes longer. The module `Library.TwentyOne.RunC` alone needs 14 GB of memory. With less memory, use a smaller number after `-P`; `-P 1` checks one module at a time. As a test we gave it a file with a false theorem that was added without the kernel; it refused that file. The line `END:` must name 301 modules, and no line may start with `FAIL`. The list leaves out the module `CountingPolytopes.Remarks`, which has only imports, because `leanchecker` takes with a name also the modules in the folder of the same name. We checked a copy of it under another name, as below; the program did not refuse it.
 
 For `CountingPolytopes.Remarks`, copy the file under another name and check the copy. The last line must be `exit 0`:
 
@@ -3454,17 +3453,17 @@ This is the same kernel, not an independent one. It finds a file in which someth
 
 ## 6. What this does not show
 
-**No program checks the meaning.** Lean shows that the statements above follow from the definitions above. Whether they say what the paper says is a question for a reader. `CORRESPONDENCE.md` and `SpecificationAudit.md` are our answer; they are not a proof.
+**No program checks the meaning.** Lean shows that the statements above follow from the definitions above. Whether they say what the paper says is a question for a reader. `CORRESPONDENCE.md` and `SpecificationAudit.md` are our answer; they are not a proof. `WhatTheStatementsMean.md` says in words what each main statement means.
 
-**Who wrote and who compared.** AI systems wrote the formal statements, the formal proofs and the hand proofs in the comments. A line "Reader verdict" or "Reader verdicts" gives the result of a comparison of the Lean text with the printed text by another AI system: SAME or FAITHFUL (the Lean statement says the same), STRONGER, WEAKER or DIFFERENT. This is not a check by a person. For the main theorems, please compare Section 1 with the paper yourself.
+**Who wrote and who compared.** AI systems wrote the formal statements, the formal proofs and the hand proofs in the comments. A line "Reader verdict" or "Reader verdicts" gives the result of a comparison of the Lean text with the printed text by another AI system: SAME or FAITHFUL (the Lean statement says the same), STRONGER, WEAKER or DIFFERENT. This is not a check by a person, and no human auditor has compared the statements. For the main theorems, please compare Section 1 with the paper yourself.
 
-**Published theorems that are assumed.** The bound of Alon (1986, Theorem 5.1) is assumed in the upper bounds of display (1.1), of Table 1.1, of Proposition 7.6 (c) and of the display in Section 9, and in the statement on the order `N log N`. The bound of Padrol, Philippe and Santos (2024, Theorem 1.1) is assumed in the first row of Table 1.1 and in the comparison with the published lower bound; the paper cites it there. If one of them were false, these statements would show nothing. All other statements, among them Theorems 1.1, 1.2, 6.1, 7.7, 7.9, 7.11 and 8.4 and Remark 1.3, do not use them.
+**Published theorems that are assumed.** The bound of Alon (1986, Theorem 5.1) is assumed in the upper bounds of display (1.2), of Table 1.1, of Proposition 5.6 (c) and of the display in Section 10, and in the statement on the order `N log N`. The bound of Padrol, Philippe and Santos (2024, Theorem 1.1) is assumed in the first row of Table 1.1 and in the comparison with the published lower bound; the paper cites it there. If one of them were false, these statements would show nothing. All other statements, among them Theorems 1.1, 1.2, 4.1, 5.7, 5.9, 5.11 and 6.2 and Remark 1.3, do not use them.
 
-**Printed text without a Lean statement.** The sentences on published results and on the history are citations, and Lean does not state them. The steps inside a printed proof have an entry only if `CLAIMS.tsv` lists them. We do not say that the list is complete for text without a number. The open questions of Section 9 are not claims.
+**Printed text without a Lean statement.** The sentences on published results and on the history are citations, and Lean does not state them. The steps inside a printed proof have an entry only if `CLAIMS.tsv` lists them. We do not say that the list is complete for text without a number. The open questions of Section 10 are not claims. The last section of `CORRESPONDENCE.md` names four parts of the paper without a Lean theorem of their own, among them Table B.3 and the count in Section 10 for disjoint sets of facets.
 
-**Where Lean and print differ.** *Projectively unique* has two forms in the literature. The Lean form, with labels, is the form of the paper. It implies the form without labels, so the theorems that give such polytopes are true in both forms. Lemma 2.3 assumes the notion, and there Lean covers the form with labels only. The other differences are in the notes of each entry, which come from `CORRESPONDENCE.md`.
+**Where Lean and print differ.** *Projectively unique* has two forms in the literature. The Lean form, with labels, is the form of the paper. It implies the form without labels, so the theorems that give such polytopes are true in both forms. Lemma 2.1 assumes the notion, and there Lean covers the form with labels only. The other differences are in the notes of each entry, which come from `CORRESPONDENCE.md`.
 
-**Theorem 8.4.** The hand proof is in the comments of `CountingPolytopes/Remarks/GivenField/`. The printed proof takes the same way; nobody has compared the two line by line.
+**Theorem 6.2.** The hand proof is in the comments of `CountingPolytopes/Remarks/GivenField/`. The printed proof takes the same way; nobody has compared the two line by line.
 
 **The companion paper.** The folder `Library/CompanionPaper/` has the parts of the Lean proofs of the companion paper that this paper uses. The table `CLAIMS.tsv` has no rows for that paper; its own repository has them.
 

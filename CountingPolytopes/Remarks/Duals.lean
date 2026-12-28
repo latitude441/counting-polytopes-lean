@@ -9,7 +9,7 @@ import Library.FacetAllDim.Pol
 /-!
 # Hand proof and fidelity statement
 
-"Projective uniqueness and the number of convex polytopes", last paragraph of Section 7.10: the dual of a projectively unique polytope, and Theorems 1.1 and 1.2 with the number of facets.
+"Projective uniqueness and the number of convex polytopes", last paragraph of Section 5.10: the dual of a projectively unique polytope, and Theorems 1.1 and 1.2 with the number of facets.
 
 === HAND PROOF
 E = ℝ × ℝ^d, x_i = (1, v_i), and h_F is a form of the facet F: h_F ≥ 0 at all x_i, with the zeros x_i, i ∈ F.
@@ -18,22 +18,22 @@ E = ℝ × ℝ^d, x_i = (1, v_i), and h_F is a form of the facet F: h_F ≥ 0 at
 3. The polar polytope (`polar_polytope`). The forms h_F span the dual space of E: at a vector y where all h_F are 0, each valid form is ≥ 0 at y and at -y (`facet_gen`), so y is in the span of the empty face, and y = 0. The form "value at Σ x_i" is positive at each h_F. If F ≠ G, then some i is in F and not in G, and the value at x_i separates h_F from h_G. So the h_F are the vertex vectors of a d-polytope p.
 4. Its faces (`polarIso`). The faces of p are the sets {F : h_F(y) = 0} for the y with all h_F(y) ≥ 0. For a face Z of v the set {F : Z ⊆ F} is a face of p: take y = Σ_{i∈Z} x_i. Each face of p has this form: let 𝒵 be the zeros at y, and let Z be the intersection of the F in 𝒵; its form is g = Σ_{F∈𝒵} h_F. If Z ⊆ G, then g - εh_G is valid for a small ε > 0, so 0 ≤ (g - εh_G)(y) = -εh_G(y), and h_G(y) = 0. Finally {F : Z' ⊆ F} ⊆ {F : Z ⊆ F} gives Z ⊆ Z', because each face is the intersection of the facets that contain it (`face_span`). So p is a dual of v.
 5. Uniqueness (`dual_unique`). Let v be projectively unique, let w be a dual of v, and let σ be an isomorphism from the face lattice of w to that of u. Let p and p' be the polar polytopes of w and u. By 2 and 4, v is combinatorially equivalent to p, and by σ also to p'. Since v is projectively unique, there is a linear bijection G of the dual space of E and there are numbers c_F > 0 with G(h_F) = c_F h'_{σF}. Let T be the transposed map of G: h_F(Ty) = c_F h'_{σF}(y). For the vertex vector x'_{σi} of u the numbers h_F(Tx'_{σi}) are ≥ 0, and they are 0 exactly for i ∈ F. So Tx'_{σi} is a multiple of the vertex vector x_i of w, with a positive factor, because some facet does not contain i. So T⁻¹ is the projective map that we need.
-6. Theorem 1.1: take the polar polytope of a projectively unique d-polytope with N vertices. Theorem 1.2: take the polar polytopes of the polytopes of the theorem. If two of them are combinatorially equivalent, then the face lattices of the first two are isomorphic, and by 2 they are combinatorially equivalent.
+6. Theorem 1.2: take the polar polytope of a projectively unique d-polytope with N vertices. Theorem 1.1: take the polar polytopes of the polytopes of the theorem. If two of them are combinatorially equivalent, then the face lattices of the first two are isomorphic, and by 2 they are combinatorially equivalent.
 
 === STATEMENTS AND FIDELITY
 Reader verdicts:
-- `CountingPolytopes.Duals.dual_unique`: SAME, Section 7.10, the first sentence of the last paragraph: Every combinatorial dual of a projectively unique d-polytope is projectively unique.
-- `CountingPolytopes.Duals.exists_dual`: WEAKER, Section 7.10, the first sentence of the last paragraph: Missing: the projective uniqueness of the dual, which `dual_unique` gives. Given: each d-polytope has a dual, with the numbers of vertices and facets exchanged.
-- `CountingPolytopes.Duals.theorem_1_1_facets`: SAME, Section 7.10, Theorem 1.1 for facets: d >= 4 and each N >= d+17, exactly N facets.
-- `CountingPolytopes.Duals.theorem_1_2_facets`: SAME, Section 7.10, Theorem 1.2 for facets: The same d, exponent and large N, exactly N facets, pairwise not equivalent.
+- `CountingPolytopes.Duals.dual_unique`: SAME, Section 5.10, the first sentence of the last paragraph: Every combinatorial dual of a projectively unique d-polytope is projectively unique.
+- `CountingPolytopes.Duals.exists_dual`: WEAKER, Section 5.10, the first sentence of the last paragraph: Missing: the projective uniqueness of the dual, which `dual_unique` gives. Given: each d-polytope has a dual, with the numbers of vertices and facets exchanged.
+- `CountingPolytopes.Duals.theorem_1_2_facets`: SAME, Section 5.10, Theorem 1.2 for facets: d >= 4 and each N >= d+17, exactly N facets.
+- `CountingPolytopes.Duals.theorem_1_1_facets`: SAME, Section 5.10, Theorem 1.1 for facets: The same d, exponent and large N, exactly N facets, pairwise not equivalent.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-Printed: "The dual of a projectively unique polytope is projectively unique [McM, Theorem 3.3]. So Theorems 1.1 and 1.2 are also true with the number of facets in the place of the number of vertices."
+Printed: "The dual of a projectively unique polytope is projectively unique [McM, Theorem 3.3]. So Theorem 1.1, and also Theorem 1.2, which is proved in Sections 7 to 9, are true with the number of facets in the place of the number of vertices."
 * Faces v : the face lattice, that is, the vertex sets of all faces (with the empty face and the polytope), ordered by inclusion.
 * IsDual v w : there is an order-reversing bijection from the faces of v to the faces of w.
 * facetNumber v : the number of the maximal proper faces.
 * dual_unique : if v is a projectively unique d-polytope, then each d-polytope that is dual to v is projectively unique. No cited theorem.
 * exists_dual : each d-polytope v has a dual d-polytope; it has as many vertices as v has facets, and as many facets as v has vertices.
-* theorem_1_1_facets, theorem_1_2_facets : Theorems 1.1 and 1.2 with "exactly N facets". The numbers of vertices of the K polytopes in the second one can be different, so they are given by a function n.
+* theorem_1_1_facets, theorem_1_2_facets : Theorems 1.1 and 1.2 with "exactly N facets". The numbers of vertices of the K polytopes in the first one can be different, so they are given by a function n.
 -/
 
 open Module
@@ -447,16 +447,16 @@ theorem dual_unique {ι κ : Type} [Fintype ι] [Fintype κ] {d : ℕ} {v : ι �
   show hom w i = (r i)⁻¹ • T (hom u (σ i))
   rw [(hr i).2, smul_smul, inv_mul_cancel₀ (hr i).1.ne', one_smul]
 
-/-- **Theorem 1.1 with facets.** Let `d ≥ 4`. For each `N ≥ d + 17` there is a projectively unique `d`-polytope with exactly `N` facets. -/
-theorem theorem_1_1_facets (d : ℕ) (hd : 4 ≤ d) (N : ℕ) (hN : d + 17 ≤ N) :
+/-- **Theorem 1.2 with facets.** Let `d ≥ 4`. For each `N ≥ d + 17` there is a projectively unique `d`-polytope with exactly `N` facets. -/
+theorem theorem_1_2_facets (d : ℕ) (hd : 4 ≤ d) (N : ℕ) (hN : d + 17 ≤ N) :
     ∃ (n : ℕ) (w : Fin n → Fin d → ℝ), IsPolytope w ∧ ProjectivelyUnique w ∧ facetNumber w = N := by
   obtain ⟨v, h1, h2⟩ := CountingPolytopes.thm_every d hd N hN
   obtain ⟨w, a, b, c⟩ := exists_dual v h1
   exact ⟨_, w, a, dual_unique h1 h2 a b, by rw [c, Nat.card_fin]⟩
 
-/-- **Theorem 1.2 with facets.** Let `d ≥ 4` and `ε > 0`. For all sufficiently large `N` there are at least `N ^ ((d (⌊d/2⌋ - 1) - ε) N)` projectively unique `d`-polytopes with
+/-- **Theorem 1.1 with facets.** Let `d ≥ 4` and `ε > 0`. For all sufficiently large `N` there are at least `N ^ ((d (⌊d/2⌋ - 1) - ε) N)` projectively unique `d`-polytopes with
 exactly `N` facets, no two of them combinatorially equivalent. -/
-theorem theorem_1_2_facets (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) : ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N →
+theorem theorem_1_1_facets (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) : ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N →
     ∃ (K : ℕ) (n : Fin K → ℕ) (w : ∀ t, Fin (n t) → Fin d → ℝ), (N : ℝ) ^ (((d : ℝ) * (((d / 2 : ℕ) : ℝ) - 1) - ε) * N) ≤ K ∧
       (∀ t, IsPolytope (w t) ∧ ProjectivelyUnique (w t) ∧ facetNumber (w t) = N) ∧ ∀ s t, s ≠ t → ¬ CombEquiv (w s) (w t) := by
   obtain ⟨N0, h⟩ := CountingPolytopes.thm_count d hd ε hε

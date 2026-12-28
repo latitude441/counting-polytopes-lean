@@ -13,10 +13,10 @@ Comparison of the coefficients with the polynomials of the library.
 === FIDELITY
 Printed text (Appendix B): the four polynomials. Lean: `R0`, `R1`, `R2`, `R3`, in parts of 40 terms in the printed order; `r0` to `r3` say that these are the polynomials that the library uses.
 Reader verdicts:
-- `CountingPolytopes.SixPrinted.r0`: SAME, Appendix B, the polynomial R_0: For all real x, u, P, Y the library polynomial equals `R0`, and `R0` is the printed polynomial, all 45 terms; no hypothesis. That it comes from the values in (4.1) is `CountingPolytopes.SixPrinted.five`.
-- `CountingPolytopes.SixPrinted.r1`: SAME, Appendix B, the polynomial R_1: For all real x, u, P, Y the library polynomial equals `R1`, and `R1` is the printed polynomial, all 121 terms; no hypothesis. That it comes from the values in (4.1) is `CountingPolytopes.SixPrinted.five`.
-- `CountingPolytopes.SixPrinted.r2`: SAME, Appendix B, the polynomial R_2: For all real x, u, P, Y the library polynomial equals `R2`, and `R2` is the printed polynomial, all 141 terms; no hypothesis. That it comes from the values in (4.1) is `CountingPolytopes.SixPrinted.five`.
-- `CountingPolytopes.SixPrinted.r3`: SAME, Appendix B, the polynomial R_3: For all real x, u, P, Y the library polynomial equals `R3`, and `R3` is the printed polynomial, all 146 terms; no hypothesis. That it comes from the values in (4.1) is `CountingPolytopes.SixPrinted.five`.
+- `CountingPolytopes.SixPrinted.r0`: SAME, Appendix B, the polynomial R_0: For all real x, u, P, Y the library polynomial equals `R0`, and `R0` is the printed polynomial, all 45 terms; no hypothesis. That it comes from the values in (9.1) is `CountingPolytopes.SixPrinted.five`.
+- `CountingPolytopes.SixPrinted.r1`: SAME, Appendix B, the polynomial R_1: For all real x, u, P, Y the library polynomial equals `R1`, and `R1` is the printed polynomial, all 121 terms; no hypothesis. That it comes from the values in (9.1) is `CountingPolytopes.SixPrinted.five`.
+- `CountingPolytopes.SixPrinted.r2`: SAME, Appendix B, the polynomial R_2: For all real x, u, P, Y the library polynomial equals `R2`, and `R2` is the printed polynomial, all 141 terms; no hypothesis. That it comes from the values in (9.1) is `CountingPolytopes.SixPrinted.five`.
+- `CountingPolytopes.SixPrinted.r3`: SAME, Appendix B, the polynomial R_3: For all real x, u, P, Y the library polynomial equals `R3`, and `R3` is the printed polynomial, all 146 terms; no hypothesis. That it comes from the values in (9.1) is `CountingPolytopes.SixPrinted.five`.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
 -/
 

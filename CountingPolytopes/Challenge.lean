@@ -18,7 +18,7 @@ agree with the paper. The proofs are in the files that `Solution.lean` uses, and
 
 FIDELITY. `Theorem_1_1` and `Theorem_1_2` state Theorems 1.1 and 1.2 of the paper. The differences are in the form only. A polytope is the list of its vertices, with the index type `Fin N` for `N` vertices. A face is the set of the indices of its vertices, and it is given by an affine function that
 is `≥ 0` at the vertices and `0` exactly on the face; the empty face and the whole polytope are included. A projective map is a linear bijection of `ℝ × ℝ^d` that carries each `(1, v_i)` to a positive multiple of `(1, w_(σ i))`, so no vertex goes to infinity. Projective uniqueness asks for this for each
-isomorphism of the face lattices, not only for one of them. In Theorem 1.2 the power is a real power, `d / 2` is the integer part of the half, "for all sufficiently large `N`" is "there is `N₀` such that for all `N ≥ N₀`", and the polytopes are a list of length `K` in which two different
+isomorphism of the face lattices, not only for one of them. In Theorem 1.1 the power is a real power, `d / 2` is the integer part of the half, "for all sufficiently large `N`" is "there is `N₀` such that for all `N ≥ N₀`", and the polytopes are a list of length `K` in which two different
 members are not combinatorially equivalent.
 -/
 
@@ -55,15 +55,15 @@ def ProjectivelyUnique {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :
 
 /-! ## The theorems -/
 
-/-- **Theorem 1.1.** Let `d ≥ 4`. For each `N ≥ d + 17` there is a projectively unique `d`-polytope with exactly `N` vertices. -/
-def Theorem_1_1 : Prop :=
-  ∀ d : ℕ, 4 ≤ d → ∀ N : ℕ, d + 17 ≤ N → ∃ v : Fin N → Fin d → ℝ, IsPolytope v ∧ ProjectivelyUnique v
-
-/-- **Theorem 1.2.** Let `d ≥ 4` and `ε > 0`. For all sufficiently large `N` there are at least `N ^ ((d (⌊d/2⌋ - 1) - ε) N)` projectively
+/-- **Theorem 1.1.** Let `d ≥ 4` and `ε > 0`. For all sufficiently large `N` there are at least `N ^ ((d (⌊d/2⌋ - 1) - ε) N)` projectively
 unique `d`-polytopes with exactly `N` vertices, no two of them combinatorially equivalent. -/
-def Theorem_1_2 : Prop :=
+def Theorem_1_1 : Prop :=
   ∀ d : ℕ, 4 ≤ d → ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →
     ∃ (K : ℕ) (v : Fin K → Fin N → Fin d → ℝ), (N : ℝ) ^ (((d : ℝ) * (((d / 2 : ℕ) : ℝ) - 1) - ε) * N) ≤ K ∧
       (∀ t, IsPolytope (v t) ∧ ProjectivelyUnique (v t)) ∧ ∀ s t, s ≠ t → ¬ CombEquiv (v s) (v t)
+
+/-- **Theorem 1.2.** Let `d ≥ 4`. For each `N ≥ d + 17` there is a projectively unique `d`-polytope with exactly `N` vertices. -/
+def Theorem_1_2 : Prop :=
+  ∀ d : ℕ, 4 ≤ d → ∀ N : ℕ, d + 17 ≤ N → ∃ v : Fin N → Fin d → ℝ, IsPolytope v ∧ ProjectivelyUnique v
 
 end CountingPolytopes.Challenge

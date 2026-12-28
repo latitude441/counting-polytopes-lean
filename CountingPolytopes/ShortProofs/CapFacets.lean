@@ -8,20 +8,20 @@ import Library.CapsAllDims.Glue
 /-!
 # Hand proof and fidelity statement
 
-Proposition 5.5 of "Projective uniqueness and the number of convex polytopes": the listed points are the vertices
+Proposition 3.5 of "Projective uniqueness and the number of convex polytopes": the listed points are the vertices
 
 === HAND PROOF
-Printed: Proposition 5.5. The convex hull of the listed points is a d-polytope, its vertices are the listed points, and these points are different.
+Printed: Proposition 3.5. The convex hull of the listed points is a d-polytope, its vertices are the listed points, and these points are different.
 
 1. Dimension. The polygon vectors span each plane y_l, and a combination of three consecutive polygon vectors is a positive multiple of o. For odd d the apexes give the coordinate u. So the listed vectors span the space, and the convex hull has dimension d.
 
 2. The points are different. Compare the listed vectors up to a positive factor. A general cap has a cell of its hole in the free region, and the hole of a pair cap has no such cell. The holes of two general caps are not empty and are disjoint. So a general cap is different from each other listed vector. For the other vectors look at the blocks with a coordinate that is not zero: one block for a polygon vertex, two blocks for a pair cap, no block for an apex. In one polygon the directions of the vertices are different. Two pair caps in the same two blocks have directions that determine the centre, up to half a step, and the class of the centre determines the family. The two apexes have different signs of u.
 
-3. The points are vertices. Let x be a listed vector, and let G be the sum of the valid forms that are zero at x. All valid forms are not negative at all listed vectors. So G ≥ 0 at the listed vectors and G(x) = 0. If G is zero at a listed vector x*, then all valid forms that are zero at x are zero at x*, and x* is a multiple of x by Lemma 5.4. The factor is positive, so x* = x by part 2. So G is positive at all other listed points, and x is a vertex.
+3. The points are vertices. Let x be a listed vector, and let G be the sum of the valid forms that are zero at x. All valid forms are not negative at all listed vectors. So G ≥ 0 at the listed vectors and G(x) = 0. If G is zero at a listed vector x*, then all valid forms that are zero at x are zero at x*, and x* is a multiple of x by Lemma 3.4. The factor is positive, so x* = x by part 2. So G is positive at all other listed points, and x is a vertex.
 
 === STATEMENTS
-* hpoly_even_short : Proposition 5.5 for even d. The `example` compares it with the library theorem `PT4.Dim.hpoly_even`: the statements are the same.
-* hpoly_odd_short : Proposition 5.5 for odd d. The `example` compares it with `PT4.Dim.hpoly_odd`: the statements are the same.
+* hpoly_even_short : Proposition 3.5 for even d. The `example` compares it with the library theorem `PT4.Dim.hpoly_even`: the statements are the same.
+* hpoly_odd_short : Proposition 3.5 for odd d. The `example` compares it with `PT4.Dim.hpoly_odd`: the statements are the same.
 `HPoly` is the homogeneous form of "these points are different and are the vertices of a polytope of full dimension": the vectors span the space, one form is positive at all of them, and for each vector there is a form that is zero at it and positive at all others.
 Difference: that all valid forms are not negative at the listed vectors is a remark of the paper after the definition of the listed vectors. Lean takes it from the library.
 -/
@@ -205,7 +205,7 @@ theorem exposed {ι σ E : Type} [Fintype σ] [AddCommGroup E] [Module ℝ E] (F
 
 variable {κ : Type}
 
-/-- **Proposition 5.5, even `d`.** -/
+/-- **Proposition 3.5, even `d`.** -/
 theorem hpoly_even_short (hn : 55 ≤ n) (h3 : IsUnit (3 : ZMod n)) (hm : 1 ≤ m) {w : κ → Sp (m + 1)} (hw : AdmE n w) : PU6.HPoly (gd n w) := by
   have hn7 : 7 ≤ n := by omega
   have hh : ∀ a, 0 < LinearMap.snd ℝ (Fin (m + 1) → Fin 2 → ℝ) ℝ (gd n w a) := by
@@ -238,7 +238,7 @@ theorem hpoly_even_short (hn : 55 ≤ n) (h3 : IsUnit (3 : ZMod n)) (hm : 1 ≤ 
     · obtain ⟨t, ht⟩ := hw.ne k
       rw [hw.dj k' k t (by have : TT t (w k') = c * TT t (w k) := hT t; rw [this]; exact mul_neg_of_pos_of_neg hc ht) ht]
 
-/-- **Proposition 5.5, odd `d`.** -/
+/-- **Proposition 3.5, odd `d`.** -/
 theorem hpoly_odd_short (hn : 55 ≤ n) (h3 : IsUnit (3 : ZMod n)) (hm : 1 ≤ m) {w : κ → Sp (m + 1) × ℝ} (hw : AdmO n w) : PU6.HPoly (go n w) := by
   have hn7 : 7 ≤ n := by omega
   obtain ⟨L, hL⟩ : ∃ L : Dual ℝ (Sp (m + 1) × ℝ), ∀ x, L x = 2 * x.1.2 + x.2 :=

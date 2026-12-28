@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Library.HubSix.Closure
 
 /-!
-# Section 3.3 of "Projective uniqueness and the number of convex polytopes": the form Z in Step 3 and the vector y₄ in Step 4 as it is printed
+# Section 8.3 of "Projective uniqueness and the number of convex polytopes": the form Z in Step 3 and the vector y₄ in Step 4 as it is printed
 
 === HAND PROOF
 Step 3. The row `Z` contains `Z₀ = (1;1,0;0,0)`, `Z₁ = (1;1,1;1,0)`, `Z₂ = (1;1-D,1+T;1,1)` and `h₂ = (0;0,0;-E,1)`; these four vectors are independent. The vector `(T-E; E-T,-D; D,DE)` is 0 at them: the values are
@@ -14,12 +14,12 @@ Step 3. The row `Z` contains `Z₀ = (1;1,0;0,0)`, `Z₁ = (1;1,1;1,0)`, `Z₂ =
 Step 4. The library has that `y₄` is a positive multiple of `((H-1)(T²-D); -G,0; -(G+HD²),D²)`. The sum of the printed multiples of `Z₂, Z₃, y₃` is this vector, coordinate by coordinate.
 
 === FIDELITY
-Printed text (Section 3.3, Step 3): "The form Z is 0 at all Z_k and at h_2 and is positive at h_1. So Z=(T-E; E-T,-D; D,DE). It is positive at A_0 and k_1, so T-E>0, K(T-E)-D>0."
+Printed text (Section 8.3, Step 3): "The form Z is 0 at all Z_k and at h_2 and is positive at h_1. So Z=(T-E; E-T,-D; D,DE). It is positive at A_0 and k_1, so T-E>0, K(T-E)-D>0."
 (Step 4): "With G=T²(t-T)+T²-D(t-T)-D+D³ this gives y_4=(HT²-2HD-D²) Z_2-(H²+HD-D) Z_3+(T²-D) y_3 = ((H-1)(T²-D); -G,0; -(G+HD²),D²)."
 Lean: `form_Z_and_y4`: in each realization of `H_n` (`n ≥ 6`) with the coordinates of the paper (`Fr x`) there are such numbers. `Pm u P` means `u = r P` with `r > 0`. The library names are `f 2 = Z`, `s 0 = h₁`, `s 1 = h₂`, `s 2 = k₁`,
 `s 5 = y₃`, `s 6 = y₄`; the coordinates `0, …, 4` are `α, p₀, p₁, q₀, q₁`. The coordinates of `Z₂` and `Z₃` are part of the statement.
 Reader verdicts:
-- `CountingPolytopes.HubStepsThreeFour.form_Z_and_y4`: SAME, Section 3.3, the form Z of Step 3 and y_4 of Step 4: The form Z, its two inequalities, G and both printed expressions of y_4 agree, up to positive factors. The frame is a hypothesis. E > H > K and the equation of Step 3 for t are not stated.
+- `CountingPolytopes.HubStepsThreeFour.form_Z_and_y4`: SAME, Section 8.3, the form Z of Step 3 and y_4 of Step 4: The form Z, its two inequalities, G and both printed expressions of y_4 agree, up to positive factors. The frame is a hypothesis. E > H > K and the equation of Step 3 for t are not stated.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 

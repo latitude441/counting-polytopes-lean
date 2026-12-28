@@ -7,14 +7,14 @@ import CountingPolytopes.ShortProofs.Rigidity
 /-!
 # Hand proof and fidelity statement
 
-Lemma 6.6 of "Projective uniqueness and the number of convex polytopes": the map g on the forms of the valid cells
+Lemma 4.6 of "Projective uniqueness and the number of convex polytopes": the map g on the forms of the valid cells
 
 === HAND PROOF
-Printed: Lemma 6.6. (a) For each valid cell (t, σ) there is a number μ > 0 with F_(t,σ) ∘ g = μ T_t. (b) If x is in the space of the listed vectors and T_s(x) = 0 for all valid cells s, then x = 0. In particular, g is injective.
+Printed: Lemma 4.6. (a) For each valid cell (t, σ) there is a number μ > 0 with F_(t,σ) ∘ g = μ T_t. (b) If x is in the space of the listed vectors and T_s(x) = 0 for all valid cells s, then x = 0. In particular, g is injective.
 
 Setting. w_1, ..., w_M are admissible vectors. A realization gives one vector X_a in a space E* for each listed vector x_a, and one form F_s on E* for each valid cell s, with
   F_s(X_a) ≥ 0,   F_s(X_a) = 0 if and only if T_s(x_a) = 0.      (F)
-For l = 2, ..., k the linear map g_l : ℝ⁵ → E* takes the standard vectors of the pair (1, l) to positive multiples of the corresponding vectors X_a (Lemma 6.5). After a positive scaling all g_l agree on the vectors (y, 0, h). The map g is
+For l = 2, ..., k the linear map g_l : ℝ⁵ → E* takes the standard vectors of the pair (1, l) to positive multiples of the corresponding vectors X_a (Lemma 4.5). After a positive scaling all g_l agree on the vectors (y, 0, h). The map g is
   g(y_1, ..., y_k; h) = g_2(y_1, 0, h) + Σ_(l ≥ 2) g_l(0, y_l, 0).      (g)
 
 0. The scaling is possible. The maps g_2 and g_l take each of the four vectors v_0, v_1, v_2, v_3 of the first polygon to multiples of the same vector. Any three of these vectors are independent, and v_3 is a combination of v_0, v_1, v_2 with three coefficients that are not 0. So g_2 = ρ g_l on the space of the vectors (y, 0, h), with one number ρ > 0. Replace g_l by ρ g_l.
@@ -23,22 +23,22 @@ For l = 2, ..., k the linear map g_l : ℝ⁵ → E* takes the standard vectors 
 
 2. Part (a). Let (t, σ) be a valid cell. By step 1 and (F) the form F_(t,σ) ∘ g is not negative at all polygon vertices v^l_j, and it is 0 at v^l_j if and only if T_t is 0 there. So both forms are 0 at the 2k independent vectors v^l_(t_l - 1), v^l_(t_l). The space has dimension 2k + 1 and T_t is not 0. So F_(t,σ) ∘ g = μ T_t for a number μ. At v^1_(t_1 + 1) both forms are positive, so μ > 0. The number μ is the value of F_(t,σ) ∘ g at o = (0; 1), because T_t(o) = 1.
 
-3. Part (b). Let T_s(x) = 0 for all valid s. By Lemma 5.4 for v^1_0 and for v^1_1 the vector x is a multiple of both. These two vectors are independent, so x = 0.
+3. Part (b). Let T_s(x) = 0 for all valid s. By Lemma 3.4 for v^1_0 and for v^1_1 the vector x is a multiple of both. These two vectors are independent, so x = 0.
 
 4. g is injective. Let g(y; h) = 0. By (a), μ T_t(y; h) = 0 with μ > 0 for each valid cell (t, σ). So all T_s with s valid are 0 at (y; 0; h), where the coordinate u is 0. By (b), (y; h) = 0.
 
 === STATEMENTS
-* glue_even_paper : Lemma 6.6 for d = 2k, k = m + 1, m ≥ 1. The three parts of the conclusion are (a), (b), and "g is injective".
-* glue_odd_paper : Lemma 6.6 for d = 2k + 1. In (a) the cell is (t, σ) with a sign σ, and the form on the right side is T_t on ℝ^(2k+1).
+* glue_even_paper : Lemma 4.6 for d = 2k, k = m + 1, m ≥ 1. The three parts of the conclusion are (a), (b), and "g is injective".
+* glue_odd_paper : Lemma 4.6 for d = 2k + 1. In (a) the cell is (t, σ) with a sign σ, and the form on the right side is T_t on ℝ^(2k+1).
 * maps_even, maps_odd : the maps g_l of the lemma exist for each family of vectors X and forms F with (F) in a space E* of dimension d + 1. So the hypotheses `hg` and `hc` of the lemma can be satisfied.
 * glueMap : the map g. `glueMap_apply` is the printed formula (g). `glueMap_emb` : g is g_l on the space of a pair.
 * normalize : step 0.
 Notation. `Vd` and `Vo` are the names of the listed vectors, `gd n w` and `go n w` the listed vectors, `Vl w t` and `Vlo w s` say that a cell is valid. `pr l a` is the name, in the list of all forced vectors, of the vector `a` of the pair (1, l + 2). `g4 n a` is the standard vector with the name `a` in ℝ⁵: a vertex of the first polygon, a vertex of the second polygon, or one of the 8n caps.
 Differences from the paper.
 1. The paper takes the forms F_s and the vectors X_a from a polytope with the same face lattice. Lean takes each family of vectors and forms with the property (F). The paper says that it uses only (F). So the Lean statement is more general.
-2. The paper takes the maps g_l from Lemma 6.5. Lean takes each family of linear maps g_l that sends the standard vectors to positive multiples of the X_a and agrees on the vectors (y, 0, h). The maps of the paper have these properties.
+2. The paper takes the maps g_l from Lemma 4.5. Lean takes each family of linear maps g_l that sends the standard vectors to positive multiples of the X_a and agrees on the vectors (y, 0, h). The maps of the paper have these properties.
 3. Lean writes the vectors of odd dimension in the coordinates ((y; h - u), 2u). A vector with u = 0 is ((y; h), 0) in both forms. The sign + is `false`, and the sign - is `true`.
-4. The conditions n ≥ 55 and "3 is invertible modulo n" are the general conditions of Section 5.
+4. The conditions n ≥ 55 and "3 is invertible modulo n" are the general conditions of Section 3.
 The proof takes part (b) from the library.
 -/
 
@@ -120,7 +120,7 @@ theorem maps_odd (hn : 55 ≤ n) (h3 : IsUnit (3 : ZMod n)) (hm : 1 ≤ m) {w : 
       lt_of_le_of_ne (hF _ (BC.vlo hn hm hw ht true) (.inl (.inl false))).1 fun e => one_ne_zero ((a1 t).symm.trans ((hF _ (BC.vlo hn hm hw ht true) (.inl (.inl false))).2.1 e.symm))⟩) l
   exact normalize (by omega) hm (fun a => X (.inl (.inr a))) g c hg hc
 
-/-- **Lemma 6.6, even `d`.** -/
+/-- **Lemma 4.6, even `d`.** -/
 theorem glue_even_paper (hn : 55 ≤ n) (h3 : IsUnit (3 : ZMod n)) (hm : 1 ≤ m) {w : κ → Sp (m + 1)} (hw : AdmE n w)
     {E : Type} [AddCommGroup E] [Module ℝ E] (X : Vd m n κ → E) (F : Ce (m + 1) n → Dual ℝ E)
     (hF : ∀ t, Vl w t → ∀ a, 0 ≤ F t (X a) ∧ (F t (X a) = 0 ↔ TT t (gd n w a) = 0))
@@ -137,7 +137,7 @@ theorem glue_even_paper (hn : 55 ≤ n) (h3 : IsUnit (3 : ZMod n)) (hm : 1 ≤ m
   rw [hy, map_zero] at this
   exact (mul_eq_zero.1 this.symm).resolve_left (hmul t ht).1.ne'
 
-/-- **Lemma 6.6, odd `d`.** -/
+/-- **Lemma 4.6, odd `d`.** -/
 theorem glue_odd_paper (hn : 55 ≤ n) (h3 : IsUnit (3 : ZMod n)) (hm : 1 ≤ m) {w : κ → Sp (m + 1) × ℝ} (hw : AdmO n w)
     {E : Type} [AddCommGroup E] [Module ℝ E] (X : Vo m n κ → E) (F : Ce (m + 1) n × Bool → Dual ℝ E)
     (hF : ∀ s, Vlo w s → ∀ a, 0 ≤ F s (X a) ∧ (F s (X a) = 0 ↔ TO s (go n w a) = 0))

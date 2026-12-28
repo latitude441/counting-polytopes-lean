@@ -17,7 +17,7 @@ The forced vectors are not on a sphere
 5. With c = cos θ the three equations give (1 - c)² (1 + c) (2c + 1) (2c² - 1) G44 = 0. For n ≥ 55 we have 9/10 < c < 1, so G44 = 0. This is a contradiction.
 
 === STATEMENTS AND FIDELITY
-An auxiliary module: the statements are steps of the proof of Theorem 7.7 (b). They were not read by an independent reader.
+An auxiliary module: the statements are steps of the proof of Theorem 5.7 (b). They were not read by an independent reader.
 * Has.not_inscribed : if m ≥ 1, n ≥ 55 and the points w have the forced vectors, then no z in ℝ^d and no real R satisfy |w_i - z|² = R for all i. The statement is about all points w i, so it is about each polytope with these vertices.
 -/
 

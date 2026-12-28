@@ -7,7 +7,7 @@ import Library.Hub.State
 /-!
 # Hand proof and fidelity statement
 
-The field of the number `ω` of Section 3 has degree 55: the polynomial and its irreducibility
+The field of the number `ω` of Section 8 has degree 55: the polynomial and its irreducibility
 
 === HAND PROOF
 1. `R55` is a polynomial of degree 55 with integer coefficients, constant term 1 and leading coefficient -80. Put S(y) = 3^55 R55((y - 133)/3). This polynomial has integer coefficients (`S55`), and
@@ -21,8 +21,8 @@ The field of the number `ω` of Section 3 has degree 55: the polynomial and its 
 
 === STATEMENTS AND FIDELITY
 Reader verdicts. `degree`: STRONGER than part (a) on the degree: each real zero of the list is allowed.
-The statements and their definitions were read alone and then compared with the text of the proposition. The paper prints this text as Proposition 4.11.
-Source: Proposition 4.11, the least field of the polytopes `ℋ_n` of Section 3, part (a), the degree; the polynomial is the list of coefficients in that proposition. The text proves the irreducibility modulo 283; the
+The statements and their definitions were read alone and then compared with the text of the proposition. The paper prints this text as Proposition 9.11.
+Source: Proposition 9.11, the least field of the polytopes `ℋ_n` of Section 8, part (a), the degree; the polynomial is the list of coefficients in that proposition. The text proves the irreducibility modulo 283; the
 proof here uses a prime value.
 * R55 : the list of the coefficients, the entry number i belongs to ω^i. `evZ R55 w` is the value of the polynomial at w.
 * degree : for each real zero w of the polynomial, ℚ(w) has degree 55 over ℚ. No hypothesis on the sign of w.

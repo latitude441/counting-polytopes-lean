@@ -8,22 +8,22 @@ import CountingPolytopes.Statements
 /-!
 # Hand proof and fidelity statement
 
-Definition 2.1 of "Projective uniqueness and the number of convex polytopes": the three tables of the paper are incidence tables in the sense of the definition
+Definition 7.1 of "Projective uniqueness and the number of convex polytopes": the three tables of the paper are incidence tables in the sense of the definition
 
 === HAND PROOF
-Definition 2.1 is in the imported file on the table criterion: `IncidenceTable`, `Realization`, `Separating` and `Rigid`. A definition has no proof. This file shows that the relations that the proofs of Propositions 3.1, 4.1 and 4.8 use are the printed definition for the tables ℋ_n, 𝒯_21 and 𝒯_22, and that these tables have the three properties that Lemma 2.2 needs.
+Definition 7.1 is in the imported file on the table criterion: `IncidenceTable`, `Realization`, `Separating` and `Rigid`. A definition has no proof. This file shows that the relations that the proofs of Propositions 8.1, 9.1 and 9.8 use are the printed definition for the tables ℋ_n, 𝒯_21 and 𝒯_22, and that these tables have the three properties that Lemma 7.2 needs.
 
-1. The relation in the proofs is: h_f · x_v ≥ 0 for each row f and each vertex v, with the value 0 exactly if v is on f. This is condition (2.1) of the definition. Each linear form on ℝ⁵ is y ↦ h · y for one vector h (`dl_surj`). So a realization in the sense of the definition is a solution of the relation whose vectors x_v span ℝ⁵ (`realization_iff`).
+1. The relation in the proofs is: h_f · x_v ≥ 0 for each row f and each vertex v, with the value 0 exactly if v is on f. This is condition (7.1) of the definition. Each linear form on ℝ⁵ is y ↦ h · y for one vector h (`dl_surj`). So a realization in the sense of the definition is a solution of the relation whose vectors x_v span ℝ⁵ (`realization_iff`).
 
 2. The vectors x_v of each solution span ℝ⁵ for ℋ_n with n ≥ 6, for 𝒯_21 and for 𝒯_22: five of them have a triangular pattern with five rows. So the relation and the definition agree for these tables (`hub_realization`, `realization21`, `realization22`).
 
-3. The tables are separating by Lemma 3.2 and by a finite check of the two lists. Two solutions of the relation are equal up to a linear bijection and positive factors; this is the uniqueness part of the proofs of the three propositions. So the tables are rigid (`rigid_of`). Each of the relations has a solution. So each table has a realization. The table ℋ_n has n + 17 vertices.
+3. The tables are separating by Lemma 8.2 and by a finite check of the two lists. Two solutions of the relation are equal up to a linear bijection and positive factors; this is the uniqueness part of the proofs of the three propositions. So the tables are rigid (`rigid_of`). Each of the relations has a solution. So each table has a realization. The table ℋ_n has n + 17 vertices.
 
 === STATEMENTS
 * hub_table, table21_properties, table22_properties : the three tables are separating and rigid in ℝ⁵, and have a realization in ℝ⁵.
-  Reader verdict: SAME as the claims of the paper on the three tables, in the words of Definition 2.1. The tables are the printed ones: all rows of 𝒯_21 and 𝒯_22, and the rows of ℋ_n for n = 6, …, 60, were compared by a computation, and the rule for general n was read. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-* hub_realization, realization21, realization22 : the relation of the proofs is Definition 2.1 for the three tables.
-  Reader verdict: equivalences that connect Definition 2.1 with the relation of the proofs; the paper has no such sentence
+  Reader verdict: SAME as the claims of the paper on the three tables, in the words of Definition 7.1. The tables are the printed ones: all rows of 𝒯_21 and 𝒯_22, and the rows of ℋ_n for n = 6, …, 60, were compared by a computation, and the rule for general n was read. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+* hub_realization, realization21, realization22 : the relation of the proofs is Definition 7.1 for the three tables.
+  Reader verdict: equivalences that connect Definition 7.1 with the relation of the proofs; the paper has no such sentence
 Differences between the statement and the paper: (1) A list of rows is a family of sets of vertices with a finite index set. (2) The vertices and the rows of ℋ_n are the names that are present for n. The vertices of 𝒯_21 and 𝒯_22 are the numbers 0, …, 20 and 0, …, 21, and the rows are the numbers of the lists.
 -/
 
@@ -97,13 +97,13 @@ theorem rigid_of (H : ∀ x h x' h', Satisfies okA okB I x h → Satisfies okA o
 
 end
 
-/-! ## The table `ℋ_n` of Section 3 -/
+/-! ## The table `ℋ_n` of Section 8 -/
 
 open PT4.HubN in
 /-- The table `ℋ_n`. -/
 def hubTable (n : ℕ) : IncidenceTable {v // Ok n v} {f // OkF n f} := tableOf (Ok n) (OkF n) fun f v => PT4.HubS.Inc n f v = true
 
-/-- For `n ≥ 6` the relation `Real n` of the proof of Proposition 3.1 is the condition of a realization of `ℋ_n` in `ℝ⁵`; the vectors span the space by themselves. -/
+/-- For `n ≥ 6` the relation `Real n` of the proof of Proposition 8.1 is the condition of a realization of `ℋ_n` in `ℝ⁵`; the vectors span the space by themselves. -/
 theorem hub_realization {n : ℕ} (hn : 6 ≤ n) (x : PT4.HubN.V → E5) (h : PT4.HubN.F → E5) :
     Realization (hubTable n) 4 (fun v => x v.1) (fun f => PT4.HubN.dl (h f.1)) ↔ PT4.HubS.Real n x h := by
   refine (realization_iff x h).trans ⟨fun H => H.2, fun R => ⟨?_, R⟩⟩
@@ -125,7 +125,7 @@ theorem hub_table {n : ℕ} (hn : 6 ≤ n) : Nat.card {v // PT4.HubN.Ok n v} = n
   · obtain ⟨x, h, R⟩ := PT4.HubS.model n hn
     exact ⟨_, _, (hub_realization hn x h).2 R⟩
 
-/-! ## The tables of Section 4 -/
+/-! ## The tables of Section 9 -/
 
 /-- The table with the vertices `0, …, nv - 1`, the rows `f` in the list `fs`, and `v` on `f` if `v` is in the list number `f` of `T`. -/
 def listTable (T : List (List ℕ)) (nv : ℕ) (fs : List ℕ) : IncidenceTable {v // v < nv} {f // f ∈ fs} := tableOf (· < nv) (· ∈ fs) fun f v => (T.getD f []).contains v = true
@@ -151,7 +151,7 @@ def table21 := listTable PT4.T21.Tab 21 PT4.T21.F21
 /-- The table `𝒯₂₂`: 22 vertices and 24 rows. -/
 def table22 := listTable PT4.T21.Tab22 22 PT4.T21.F22
 
-/-- The relation `Re` of the proofs of Section 4 is the condition of a realization of `𝒯₂₁` in `ℝ⁵`; the vectors span the space by themselves. -/
+/-- The relation `Re` of the proofs of Section 9 is the condition of a realization of `𝒯₂₁` in `ℝ⁵`; the vectors span the space by themselves. -/
 theorem realization21 (x h : ℕ → E5) : Realization table21 4 (fun v => x v.1) (fun f => PT4.HubN.dl (h f.1)) ↔ PT4.T21.Re PT4.T21.Tab 21 PT4.T21.F21 x h :=
   (realization_iff x h).trans ⟨fun H => (list_satisfies _ _ _ x h).1 H.2, fun R => ⟨list_span (PT4.T21.hpoly (by decide +kernel) (by decide +kernel) R), (list_satisfies _ _ _ x h).2 R⟩⟩
 

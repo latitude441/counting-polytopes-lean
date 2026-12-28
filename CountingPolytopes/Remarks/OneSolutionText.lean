@@ -5,9 +5,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import CountingPolytopes.Remarks.HubAppendix
 
 /-!
-# Section 3.4 of "Projective uniqueness and the number of convex polytopes": the sign of a₁, the equivalent system and the table of separators
+# Section 8.4 of "Projective uniqueness and the number of convex polytopes": the sign of a₁, the equivalent system and the table of separators
 
-SOURCE. Section 3.4, the proof of Lemma 3.3: the first sentences and the table of the separators.
+SOURCE. Section 8.4, the proof of Lemma 8.3: the first sentences and the table of the separators.
 
 === HAND PROOF
 1. `equivalent_system`. `HubAppendix.expansion` has `a₁ = D⁴(T² + H + 1)`, `a₂b₁ - a₁b₂ = D²Φ(ω, D)` and `c₂b₁² - c₁a₁b₁ - c₀a₁² = D³ΘΨ(ω, D)` with `ω = H - 1`. As `D > 0` and `H > 1`, all factors of `a₁` are positive, so `a₁ > 0`. At `s = b₁/a₁` we have
@@ -15,7 +15,7 @@ SOURCE. Section 3.4, the proof of Lemma 3.3: the first sentences and the table o
 2. `table`. The rows are lists of integers. The sign changes are read off. At a separator, which is a rational number, the value of a row is a rational number, and its sign is compared for each pair of adjacent rows.
 
 === FIDELITY
-Printed text: "Put ω=H-1>0 and write e_i=a_i s-b_i for i=1,2. Then a_1=D⁴(T²+H+1)>0. Expansion of (3.13) gives, with Φ,Ψ of lists (A1) and (A2), a_2b_1-a_1b_2=D²Φ(ω,D), c_2b_1²-c_1a_1b_1-c_0a_1²=D³ΘΨ(ω,D). At s=b_1/a_1 the left sides are a_1e_2 and a_1²e_3.
+Printed text: "Put ω=H-1>0 and write e_i=a_i s-b_i for i=1,2. Then a_1=D⁴(T²+H+1)>0. Expansion of (8.13) gives, with Φ,Ψ of lists (A1) and (A2), a_2b_1-a_1b_2=D²Φ(ω,D), c_2b_1²-c_1a_1b_1-c_0a_1²=D³ΘΨ(ω,D). At s=b_1/a_1 the left sides are a_1e_2 and a_1²e_3.
 Thus the system is equivalent to s=b_1/a_1 and Φ=Ψ=0."
 "In the blocks below each row has the indicated single sign change, ignoring zero entries. The last column gives the separators, one for each pair of adjacent rows of the block, in the same order. If we substitute a separator, then the first row of its pair is positive
 and the second one is negative." "Rows preceding each block are positive and those following it negative." The table: (A1), row 6, -→+; (A2), rows 5-11, -→+, 1/8,1/4,1/3,1/2,1,2; (A3), rows 2-10, +→-, 3,2,7/4,3/2,7/5,4/3,5/4,11/9;
@@ -23,8 +23,8 @@ and the second one is negative." "Rows preceding each block are positive and tho
 Lean: `E1, E2, E3` are `e₁, e₂, e₃`, and `F5 ω D = Φ`, `F6 ω D = Ψ`. The numbers `a₁, b₁, a₂, b₂` are given by the identities `eᵢ = aᵢs - bᵢ` for all `s`. `N5, N6, M5, M6` are the lists (A1) to (A4); a row is the list of its coefficients in ascending order, and `evZ r t` is its value at
 `t`. "The row is positive" for the rows before a block means that all coefficients are `≥ 0` and one is `> 0`; "negative" is the same with the other sign. The separators alone are also in `HubPrinted.separators`; `table` has also the column "Change" and the rows outside the blocks.
 Reader verdicts:
-- `CountingPolytopes.OneSolutionText.equivalent_system`: SAME, Section 3.4, proof of Lemma 3.3, a_1 > 0 and the equivalent system: a_1 = D^4(T^2+H+1) > 0, both identities in the form a_1 e_2 and a_1^2 e_3 at s = b_1/a_1, and the equivalence, for H > 1, D > 0, Theta > 0 as in the lemma.
-- `CountingPolytopes.OneSolutionText.table`: SAME, Section 3.4, the table in the proof of Lemma 3.3: All four lines (rows, change, separators) and the signs of the rows before and after each block; the four lists of integers are the printed ones. The rule of Descartes, property (S) and the link of the lists (A3), (A4) to Phi and Psi are not part of it.
+- `CountingPolytopes.OneSolutionText.equivalent_system`: SAME, Section 8.4, proof of Lemma 8.3, a_1 > 0 and the equivalent system: a_1 = D^4(T^2+H+1) > 0, both identities in the form a_1 e_2 and a_1^2 e_3 at s = b_1/a_1, and the equivalence, for H > 1, D > 0, Theta > 0 as in the lemma.
+- `CountingPolytopes.OneSolutionText.table`: SAME, Section 8.4, the table in the proof of Lemma 8.3: All four lines (rows, change, separators) and the signs of the rows before and after each block; the four lists of integers are the printed ones. The rule of Descartes, property (S) and the link of the lists (A3), (A4) to Phi and Psi are not part of it.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 
@@ -32,7 +32,7 @@ open PT4 PT4.HubN
 
 namespace CountingPolytopes.OneSolutionText
 
-/-- **`a₁ > 0`, and the equivalent system** (proof of Lemma 3.3). Let `H > 1`, `D > 0`, `T = H + D` and `Θ > 0`, and write `eᵢ = aᵢ s - bᵢ`. Then `a₁ = D⁴(T² + H + 1) > 0`; at `s = b₁/a₁` the numbers `a₁e₂` and `a₁²e₃` are `D²Φ` and `D³ΘΨ`; and
+/-- **`a₁ > 0`, and the equivalent system** (proof of Lemma 8.3). Let `H > 1`, `D > 0`, `T = H + D` and `Θ > 0`, and write `eᵢ = aᵢ s - bᵢ`. Then `a₁ = D⁴(T² + H + 1) > 0`; at `s = b₁/a₁` the numbers `a₁e₂` and `a₁²e₃` are `D²Φ` and `D³ΘΨ`; and
 `e₁ = e₂ = e₃ = 0` if and only if `s = b₁/a₁` and `Φ = Ψ = 0`. -/
 theorem equivalent_system (H D T Θ a1 b1 a2 b2 : ℝ) (hH : 1 < H) (hD : 0 < D) (hT : T = H + D) (hΘ : Θ = H * T ^ 2 - 2 * H * D - D ^ 2) (h0 : 0 < Θ)
     (h1 : ∀ s, E1 H D s = a1 * s - b1) (h2 : ∀ s, E2 H D s = a2 * s - b2) :

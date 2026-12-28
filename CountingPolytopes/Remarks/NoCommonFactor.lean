@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import CountingPolytopes.Remarks.TableObjects
 
 /-!
-# Section 4.2 of "Projective uniqueness and the number of convex polytopes": the coordinates of each of the 46 vectors have no common factor
+# Section 9.2 of "Projective uniqueness and the number of convex polytopes": the coordinates of each of the 46 vectors have no common factor
 
 === HAND PROOF
 Let `c₁, …, c₅` be the coordinates of one of the vectors and let `g ∈ ℤ[x, P, Y, u]` divide all of them. Substitute `x = a₁s + b₁`, `P = a₂s + b₂`, `Y = a₃s + b₃`, `u = a₄s + b₄`, with integers `a_i, b_i`. This is a ring homomorphism `φ` to `ℤ[s]`,
@@ -14,11 +14,11 @@ and `deg φ(q) ≤ deg q` for the total degree. We select the integers such that
 is `1` or `-1`. The list `certs` has the integers and the polynomials `A_i` for each vector. (1), (2) and (3) are computations with integers, and the kernel of Lean does them. This is a finite check of 46 given vectors, not of a general statement.
 
 === FIDELITY
-Printed text (Section 4.2): "all 46 vectors and forms are polynomial vectors in the four numbers x,u,P,Y. We take the coordinates without common factor. [...] The file table21.txt gives all of them."
+Printed text (Section 9.2): "all 46 vectors and forms are polynomial vectors in the four numbers x,u,P,Y. We take the coordinates without common factor. [...] The file table21.txt gives all of them."
 Lean: `W` (module `TableObjects`) is the table of that file. `pol p` is the polynomial with integer coefficients that the term `p` describes; `X 0, X 1, X 2, X 3` are `x, P, Y, u`, and `aeval_pol` says that the value of `pol p` is the value `ev r p` that the
 statements on the 46 objects use. `no_common_factor`: a polynomial with integer coefficients that divides the five coordinates of one of the 46 vectors is a unit, that is, `1` or `-1`. So there is no common factor of positive degree and no common integer factor.
 Reader verdicts:
-- `CountingPolytopes.NoCommonFactor.no_common_factor`: SAME, Section 4.2, "without common factor": All 46 vectors have only the common factors 1 and -1.
+- `CountingPolytopes.NoCommonFactor.no_common_factor`: SAME, Section 9.2, "without common factor": All 46 vectors have only the common factors 1 and -1.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 

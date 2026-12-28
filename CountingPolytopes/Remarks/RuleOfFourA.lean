@@ -5,13 +5,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import CountingPolytopes.Remarks.TableObjects
 
 /-!
-# Section 4.3: the values of Table 4.2, part 1
+# Section 9.3: the values of Table 9.2, part 1
 
 === HAND PROOF
 Expansion of each value.
 
 === FIDELITY
-Printed text: the entries of Table 4.2. Lean: `t_f_v` is the value of the form F_f at the vertex v, for all real x, u, P, Y. The module RuleOfFour puts them in the printed order.
+Printed text: the entries of Table 9.2. Lean: `t_f_v` is the value of the form F_f at the vertex v, for all real x, u, P, Y. The module RuleOfFour puts them in the printed order.
 An auxiliary module: the theorem that it is a part of has the reader verdict.
 -/
 

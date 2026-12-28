@@ -7,10 +7,10 @@ import Library.CapsAllDims.Link
 /-!
 # Hand proof and fidelity statement
 
-Lemma 7.3 of "Projective uniqueness and the number of convex polytopes": linking caps
+Lemma 5.3 of "Projective uniqueness and the number of convex polytopes": linking caps
 
 === HAND PROOF
-Printed: Lemma 7.3. Let n ≥ 55 be odd and B₀(j) = 1 - cos(jθ). For a cell c let b_c = (y; u; h) with y_m = a_(c_m), u = (B₀(2) - B₀(1)) / 2 and h = k - (B₀(1) + B₀(2)) / 2. Then u > 0, h > 0, and
+Printed: Lemma 5.3. Let n ≥ 55 be odd and B₀(j) = 1 - cos(jθ). For a cell c let b_c = (y; u; h) with y_m = a_(c_m), u = (B₀(2) - B₀(1)) / 2 and h = k - (B₀(1) + B₀(2)) / 2. Then u > 0, h > 0, and
   T_(t,1)(b_c) = Σ B₀(t_m - c_m) - B₀(2),   T_(t,-1)(b_c) = Σ B₀(t_m - c_m) - B₀(1).      (1)
 The hole of b_c contains (c, 1) and (c, -1). Each cell with T_(t,σ)(b_c) ≤ 0 has |t_m - c_m| ≤ 2 for all m. The forms T_t with t = c ± 2e_m have rank 2k, and so have the forms with t = c ± e_m. There are d cells with independent forms that are zero at b_c. If c ≠ c', then the vectors y of b_c and b_(c') are independent.
 
@@ -25,7 +25,7 @@ On the space T_c = 0 we have h = Σ x_m. There each pair of forms determines x_m
 4. Two centres. If c ≠ c', then c_m ≠ c'_m for some m. The two unit vectors a_(c_m) and a_(c'_m) are different, and they are not opposite, because n is odd. So they are independent, and the two vectors y are independent.
 
 === STATEMENTS
-* linking_caps_paper : the printed Lemma 7.3 for k ≥ 1 and odd n ≥ 55. `cap c` is the vector b_c in the coordinates ((y; h - u), 2u). So the first two inequalities are 2u > 0 and 2h > 0. `V n j` is B₀(j), and `valMinAbs` is the residue of smallest absolute value. The sign + is `false`, and the sign - is `true`. The conclusion has all parts of the lemma in the printed order: the inequalities, the formulas (1), the hole at (c, ±1), the bound |t_m - c_m| ≤ 2, the independence of the 2k forms for the step 2 and for the step 1, the zeros of the forms at b_c, the independence of the d forms, and the independence of the vectors y for c ≠ c'.
+* linking_caps_paper : the printed Lemma 5.3 for k ≥ 1 and odd n ≥ 55. `cap c` is the vector b_c in the coordinates ((y; h - u), 2u). So the first two inequalities are 2u > 0 and 2h > 0. `V n j` is B₀(j), and `valMinAbs` is the residue of smallest absolute value. The sign + is `false`, and the sign - is `true`. The conclusion has all parts of the lemma in the printed order: the inequalities, the formulas (1), the hole at (c, ±1), the bound |t_m - c_m| ≤ 2, the independence of the 2k forms for the step 2 and for the step 1, the zeros of the forms at b_c, the independence of the d forms, and the independence of the vectors y for c ≠ c'.
 * link_caps_short : the form of the lemma that the count of the polytopes uses, for odd n ≥ 64. The `example` compares it with the library theorem `PT4.Dim.link_caps`: the statements are the same. There the caps are scaled by the positive factor 1 / B₀(2), the bound |t_m - c_m| ≤ 2 is replaced by the statement that the cap lies in the box of its centre with a half side of 150 k q, and the rank 2k is written as "the common kernel is a line".
 -/
 
@@ -331,7 +331,7 @@ theorem cap_scale (h : V n 2 ≠ 0) (c : Ce k n) : cap c = V n 2 • bc c := by
   · simp only [cap, bc, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]; field_simp
   · simp only [cap, bc, Prod.smul_snd, smul_eq_mul]; field_simp
 
-/-- **Lemma 7.3, all parts.** -/
+/-- **Lemma 5.3, all parts.** -/
 theorem linking_caps_paper (hk : 1 ≤ k) (hn : 55 ≤ n) (ho : Odd n) :
     (∀ c : Ce k n,
       0 < (cap c).2 ∧ 0 < 2 * (cap c).1.2 + (cap c).2 ∧
@@ -391,7 +391,7 @@ theorem linking_caps_paper (hk : 1 ≤ k) (hn : 55 ≤ n) (ho : Odd n) :
 
 end
 
-/-- **Lemma 7.3 in the form that the count uses.** -/
+/-- **Lemma 5.3 in the form that the count uses.** -/
 theorem link_caps_short [NeZero n] (hk : 1 ≤ k) (hn : 64 ≤ n) (ho : Odd n) (q : ℕ) (hq : 1 ≤ q) :
     ∃ b : Ce k n → Sp k × ℝ, (∀ c, InBxO q c (b c) ∧
       (∀ x : Sp k, (∀ t : Ce k n, TO (t, false) (b c) = 0 → TT t x = 0) → ∃ r : ℝ, x = r • (b c).1) ∧

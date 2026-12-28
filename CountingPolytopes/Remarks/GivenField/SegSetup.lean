@@ -15,7 +15,7 @@ import CountingPolytopes.Remarks.GivenField.BoxSetup
 Take the centres `T + (8k+4)ρ` with `ρ = 2^-(κ+3)` and for each column more than the necessary number of points `z / 2^h` near its place. Choose generic points of these sets (`many_caps`), then the system of `dyadic_columns` that contains them and has at least `8R + 30` free rows and more than `T + 10` integer columns, and move the caps to its free rows.
 
 === FIDELITY
-A step of the proof of `odd_dimensions` in `OddFieldCount.lean`, which is Theorem 8.4 of the paper for odd `d`. The printed proof takes the same way; nobody has compared this module with it line by line. No published result is assumed.
+A step of the proof of `odd_dimensions` in `OddFieldCount.lean`, which is Theorem 6.2 of the paper for odd `d`. The printed proof takes the same way; nobody has compared this module with it line by line. No published result is assumed.
 -/
 
 open Module

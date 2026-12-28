@@ -8,30 +8,30 @@ import Library.PaperForms.ProjectiveImages
 /-!
 # Hand proof and fidelity statement
 
-The least field of the types with 21 and 22 vertices, Section 4 of "Projective uniqueness and the number of convex polytopes"
+The least field of the types with 21 and 22 vertices, Section 9 of "Projective uniqueness and the number of convex polytopes"
 
 === HAND PROOF
-1. The number u. The polynomial (4.5) is negative at 1, positive on [61/50, 5/4] and increasing on [1, 61/50]. So it has exactly one zero u in (1, 5/4) (`existsUnique_u`).
+1. The number u. The polynomial (9.5) is negative at 1, positive on [61/50, 5/4] and increasing on [1, 61/50]. So it has exactly one zero u in (1, 5/4) (`existsUnique_u`).
 2. The degree. The number 1/u is a zero of the monic polynomial v^10 - 6v^9 + v^8 + 21v^7 + 5v^6 - 23v^5 - 16v^4 + 12v^3 + 9v^2 - 3. Modulo 2 it is v^10 + v^8 + v^7 + v^6 + v^5 + v^2 + 1. This has no monic factor of degree 1, ..., 5: for each degree the ten equations between the coefficients of the two factors have no solution in the field with two elements; Lean checks all cases of this one finite system. So the polynomial is irreducible over ℚ, and ℚ(u) = ℚ(1/u) has degree ten (`degree`).
-3. From L to u (`field_of`). Let a realization of 𝒯₂₁ in ℝ⁵ have all its vectors x_v over L. In the frame of Lemma 4.2, x_15 = Σ c_i x_i with i = 1, 7, 14, 3, 0. By Cramer's rule all c_i are in L, and c_i = s_15/s_i for the factors s_i of the frame. The form F_7 is 0 at the independent vectors x_3, x_10, x_15, x_16, and F_5 is 0 at the independent vectors x_0, x_3, x_10, x_17. So F_7 = r w and F_5 = r' w' with w, w' over L (`perp`). In the frame F_7 is (1, -x, 0, 0, x-1) and F_5 begins with -x and has the third entry x(u-x), up to factors. So x = -c_7 w(x_7) / (c_1 w(x_1)) and u - x = -c_14 w'(x_14) / (c_1 w'(x_1)) are in L.
-4. From u to L (`overL`, `over22`). Let u be in L. By the equations (4.4), (4.2), (4.3) the numbers x, P, Y are in L; here q_1(u) ≠ 0 and xu ≠ 0. In suitable coordinates each vertex of 𝒯₂₁ and each form but F_21 and F_22 is a multiple of a vector whose coordinates are integer polynomials in x, P, Y, u. For 𝒯₂₂, F_22 is orthogonal to x_4, x_10, x_18, x_20, and x_21 is orthogonal to F_14, F_18, F_22, F_24; both are independent quadruples, so F_22 and x_21 are multiples of vectors over L.
+3. From L to u (`field_of`). Let a realization of 𝒯₂₁ in ℝ⁵ have all its vectors x_v over L. In the frame of Lemma 9.2, x_15 = Σ c_i x_i with i = 1, 7, 14, 3, 0. By Cramer's rule all c_i are in L, and c_i = s_15/s_i for the factors s_i of the frame. The form F_7 is 0 at the independent vectors x_3, x_10, x_15, x_16, and F_5 is 0 at the independent vectors x_0, x_3, x_10, x_17. So F_7 = r w and F_5 = r' w' with w, w' over L (`perp`). In the frame F_7 is (1, -x, 0, 0, x-1) and F_5 begins with -x and has the third entry x(u-x), up to factors. So x = -c_7 w(x_7) / (c_1 w(x_1)) and u - x = -c_14 w'(x_14) / (c_1 w'(x_1)) are in L.
+4. From u to L (`overL`, `over22`). Let u be in L. By the equations (9.4), (9.2), (9.3) the numbers x, P, Y are in L; here q_1(u) ≠ 0 and xu ≠ 0. In suitable coordinates each vertex of 𝒯₂₁ and each form but F_21 and F_22 is a multiple of a vector whose coordinates are integer polynomials in x, P, Y, u. For 𝒯₂₂, F_22 is orthogonal to x_4, x_10, x_18, x_20, and x_21 is orthogonal to F_14, F_18, F_22, F_24; both are independent quadruples, so F_22 and x_21 are multiples of vectors over L.
 5. The chart (`descend`). Let the vertex vectors be s_i e_i with e_i over L. Some linear form is positive at all of them. The rational forms are dense, so a rational form A is positive at all of them. Some coordinate j of A is not 0. The map y ↦ (A(y), the coordinates of y other than j) is a linear bijection to ℝ × ℝ⁴. So the points with the coordinates e_i,k / A(e_i), k ≠ j, are over L, and they are the vertices of a projective image of the polytope.
-6. Conversely, let a polytope w over L be combinatorially equivalent to a polytope of the table. The polytope of the table is projectively unique (Lemma 2.2), so a linear bijection takes the vectors of the table to positive multiples of the vectors (1, w_i). So these are a realization of the table over L. If the table is 𝒯₂₂, its first 21 vectors and its forms satisfy all conditions of 𝒯₂₁ but those of the row F_21, which step 3 does not use. So u is in L by step 3.
+6. Conversely, let a polytope w over L be combinatorially equivalent to a polytope of the table. The polytope of the table is projectively unique (Lemma 7.2), so a linear bijection takes the vectors of the table to positive multiples of the vectors (1, w_i). So these are a realization of the table over L. If the table is 𝒯₂₂, its first 21 vectors and its forms satisfy all conditions of 𝒯₂₁ but those of the row F_21, which step 3 does not use. So u is in L by step 3.
 
 === STATEMENTS AND FIDELITY
 Reader verdicts:
-- `CountingPolytopes.LeastField.existsUnique_u`: SAME, the root u of (4.5) in Proposition 4.9: Exactly one root in (1,5/4); the polynomial agrees with (4.5) term by term.
-- `CountingPolytopes.LeastField.degree`: SAME, Proposition 4.9, the degree ten: Q(u) has the degree 10 over Q for this root u.
-- `CountingPolytopes.LeastField.least_field_21`: STRONGER, Proposition 4.9 for 21 vertices: Q(u) is the least field, with the definition of Section 4.6 written out, for every polytope of the table. It adds the existence and the projective uniqueness. The degree is in `LeastField.degree`.
-- `CountingPolytopes.LeastField.least_field_22`: STRONGER, Proposition 4.9 for 22 vertices: The same for the table with 22 vertices.
+- `CountingPolytopes.LeastField.existsUnique_u`: SAME, the root u of (9.5) in Proposition 9.9: Exactly one root in (1,5/4); the polynomial agrees with (9.5) term by term.
+- `CountingPolytopes.LeastField.degree`: SAME, Proposition 9.9, the degree ten: Q(u) has the degree 10 over Q for this root u.
+- `CountingPolytopes.LeastField.least_field_21`: STRONGER, Proposition 9.9 for 21 vertices: Q(u) is the least field, with the definition of Section 2 written out, for every polytope of the table. It adds the existence and the projective uniqueness. The degree is in `LeastField.degree`.
+- `CountingPolytopes.LeastField.least_field_22`: STRONGER, Proposition 9.9 for 22 vertices: The same for the table with 22 vertices.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
-Printed text (Proposition 4.9): "Let $u$ be the zero of the polynomial in (4.5) in the interval $(1,\frac54)$. The field $\mathbb{Q}(u)$ has degree ten over $\mathbb{Q}$. Let $P$ be a $4$-polytope that Lemma 2.2 gives for a realization of $\mathcal T_{21}$ or of $\mathcal T_{22}$. Then $\mathbb{Q}(u)$ is the least field of $P$."
-Printed definition (Section 4.6): "We call a subfield $K$ of $\RR$ the least field of coordinates of a polytope $P$, or its least field, if for each subfield $L$ of $\RR$ the following holds: there is a polytope that is combinatorially equivalent to $P$ and has all its vertex coordinates in $L$ if and only if $K\subseteq L$."
+Printed text (Proposition 9.9): "Let $u$ be the zero of the polynomial in (9.5) in the interval $(1,\frac54)$. The field $\mathbb{Q}(u)$ has degree ten over $\mathbb{Q}$. Let $P$ be a $4$-polytope that Lemma 7.2 gives for a realization of $\mathcal T_{21}$ or of $\mathcal T_{22}$. Then $\mathbb{Q}(u)$ is the least field of $P$."
+Printed definition (Section 2): "We call a subfield $K$ of $\RR$ the least field of coordinates of a polytope $P$, or its least field, if for each subfield $L$ of $\RR$ the following holds: there is a polytope that is combinatorially equivalent to $P$ and has all its vertex coordinates in $L$ if and only if $K\subseteq L$."
 Lean writes this definition out.
-Printed equation (4.5): "$0=3u^{10}-9u^8-12u^7+16u^6+23u^5-5u^4-21u^3-u^2+6u-1$."
-* IsU u : u is in (1, 5/4) and satisfies (4.5). existsUnique_u : there is exactly one such u.
+Printed equation (9.5): "$0=3u^{10}-9u^8-12u^7+16u^6+23u^5-5u^4-21u^3-u^2+6u-1$."
+* IsU u : u is in (1, 5/4) and satisfies (9.5). existsUnique_u : there is exactly one such u.
 * degree : ℚ(u) has degree ten over ℚ.
-* IsPolytopeOf T v : v is a 4-polytope whose vertices are the points of a realization of the table T in ℝ⁵ in an affine chart (the polytope of Lemma 2.2).
+* IsPolytopeOf T v : v is a 4-polytope whose vertices are the points of a realization of the table T in ℝ⁵ in an affine chart (the polytope of Lemma 7.2).
 * least_field_21, least_field_22 : the tables table21 and table22 have such polytopes, and each of them is projectively unique. For each such polytope and each subfield L of ℝ: some 4-polytope with all vertex coordinates in L is combinatorially equivalent to it exactly if ℚ(u) ⊆ L.
 Differences from the text: (1) The polytopes of one table are all projectively equivalent. (2) "A polytope with all vertex coordinates in L" is the statement that Theorem 1.4 of "Projectively unique polytopes in every dimension at least four: their number and their fields of realization" uses in Lean: a polytope of the same combinatorial type with all vertex coordinates in L. (3) The chart uses a rational form and not the sum of the facet forms.
 -/
@@ -42,7 +42,7 @@ namespace CountingPolytopes.LeastField
 
 /-! ## 1. The number `u` -/
 
-/-- `u` is a zero of the polynomial (4.5) in the interval `(1, 5/4)` -/
+/-- `u` is a zero of the polynomial (9.5) in the interval `(1, 5/4)` -/
 def IsU (u : ℝ) : Prop :=
   1 < u ∧ u < 5 / 4 ∧ 3 * u ^ 10 - 9 * u ^ 8 - 12 * u ^ 7 + 16 * u ^ 6 + 23 * u ^ 5 - 5 * u ^ 4 - 21 * u ^ 3 - u ^ 2 + 6 * u - 1 = 0
 
@@ -61,7 +61,7 @@ theorem IsU.eq {u v : ℝ} (h : IsU u) (h' : IsU v) : u = v := by
   · exact c
   · have := PT4.T21.El.w_mono h'.1.le c a.le; rw [b, b'] at this; exact absurd this (lt_irrefl _)
 
-/-- the polynomial (4.5) has exactly one zero in `(1, 5/4)` -/
+/-- the polynomial (9.5) has exactly one zero in `(1, 5/4)` -/
 theorem existsUnique_u : ∃! u, IsU u := by
   have c : ContinuousOn PT4.T21.El.w (Set.Icc 1 (5 / 4)) := by unfold PT4.T21.El.w; fun_prop
   obtain ⟨u, ⟨h1, h2⟩, h3⟩ := intermediate_value_Icc (by norm_num) c (show (0 : ℝ) ∈ Set.Icc _ _ from ⟨by norm_num [PT4.T21.El.w], (PT4.T21.El.w_mid (by norm_num) le_rfl).le⟩)

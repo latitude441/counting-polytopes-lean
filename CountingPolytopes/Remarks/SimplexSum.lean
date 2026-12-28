@@ -6,9 +6,9 @@ import CountingPolytopes.Remarks.VertexSum
 import Mathlib.Analysis.Convex.Intrinsic
 
 /-!
-# Section 2 of "Projective uniqueness and the number of convex polytopes": the direct sum of two simplices is projectively unique
+# Section 7 of "Projective uniqueness and the number of convex polytopes": the direct sum of two simplices is projectively unique
 
-SOURCE. Section 2, "The excess": "the direct sum of two simplices is projectively unique". The paper cites P. McMullen, Constructions for projectively unique polytopes, Discrete Math. 14 (1976), 347-358, Theorem 5.1. Here the statement is proved; it is not a hypothesis.
+SOURCE. Section 7, "The excess": "the direct sum of two simplices is projectively unique". The paper cites P. McMullen, Constructions for projectively unique polytopes, Discrete Math. 14 (1976), 347-358, Theorem 5.1. Here the statement is proved; it is not a hypothesis.
 
 === HAND PROOF
 Let `p_o` (`a + 1` points) and `q_r` (`b + 1` points) be the vertices, and let `c = ∑ λ_o p_o = ∑ μ_r q_r` be the common point, with positive coefficients that have the sum 1. The vectors are `(1, p_o)` and `(1, q_r)`.
@@ -29,9 +29,9 @@ interior of both (`IsDirectSum`; `Inner` says that all barycentric coordinates a
 For `a = 0` the only point of the first simplex is the common point, which is not a vertex of the convex hull; so `a, b ≥ 1` is part of the notion. (1) Each direct sum in `ℝ^(a+b)` is a polytope with exactly the listed vertices, and it is projectively unique; (2) a direct sum exists; (3) it has the excess 1.
 `ProjectivelyUnique` is the notion of the main theorems. There is no hypothesis beyond the notion of the direct sum, and no theorem is cited.
 Reader verdicts:
-- `CountingPolytopes.SimplexSum.direct_sum`: SAME, Section 2, direct sum of two simplices: Each direct sum of a simplex of dimension a and one of dimension b is projectively unique, and one exists, for a, b >= 1. For a = 0 or b = 0 the direct sum is only a simplex. The paper prints no definition and no range.
-- `CountingPolytopes.SimplexSum.IsDirectSum.of_intrinsic`: SAME, Section 2, direct sum of two simplices: The link to the usual meaning: the affine spans meet in one point, and it is in the relative interior of both simplices. It has one direction only, and this is the one that is needed. The paper prints no definition.
-- `CountingPolytopes.SimplexSum.IsDirectSum.hull`: SAME, Section 2, direct sum of two simplices: The direct sum is the convex hull of the two simplices. The hypothesis is not used, so this theorem alone says nothing about direct sums.
+- `CountingPolytopes.SimplexSum.direct_sum`: SAME, Section 7, direct sum of two simplices: Each direct sum of a simplex of dimension a and one of dimension b is projectively unique, and one exists, for a, b >= 1. For a = 0 or b = 0 the direct sum is only a simplex. The paper prints no definition and no range.
+- `CountingPolytopes.SimplexSum.IsDirectSum.of_intrinsic`: SAME, Section 7, direct sum of two simplices: The link to the usual meaning: the affine spans meet in one point, and it is in the relative interior of both simplices. It has one direction only, and this is the one that is needed. The paper prints no definition.
+- `CountingPolytopes.SimplexSum.IsDirectSum.hull`: SAME, Section 7, direct sum of two simplices: The direct sum is the convex hull of the two simplices. The hypothesis is not used, so this theorem alone says nothing about direct sums.
 A separate AI reader read the Lean statements and their definitions alone, without the printed text and the proofs, and then compared them with the printed text.
 -/
 

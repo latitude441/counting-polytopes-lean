@@ -7,25 +7,25 @@ import CountingPolytopes.Statements
 /-!
 # Hand proof and fidelity statement
 
-Definition 5.2 of "Projective uniqueness and the number of convex polytopes": admissible vectors
+Definition 3.2 of "Projective uniqueness and the number of convex polytopes": admissible vectors
 
 === HAND PROOF
-A definition has no proof. This file writes Definition 5.2 with the printed formulas (`Admissible`), and it proves that the conditions `AdmE` (even d) and `AdmO` (odd d) of the proofs of Theorem 6.1 are the same conditions in other coordinates (`admissible_even`, `admissible_odd`).
+A definition has no proof. This file writes Definition 3.2 with the printed formulas (`Admissible`), and it proves that the conditions `AdmE` (even d) and `AdmO` (odd d) of the proofs of Theorem 4.1 are the same conditions in other coordinates (`admissible_even`, `admissible_odd`).
 
 1. Coordinates. The printed form of the cell (t, σ) is T(y; u; h) = h - σu - ∑ a_(t_l) · y_l. For even d there is no u. For odd d the proofs use the coordinates ((y; h - u), 2u). In these coordinates the form for σ = 1 is h' - ∑ a_(t_l) · y_l with h' = h - u, and the form for σ = -1 is h' + 2u - ∑ a_(t_l) · y_l. The map is a linear bijection, and h > 0 becomes 2h' + 2u > 0.
 
-2. Pair caps. The printed vectors D, D', X, X' in the places 1 and l are the vectors of the proofs (`rowCap_eq`, `place_eq`). By Lemma 5.1 the form of (t, σ) is negative at such a vector if and only if the pair (t_1, t_l) is in the printed hole of the cap. So a cell is in no hole of a pair cap if and only if this holds for the holes as lists of pairs (`pairHoles`).
+2. Pair caps. The printed vectors D, D', X, X' in the places 1 and l are the vectors of the proofs (`rowCap_eq`, `place_eq`). By Lemma 3.1 the form of (t, σ) is negative at such a vector if and only if the pair (t_1, t_l) is in the printed hole of the cap. So a cell is in no hole of a pair cap if and only if this holds for the holes as lists of pairs (`pairHoles`).
 
 3. Independent forms. Let E have dimension D + 1, let w ≠ 0 be in E, and let S be a set of forms that are 0 at w. The common zeros of S form a space of dimension D + 1 - rank S, and this space contains w. So rank S ≤ D. The rank is D if and only if all common zeros are multiples of w (`rank_iff`). There are D independent forms in S if and only if the rank is D (`indep_iff`). With D = d this shows that (ii) is the condition on the common zeros in the proofs.
 
 4. Linking caps. For σ = 1 and σ = -1 the forms h - ∑ a_(t_l) · y_l on ℝ^(2k+1), for the valid cells (t, σ) whose forms are 0 at (y; u; h), are 0 at the vector (y; h - σu). This vector is not 0, because y and y' are independent. By step 3 with D = 2k the rank is 2k if and only if all common zeros are multiples of (y; h - σu). This is the condition in the proofs (`link_rank`, `link_iff`).
 
 === STATEMENTS
-* Admissible : the printed Definition 5.2, with `cellForm`, `hole`, `rowCap`, `place`, `freeRegion` and `Valid` for the words that it uses.
-  Reader verdict: SAME as the printed Definition 5.2. The Lean definition also makes sense for k = 1 and for each n ≥ 1. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+* Admissible : the printed Definition 3.2, with `cellForm`, `hole`, `rowCap`, `place`, `freeRegion` and `Valid` for the words that it uses.
+  Reader verdict: SAME as the printed Definition 3.2. The Lean definition also makes sense for k = 1 and for each n ≥ 1. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 * admissible_even, admissible_odd : for n ≥ 7 the definition is equivalent to `AdmE` and to `AdmO`.
-  Reader verdict: equivalences that connect Definition 5.2 with the conditions of the proofs; the paper has no such sentence. They do not say that admissible vectors exist.
-Differences between the statement and the paper: (1) k is written as m + 1. The paper has k ≥ 2, so m ≥ 1. The places 1, …, k have the numbers 0, …, m. (2) δ is a natural number, and u and σ are functions on a set with δ elements. For δ = 0 there is no u and no σ. For δ = 1 each of them is one number. "u ≠ 0" is then the statement that this function is not 0. (3) A residue t is represented by the integer from 0 to n - 1 in the formula a_t; the vector does not depend on this choice. (4) The assumptions of Section 5 that n ≥ 55 is prime to 3 and that k ≥ 2 are not part of the definition. They are hypotheses of the theorems that use it. (5) The classes in {52, …, n - 5} are the residues of the integers c with 52 ≤ c and c + 5 ≤ n.
+  Reader verdict: equivalences that connect Definition 3.2 with the conditions of the proofs; the paper has no such sentence. They do not say that admissible vectors exist.
+Differences between the statement and the paper: (1) k is written as m + 1. The paper has k ≥ 2, so m ≥ 1. The places 1, …, k have the numbers 0, …, m. (2) δ is a natural number, and u and σ are functions on a set with δ elements. For δ = 0 there is no u and no σ. For δ = 1 each of them is one number. "u ≠ 0" is then the statement that this function is not 0. (3) A residue t is represented by the integer from 0 to n - 1 in the formula a_t; the vector does not depend on this choice. (4) The assumptions of Section 3 that n ≥ 55 is prime to 3 and that k ≥ 2 are not part of the definition. They are hypotheses of the theorems that use it. (5) The classes in {52, …, n - 5} are the residues of the integers c with 52 ≤ c and c + 5 ≤ n.
 -/
 
 open Module
@@ -94,13 +94,13 @@ def place {m δ : ℕ} (l : Fin m) (x : PairSpace) : Space (m + 1) δ := (fun i 
 /-- The free region: the cells for which all classes `t_1 - 3 t_l`, `2 ≤ l ≤ k`, are in `{52, …, n - 5}`. -/
 def freeRegion (m δ n : ℕ) : Set (Cell (m + 1) δ n) := {s | ∀ l : Fin m, ∃ c : ℕ, 52 ≤ c ∧ c + 5 ≤ n ∧ s.1 0 - 3 * s.1 l.succ = (c : ZMod n)}
 
-/-! ## Definition 5.2 -/
+/-! ## Definition 3.2 -/
 
 /-- A cell is valid if it is in no hole of a pair cap or of one of the `w_m`. -/
 def Valid {n m δ M : ℕ} (w : Fin M → Space (m + 1) δ) (s : Cell (m + 1) δ n) : Prop :=
   (∀ (l : Fin m) (j : ZMod n) (c : Fin 8), s ∉ hole n (place l (rowCap j c))) ∧ ∀ a, s ∉ hole n (w a)
 
-/-- **Definition 5.2**, admissible vectors `w_1, …, w_M`, with `k = m + 1`, `δ` in `{0, 1}` and `d = 2k + δ`. -/
+/-- **Definition 3.2**, admissible vectors `w_1, …, w_M`, with `k = m + 1`, `δ` in `{0, 1}` and `d = 2k + δ`. -/
 structure Admissible (n : ℕ) {m δ M : ℕ} (w : Fin M → Space (m + 1) δ) : Prop where
   /-- all `h > 0` -/
   height : ∀ a, 0 < (w a).2.2
@@ -230,7 +230,7 @@ theorem rowCap_eq (j : ZMod n) (c : Fin 8) : flat (rowCap j c) = cap (fam c).1 (
   · refine (hX _ _).trans (congrArg _ (Prod.ext ?_ rfl)); simp [fce, fam]
   · refine (hX' _ _).trans (congrArg _ (Prod.ext ?_ rfl)); simp [fce, fam]
 
-/-- The hole of a pair cap is the hole of the table of Lemma 5.1. -/
+/-- The hole of a pair cap is the hole of the table of Lemma 3.1. -/
 theorem pairHole [NeZero n] (hn : 7 ≤ n) {δ : ℕ} (s : Cell (m + 1) δ n) (l : Fin m) (j : ZMod n) (c : Fin 8) :
     s ∈ hole n (place l (rowCap j c)) ↔ InHole (fam c).1 (fce (c, j)) (s.1 0, s.1 l.succ) := by
   have hk : (fam c).1 ≠ .O := by fin_cases c <;> decide
@@ -279,7 +279,7 @@ theorem even_valid [NeZero n] (hn : 7 ≤ n) {M : ℕ} (w : Fin M → Space (m +
   show ¬ cellForm s (w a) < 0 ↔ _
   rw [even_form, not_lt]
 
-/-- For even `d` Definition 5.2 is the condition `AdmE` of Theorem 6.1. -/
+/-- For even `d` Definition 3.2 is the condition `AdmE` of Theorem 4.1. -/
 theorem admissible_even [NeZero n] (hn : 7 ≤ n) {M : ℕ} (w : Fin M → Space (m + 1) 0) : Admissible n w ↔ AdmE n fun a => evenChart _ (w a) := by
   have all : ∀ {P : Cell (m + 1) 0 n → Prop}, (∀ s, P s) ↔ ∀ t, P (t, 1) := fun {P} => ⟨fun h t => h _, fun h s => by
     rw [show s = (s.1, 1) from Prod.ext rfl (Subsingleton.elim _ _)]; exact h _⟩
@@ -396,7 +396,7 @@ theorem link_iff [NeZero n] (hn : 7 ≤ n) {M : ℕ} (w : Fin M → Space (m + 1
   · rw [TO_true, map_add, map_smul, TT_apply t (ctrS (m + 1))]
     simp [ctrS]
 
-/-- For odd `d` Definition 5.2 is the condition `AdmO` of Theorem 6.1. -/
+/-- For odd `d` Definition 3.2 is the condition `AdmO` of Theorem 4.1. -/
 theorem admissible_odd [NeZero n] (hn : 7 ≤ n) {M : ℕ} (w : Fin M → Space (m + 1) 1) : Admissible n w ↔ AdmO n fun a => oddChart _ (w a) := by
   have all : ∀ {P : Cell (m + 1) 1 n → Prop}, (∀ s, P s) ↔ ∀ s : Ce (m + 1) n × Bool, P (s.1, signOf s.2) := fun {P} => ⟨fun h s => h _, fun h s => by
     obtain ⟨b, hb⟩ := sign_cases s.2

@@ -5,9 +5,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import CountingPolytopes.Remarks.OneSolutionText
 
 /-!
-# Section 3.4 of "Projective uniqueness and the number of convex polytopes": the zeros of the rows of the four printed lists, and the equal signs of Φ and Ψ
+# Section 8.4 of "Projective uniqueness and the number of convex polytopes": the zeros of the rows of the four printed lists, and the equal signs of Φ and Ψ
 
-SOURCE. Section 3.4, the proof of Lemma 3.3: the paragraph after the table of the separators, and the last paragraph.
+SOURCE. Section 8.4, the proof of Lemma 8.3: the paragraph after the table of the separators, and the last paragraph.
 
 === HAND PROOF
 1. The rule of Descartes for one change of sign (`descartes_up`, `descartes_down`). Let `f(t) = ∑ c_i t^i` (`i < n`) with `c_i ≤ 0` for `i < k`, `c_i ≥ 0` for `i ≥ k`, `c_a < 0` for some `a < k` and `c_b > 0` for some `b ≥ k`. Let `S = ∑ |c_i|`.
@@ -29,10 +29,10 @@ adjacent rows. "One positive zero" is stated as: exactly one positive number is 
 Lean: `identical_signs`, with `F5 ω D = Φ(ω, D)`, `F6 ω D = Ψ(ω, D)` and `ω > 0`, as in the lemma. The sign is `-1`, `0` or `1`, so the zeros of `Φ` and `Ψ` on `D > 0` are also the same. The two other clauses say where the signs are positive and negative.
 Nothing in this file is a hypothesis beyond the printed ones, and no theorem is cited.
 Reader verdicts:
-- `CountingPolytopes.HubZeros.printed_zeros`: SAME, Section 3.4, the zeros of the rows: One positive zero in each row of the four printed blocks, all 29 printed separators strictly between the zeros of adjacent rows, and the increase and the decrease as printed.
-- `CountingPolytopes.HubZeros.descartes_up`: STRONGER, Section 3.4, the zeros of the rows: The rule of Descartes for the change - to +, for every list of integers, with the sign on each side of the zero. The paper uses it only for the printed rows.
-- `CountingPolytopes.HubZeros.descartes_down`: STRONGER, Section 3.4, the zeros of the rows: The rule of Descartes for the change + to -, for every list of integers, with the sign on each side of the zero. The paper uses it only for the printed rows.
-- `CountingPolytopes.HubZeros.identical_signs`: STRONGER, Section 3.4, equal signs of Φ and Ψ: Equal signs for every D > 0 under the printed condition, a common positive zero at this omega. It also gives the sign before the zero and after it.
+- `CountingPolytopes.HubZeros.printed_zeros`: SAME, Section 8.4, the zeros of the rows: One positive zero in each row of the four printed blocks, all 29 printed separators strictly between the zeros of adjacent rows, and the increase and the decrease as printed.
+- `CountingPolytopes.HubZeros.descartes_up`: STRONGER, Section 8.4, the zeros of the rows: The rule of Descartes for the change - to +, for every list of integers, with the sign on each side of the zero. The paper uses it only for the printed rows.
+- `CountingPolytopes.HubZeros.descartes_down`: STRONGER, Section 8.4, the zeros of the rows: The rule of Descartes for the change + to -, for every list of integers, with the sign on each side of the zero. The paper uses it only for the printed rows.
+- `CountingPolytopes.HubZeros.identical_signs`: STRONGER, Section 8.4, equal signs of Φ and Ψ: Equal signs for every D > 0 under the printed condition, a common positive zero at this omega. It also gives the sign before the zero and after it.
 A separate AI reader read the Lean statements and their definitions alone, without the printed text and the proofs, and then compared them with the printed text.
 -/
 

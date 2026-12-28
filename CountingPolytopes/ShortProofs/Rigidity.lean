@@ -13,31 +13,31 @@ import Library.CapsAllDims.Odd
 /-!
 # Hand proof and fidelity statement
 
-Theorem 6.1 of "Projective uniqueness and the number of convex polytopes": projective uniqueness
+Theorem 4.1 of "Projective uniqueness and the number of convex polytopes": projective uniqueness
 
 === HAND PROOF
-Printed: Theorem 6.1. Let w_1, ..., w_M be admissible vectors. Then the polytope with the listed vertices is projectively unique. Put δ = 0 for even d and δ = 1 for odd d. For a realization let F_s be the form of the valid cell s, and write V, A_+, A_-, W, B for the vectors that correspond to the listed vectors v, a_+, a_-, w and to the general caps.
+Printed: Theorem 4.1. Let w_1, ..., w_M be admissible vectors. Then the polytope with the listed vertices is projectively unique. Put δ = 0 for even d and δ = 1 for odd d. For a realization let F_s be the form of the valid cell s, and write V, A_+, A_-, W, B for the vectors that correspond to the listed vectors v, a_+, a_-, w and to the general caps.
 
-1. The map g. For each l from 2 to k the caps of the pair (1, l) force a recursion with a constant coefficient. The closing of the polygon and the signs give the maps g_l of the regular polygons (Lemmas 6.4 and 6.5). The rays of v_0, v_1, v_2, v_3 of the first polygon are common to all pairs, and any three of these vectors are independent. So the maps g_l agree on the first polygon after a positive factor. Together they give a linear map g on ℝ^(2k+1). By Lemma 6.6 it is injective, and after a positive scaling of the forms F_(t,σ)(g(x)) = T_t(x) for each valid cell (t, σ).
+1. The map g. For each l from 2 to k the caps of the pair (1, l) force a recursion with a constant coefficient. The closing of the polygon and the signs give the maps g_l of the regular polygons (Lemmas 4.4 and 4.5). The rays of v_0, v_1, v_2, v_3 of the first polygon are common to all pairs, and any three of these vectors are independent. So the maps g_l agree on the first polygon after a positive factor. Together they give a linear map g on ℝ^(2k+1). By Lemma 4.6 it is injective, and after a positive scaling of the forms F_(t,σ)(g(x)) = T_t(x) for each valid cell (t, σ).
 
 2. Even d. Then g is a bijection by dimension. Put ĝ = g.
 
-3. Odd d: the apexes. Choose an index r such that both cells (r, 1) and (r, -1) are valid (Lemma 5.3). Scale A_+ and A_- by positive numbers so that F_(r,-1)(A_+) = 2 and F_(r,1)(A_-) = 2. The form F_(r,-1) - F_(r,1) has the values 2 and -2 at A_+ and A_-, and by dimension its kernel is the image of g. So A_+ + A_- = g(z) with T_r(z) = 2. Since F_(t,1) is zero at A_+ and F_(t,-1) is zero at A_-, for valid cells
+3. Odd d: the apexes. Choose an index r such that both cells (r, 1) and (r, -1) are valid (Lemma 3.3). Scale A_+ and A_- by positive numbers so that F_(r,-1)(A_+) = 2 and F_(r,1)(A_-) = 2. The form F_(r,-1) - F_(r,1) has the values 2 and -2 at A_+ and A_-, and by dimension its kernel is the image of g. So A_+ + A_- = g(z) with T_r(z) = 2. Since F_(t,1) is zero at A_+ and F_(t,-1) is zero at A_-, for valid cells
   F_(t,1)(A_+) = 0,   F_(t,-1)(A_+) = T_t(z).      (*)
 
 4. Odd d: the linking caps. Let w = (y; u; h) be one of the two linking caps. A_+ is not in the image of g, so the corresponding vector is B = g(x) + β A_+. By (*), F_(t,1)(B) = T_t(x) and F_(t,-1)(B) = T_t(x + β z). For each sign σ the forms T_t of the valid cells (t, σ) that are zero at w have rank 2k by the definition of linking caps, and they are zero at (y; h - σ u). So x is a multiple of (y; h - u), and x + β z is a multiple of (y; h + u). These two lines are different, because y and u are not zero. If β = 0, then x is on both lines, so x = 0 and B = 0, which is false. So β z is not zero and z is in the plane of (y; 0) and o. The second linking cap (y'; u'; h') gives the plane of (y'; 0) and o. Since y and y' are independent, the two planes meet in the line of o. Since T_r(z) = 2, we get z = 2 o.
 
 5. Odd d: the extension. Extend g from the space u = 0 by ĝ(a_+) = A_+. This is a bijection. It takes a_- = 2 o - a_+ to A_-. By (*), F_s(ĝ(x)) = T_s(x) also at a_+, so it holds everywhere, for each valid cell s.
 
-6. The end. In both cases let x be a listed vector and X the corresponding vector. If a valid form T_s is zero at x, then F_s(X) = 0, so T_s is zero at ĝ⁻¹(X). By Lemma 5.4, ĝ⁻¹(X) = λ x. Some valid T_s is not zero at x by Lemma 6.6. Then λ = F_s(X) / T_s(x) > 0. So ĝ takes each listed vector to a positive multiple of the corresponding vector, and the polytope is projectively unique.
+6. The end. In both cases let x be a listed vector and X the corresponding vector. If a valid form T_s is zero at x, then F_s(X) = 0, so T_s is zero at ĝ⁻¹(X). By Lemma 3.4, ĝ⁻¹(X) = λ x. Some valid T_s is not zero at x by Lemma 4.6. Then λ = F_s(X) / T_s(x) > 0. So ĝ takes each listed vector to a positive multiple of the corresponding vector, and the polytope is projectively unique.
 
 === STATEMENTS
-* rigid_even_short : Theorem 6.1 for d = 2k, with k = m + 1 and m ≥ 1. The `example` compares it with the library theorem `PT4.Dim.even_poly`: the statements are the same.
-* rigid_odd_short : Theorem 6.1 for d = 2k + 1. The `example` compares it with `PT4.Dim.odd_poly`: the statements are the same.
-Both statements have two parts. `HPoly` : the listed points are the vertices of a polytope of full dimension (Proposition 5.5). `HPU` : for each family of vectors with the same faces there are a linear bijection and positive factors that take the listed vectors to it. This is the definition of projectively unique in Section 2 of the paper.
-* pair_core_short : the use of Lemmas 6.3, 6.4 and 6.5 for one pair. vertex_factor : part 6.
+* rigid_even_short : Theorem 4.1 for d = 2k, with k = m + 1 and m ≥ 1. The `example` compares it with the library theorem `PT4.Dim.even_poly`: the statements are the same.
+* rigid_odd_short : Theorem 4.1 for d = 2k + 1. The `example` compares it with `PT4.Dim.odd_poly`: the statements are the same.
+Both statements have two parts. `HPoly` : the listed points are the vertices of a polytope of full dimension (Proposition 3.5). `HPU` : for each family of vectors with the same faces there are a linear bijection and positive factors that take the listed vectors to it. This is the definition of projectively unique in Section 2 of the paper.
+* pair_core_short : the use of Lemmas 4.3, 4.4 and 4.5 for one pair. vertex_factor : part 6.
 Conventions and differences: n ≥ 55 and 3 invertible modulo n are the hypotheses of the paper. `AdmE` and `AdmO` are the definition of admissible vectors. In the odd case the Lean coordinates are (y; h - u) and 2u. So the vector (0, 1) is one half of a_+, and the Lean map is ĝ(y, r) = g(y) + (r / 2) A_+.
-Lemmas 5.3, 6.2 and 6.6 stand before this proof in the paper, and Lean takes them from the library.
+Lemmas 3.3, 4.2 and 4.6 stand before this proof in the paper, and Lean takes them from the library.
 -/
 
 open Module
@@ -45,7 +45,7 @@ open Module
 namespace Short.Cap
 open PT4.Cap PT4.Dim PT4.Cap.Ker PT4.Cap.Comb
 
-/-- **One pair of blocks: Lemmas 6.3, 6.4 and 6.5.** -/
+/-- **One pair of blocks: Lemmas 4.3, 4.4 and 4.5.** -/
 theorem pair_core_short {E : Type} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E] {n : ℕ} [NeZero n] (hn : 55 ≤ n) (h3 : IsUnit (3 : ZMod n)) (y : V4 n → E)
     (K : ∀ s : Cl n, ∃ (f : Dual ℝ E) (Z : Submodule ℝ E), FB s → finrank ℝ Z ≤ 4 ∧ ∀ a, (0 ≤ f (y a) ∧ (f (y a) = 0 ↔ I4 s a)) ∧ (I4 s a → y a ∈ Z)) :
     ∃ (g : E5 →ₗ[ℝ] E) (c : V4 n → ℝ), Function.Injective g ∧ ∀ a, 0 < c a ∧ y a = c a • g (g4 n a) := by
@@ -127,7 +127,7 @@ theorem pair_odd_short {n : ℕ} [NeZero n] {E : Type} [AddCommGroup E] [Module 
     · exact (H _ b0 _ _).2.2 ((on_pair hn b0 a).2 ha)
     · exact (H _ (b1 _ _) _ _).2.2 ((on_pair hn (b1 _ _) a).2 ha)
 
-/-- The last paragraph of the proof: `g⁻¹ X = λ x` by Lemma 5.4, some valid form is not zero at `x`, and `λ = F_s(X) / T_s(x) > 0`. -/
+/-- The last paragraph of the proof: `g⁻¹ X = λ x` by Lemma 3.4, some valid form is not zero at `x`, and `λ = F_s(X) / T_s(x) > 0`. -/
 theorem vertex_factor {S E' Λ V : Type} [AddCommGroup S] [Module ℝ S] [AddCommGroup E'] [Module ℝ E'] (T : Λ → Dual ℝ S) (ok : Λ → Prop) (X : V → S)
     (ker : ∀ a y, (∀ s, ok s → T s (X a) = 0 → T s y = 0) → ∃ r : ℝ, y = r • X a) (nn : ∀ s, ok s → ∀ a, 0 ≤ T s (X a)) (nz : ∀ a, ∃ s, ok s ∧ T s (X a) ≠ 0)
     (Θ : S ≃ₗ[ℝ] E') (F : Λ → Dual ℝ E') (μ : Λ → ℝ) (hμ : ∀ s, ok s → 0 < μ s) (hF : ∀ s, ok s → ∀ y, F s (Θ y) = μ s * T s y)
@@ -154,7 +154,7 @@ variable {n : ℕ} [NeZero n] {m : ℕ} {κ : Type}
 
 theorem finrank_SpO (k : ℕ) : finrank ℝ (Sp k × ℝ) = 2 * k + 2 := by rw [Module.finrank_prod, finrank_Sp, Module.finrank_self]
 
-/-- `F ∘ G` is a positive multiple of `T` when it has the sign pattern of `T` at the polygon vertices (equation (g) and Lemma 6.6) -/
+/-- `F ∘ G` is a positive multiple of `T` when it has the sign pattern of `T` at the polygon vertices (equation (g) and Lemma 4.6) -/
 theorem scaled (hn : 7 ≤ n) {E' : Type} [AddCommGroup E'] [Module ℝ E'] (x : Bs m n → E') (G : Sp (m + 1) →ₗ[ℝ] E') (C : Bs m n → ℝ) (hC : ∀ a, 0 < C a ∧ x a = C a • G (bs a))
     (t : Ce (m + 1) n) (F : Dual ℝ E') (H : ∀ a, 0 ≤ F (x a) ∧ (F (x a) = 0 ↔ TT t (bs a) = 0)) : 0 < F (G (ctrS (m + 1))) ∧ ∀ y, F (G y) = F (G (ctrS (m + 1))) * TT t y := by
   refine form_pos hn t (F.comp G) (fun l j => ?_) 0
@@ -385,10 +385,10 @@ theorem hpu_odd_short (hn : 55 ≤ n) (h3 : IsUnit (3 : ZMod n)) (hm : 1 ≤ m) 
   obtain ⟨k, hk⟩ := vertex_factor (fun s => TO s) (Vlo w) (go n w) (fun a y h => kernel_odd_short hn h3 hm hw a y h) nn nz Θ Φ (fun _ => 1) (fun _ _ => one_pos) ΦΘ x' HΦ
   exact ⟨Θ, k, hk⟩
 
-/-- **Theorem 6.1, even `d`: the listed points are the vertices, and the polytope is projectively unique.** -/
+/-- **Theorem 4.1, even `d`: the listed points are the vertices, and the polytope is projectively unique.** -/
 theorem rigid_even_short (hn : 55 ≤ n) (h3 : IsUnit (3 : ZMod n)) (hm : 1 ≤ m) (w : κ → Sp (m + 1)) (hw : AdmE n w) : PU6.HPoly (gd n w) ∧ PU6.HPU (gd n w) :=
   ⟨hpoly_even_short hn h3 hm hw, hpu_even_short hn h3 hm hw⟩
-/-- **Theorem 6.1, odd `d`: the listed points are the vertices, and the polytope is projectively unique.** -/
+/-- **Theorem 4.1, odd `d`: the listed points are the vertices, and the polytope is projectively unique.** -/
 theorem rigid_odd_short (hn : 55 ≤ n) (h3 : IsUnit (3 : ZMod n)) (hm : 1 ≤ m) (w : κ → Sp (m + 1) × ℝ) (hw : AdmO n w) : PU6.HPoly (go n w) ∧ PU6.HPU (go n w) :=
   ⟨hpoly_odd_short hn h3 hm hw, hpu_odd_short hn h3 hm hw⟩
 end

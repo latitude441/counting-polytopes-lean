@@ -16,7 +16,7 @@ The field of a realization contains cos (2π/n)
 4. For a prime n the number exp (2πi/n) has degree n - 1 over ℚ, and it is a root of a quadratic polynomial over ℚ(cos (2π/n)). So a real number field with cos (2π/n) has degree at least (n - 1)/2 (`degree_ge`).
 
 === STATEMENTS AND FIDELITY
-An auxiliary module: the statements are steps of the proof of Theorem 7.7 (a). They were not read by an independent reader.
+An auxiliary module: the statements are steps of the proof of Theorem 5.7 (a). They were not read by an independent reader.
 * Has.transport : if v is projectively unique and has the forced vectors, then each polytope w that is combinatorially equivalent to v has them.
 * Has.cos_mem : if n ≥ 7 and w has the forced vectors and all coordinates of the points w i are in the subfield L of ℝ, then cos (2π/n) is in L.
 * degree_ge : for a prime n and a number field L ⊂ ℝ with cos (2π/n) in L, n ≤ 2 [L : ℚ] + 1.

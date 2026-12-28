@@ -12,7 +12,7 @@ A long statement can use many definitions. The entry names those that the statem
 
 **Informal statement** (printed text):
 
-> *Let $d\ge76$. Then for each $N\ge d+1$ there is a projectively unique $d$-polytope with exactly $N$ vertices.* This follows from  [cited paper] and from the constructions of McMullen  [cited paper]; see also  [cited paper]. The proof is in Section 2.
+> *Let $d\ge76$. Then for each $N\ge d+1$ there is a projectively unique $d$-polytope with exactly $N$ vertices.* This follows from  [cited paper] and from the constructions of McMullen  [cited paper]; see also  [cited paper]. The proof is in Section 7.
 
 **Status:** proved.
 
@@ -53,7 +53,7 @@ theorem CountingPolytopes.AllVertexNumbers.all_vertex_numbers (d : ℕ) (hd : 16
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
 - `remark_1_3` is the printed sentence. `all_vertex_numbers` is stronger: it has `d ≥ 16` in place of `d ≥ 76`.
-- The proof is not the printed one, and it uses no published theorem. For `N ≥ d + 17` it uses Theorem 1.1. For `d + 1 ≤ N ≤ 2d` it takes a pyramid, repeated `2d - N` times, over the prism over a
+- The proof is not the printed one, and it uses no published theorem. For `N ≥ d + 17` it uses Theorem 1.2. For `d + 1 ≤ N ≤ 2d` it takes a pyramid, repeated `2d - N` times, over the prism over a
   simplex with `N - d` vertices.
 - The text after the remark says that for `49 ≤ d ≤ 75` there is such a polytope for each `N` with `d + 1 ≤ N ≤ d + 84`. This is a special case of `all_vertex_numbers`.
 - The sentences on the sources of the remark are not mathematical claims, and Lean does not state them. No other statement of the paper uses the remark.
@@ -63,37 +63,117 @@ Reader verdicts:
 - `CountingPolytopes.AllVertexNumbers.remark_1_3`: SAME, Remark 1.3: The printed sentence for d >= 76 and N >= d+1. The sources that the remark names are not a part of the statement. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
 - `CountingPolytopes.AllVertexNumbers.all_vertex_numbers`: STRONGER, Remark 1.3: The same sentence for each d >= 16. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
 
-### Section 1, text of the section and of the abstract: (1.1), the order N log N, the constants, the comparison with a published lower bound
+### Section 1, text of the section: display (1.1) for the projectively unique and for the simplicial polytopes, and the two classes have no common type
 
 **Informal statement** (printed text):
 
-Printed (introduction): "The constant d(⌊d/2⌋-1) is d(d-2)/2 for even d and d(d-3)/2 for odd d." The values for d=4,…,11 are in Table 1.1.
+> For each $d\ge4$ there is a constant $c$ that depends only on $d$ such that for all large $N$ the logarithm of the number of types is at least $d(k-1)\,N\log N-dk\,N\log\log N-c\,N .$ This holds for the projectively unique $d$-polytopes with exactly $N$ vertices (Theorem 5.9), and it also holds for the simplicial $d$-polytopes with exactly $N$ vertices (Theorem 5.11). For $N>d+2$ no polytope belongs to both classes, as we explain below, so these are two different sets of types.
+
+**Status:** proved.
+
+**Lean theorem** `CountingPolytopes.SecondOrder.count_second_order` (file `CountingPolytopes/Remarks/SecondOrder.lean`):
+
+```lean
+theorem CountingPolytopes.SecondOrder.count_second_order (d : ℕ) (hd : 4 ≤ d) :
+  ∃ (c : ℝ) (N0 : ℕ),
+    ∀ (N : ℕ),
+      N0 ≤ N →
+        ∃ (K : ℕ) (v : Fin K → Fin N → Fin d → ℝ),
+          Real.exp (↑d * (↑(d / 2) - 1) * ↑N * Real.log ↑N - ↑d * ↑(d / 2) * ↑N * Real.log (Real.log ↑N) - c * ↑N) ≤
+              ↑K ∧
+            (∀ (t : Fin K), PU6.IsPolytope (v t) ∧ PU6.ProjectivelyUnique (v t)) ∧
+              ∀ (t t' : Fin K), t ≠ t' → ¬PU6.CombEquiv (v t) (v t')
+```
+
+```text
+'CountingPolytopes.SecondOrder.count_second_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `4 ≤ d` (named `hd`)
+
+**Lean theorem** `CountingPolytopes.Simplicial.count_simplicial` (file `CountingPolytopes/Remarks/SimplicialTypes.lean`):
+
+```lean
+theorem CountingPolytopes.Simplicial.count_simplicial (d : ℕ) (hd : 4 ≤ d) :
+  ∃ (c : ℝ) (N0 : ℕ),
+    ∀ (N : ℕ),
+      N0 ≤ N →
+        ∃ (K : ℕ) (v : Fin K → Fin N → Fin d → ℝ),
+          Real.exp (↑d * (↑(d / 2) - 1) * ↑N * Real.log ↑N - ↑d * ↑(d / 2) * ↑N * Real.log (Real.log ↑N) - c * ↑N) ≤
+              ↑K ∧
+            (∀ (t : Fin K), PU6.IsPolytope (v t) ∧ CountingPolytopes.Simplicial.IsSimplicial (v t)) ∧
+              ∀ (t t' : Fin K), t ≠ t' → ¬PU6.CombEquiv (v t) (v t')
+```
+
+```text
+'CountingPolytopes.Simplicial.count_simplicial' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `4 ≤ d` (named `hd`)
+
+**Lean theorem** `CountingPolytopes.MovingVertices.not_unique` (file `CountingPolytopes/Remarks/MovingVertices.lean`):
+
+```lean
+theorem CountingPolytopes.MovingVertices.not_unique {ι : Type} [Fintype ι] {d : ℕ} {v : ι → Fin d → ℝ} (hd : 2 ≤ d)
+  (hv : PU6.IsPolytope v) (hsimp : CountingPolytopes.MovingVertices.IsSimplicial v) (hN : d + 2 < Fintype.card ι) :
+  ¬PU6.ProjectivelyUnique v
+```
+
+```text
+'CountingPolytopes.MovingVertices.not_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `2 ≤ d` (named `hd`)
+  - `PU6.IsPolytope v` (named `hv`)
+  - `CountingPolytopes.MovingVertices.IsSimplicial v` (named `hsimp`)
+  - `d + 2 < Fintype.card ι` (named `hN`)
+
+**Definitions of the project:** [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.ProjectivelyUnique`](VERIFY.md#def-pu6-projectivelyunique), [`PU6.CombEquiv`](VERIFY.md#def-pu6-combequiv), [`CountingPolytopes.Simplicial.IsSimplicial`](VERIFY.md#def-countingpolytopes-simplicial-issimplicial), [`CountingPolytopes.MovingVertices.IsSimplicial`](#def-countingpolytopes-movingvertices-issimplicial).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+No Lean theorem has this display as one statement. The first theorem is the bound for the projectively unique polytopes, the second one the bound for the simplicial polytopes, and each of them has its own constant `c`; a larger constant makes the bound weaker, so the larger one of the two is right for both.
+The third theorem says that a simplicial `d`-polytope with more than `d + 2` vertices is not projectively unique. This gives the last sentence, because both properties depend on the type only.
+
+Reader verdicts: the lines for these three theorems are in the entries of Theorem 5.9, of Theorem 5.11 and of "Section 1: simplicial polytopes". This display is new in the present version of the paper, and no separate reader has compared the entry with it.
+
+### Section 1, text of the section and of the abstract: (1.2), the order N log N, the constants, the comparison with a published lower bound
+
+**Informal statement** (printed text):
+
+Printed (introduction): "The constant $d(\lfloor d/2\rfloor-1)$ is $d(d-2)/2$ for even $d$ and $d(d-3)/2$ for odd $d$." The values for `d = 4, …, 11` are in Table 1.1.
 * constants : the values 4, 5, 12, 14, 24, 27, 40, 44, 60, 65 for d=4,…,13, and the two formulas for each even and each odd d.
-Printed (introduction): "Let u(d,N) be the number of types of projectively unique d-polytopes with N vertices." "For each d≥4, each ε>0 and all large N we have N^{(d(⌊d/2⌋-1)-ε)N} ≤ u(d,N) ≤ N^{(d²-1+ε)N}, where the second inequality uses [Al, Theorem 5.1]." (1.1)
-* display_1_1_printed (file `Remarks/Display11.lean`) : the two printed inequalities, for each d ≥ 4, each ε > 0 and all large N, in one theorem. The hypothesis Alon_Theorem_5_1 stands before both halves; the paper uses it only for the second one, and `lower` is the first one without it.
-* display_1_1 : these two inequalities with the larger number d² in the place of d² - 1, for each d ≥ 4, each ε > 0 and all large N. The published bound (N. Alon, The number of polytopes, configurations and real matroids, Mathematika 33 (1986), Theorem 5.1) is the named hypothesis Alon_Theorem_5_1.
+Printed (introduction): "$u(d,N)$ is the number of types of projectively unique $d$-polytopes with $N$ vertices." "For each $d\ge4$, each $\varepsilon>0$ and all large $N$ we have $N^{(d(\lfloor d/2\rfloor-1)-\varepsilon)N}\ \le\ u(d,N)\ \le\ N^{(d^2-1+\varepsilon)N} ,$ where the second inequality uses [Al, Theorem 5.1]." This is display (1.2).
+* display_1_2_printed (file `Remarks/Display12.lean`) : the two printed inequalities, for each d ≥ 4, each ε > 0 and all large N, in one theorem. The hypothesis Alon_Theorem_5_1 stands before both halves; the paper uses it only for the second one, and `lower` is the first one without it.
+* display_1_2 : these two inequalities with the larger number d² in the place of d² - 1, for each d ≥ 4, each ε > 0 and all large N. The published bound (N. Alon, The number of polytopes, configurations and real matroids, Mathematika 33 (1986), Theorem 5.1) is the named hypothesis Alon_Theorem_5_1.
 * lower : the left inequality alone, with no hypothesis.
-Printed (introduction): "Therefore log u(d,N) has the order N log N for each d≥4." and "The constant changes from linear to quadratic in d, as in the upper bound."
+Printed (introduction): "Therefore $\log u(d,N)$ has the order $N\log N$ for each $d\ge4$." and "So the constant $d-3$ is replaced by $d(\lfloor d/2\rfloor-1)$, which is larger for each $d\ge4$ and grows quadratically and not linearly with $d$, as the constant $d^2-1$ in the upper bound does."
 * log_order : for d ≥ 4, log u(d, N) = Θ(N log N) for N → ∞, and the same for the number of all types. Hypothesis: Alon_Theorem_5_1.
 * constants_quadratic : d²/8 ≤ d(⌊d/2⌋-1) ≤ d²/2 for each d ≥ 4.
-Printed (introduction): "Each type has at most N! labellings. So there are at least N^{(d-3-ε)N} types without labels for all large N." and "As such it is larger than the bound from [PPS] for each d≥4; see Table 1.1."
-Printed (abstract): "We prove that in each of these dimensions, for every sufficiently large number of vertices, there are more projectively unique types than the best lower bound by other authors that we found in print gives for all polytopes."
+Printed (introduction): "Each type has at most $N!$ labellings. So there are at least $N^{(d-3-\varepsilon)N}$ types without labels for all large $N$."
+Printed (abstract): "So the projectively unique types alone improve this lower bound for all polytopes in each dimension $d\ge4$, and in high dimensions the new constant is about half of the constant $d^2-1$ in the known upper bound."
 * larger_bound : the comparison of the constants for each d ≥ 4, the two numbers for d = 4, the bound by N! labellings, and the bound N^{(d-3-ε)N} for the number of types without labels. The published bound (A. Padrol, E. Philippe, F. Santos, Many regular triangulations and many polytopes, Math. Ann. 389 (2024), Theorem 1.1) is the named hypothesis PadrolPhilippeSantos_Theorem_1_1.
 * larger_number : for each d ≥ 4 and each ε with 0 < ε < 3/2, and all large N, N^{(d-3+ε)N} < u(d,N). No hypothesis.
-Differences: (1) "the best lower bound by other authors that we found in print" and "Apart from this we know no better published lower bound" are statements about the literature and are not stated. (2) log u(d,N) is the natural logarithm.
-* unique_types_upper : the right half of (1.1), with `d² - 1`; see Proposition 7.6.
-* UniquePolytopes.Remark13.remark_1_3_comparison : (1.1) and the comparison, in a file that comes from the Lean proofs of the companion paper. The file `Remarks/TypeBounds.lean` imports it.
+Differences: (1) "The best such bound by other authors that we know" and "Apart from this we know no better published lower bound" are statements about the literature and are not stated. (2) log u(d,N) is the natural logarithm.
+* unique_types_upper : the right half of (1.2), with `d² - 1`; see Proposition 5.6.
+* UniquePolytopes.Remark13.remark_1_3_comparison : (1.2) and the comparison, in a file that comes from the Lean proofs of the companion paper. The file `Remarks/TypeBounds.lean` imports it.
 
 The reader compared the Lean theorems with an earlier version of the paper, which had some of these sentences in other words.
 
 **Status:** proved relative to a cited hypothesis.
 
-**Assumption of this entry** (from `CLAIMS.tsv`): lower, constants, constants_quadratic, larger_number: none; display_1_1_printed, display_1_1, log_order, unique_types_upper: Alon 1986, The number of polytopes, configurations and real matroids, Theorem 5.1; larger_bound: Padrol, Philippe and Santos 2024, Many regular triangulations and many polytopes, Theorem 1.1; remark_1_3_comparison: both
+**Assumption of this entry** (from `CLAIMS.tsv`): lower, constants, constants_quadratic, larger_number: none; display_1_2_printed, display_1_2, log_order, unique_types_upper: Alon 1986, The number of polytopes, configurations and real matroids, Theorem 5.1; larger_bound: Padrol, Philippe and Santos 2024, Many regular triangulations and many polytopes, Theorem 1.1; remark_1_3_comparison: both
 
-**Lean theorem** `CountingPolytopes.TypeBounds.display_1_1_printed` (file `CountingPolytopes/Remarks/Display11.lean`):
+**Lean theorem** `CountingPolytopes.TypeBounds.display_1_2_printed` (file `CountingPolytopes/Remarks/Display12.lean`):
 
 ```lean
-theorem CountingPolytopes.TypeBounds.display_1_1_printed (alon : UniquePolytopes.Remark13.Alon_Theorem_5_1) (d : ℕ)
+theorem CountingPolytopes.TypeBounds.display_1_2_printed (alon : UniquePolytopes.Remark13.Alon_Theorem_5_1) (d : ℕ)
   (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) :
   ∃ (N0 : ℕ),
     ∀ (N : ℕ),
@@ -103,7 +183,7 @@ theorem CountingPolytopes.TypeBounds.display_1_1_printed (alon : UniquePolytopes
 ```
 
 ```text
-'CountingPolytopes.TypeBounds.display_1_1_printed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountingPolytopes.TypeBounds.display_1_2_printed' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 - **Published theorem, assumed and not proved here:** `alon : UniquePolytopes.Remark13.Alon_Theorem_5_1`. Source: N. Alon, The number of polytopes, configurations and real matroids, Mathematika 33 (1986), Theorem 5.1, in the form in which the paper cites it: for each fixed `d` and each `ε > 0` there are at most `N^((d² + ε)N)` labelled types of `d`-polytopes with `N` vertices, for all large `N`.
@@ -111,10 +191,10 @@ theorem CountingPolytopes.TypeBounds.display_1_1_printed (alon : UniquePolytopes
   - `4 ≤ d` (named `hd`)
   - `0 < ε` (named `hε`)
 
-**Lean theorem** `CountingPolytopes.TypeBounds.display_1_1` (file `CountingPolytopes/Remarks/TypeBounds.lean`):
+**Lean theorem** `CountingPolytopes.TypeBounds.display_1_2` (file `CountingPolytopes/Remarks/TypeBounds.lean`):
 
 ```lean
-theorem CountingPolytopes.TypeBounds.display_1_1 (alon : UniquePolytopes.Remark13.Alon_Theorem_5_1) (d : ℕ) (hd : 4 ≤ d)
+theorem CountingPolytopes.TypeBounds.display_1_2 (alon : UniquePolytopes.Remark13.Alon_Theorem_5_1) (d : ℕ) (hd : 4 ≤ d)
   (ε : ℝ) (hε : 0 < ε) :
   ∃ (N0 : ℕ),
     ∀ (N : ℕ),
@@ -124,7 +204,7 @@ theorem CountingPolytopes.TypeBounds.display_1_1 (alon : UniquePolytopes.Remark1
 ```
 
 ```text
-'CountingPolytopes.TypeBounds.display_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountingPolytopes.TypeBounds.display_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 - **Published theorem, assumed and not proved here:** `alon : UniquePolytopes.Remark13.Alon_Theorem_5_1`. Source: N. Alon, The number of polytopes, configurations and real matroids, Mathematika 33 (1986), Theorem 5.1, in the form in which the paper cites it: for each fixed `d` and each `ε > 0` there are at most `N^((d² + ε)N)` labelled types of `d`-polytopes with `N` vertices, for all large `N`.
@@ -312,16 +392,16 @@ theorem UniquePolytopes.Remark13.remark_1_3_comparison (pps : UniquePolytopes.Re
 
 Reader verdicts:
 
-- `CountingPolytopes.TypeBounds.display_1_1_printed`: SAME, Section 1, display (1.1): Both inequalities with the printed constants. The theorem of Alon is a named hypothesis of the whole statement, so here the first inequality is also conditional on it; `TypeBounds.lower` has it without a hypothesis. A separate reader read the Lean statement and its definitions alone, without the proof, and then compared them with the printed text.
-- `CountingPolytopes.TypeBounds.display_1_1`: WEAKER, Section 1, display (1.1): The lower half as printed, and the upper half with the constant d^2. Missing: the upper constant d^2-1. `CountingPolytopes.TypeBounds.display_1_1_printed` has this. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-- `CountingPolytopes.TypeBounds.lower`: SAME, Section 1, display (1.1), lower half, no hypothesis: The lower half of (1.1), also the count of Theorem 1.2; no cited hypothesis. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.TypeBounds.display_1_2_printed`: SAME, Section 1, display (1.2): Both inequalities with the printed constants. The theorem of Alon is a named hypothesis of the whole statement, so here the first inequality is also conditional on it; `TypeBounds.lower` has it without a hypothesis. A separate reader read the Lean statement and its definitions alone, without the proof, and then compared them with the printed text.
+- `CountingPolytopes.TypeBounds.display_1_2`: WEAKER, Section 1, display (1.2): The lower half as printed, and the upper half with the constant d^2. Missing: the upper constant d^2-1. `CountingPolytopes.TypeBounds.display_1_2_printed` has this. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `CountingPolytopes.TypeBounds.lower`: SAME, Section 1, display (1.2), lower half, no hypothesis: The lower half of (1.2), also the count of Theorem 1.1; no cited hypothesis. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 - `CountingPolytopes.TypeBounds.log_order`: SAME, Abstract and Section 1, order N log N: Log of the number of types has order N log N, for projectively unique and for all polytopes; the Alon bound is a named hypothesis. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 - `CountingPolytopes.TypeBounds.constants`: SAME, Section 1, constants for d = 4 to 13: The ten printed values and the two formulas for even and odd d. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.TypeBounds.constants_quadratic`: SAME, Section 1 and the abstract, the constant is quadratic in d: "Quadratic in d" is given as d^2/8 <= constant <= d^2/2. The other constant of display (1.1) is d^2-1 itself. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `CountingPolytopes.TypeBounds.constants_quadratic`: SAME, Section 1 and the abstract, the constant is quadratic in d: "Quadratic in d" is given as d^2/8 <= constant <= d^2/2. The other constant of display (1.2) is d^2-1 itself. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
 - `CountingPolytopes.TypeBounds.larger_bound`: SAME, Abstract and Section 1, comparison with the published bound: d-3 < constant, 4 and 1 for d=4, N! labellings, and N^((d-3-eps)N) types; the Padrol-Philippe-Santos bound is a named hypothesis. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 - `CountingPolytopes.TypeBounds.larger_number`: WEAKER, Abstract and Section 1, comparison with the published bound (numbers): Compares the number of types with exponent d-3+eps (eps<3/2); missing: the comparison of the two bounds and their constants. `TypeBounds.larger_bound` has it. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.Labelled.unique_types_upper`: SAME, Section 1, display (1.1), upper half: The printed constant d^2-1 for u(d,N), with the bound of Alon as a named hypothesis; `TypeBounds.lower` is the lower half. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-- `UniquePolytopes.Remark13.remark_1_3_comparison`: WEAKER, Section 1, display (1.1) and the comparison: The lower half of (1.1), the upper half with the constant d^2, and the comparison with the published lower bound, with both cited bounds as named hypotheses. Missing: the upper constant d^2-1. `CountingPolytopes.Labelled.unique_types_upper` has this. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `CountingPolytopes.Labelled.unique_types_upper`: SAME, Section 1, display (1.2), upper half: The printed constant d^2-1 for u(d,N), with the bound of Alon as a named hypothesis; `TypeBounds.lower` is the lower half. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `UniquePolytopes.Remark13.remark_1_3_comparison`: WEAKER, Section 1, display (1.2) and the comparison: The lower half of (1.2), the upper half with the constant d^2, and the comparison with the published lower bound, with both cited bounds as named hypotheses. Missing: the upper constant d^2-1. `CountingPolytopes.Labelled.unique_types_upper` has this. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
 
 ### Section 1, text of the section: the images of at most 3k+2 vertices determine the map
 
@@ -331,7 +411,7 @@ Printed (introduction): "It holds because, by the first fact, an equivalence bet
 For odd `d` these are three consecutive vertices of each of the `k` polygons and the two apexes.
 * PT4.Dim.CoreG.frame_odd : two linear maps on `ℝ^(2k) × ℝ × ℝ` that agree up to factors at these `3k + 2` vectors agree up to one factor everywhere, if the second one is injective.
 
-Printed text (Introduction): "It holds because, by the first fact, an equivalence between two of the polytopes is induced by a linear map, and the images of at most 3k+2 vertices determine this map up to a positive factor." (Section 6): "We claim that γ is
+Printed text (Introduction): "It holds because, by the first fact, an equivalence between two of the polytopes is induced by a linear map, and the images of at most 3k+2 vertices determine this map up to a positive factor." (Section 4): "We claim that γ is
 determined, up to a positive factor, by the images of the 3k+2δ rays of v^l_0, v^l_1, v^l_2 (1 ≤ l ≤ k), a_+, a_- (if δ=1)."
 Lean: `determined_even` (d = 2k, 3k vertices) and `determined_odd` (d = 2k+1, 3k+2 vertices), with the count. `pv l j` is the vector of the vertex `v^l_j`, `ap k b` the two apexes, `Sp k` is `R^{2k+1}`. The hypothesis is that the rays of the
 images are equal (positive factors); the conclusion is one positive factor for the whole space. `n ≥ 7` is weaker than the condition of the paper.
@@ -416,9 +496,9 @@ Reader verdicts:
 
 **Informal statement** (printed text):
 
-> Constants $c$ in bounds $N^{(c\pm\varepsilon)N}$ for types without labels. The first two rows are lower bounds and the last one is an upper bound. The first and the last row concern all $d$-polytopes; the second row concerns projectively unique ones, and by Theorem 7.11 it is also a lower bound for simplicial ones.
+> Constants $c$ in bounds $N^{(c\pm\varepsilon)N}$ for types without labels. The first two rows are lower bounds and the last one is an upper bound. The first row counts all $d$-polytopes; it is the bound of [PPS] for labelled types, divided by $N!$. The second row holds for the projectively unique types and, by Theorem 5.11, also for the simplicial ones. The last row is an upper bound for all $d$-polytopes; it follows from the theorem of Alon and Proposition 5.6.
 >
-> [The rows are $d-3$, from [PPS]; $d(\lfloor d/2\rfloor-1)$, Theorem 1.2; and $d^2-1$, from [Al], for $d=4,\dots,11$.]
+> [The rows are $d-3$, from [PPS]; $d(\lfloor d/2\rfloor-1)$, Theorem 1.1; and $d^2-1$, from [Al], for $d=4,\dots,11$.]
 
 **Status:** proved relative to a cited hypothesis.
 
@@ -493,9 +573,11 @@ theorem CountingPolytopes.TableBounds.bounds (d : ℕ) (hd : 4 ≤ d) (ε : ℝ)
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-`table_1_1`: the 24 numbers of the three rows. `TypeBounds.constant d` is `d(⌊d/2⌋-1)`. For the second row the bound itself is Theorem 1.2, and `CountingPolytopes.Limits.alpha_lower` states it with the lower limit.
+`table_1_1`: the 24 numbers of the three rows. `TypeBounds.constant d` is `d(⌊d/2⌋-1)`. For the second row the bound itself is Theorem 1.1, and `CountingPolytopes.Limits.alpha_lower` states it with the lower limit.
 
 `table_1_1_bounds` is the table with its caption: for each printed column, each `ε > 0` and all large `N` the three bounds with the printed numbers. `typeNumber N d` counts the types without labels of all `d`-polytopes with `N` vertices, and `uniqueNumber N d` those that are projectively unique. `bounds` has the three formulas for each `d ≥ 4`.
+
+The first sentence on the simplicial polytopes is Theorem 5.11; it is not a part of this Lean theorem. The reader compared the theorem with an earlier wording of the caption, which made the same claims on the three rows.
 
 HYPOTHESES of `table_1_1_bounds` and `bounds`: the first row has the theorem of Padrol, Philippe and Santos (2024, Theorem 1.1) and the last row the theorem of Alon (1986, Theorem 5.1). The paper takes the rows from the same theorems. The second row has no hypothesis.
 
@@ -505,11 +587,11 @@ Reader verdicts:
 - `CountingPolytopes.TableBounds.table_1_1_bounds`: SAME, Table 1.1 with its caption: All 24 numbers agree and stand as constants in the bounds; the first and the last row count all d-polytopes, the second row the projectively unique ones. The first and the last row assume the two theorems that the paper cites for them. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 - `CountingPolytopes.TableBounds.bounds`: SAME, Table 1.1, the three formulas: The three bounds for each d >= 4, with the same two cited theorems for the first and the last row and none for the second. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 
-### Section 1, text of the section: about one half of the constant in the upper bound
+### Section 1, text of the section and of the abstract: the quotient of the two constants tends to 1/2
 
 **Informal statement** (printed text):
 
-> For large $d$ it is about one half of the constant in the upper bound.
+> The quotient of the constants in the second and the third row tends to $\frac12$ as $d$ grows; here $N$ goes to infinity first, for fixed $d$.
 
 **Status:** proved.
 
@@ -531,11 +613,11 @@ theorem CountingPolytopes.SmallRemarks.about_one_half :
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-`about_one_half`: the quotient of `d(⌊d/2⌋-1)` and `d²-1` tends to `1/2` for `d → ∞`.
+The rows are those of Table 1.1. `about_one_half`: the quotient of `d(⌊d/2⌋-1)` and `d²-1` tends to `1/2` for `d → ∞`.
 
 Reader verdicts:
 
-- `CountingPolytopes.SmallRemarks.about_one_half`: SAME, Section 1, "about one half": The quotient of the two constants tends to 1/2 as d grows, which is the exact form of the printed words. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.SmallRemarks.about_one_half`: SAME, Section 1, "about one half" (the words of the version that the reader had): The quotient of the two constants tends to 1/2 as d grows. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 
 ### Section 1, text of the section: simplicial polytopes are not projectively unique; the two numbers of parameters
 
@@ -653,7 +735,2337 @@ Reader verdicts:
 - `CountingPolytopes.ParameterCount.numbers_of_parameters`: SAME, Section 1, simplicial polytopes with more than d+2 vertices, the numbers dN and d(d+2): The realizations are an open set of dimension dN, the projective images have dimension at most d(d+2) < dN, and some realization is not an image. "Never projectively unique" follows in one step, but it is not written as a conclusion; `MovingVertices.not_unique` states it. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 - `CountingPolytopes.ParameterCount.transformation_parameters`: SAME, Section 1, "the projective transformations have only d(d+2)" parameters: The invertible (d+1)x(d+1) matrices up to a factor are covered by charts, and each chart is in bijection with a nonempty open set of a space of dimension d(d+2). "Parameters" is an informal word in the paper. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 
-### 2.1, definition
+### 2.1, lemma
+
+**Informal statement** (printed text):
+
+> A pyramid over a projectively unique $d$-polytope is a projectively unique $(d+1)$-polytope.
+
+**Status:** proved.
+
+**Lean theorem** `CountingPolytopes.lem_pyr` (file `CountingPolytopes/Statements.lean`):
+
+```lean
+theorem CountingPolytopes.lem_pyr {V : Type} [Fintype V] {d : ℕ} {v : V → Fin d → ℝ} (hv : PU6.IsPolytope v)
+  (hu : PU6.ProjectivelyUnique v) {w : Option V → Fin (d + 1) → ℝ} (h : PL.U1.IsPyramidOver v w) :
+  PU6.IsPolytope w ∧ PU6.ProjectivelyUnique w
+```
+
+```text
+'CountingPolytopes.lem_pyr' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PU6.IsPolytope v` (named `hv`)
+  - `PU6.ProjectivelyUnique v` (named `hu`)
+  - `PL.U1.IsPyramidOver v w` (named `h`)
+
+**Definitions of the project:** [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.ProjectivelyUnique`](VERIFY.md#def-pu6-projectivelyunique), [`PL.U1.IsPyramidOver`](#def-pl-u1-ispyramidover).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- `PL.U1.IsPyramidOver v w` says that `w` is a pyramid over `v`: the base of `w` lies in a hyperplane that does not contain the apex, and the base is an affine copy of `v`.
+- Lean also proves that the pyramid is a polytope.
+
+Reader verdicts:
+
+- `CountingPolytopes.lem_pyr`: SAME, Lemma 2.1: For each pyramid over the polytope: it is a (d+1)-polytope, and it is projectively unique. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+
+### Section 3, text of the section: the vertices and the facets of a direct sum of polygons
+
+**Informal statement** (printed text):
+
+> A direct sum of $k$ polygons with $n$ vertices each has $kn$ vertices and $n^k$ facets.
+
+**Status:** proved.
+
+**Lean theorem** `CountingPolytopes.DirectSum.direct_sum` (file `CountingPolytopes/Remarks/DirectSum.lean`):
+
+```lean
+theorem CountingPolytopes.DirectSum.direct_sum {k n : ℕ} (hk : 1 ≤ k) (v : Fin k → Fin n → Fin 2 → ℝ)
+  (hv : ∀ (l : Fin k), PU6.IsPolytope (v l)) (h0 : ∀ (l : Fin k), 0 ∈ interior ((convexHull ℝ) (Set.range (v l)))) :
+  PU6.IsPolytope (CountingPolytopes.DirectSum.sumPoint v) ∧
+    Nat.card (Fin k × Fin n) = k * n ∧
+      CountingPolytopes.Duals.facetNumber (CountingPolytopes.DirectSum.sumPoint v) = n ^ k
+```
+
+```text
+'CountingPolytopes.DirectSum.direct_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `1 ≤ k` (named `hk`)
+  - `∀ (l : Fin k), PU6.IsPolytope (v l)` (named `hv`)
+  - `∀ (l : Fin k), 0 ∈ interior ((convexHull ℝ) (Set.range (v l)))` (named `h0`)
+
+**Lean theorem** `CountingPolytopes.DirectSum.polygon_edges` (file `CountingPolytopes/Remarks/DirectSum.lean`):
+
+```lean
+theorem CountingPolytopes.DirectSum.polygon_edges {ι : Type} [Fintype ι] {u : ι → Fin 2 → ℝ} (hu : PU6.IsPolytope u) :
+  CountingPolytopes.Duals.facetNumber u = Nat.card ι
+```
+
+```text
+'CountingPolytopes.DirectSum.polygon_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PU6.IsPolytope u` (named `hu`)
+
+**Lean theorem** `CountingPolytopes.FacetNumber.sum_facets` (file `CountingPolytopes/Remarks/FacetNumber.lean`):
+
+```lean
+theorem CountingPolytopes.FacetNumber.sum_facets {k n : ℕ} [NeZero n] (hk : 1 ≤ k) (hn : 7 ≤ n) :
+  PU6.IsPolytope (CountingPolytopes.FacetNumber.point k n) ∧
+    Nat.card (Fin k × ZMod n) = k * n ∧
+      CountingPolytopes.ManyFacets.facets (CountingPolytopes.FacetNumber.point k n) = n ^ k
+```
+
+```text
+'CountingPolytopes.FacetNumber.sum_facets' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `NeZero n` (instance)
+  - `1 ≤ k` (named `hk`)
+  - `7 ≤ n` (named `hn`)
+
+**Definitions of the project:** [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`CountingPolytopes.DirectSum.sumPoint`](#def-countingpolytopes-directsum-sumpoint), [`CountingPolytopes.Duals.facetNumber`](#def-countingpolytopes-duals-facetnumber), [`CountingPolytopes.FacetNumber.point`](#def-countingpolytopes-facetnumber-point), [`CountingPolytopes.ManyFacets.facets`](VERIFY.md#def-countingpolytopes-manyfacets-facets).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+`direct_sum`: `k ≥ 1` polygons with `n` vertices each, with `0` as an interior point of each one; this is a part of the definition of a direct sum, after a translation. `sumPoint v (l, j)` is the vertex `j` of the polygon `l` in the `l`-th plane of `ℝ^(2k)`. `Duals.facetNumber` counts the maximal proper faces. `polygon_edges`: a polygon has as many facets as vertices. `sum_facets` is a second proof for regular polygons with `n ≥ 7`; it gives the facets by the cells of Section 3.1.
+
+Reader verdicts:
+
+- `CountingPolytopes.DirectSum.direct_sum`: SAME, Section 3, the first paragraph: Any k polygons with n vertices each, with the origin in the interior of each one; k = 1 is also allowed. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.DirectSum.polygon_edges`: WEAKER, Section 3, the first paragraph: Only the case k = 1. `direct_sum` gives the rest. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.FacetNumber.sum_facets`: WEAKER, Section 3, the first paragraph: Missing: polygons that are not regular, and n < 7. `direct_sum` gives the whole sentence. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+
+### Section 3.1, text of the section: each cell gives a facet of the direct sum
+
+**Informal statement** (printed text):
+
+Printed text (Section 3.1): "So T_{t,sigma} is 0 exactly at the vertices v^l_{t_l-1}, v^l_{t_l} of the k polygons and at a_sigma. These d vectors are independent. So each cell gives a facet of the direct sum of
+the k polygons and, for delta=1, of the segment with the ends a_+-." Lean: `facet_even` and `facet_odd`. The statement is on the vectors: the form of the cell is at least 0 at all vertex vectors of the direct
+sum, it is 0 exactly at the printed ones, and these are independent; their number is `d` and the space has dimension `d + 1` (`2k + 1` and `2k + 2`). The word "facet" is read as this. For odd `d` the
+library uses the coordinates `((y; h - u), 2u)`; `ap false` and `ap true` are `a_+` and a positive multiple of `a_-`, and the sign `+` is `false`.
+
+**Status:** proved.
+
+**Lean theorem** `CountingPolytopes.SumPrinted.facet_even` (file `CountingPolytopes/Remarks/SumPrinted.lean`):
+
+```lean
+theorem CountingPolytopes.SumPrinted.facet_even {n : ℕ} [NeZero n] {k : ℕ} (hn : 7 ≤ n) (t : PT4.Dim.Ce k n) :
+  Module.finrank ℝ (PT4.Dim.Sp k) = 2 * k + 1 ∧
+    (∀ (l : Fin k) (j : ZMod n),
+        0 ≤ (PT4.Dim.TT t) (PT4.Dim.pv l j) ∧ ((PT4.Dim.TT t) (PT4.Dim.pv l j) = 0 ↔ j = t l ∨ j = t l - 1)) ∧
+      (LinearIndependent ℝ fun (a : Fin k × Bool) ↦ PT4.Dim.pv a.1 (CountingPolytopes.SumPrinted.edge t a)) ∧
+        Fintype.card (Fin k × Bool) = 2 * k
+```
+
+```text
+'CountingPolytopes.SumPrinted.facet_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `NeZero n` (instance)
+  - `7 ≤ n` (named `hn`)
+
+**Lean theorem** `CountingPolytopes.SumPrinted.facet_odd` (file `CountingPolytopes/Remarks/SumPrinted.lean`):
+
+```lean
+theorem CountingPolytopes.SumPrinted.facet_odd {n : ℕ} [NeZero n] {m : ℕ} (hn : 7 ≤ n) (t : PT4.Dim.Ce (m + 1) n) (b : Bool) :
+  Module.finrank ℝ (PT4.Dim.Sp (m + 1) × ℝ) = 2 * (m + 1) + 1 + 1 ∧
+    (∀ (l : Fin (m + 1)) (j : ZMod n),
+        0 ≤ (PT4.Dim.TO (t, b)) (PT4.Dim.pv l j, 0) ∧
+          ((PT4.Dim.TO (t, b)) (PT4.Dim.pv l j, 0) = 0 ↔ j = t l ∨ j = t l - 1)) ∧
+      (∀ (b' : Bool),
+          0 ≤ (PT4.Dim.TO (t, b)) (PT4.Dim.ap (m + 1) b') ∧
+            ((PT4.Dim.TO (t, b)) (PT4.Dim.ap (m + 1) b') = 0 ↔ b' = b)) ∧
+        (LinearIndependent ℝ fun (a : Option (Fin (m + 1) × Bool)) ↦
+            a.elim (PT4.Dim.ap (m + 1) b) fun (a : Fin (m + 1) × Bool) ↦
+              (PT4.Dim.pv a.1 (CountingPolytopes.SumPrinted.edge t a), 0)) ∧
+          Fintype.card (Option (Fin (m + 1) × Bool)) = 2 * (m + 1) + 1
+```
+
+```text
+'CountingPolytopes.SumPrinted.facet_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `NeZero n` (instance)
+  - `7 ≤ n` (named `hn`)
+
+**Definitions of the project:** [`PT4.Dim.Ce`](VERIFY.md#def-pt4-dim-ce), [`PT4.Dim.Sp`](VERIFY.md#def-pt4-dim-sp), [`PT4.Dim.TT`](VERIFY.md#def-pt4-dim-tt), [`PT4.Dim.pv`](VERIFY.md#def-pt4-dim-pv), [`CountingPolytopes.SumPrinted.edge`](#def-countingpolytopes-sumprinted-edge), [`PT4.Dim.TO`](VERIFY.md#def-pt4-dim-to), [`PT4.Dim.ap`](VERIFY.md#def-pt4-dim-ap).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+Reader verdicts:
+
+- `CountingPolytopes.SumPrinted.facet_even`: SAME, Section 3.1, cells are facets, even d: Form >= 0 at the polygon vertices, zero at exactly the printed 2k ones, these independent, dimension 2k+1; also for n>=7. The word "facet" itself is not in the Lean text. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.SumPrinted.facet_odd`: SAME, Section 3.1, cells are facets, odd d: As `SumPrinted.facet_even` with the two apexes: the form is zero at a_sigma, positive at the other apex, and the d zero vectors are independent; coordinates (h-u, 2u). The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+
+### 3.1, lemma
+
+**Informal statement** (printed text):
+
+> Let $w$ be one of these caps. Then $T_{t,r}(w)$ is negative, zero or positive as follows. The cells are written relative to the centre: $(a,b)$ stands for $(i+a,j+b)$.
+>
+> | cap | negative (the *hole*) | zero (the *rim*) |
+> |---|---|---|
+> | $D$ | $(0,0),(1,0)$ | $(-1,0),(2,0),(0,\pm1),(1,\pm1)$ |
+> | $D'$ | $(0,0),(0,1)$ | $(0,-1),(0,2),(\pm1,0),(\pm1,1)$ |
+> | $X$ | $(0,0),(\pm1,0),(0,\pm1)$ | $(\pm2,0),(1,\pm1),(-1,\pm1)$ |
+> | $X'$ | $(0,0),(\pm1,0),(0,\pm1)$ | $(0,\pm2),(1,\pm1),(-1,\pm1)$ |
+>
+> At all other cells it is positive. The common kernel of the forms of the cells in the rim is the line of $w$.
+
+**Status:** proved.
+
+**Lean theorem** `CountingPolytopes.lem_holes` (file `CountingPolytopes/Statements.lean`):
+
+```lean
+theorem CountingPolytopes.lem_holes {n : ℕ} [NeZero n] (hn : 7 ≤ n) (k : PT4.Cap.Kind) (hk : k ≠ PT4.Cap.Kind.O)
+  (c : PT4.Cap.Cl n) :
+  (∀ (s : PT4.Cap.Cl n),
+      (PT4.Cap.InHole k c s → (PT4.Cap.T s) (PT4.Cap.cap k c) < 0) ∧
+        (PT4.Cap.InBd k c s → (PT4.Cap.T s) (PT4.Cap.cap k c) = 0) ∧
+          (¬PT4.Cap.InHole k c s → ¬PT4.Cap.InBd k c s → 0 < (PT4.Cap.T s) (PT4.Cap.cap k c))) ∧
+    ∀ (x : PT4.Cap.E5),
+      (∀ (s : PT4.Cap.Cl n), PT4.Cap.InBd k c s → (PT4.Cap.T s) x = 0) ↔ ∃ (r : ℝ), x = r • PT4.Cap.cap k c
+```
+
+```text
+'CountingPolytopes.lem_holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `NeZero n` (instance)
+  - `7 ≤ n` (named `hn`)
+  - `k ≠ PT4.Cap.Kind.O` (named `hk`)
+
+**Definitions of the project:** [`PT4.Cap.Kind`](VERIFY.md#def-pt4-cap-kind), [`PT4.Cap.Cl`](VERIFY.md#def-pt4-cap-cl), [`PT4.Cap.InHole`](VERIFY.md#def-pt4-cap-inhole), [`PT4.Cap.E5`](VERIFY.md#def-pt4-cap-e5), [`PT4.Cap.T`](#def-pt4-cap-t), [`PT4.Cap.cap`](VERIFY.md#def-pt4-cap-cap), [`PT4.Cap.InBd`](#def-pt4-cap-inbd).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- `InHole k c s` and `InBd k c s` are the two columns of the printed table for the cap of the kind `k` with the centre `c`.
+- The library has a fifth kind `O` of caps, which the lemma does not concern. The hypothesis `k ≠ .O` excludes it.
+- Lean needs only `n ≥ 7`. The paper has `n ≥ 55` and `n` prime to 3.
+- The proof is in `ShortProofs/PairCaps.lean`.
+
+Reader verdicts:
+
+- `CountingPolytopes.lem_holes`: STRONGER, Lemma 3.1: The signs at all cells for the four caps, with the printed holes and rims, and the common kernel of the rim. It holds for each n >= 7. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+
+### Section 3.2, text of the section: the classes H and B, (3.4), the holes are disjoint
+
+**Informal statement** (printed text):
+
+Printed text (Section 3.2): "the cells in the holes of these 8n caps have the classes H={0,1,5,6,10,11,15,18,20,23,25,28,32,34,35,36,38,42,44,45,46,48}, and those in the rims have the classes
+B={-3,-2,-1,2,3,4,7,8,9,12,13,14,16,17,19,21,22,24,26,27,29,31,33,37,39,41,43,47,49,51}. [...] The number of the pairs of a cap family and a cell of its hole is 22=|H|. [...] So the holes of different caps are
+disjoint. The sets H and B are disjoint, and |B|=30. [...] each row and each column of (Z/n)^2 contains exactly 30 rim pairs. (3.4)" Lean: `holeClasses`, `rimClasses` are the printed lists; `class_sets` has their
+lengths and that they are disjoint, also modulo `n`; `hole_iff` and `rim_iff` say that a pair is in a hole (a rim) of one of the caps exactly if its class is in the list; `holes_disjoint` says that the holes of
+different caps are disjoint; `thirty` is (3.4), for `n ≥ 55` and `3` a unit modulo `n`.
+
+**Status:** proved.
+
+**Lean theorem** `CountingPolytopes.SumPrinted.class_sets` (file `CountingPolytopes/Remarks/SumPrinted.lean`):
+
+```lean
+theorem CountingPolytopes.SumPrinted.class_sets {n : ℕ} (hn : 55 ≤ n) :
+  CountingPolytopes.SumPrinted.holeClasses.length = 22 ∧
+    CountingPolytopes.SumPrinted.holeClasses.Nodup ∧
+      CountingPolytopes.SumPrinted.rimClasses.length = 30 ∧
+        CountingPolytopes.SumPrinted.rimClasses.Nodup ∧
+          ∑ i : Fin 8, (PT4.Cap.fam i).1.hole.length = 22 ∧
+            (∀ c ∈ CountingPolytopes.SumPrinted.holeClasses,
+                ∀ c' ∈ CountingPolytopes.SumPrinted.rimClasses, ↑c ≠ ↑c') ∧
+              (List.map (fun (c : ℤ) ↦ ↑c) CountingPolytopes.SumPrinted.holeClasses).Nodup ∧
+                (List.map (fun (c : ℤ) ↦ ↑c) CountingPolytopes.SumPrinted.rimClasses).Nodup
+```
+
+```text
+'CountingPolytopes.SumPrinted.class_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `55 ≤ n` (named `hn`)
+
+**Lean theorem** `CountingPolytopes.SumPrinted.hole_iff` (file `CountingPolytopes/Remarks/SumPrinted.lean`):
+
+```lean
+theorem CountingPolytopes.SumPrinted.hole_iff {n : ℕ} (s : PT4.Cap.Cl n) :
+  (∃ (a : Fin 8 × ZMod n), PT4.Cap.InHole (PT4.Cap.fam a.1).1 (PT4.Cap.fce a) s) ↔
+    ∃ c ∈ CountingPolytopes.SumPrinted.holeClasses, s.1 - 3 * s.2 = ↑c
+```
+
+```text
+'CountingPolytopes.SumPrinted.hole_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `CountingPolytopes.SumPrinted.rim_iff` (file `CountingPolytopes/Remarks/SumPrinted.lean`):
+
+```lean
+theorem CountingPolytopes.SumPrinted.rim_iff {n : ℕ} (s : PT4.Cap.Cl n) :
+  PT4.Cap.FB s ↔ ∃ c ∈ CountingPolytopes.SumPrinted.rimClasses, s.1 - 3 * s.2 = ↑c
+```
+
+```text
+'CountingPolytopes.SumPrinted.rim_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `CountingPolytopes.SumPrinted.holes_disjoint` (file `CountingPolytopes/Remarks/SumPrinted.lean`):
+
+```lean
+theorem CountingPolytopes.SumPrinted.holes_disjoint {n : ℕ} (hn : 55 ≤ n) {a a' : Fin 8 × ZMod n} {s : PT4.Cap.Cl n}
+  (h : PT4.Cap.InHole (PT4.Cap.fam a.1).1 (PT4.Cap.fce a) s)
+  (h' : PT4.Cap.InHole (PT4.Cap.fam a'.1).1 (PT4.Cap.fce a') s) : a = a'
+```
+
+```text
+'CountingPolytopes.SumPrinted.holes_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `55 ≤ n` (named `hn`)
+  - `PT4.Cap.InHole (PT4.Cap.fam a.1).1 (PT4.Cap.fce a) s` (named `h`)
+  - `PT4.Cap.InHole (PT4.Cap.fam a'.1).1 (PT4.Cap.fce a') s` (named `h'`)
+
+**Lean theorem** `CountingPolytopes.SumPrinted.thirty` (file `CountingPolytopes/Remarks/SumPrinted.lean`):
+
+```lean
+theorem CountingPolytopes.SumPrinted.thirty {n : ℕ} (hn : 55 ≤ n) (h3 : IsUnit 3) :
+  (∀ (t : ZMod n), {r : ZMod n | PT4.Cap.FB (t, r)}.ncard = 30) ∧
+    ∀ (r : ZMod n), {t : ZMod n | PT4.Cap.FB (t, r)}.ncard = 30
+```
+
+```text
+'CountingPolytopes.SumPrinted.thirty' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `55 ≤ n` (named `hn`)
+  - `IsUnit 3` (named `h3`). Here `3` is an element of `ZMod n`, so the condition says that 3 does not divide `n`. Lean prints it without its type.
+
+**Definitions of the project:** [`CountingPolytopes.SumPrinted.holeClasses`](#def-countingpolytopes-sumprinted-holeclasses), [`CountingPolytopes.SumPrinted.rimClasses`](#def-countingpolytopes-sumprinted-rimclasses), [`PT4.Cap.Kind.hole`](VERIFY.md#def-pt4-cap-kind-hole), [`PT4.Cap.Kind`](VERIFY.md#def-pt4-cap-kind), [`PT4.Cap.fam`](VERIFY.md#def-pt4-cap-fam), [`PT4.Cap.Cl`](VERIFY.md#def-pt4-cap-cl), [`PT4.Cap.InHole`](VERIFY.md#def-pt4-cap-inhole), [`PT4.Cap.fce`](VERIFY.md#def-pt4-cap-fce), [`PT4.Cap.FB`](#def-pt4-cap-fb).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+Reader verdicts:
+
+- `CountingPolytopes.SumPrinted.class_sets`: SAME, Section 3.2, the class sets H and B: Sizes 22 and 30, disjoint and distinct mod n, hole cells add to 22; the two lists equal the printed ones. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.SumPrinted.hole_iff`: SAME, Section 3.2, classes of the holes: Hole cells are exactly the cells with class in H; holes are the lists of Lemma 3.1. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.SumPrinted.rim_iff`: SAME, Section 3.2, classes of the rims: Rim cells are exactly the cells with class in B; rims are the lists of Lemma 3.1. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.SumPrinted.holes_disjoint`: SAME, Section 3.2, holes of different caps are disjoint: All 8n caps; holes are the lists of Lemma 3.1. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.SumPrinted.thirty`: SAME, (3.4): Exactly 30 rim pairs in each row and in each column, n>=55 prime to 3. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+
+### 3.2, definition
+
+**Informal statement** (printed text):
+
+> Vectors $w_1,\dots,w_M$ of $\mathcal E$ with $h>0$ are *admissible* if the following holds. The *hole* of $w_m$ is the set of the cells $s$ with $T_s(w_m)<0$. A cell is *valid* if it is in no hole of a pair cap or of one of the $w_m$.
+>
+> (i) The holes of $w_1,\dots,w_M$ are not empty, they are contained in $\Omega$, and they are disjoint.
+> (ii) For each $m$ there are $d$ valid cells with independent forms that are $0$ at $w_m$.
+> (iii) If $\delta=1$, then there are two of these vectors, $(y;u;h)$ and $(y';u';h')$, with $u,u'\ne0$ and with $y,y'$ independent in $\mathbb R^{2k}$, such that the following holds for each of them and for each sign $\sigma$. The forms $h-\sum_la_{t_l}\cdot y_l$ on $\mathbb R^{2k+1}$, for the valid cells $(t,\sigma)$ whose forms are $0$ at the vector, have rank $2k$.
+>
+> We call the vectors $w_1,\dots,w_M$ the *general caps*, and the two of them in (iii) the *linking caps*. Condition (iii) is used only in the proof of Theorem 4.1 for odd $d$, where it fixes the position of the segment.
+
+**Status:** definition.
+
+**Lean definition** `CountingPolytopes.GeneralCaps.Admissible` (file `CountingPolytopes/AdmissibleCaps.lean`):
+
+```lean
+structure CountingPolytopes.GeneralCaps.Admissible (n : ℕ) {m δ M : ℕ}
+  (w : Fin M → CountingPolytopes.GeneralCaps.Space (m + 1) δ) : Prop
+number of parameters: 5
+fields:
+  CountingPolytopes.GeneralCaps.Admissible.height : ∀ (a : Fin M), 0 < (w a).2.2
+  CountingPolytopes.GeneralCaps.Admissible.hole_nonempty : ∀ (a : Fin M),
+      (CountingPolytopes.GeneralCaps.hole n (w a)).Nonempty
+  CountingPolytopes.GeneralCaps.Admissible.hole_free : ∀ (a : Fin M),
+      CountingPolytopes.GeneralCaps.hole n (w a) ⊆ CountingPolytopes.GeneralCaps.freeRegion m δ n
+  CountingPolytopes.GeneralCaps.Admissible.hole_disjoint : ∀ (a b : Fin M),
+      a ≠ b → Disjoint (CountingPolytopes.GeneralCaps.hole n (w a)) (CountingPolytopes.GeneralCaps.hole n (w b))
+  CountingPolytopes.GeneralCaps.Admissible.rim : ∀ (a : Fin M),
+      ∃ (s : Fin (2 * (m + 1) + δ) → CountingPolytopes.GeneralCaps.Cell (m + 1) δ n),
+        (∀ (i : Fin (2 * (m + 1) + δ)),
+            CountingPolytopes.GeneralCaps.Valid w (s i) ∧ (CountingPolytopes.GeneralCaps.cellForm (s i)) (w a) = 0) ∧
+          LinearIndependent ℝ fun (i : Fin (2 * (m + 1) + δ)) ↦ CountingPolytopes.GeneralCaps.cellForm (s i)
+  CountingPolytopes.GeneralCaps.Admissible.link : δ = 1 →
+      ∃ (a : Fin M) (b : Fin M),
+        (w a).2.1 ≠ 0 ∧
+          (w b).2.1 ≠ 0 ∧
+            LinearIndependent ℝ ![(w a).1, (w b).1] ∧
+              ∀ (c : Fin M),
+                c = a ∨ c = b →
+                  ∀ (σ : Fin δ → ℤˣ),
+                    Module.finrank ℝ
+                        ↥(Submodule.span ℝ
+                            {f : Module.Dual ℝ ((Fin (m + 1) → Fin 2 → ℝ) × ℝ) |
+                              ∃ (t : Fin (m + 1) → ZMod n),
+                                CountingPolytopes.GeneralCaps.Valid w (t, σ) ∧
+                                  (CountingPolytopes.GeneralCaps.cellForm (t, σ)) (w c) = 0 ∧
+                                    f = CountingPolytopes.GeneralCaps.planeForm t}) =
+                      2 * (m + 1)
+constructor:
+  CountingPolytopes.GeneralCaps.Admissible.mk {n m δ M : ℕ} {w : Fin M → CountingPolytopes.GeneralCaps.Space (m + 1) δ}
+    (height : ∀ (a : Fin M), 0 < (w a).2.2)
+    (hole_nonempty : ∀ (a : Fin M), (CountingPolytopes.GeneralCaps.hole n (w a)).Nonempty)
+    (hole_free :
+      ∀ (a : Fin M), CountingPolytopes.GeneralCaps.hole n (w a) ⊆ CountingPolytopes.GeneralCaps.freeRegion m δ n)
+    (hole_disjoint :
+      ∀ (a b : Fin M),
+        a ≠ b → Disjoint (CountingPolytopes.GeneralCaps.hole n (w a)) (CountingPolytopes.GeneralCaps.hole n (w b)))
+    (rim :
+      ∀ (a : Fin M),
+        ∃ (s : Fin (2 * (m + 1) + δ) → CountingPolytopes.GeneralCaps.Cell (m + 1) δ n),
+          (∀ (i : Fin (2 * (m + 1) + δ)),
+              CountingPolytopes.GeneralCaps.Valid w (s i) ∧ (CountingPolytopes.GeneralCaps.cellForm (s i)) (w a) = 0) ∧
+            LinearIndependent ℝ fun (i : Fin (2 * (m + 1) + δ)) ↦ CountingPolytopes.GeneralCaps.cellForm (s i))
+    (link :
+      δ = 1 →
+        ∃ (a : Fin M) (b : Fin M),
+          (w a).2.1 ≠ 0 ∧
+            (w b).2.1 ≠ 0 ∧
+              LinearIndependent ℝ ![(w a).1, (w b).1] ∧
+                ∀ (c : Fin M),
+                  c = a ∨ c = b →
+                    ∀ (σ : Fin δ → ℤˣ),
+                      Module.finrank ℝ
+                          ↥(Submodule.span ℝ
+                              {f : Module.Dual ℝ ((Fin (m + 1) → Fin 2 → ℝ) × ℝ) |
+                                ∃ (t : Fin (m + 1) → ZMod n),
+                                  CountingPolytopes.GeneralCaps.Valid w (t, σ) ∧
+                                    (CountingPolytopes.GeneralCaps.cellForm (t, σ)) (w c) = 0 ∧
+                                      f = CountingPolytopes.GeneralCaps.planeForm t}) =
+                        2 * (m + 1)) :
+    CountingPolytopes.GeneralCaps.Admissible n w
+```
+
+```text
+'CountingPolytopes.GeneralCaps.Admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+**Lean definition** `Short.Adm.AdmPE` (file `CountingPolytopes/ShortProofs/Admissible.lean`):
+
+```lean
+structure Short.Adm.AdmPE (n : ℕ) {m : ℕ} {κ : Type} (w : κ → PT4.Dim.Sp (m + 1)) : Prop
+number of parameters: 4
+fields:
+  Short.Adm.AdmPE.height : ∀ (a : κ), 0 < (w a).2
+  Short.Adm.AdmPE.hole_ne : ∀ (a : κ), ∃ (t : PT4.Dim.Ce (m + 1) n), (PT4.Dim.TT t) (w a) < 0
+  Short.Adm.AdmPE.hole_free : ∀ (a : κ) (t : PT4.Dim.Ce (m + 1) n), (PT4.Dim.TT t) (w a) < 0 → PT4.Dim.Fr t
+  Short.Adm.AdmPE.hole_disj : ∀ (a b : κ) (t : PT4.Dim.Ce (m + 1) n),
+      (PT4.Dim.TT t) (w a) < 0 → (PT4.Dim.TT t) (w b) < 0 → a = b
+  Short.Adm.AdmPE.rim : ∀ (a : κ),
+      ∃ (s : Fin (2 * (m + 1)) → PT4.Dim.Ce (m + 1) n),
+        (∀ (i : Fin (2 * (m + 1))), PT4.Dim.Vl w (s i) ∧ (PT4.Dim.TT (s i)) (w a) = 0) ∧
+          LinearIndependent ℝ fun (i : Fin (2 * (m + 1))) ↦ PT4.Dim.TT (s i)
+constructor:
+  Short.Adm.AdmPE.mk {n m : ℕ} {κ : Type} {w : κ → PT4.Dim.Sp (m + 1)} (height : ∀ (a : κ), 0 < (w a).2)
+    (hole_ne : ∀ (a : κ), ∃ (t : PT4.Dim.Ce (m + 1) n), (PT4.Dim.TT t) (w a) < 0)
+    (hole_free : ∀ (a : κ) (t : PT4.Dim.Ce (m + 1) n), (PT4.Dim.TT t) (w a) < 0 → PT4.Dim.Fr t)
+    (hole_disj : ∀ (a b : κ) (t : PT4.Dim.Ce (m + 1) n), (PT4.Dim.TT t) (w a) < 0 → (PT4.Dim.TT t) (w b) < 0 → a = b)
+    (rim :
+      ∀ (a : κ),
+        ∃ (s : Fin (2 * (m + 1)) → PT4.Dim.Ce (m + 1) n),
+          (∀ (i : Fin (2 * (m + 1))), PT4.Dim.Vl w (s i) ∧ (PT4.Dim.TT (s i)) (w a) = 0) ∧
+            LinearIndependent ℝ fun (i : Fin (2 * (m + 1))) ↦ PT4.Dim.TT (s i)) :
+    Short.Adm.AdmPE n w
+```
+
+```text
+'Short.Adm.AdmPE' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+**Lean definition** `Short.Adm.AdmPO` (file `CountingPolytopes/ShortProofs/Admissible.lean`):
+
+```lean
+structure Short.Adm.AdmPO (n : ℕ) {m : ℕ} {κ : Type} (w : κ → PT4.Dim.Sp (m + 1) × ℝ) : Prop
+number of parameters: 4
+fields:
+  Short.Adm.AdmPO.height : ∀ (a : κ), 0 < 2 * (w a).1.2 + (w a).2
+  Short.Adm.AdmPO.hole_ne : ∀ (a : κ), ∃ (s : PT4.Dim.Ce (m + 1) n × Bool), (PT4.Dim.TO s) (w a) < 0
+  Short.Adm.AdmPO.hole_free : ∀ (a : κ) (s : PT4.Dim.Ce (m + 1) n × Bool), (PT4.Dim.TO s) (w a) < 0 → PT4.Dim.Fr s.1
+  Short.Adm.AdmPO.hole_disj : ∀ (a b : κ) (s : PT4.Dim.Ce (m + 1) n × Bool),
+      (PT4.Dim.TO s) (w a) < 0 → (PT4.Dim.TO s) (w b) < 0 → a = b
+  Short.Adm.AdmPO.rim : ∀ (a : κ),
+      ∃ (s : Fin (2 * (m + 1) + 1) → PT4.Dim.Ce (m + 1) n × Bool),
+        (∀ (i : Fin (2 * (m + 1) + 1)), PT4.Dim.Vlo w (s i) ∧ (PT4.Dim.TO (s i)) (w a) = 0) ∧
+          LinearIndependent ℝ fun (i : Fin (2 * (m + 1) + 1)) ↦ PT4.Dim.TO (s i)
+  Short.Adm.AdmPO.link : ∃ (a : κ) (b : κ),
+      Short.Adm.LkP n w a ∧ Short.Adm.LkP n w b ∧ LinearIndependent ℝ ![(w a).1.1, (w b).1.1]
+constructor:
+  Short.Adm.AdmPO.mk {n m : ℕ} {κ : Type} {w : κ → PT4.Dim.Sp (m + 1) × ℝ}
+    (height : ∀ (a : κ), 0 < 2 * (w a).1.2 + (w a).2)
+    (hole_ne : ∀ (a : κ), ∃ (s : PT4.Dim.Ce (m + 1) n × Bool), (PT4.Dim.TO s) (w a) < 0)
+    (hole_free : ∀ (a : κ) (s : PT4.Dim.Ce (m + 1) n × Bool), (PT4.Dim.TO s) (w a) < 0 → PT4.Dim.Fr s.1)
+    (hole_disj :
+      ∀ (a b : κ) (s : PT4.Dim.Ce (m + 1) n × Bool), (PT4.Dim.TO s) (w a) < 0 → (PT4.Dim.TO s) (w b) < 0 → a = b)
+    (rim :
+      ∀ (a : κ),
+        ∃ (s : Fin (2 * (m + 1) + 1) → PT4.Dim.Ce (m + 1) n × Bool),
+          (∀ (i : Fin (2 * (m + 1) + 1)), PT4.Dim.Vlo w (s i) ∧ (PT4.Dim.TO (s i)) (w a) = 0) ∧
+            LinearIndependent ℝ fun (i : Fin (2 * (m + 1) + 1)) ↦ PT4.Dim.TO (s i))
+    (link :
+      ∃ (a : κ) (b : κ), Short.Adm.LkP n w a ∧ Short.Adm.LkP n w b ∧ LinearIndependent ℝ ![(w a).1.1, (w b).1.1]) :
+    Short.Adm.AdmPO n w
+```
+
+```text
+'Short.Adm.AdmPO' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+**Lean definition** `PT4.Dim.AdmE` (file `Library/CapsAllDims/Defs.lean`):
+
+```lean
+structure PT4.Dim.AdmE (n : ℕ) {m : ℕ} {κ : Type} (w : κ → PT4.Dim.Sp (m + 1)) : Prop
+number of parameters: 4
+fields:
+  PT4.Dim.AdmE.ht : ∀ (a : κ), 0 < (w a).2
+  PT4.Dim.AdmE.ne : ∀ (a : κ), ∃ (t : PT4.Dim.Ce (m + 1) n), (PT4.Dim.TT t) (w a) < 0
+  PT4.Dim.AdmE.dj : ∀ (a b : κ) (t : PT4.Dim.Ce (m + 1) n), (PT4.Dim.TT t) (w a) < 0 → (PT4.Dim.TT t) (w b) < 0 → a = b
+  PT4.Dim.AdmE.fr : ∀ (a : κ) (t : PT4.Dim.Ce (m + 1) n), (PT4.Dim.TT t) (w a) < 0 → PT4.Dim.Fr t
+  PT4.Dim.AdmE.ker : ∀ (a : κ) (x : PT4.Dim.Sp (m + 1)),
+      (∀ (t : PT4.Dim.Ce (m + 1) n), PT4.Dim.Vl w t → (PT4.Dim.TT t) (w a) = 0 → (PT4.Dim.TT t) x = 0) →
+        ∃ (c : ℝ), x = c • w a
+constructor:
+  PT4.Dim.AdmE.mk {n m : ℕ} {κ : Type} {w : κ → PT4.Dim.Sp (m + 1)} (ht : ∀ (a : κ), 0 < (w a).2)
+    (ne : ∀ (a : κ), ∃ (t : PT4.Dim.Ce (m + 1) n), (PT4.Dim.TT t) (w a) < 0)
+    (dj : ∀ (a b : κ) (t : PT4.Dim.Ce (m + 1) n), (PT4.Dim.TT t) (w a) < 0 → (PT4.Dim.TT t) (w b) < 0 → a = b)
+    (fr : ∀ (a : κ) (t : PT4.Dim.Ce (m + 1) n), (PT4.Dim.TT t) (w a) < 0 → PT4.Dim.Fr t)
+    (ker :
+      ∀ (a : κ) (x : PT4.Dim.Sp (m + 1)),
+        (∀ (t : PT4.Dim.Ce (m + 1) n), PT4.Dim.Vl w t → (PT4.Dim.TT t) (w a) = 0 → (PT4.Dim.TT t) x = 0) →
+          ∃ (c : ℝ), x = c • w a) :
+    PT4.Dim.AdmE n w
+```
+
+```text
+'PT4.Dim.AdmE' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+**Lean definition** `PT4.Dim.AdmO` (file `Library/CapsAllDims/Defs.lean`):
+
+```lean
+structure PT4.Dim.AdmO (n : ℕ) {m : ℕ} {κ : Type} (w : κ → PT4.Dim.Sp (m + 1) × ℝ) : Prop
+number of parameters: 4
+fields:
+  PT4.Dim.AdmO.ht : ∀ (a : κ), 0 < 2 * (w a).1.2 + (w a).2
+  PT4.Dim.AdmO.ne : ∀ (a : κ), ∃ (s : PT4.Dim.Ce (m + 1) n × Bool), (PT4.Dim.TO s) (w a) < 0
+  PT4.Dim.AdmO.dj : ∀ (a b : κ) (s : PT4.Dim.Ce (m + 1) n × Bool),
+      (PT4.Dim.TO s) (w a) < 0 → (PT4.Dim.TO s) (w b) < 0 → a = b
+  PT4.Dim.AdmO.fr : ∀ (a : κ) (s : PT4.Dim.Ce (m + 1) n × Bool), (PT4.Dim.TO s) (w a) < 0 → PT4.Dim.Fr s.1
+  PT4.Dim.AdmO.ker : ∀ (a : κ) (x : PT4.Dim.Sp (m + 1) × ℝ),
+      (∀ (s : PT4.Dim.Ce (m + 1) n × Bool), PT4.Dim.Vlo w s → (PT4.Dim.TO s) (w a) = 0 → (PT4.Dim.TO s) x = 0) →
+        ∃ (c : ℝ), x = c • w a
+  PT4.Dim.AdmO.lk : ∃ (a : κ) (b : κ),
+      PT4.Dim.Lk n w a ∧ PT4.Dim.Lk n w b ∧ ∀ (r s : ℝ), r • (w a).1.1 = s • (w b).1.1 → r = 0 ∧ s = 0
+constructor:
+  PT4.Dim.AdmO.mk {n m : ℕ} {κ : Type} {w : κ → PT4.Dim.Sp (m + 1) × ℝ} (ht : ∀ (a : κ), 0 < 2 * (w a).1.2 + (w a).2)
+    (ne : ∀ (a : κ), ∃ (s : PT4.Dim.Ce (m + 1) n × Bool), (PT4.Dim.TO s) (w a) < 0)
+    (dj : ∀ (a b : κ) (s : PT4.Dim.Ce (m + 1) n × Bool), (PT4.Dim.TO s) (w a) < 0 → (PT4.Dim.TO s) (w b) < 0 → a = b)
+    (fr : ∀ (a : κ) (s : PT4.Dim.Ce (m + 1) n × Bool), (PT4.Dim.TO s) (w a) < 0 → PT4.Dim.Fr s.1)
+    (ker :
+      ∀ (a : κ) (x : PT4.Dim.Sp (m + 1) × ℝ),
+        (∀ (s : PT4.Dim.Ce (m + 1) n × Bool), PT4.Dim.Vlo w s → (PT4.Dim.TO s) (w a) = 0 → (PT4.Dim.TO s) x = 0) →
+          ∃ (c : ℝ), x = c • w a)
+    (lk :
+      ∃ (a : κ) (b : κ),
+        PT4.Dim.Lk n w a ∧ PT4.Dim.Lk n w b ∧ ∀ (r s : ℝ), r • (w a).1.1 = s • (w b).1.1 → r = 0 ∧ s = 0) :
+    PT4.Dim.AdmO n w
+```
+
+```text
+'PT4.Dim.AdmO' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+**Definitions of the project:** [`CountingPolytopes.GeneralCaps.Space`](#def-countingpolytopes-generalcaps-space), [`PT4.Dim.Sp`](VERIFY.md#def-pt4-dim-sp).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- `Admissible` in `AdmissibleCaps.lean` is the printed definition with the printed formulas, in the coordinates `(y; u; h)` and for both parities. `δ` is a natural number, and `u` and `σ` are functions
+  on a set with `δ` elements. The hypotheses `n ≥ 55`, `n` prime to 3 and `k ≥ 2` are not a part of the definition; they are in the theorems. The same file proves for `n ≥ 7` that the definition
+  is equivalent to `AdmE` for `δ = 0` and to `AdmO` for `δ = 1`.
+- `AdmPE` (even `d`) and `AdmPO` (odd `d`) in `ShortProofs/Admissible.lean` are the same definition in the coordinates of the proofs. "Rank `2k`" in (iii) is written as: `2k` of these forms are independent. A larger rank is not
+  possible, because the forms are 0 at a vector that is not 0.
+- `AdmE` and `AdmO` are the forms that the theorems use as a hypothesis. They write (ii) and (iii) with kernels: "the common kernel of the valid forms that are 0 at `w_m` is the line of `w_m`".
+- `Short.Adm.admE_iff` and `Short.Adm.admO_iff` prove that the two forms are equivalent.
+- For odd `d` the coordinates are `((y; h - u), 2u)`.
+
+Reader verdicts:
+
+- `CountingPolytopes.GeneralCaps.Admissible`: SAME, Definition 3.2: The holes, the free region, the valid cells and the conditions (i), (ii), (iii), for both values of delta, with the printed coordinates. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `Short.Adm.AdmPE`: SAME, Definition 3.2, even d: The printed conditions for delta = 0 in the coordinates of the proofs. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `Short.Adm.AdmPO`: SAME, Definition 3.2, odd d: The printed conditions for delta = 1 in the coordinates ((y; h-u), 2u). The rank 2k in (iii) is given as 2k independent forms, and the rank cannot be larger. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `PT4.Dim.AdmE`: SAME, Definition 3.2, even d: Condition (ii) is written with the common kernel: it is the line of the vector. This is equivalent, because the vector is not 0. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `PT4.Dim.AdmO`: SAME, Definition 3.2, odd d: Conditions (ii) and (iii) are written with common kernels, which are lines. This is equivalent, because the vectors are not 0. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+
+### 3.3, lemma
+
+**Informal statement** (printed text):
+
+> All cells of a cross are valid.
+
+**Status:** proved.
+
+**Lean theorem** `CountingPolytopes.lem_cross_even` (file `CountingPolytopes/Statements.lean`):
+
+```lean
+theorem CountingPolytopes.lem_cross_even {n m : ℕ} [NeZero n] (hn : 55 ≤ n) (hm : 1 ≤ m) {κ : Type}
+  {w : κ → PT4.Dim.Sp (m + 1)} (hw : PT4.Dim.AdmE n w) (l : Fin m) {t r c : ZMod n} (h : PT4.Cap.FB (t, r))
+  (hc : t - 3 * c = 16) {e : Fin m → ZMod n} (he : ∀ (j : Fin m), e j = 0 ∨ e j = 1 ∨ e j = -1) :
+  PT4.Dim.Vl w (PT4.Dim.crs l t r c e)
+```
+
+```text
+'CountingPolytopes.lem_cross_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `NeZero n` (instance)
+  - `55 ≤ n` (named `hn`)
+  - `1 ≤ m` (named `hm`)
+  - `PT4.Dim.AdmE n w` (named `hw`)
+  - `PT4.Cap.FB (t, r)` (named `h`)
+  - `t - 3 * c = 16` (named `hc`)
+  - `∀ (j : Fin m), e j = 0 ∨ e j = 1 ∨ e j = -1` (named `he`)
+
+**Lean theorem** `CountingPolytopes.lem_cross_odd` (file `CountingPolytopes/Statements.lean`):
+
+```lean
+theorem CountingPolytopes.lem_cross_odd {n m : ℕ} [NeZero n] (hn : 55 ≤ n) (hm : 1 ≤ m) {κ : Type}
+  {w : κ → PT4.Dim.Sp (m + 1) × ℝ} (hw : PT4.Dim.AdmO n w) (l : Fin m) {t r c : ZMod n} (h : PT4.Cap.FB (t, r))
+  (hc : t - 3 * c = 16) {e : Fin m → ZMod n} (he : ∀ (j : Fin m), e j = 0 ∨ e j = 1 ∨ e j = -1) (b : Bool) :
+  PT4.Dim.Vlo w (PT4.Dim.crs l t r c e, b)
+```
+
+```text
+'CountingPolytopes.lem_cross_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `NeZero n` (instance)
+  - `55 ≤ n` (named `hn`)
+  - `1 ≤ m` (named `hm`)
+  - `PT4.Dim.AdmO n w` (named `hw`)
+  - `PT4.Cap.FB (t, r)` (named `h`)
+  - `t - 3 * c = 16` (named `hc`)
+  - `∀ (j : Fin m), e j = 0 ∨ e j = 1 ∨ e j = -1` (named `he`)
+
+**Definitions of the project:** [`PT4.Dim.Sp`](VERIFY.md#def-pt4-dim-sp), [`PT4.Dim.AdmE`](VERIFY.md#def-pt4-dim-adme), [`PT4.Cap.FB`](#def-pt4-cap-fb), [`PT4.Dim.Vl`](VERIFY.md#def-pt4-dim-vl), [`PT4.Dim.crs`](#def-pt4-dim-crs), [`PT4.Dim.AdmO`](VERIFY.md#def-pt4-dim-admo), [`PT4.Dim.Vlo`](VERIFY.md#def-pt4-dim-vlo), [`PT4.Dim.Ce`](VERIFY.md#def-pt4-dim-ce).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- The cells of a cross have at most one place with `c ± 1`. Lean permits a step at each place, so the statement is more general.
+- The case `c` with `t₁ - 3c = 16` is the hypothesis `hc`.
+
+Reader verdicts:
+
+- `CountingPolytopes.lem_cross_even`: STRONGER, Lemma 3.3, even d: Every place may deviate by +-1, not only one. "Hole of a pair cap" is the list of Lemma 3.1, not the sign of the form. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.lem_cross_odd`: STRONGER, Lemma 3.3, odd d: Every place may deviate by +-1, not only one; both signs. "Hole of a pair cap" is the list of Lemma 3.1, not the sign of the form. Empty for n=55, 56, as in the paper (free region empty). The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+
+### 3.4, lemma
+
+**Informal statement** (printed text):
+
+> Let $x$ be a listed vector. If $x^*\in\mathcal E$ satisfies $T_s(x^*)=0$ for all valid cells $s$ with $T_s(x)=0$, then $x^*$ is a multiple of $x$.
+
+**Status:** proved.
+
+**Lean theorem** `CountingPolytopes.lem_kernel_even` (file `CountingPolytopes/Statements.lean`):
+
+```lean
+theorem CountingPolytopes.lem_kernel_even {n m : ℕ} [NeZero n] {κ : Type} (hn : 55 ≤ n) (h3 : IsUnit 3) (hm : 1 ≤ m)
+  {w : κ → PT4.Dim.Sp (m + 1)} (hw : PT4.Dim.AdmE n w) (a : PT4.Dim.Vd m n κ) (y : PT4.Dim.Sp (m + 1))
+  (h : ∀ (t : PT4.Dim.Ce (m + 1) n), PT4.Dim.Vl w t → (PT4.Dim.TT t) (PT4.Dim.gd n w a) = 0 → (PT4.Dim.TT t) y = 0) :
+  ∃ (r : ℝ), y = r • PT4.Dim.gd n w a
+```
+
+```text
+'CountingPolytopes.lem_kernel_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `NeZero n` (instance)
+  - `55 ≤ n` (named `hn`)
+  - `IsUnit 3` (named `h3`). Here `3` is an element of `ZMod n`, so the condition says that 3 does not divide `n`. Lean prints it without its type.
+  - `1 ≤ m` (named `hm`)
+  - `PT4.Dim.AdmE n w` (named `hw`)
+  - `∀ (t : PT4.Dim.Ce (m + 1) n), PT4.Dim.Vl w t → (PT4.Dim.TT t) (PT4.Dim.gd n w a) = 0 → (PT4.Dim.TT t) y = 0` (named `h`)
+
+**Lean theorem** `CountingPolytopes.lem_kernel_odd` (file `CountingPolytopes/Statements.lean`):
+
+```lean
+theorem CountingPolytopes.lem_kernel_odd {n m : ℕ} [NeZero n] {κ : Type} (hn : 55 ≤ n) (h3 : IsUnit 3) (hm : 1 ≤ m)
+  {w : κ → PT4.Dim.Sp (m + 1) × ℝ} (hw : PT4.Dim.AdmO n w) (a : PT4.Dim.Vo m n κ) (y : PT4.Dim.Sp (m + 1) × ℝ)
+  (h :
+    ∀ (s : PT4.Dim.Ce (m + 1) n × Bool),
+      PT4.Dim.Vlo w s → (PT4.Dim.TO s) (PT4.Dim.go n w a) = 0 → (PT4.Dim.TO s) y = 0) :
+  ∃ (r : ℝ), y = r • PT4.Dim.go n w a
+```
+
+```text
+'CountingPolytopes.lem_kernel_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `NeZero n` (instance)
+  - `55 ≤ n` (named `hn`)
+  - `IsUnit 3` (named `h3`). Here `3` is an element of `ZMod n`, so the condition says that 3 does not divide `n`. Lean prints it without its type.
+  - `1 ≤ m` (named `hm`)
+  - `PT4.Dim.AdmO n w` (named `hw`)
+  - `∀ (s : PT4.Dim.Ce (m + 1) n × Bool), PT4.Dim.Vlo w s → (PT4.Dim.TO s) (PT4.Dim.go n w a) = 0 → (PT4.Dim.TO s) y = 0` (named `h`)
+
+**Definitions of the project:** [`PT4.Dim.Sp`](VERIFY.md#def-pt4-dim-sp), [`PT4.Dim.AdmE`](VERIFY.md#def-pt4-dim-adme), [`PT4.Dim.Vd`](VERIFY.md#def-pt4-dim-vd), [`PT4.Dim.Ce`](VERIFY.md#def-pt4-dim-ce), [`PT4.Dim.Vl`](VERIFY.md#def-pt4-dim-vl), [`PT4.Dim.TT`](VERIFY.md#def-pt4-dim-tt), [`PT4.Dim.gd`](VERIFY.md#def-pt4-dim-gd), [`PT4.Dim.AdmO`](VERIFY.md#def-pt4-dim-admo), [`PT4.Dim.Vo`](VERIFY.md#def-pt4-dim-vo), [`PT4.Dim.Vlo`](VERIFY.md#def-pt4-dim-vlo), [`PT4.Dim.TO`](VERIFY.md#def-pt4-dim-to), [`PT4.Dim.go`](VERIFY.md#def-pt4-dim-go).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- `gd n w` and `go n w` are the families of the listed vectors for even and for odd `d`.
+- "`n` prime to 3" is the hypothesis that 3 is invertible in `ℤ/n`.
+
+Reader verdicts:
+
+- `CountingPolytopes.lem_kernel_even`: SAME, Lemma 3.4, even d: For each listed vector: polygon vertex, pair cap or general cap. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `CountingPolytopes.lem_kernel_odd`: SAME, Lemma 3.4, odd d: For each listed vector, with the two apexes. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+
+### 3.5, proposition
+
+**Informal statement** (printed text):
+
+> $\mathcal P$ is a $d$-polytope. Its vertices are the $kn+2\delta+8(k-1)n+M$ listed points, and these are different.
+
+**Status:** proved.
+
+**Lean theorem** `CountingPolytopes.prop_vertices_even` (file `CountingPolytopes/Statements.lean`):
+
+```lean
+theorem CountingPolytopes.prop_vertices_even {n m : ℕ} [NeZero n] {κ : Type} (hn : 55 ≤ n) (h3 : IsUnit 3) (hm : 1 ≤ m)
+  {w : κ → PT4.Dim.Sp (m + 1)} (hw : PT4.Dim.AdmE n w) : PU6.HPoly (PT4.Dim.gd n w)
+```
+
+```text
+'CountingPolytopes.prop_vertices_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `NeZero n` (instance)
+  - `55 ≤ n` (named `hn`)
+  - `IsUnit 3` (named `h3`). Here `3` is an element of `ZMod n`, so the condition says that 3 does not divide `n`. Lean prints it without its type.
+  - `1 ≤ m` (named `hm`)
+  - `PT4.Dim.AdmE n w` (named `hw`)
+
+**Lean theorem** `CountingPolytopes.prop_vertices_odd` (file `CountingPolytopes/Statements.lean`):
+
+```lean
+theorem CountingPolytopes.prop_vertices_odd {n m : ℕ} [NeZero n] {κ : Type} (hn : 55 ≤ n) (h3 : IsUnit 3) (hm : 1 ≤ m)
+  {w : κ → PT4.Dim.Sp (m + 1) × ℝ} (hw : PT4.Dim.AdmO n w) : PU6.HPoly (PT4.Dim.go n w)
+```
+
+```text
+'CountingPolytopes.prop_vertices_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `NeZero n` (instance)
+  - `55 ≤ n` (named `hn`)
+  - `IsUnit 3` (named `h3`). Here `3` is an element of `ZMod n`, so the condition says that 3 does not divide `n`. Lean prints it without its type.
+  - `1 ≤ m` (named `hm`)
+  - `PT4.Dim.AdmO n w` (named `hw`)
+
+**Lean theorem** `CountingPolytopes.prop_vertices_number` (file `CountingPolytopes/Statements.lean`):
+
+```lean
+theorem CountingPolytopes.prop_vertices_number {n m M : ℕ} [NeZero n] :
+  Fintype.card (PT4.Dim.Vd m n (Fin M)) = (m + 1) * n + 8 * m * n + M ∧
+    Fintype.card (PT4.Dim.Vo m n (Fin M)) = (m + 1) * n + 2 + 8 * m * n + M
+```
+
+```text
+'CountingPolytopes.prop_vertices_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `NeZero n` (instance)
+
+**Definitions of the project:** [`PT4.Dim.Sp`](VERIFY.md#def-pt4-dim-sp), [`PT4.Dim.AdmE`](VERIFY.md#def-pt4-dim-adme), [`PU6.HPoly`](VERIFY.md#def-pu6-hpoly), [`PT4.Dim.Vd`](VERIFY.md#def-pt4-dim-vd), [`PT4.Dim.gd`](VERIFY.md#def-pt4-dim-gd), [`PT4.Dim.AdmO`](VERIFY.md#def-pt4-dim-admo), [`PT4.Dim.Vo`](VERIFY.md#def-pt4-dim-vo), [`PT4.Dim.go`](VERIFY.md#def-pt4-dim-go), [`PT4.Dim.Bs`](VERIFY.md#def-pt4-dim-bs-2).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- `PU6.HPoly` is the vector form of "these are the vertices of a polytope": the vectors span the space, one form is positive at all of them, and for each of them there is a form that is 0 at it and positive at all others. So the points are different.
+- `prop_vertices_number` counts the names of the listed vectors.
+
+Reader verdicts:
+
+- `CountingPolytopes.prop_vertices_even`: SAME, Proposition 3.5, even d: The listed vectors span the space, a form is positive at all of them, and each has a form that is 0 at it and positive at all others. So they are the different vertices of a d-polytope. The number is in `prop_vertices_number`. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `CountingPolytopes.prop_vertices_odd`: SAME, Proposition 3.5, odd d: The same for odd d, with the two apexes. The number is in `prop_vertices_number`. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `CountingPolytopes.prop_vertices_number`: SAME, Proposition 3.5, the number: kn + 8(k-1)n + M for even d and two more for odd d, with k = m+1. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+
+### 4.2, lemma
+
+**Informal statement** (printed text):
+
+> $\dim Z(t_1,r)\le4$.
+
+**Status:** proved.
+
+**Lean theorem** `CountingPolytopes.lem_dim4_even` (file `CountingPolytopes/Statements.lean`):
+
+```lean
+theorem CountingPolytopes.lem_dim4_even {n m : ℕ} [NeZero n] {E : Type} [AddCommGroup E] [_root_.Module ℝ E]
+  [FiniteDimensional ℝ E] (hn : 55 ≤ n) (hd : Module.finrank ℝ E = 2 * (m + 1) + 1) (x : PT4.Dim.Bs m n → E)
+  (F : PT4.Dim.Ce (m + 1) n → Module.Dual ℝ E)
+  (H :
+    ∀ (t : PT4.Dim.Ce (m + 1) n),
+      (∀ (l : Fin m), PT4.Cap.FB (t 0, t l.succ)) →
+        ∀ (a : PT4.Dim.Bs m n), 0 ≤ (F t) (x a) ∧ ((F t) (x a) = 0 ↔ (PT4.Dim.TT t) (PT4.Dim.bs a) = 0))
+  (l : Fin m) {t r c : ZMod n} (hs : PT4.Cap.FB (t, r)) (hc : t - 3 * c = 16) (Z : Submodule ℝ E)
+  (hZ :
+    ∀ z ∈ Z,
+      (F (PT4.Dim.crs l t r c 0)) z = 0 ∧
+        ∀ (j : Fin m), j ≠ l → ∀ (b : Bool), (F (PT4.Dim.crs l t r c (PT4.Dim.Cross.off n j b))) z = 0) :
+  Module.finrank ℝ ↥Z ≤ 4
+```
+
+```text
+'CountingPolytopes.lem_dim4_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `NeZero n` (instance)
+  - `FiniteDimensional ℝ E` (instance)
+  - `55 ≤ n` (named `hn`)
+  - `Module.finrank ℝ E = 2 * (m + 1) + 1` (named `hd`)
+  - `∀ (t : PT4.Dim.Ce (m + 1) n), (∀ (l : Fin m), PT4.Cap.FB (t 0, t l.succ)) → ∀ (a : PT4.Dim.Bs m n), 0 ≤ (F t) (x a) ∧ ((F t) (x a) = 0 ↔ (PT4.Dim.TT t) (PT4.Dim.bs a) = 0)` (named `H`)
+  - `PT4.Cap.FB (t, r)` (named `hs`)
+  - `t - 3 * c = 16` (named `hc`)
+  - `∀ z ∈ Z, (F (PT4.Dim.crs l t r c 0)) z = 0 ∧ ∀ (j : Fin m), j ≠ l → ∀ (b : Bool), (F (PT4.Dim.crs l t r c (PT4.Dim.Cross.off n j b))) z = 0` (named `hZ`)
+
+**Lean theorem** `CountingPolytopes.lem_dim4_odd` (file `CountingPolytopes/Statements.lean`):
+
+```lean
+theorem CountingPolytopes.lem_dim4_odd {n m : ℕ} [NeZero n] {E : Type} [AddCommGroup E] [_root_.Module ℝ E]
+  [FiniteDimensional ℝ E] (hn : 55 ≤ n) (hd : Module.finrank ℝ E = 2 * (m + 1) + 2) (x : PT4.Dim.Bs m n → E)
+  (F : PT4.Dim.Ce (m + 1) n × Bool → Module.Dual ℝ E) (A : E)
+  (H :
+    ∀ (t : PT4.Dim.Ce (m + 1) n),
+      (∀ (l : Fin m), PT4.Cap.FB (t 0, t l.succ)) →
+        ∀ (b : Bool) (a : PT4.Dim.Bs m n),
+          0 ≤ (F (t, b)) (x a) ∧ ((F (t, b)) (x a) = 0 ↔ (PT4.Dim.TT t) (PT4.Dim.bs a) = 0))
+  (hA :
+    ∀ (t : PT4.Dim.Ce (m + 1) n),
+      (∀ (l : Fin m), PT4.Cap.FB (t 0, t l.succ)) → (F (t, false)) A = 0 ∧ 0 < (F (t, true)) A)
+  (l : Fin m) {t r c : ZMod n} (hs : PT4.Cap.FB (t, r)) (hc : t - 3 * c = 16) (Z : Submodule ℝ E)
+  (hZ :
+    ∀ z ∈ Z,
+      (∀ (s : Bool), (F (PT4.Dim.crs l t r c 0, s)) z = 0) ∧
+        ∀ (j : Fin m), j ≠ l → ∀ (b s : Bool), (F (PT4.Dim.crs l t r c (PT4.Dim.Cross.off n j b), s)) z = 0) :
+  Module.finrank ℝ ↥Z ≤ 4
+```
+
+```text
+'CountingPolytopes.lem_dim4_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `NeZero n` (instance)
+  - `FiniteDimensional ℝ E` (instance)
+  - `55 ≤ n` (named `hn`)
+  - `Module.finrank ℝ E = 2 * (m + 1) + 2` (named `hd`)
+  - `∀ (t : PT4.Dim.Ce (m + 1) n), (∀ (l : Fin m), PT4.Cap.FB (t 0, t l.succ)) → ∀ (b : Bool) (a : PT4.Dim.Bs m n), 0 ≤ (F (t, b)) (x a) ∧ ((F (t, b)) (x a) = 0 ↔ (PT4.Dim.TT t) (PT4.Dim.bs a) = 0)` (named `H`)
+  - `∀ (t : PT4.Dim.Ce (m + 1) n), (∀ (l : Fin m), PT4.Cap.FB (t 0, t l.succ)) → (F (t, false)) A = 0 ∧ 0 < (F (t, true)) A` (named `hA`)
+  - `PT4.Cap.FB (t, r)` (named `hs`)
+  - `t - 3 * c = 16` (named `hc`)
+  - `∀ z ∈ Z, (∀ (s : Bool), (F (PT4.Dim.crs l t r c 0, s)) z = 0) ∧ ∀ (j : Fin m), j ≠ l → ∀ (b s : Bool), (F (PT4.Dim.crs l t r c (PT4.Dim.Cross.off n j b), s)) z = 0` (named `hZ`)
+
+**Definitions of the project:** [`PT4.Dim.Bs`](VERIFY.md#def-pt4-dim-bs-2), [`PT4.Dim.Ce`](VERIFY.md#def-pt4-dim-ce), [`PT4.Cap.FB`](#def-pt4-cap-fb), [`PT4.Dim.Sp`](VERIFY.md#def-pt4-dim-sp), [`PT4.Dim.TT`](VERIFY.md#def-pt4-dim-tt), [`PT4.Dim.bs`](VERIFY.md#def-pt4-dim-bs), [`PT4.Dim.crs`](#def-pt4-dim-crs), [`PT4.Dim.Cross.off`](#def-pt4-dim-cross-off).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- The hypotheses on `x`, `F` and `A` are (4.1) at the cells of the crosses. This is all that the printed proof uses.
+- Lean states the bound for each subspace `Z` on which all forms of the cross are 0. The common kernel is the largest one.
+
+Reader verdicts:
+
+- `CountingPolytopes.lem_dim4_even`: STRONGER, Lemma 4.2, even d: Same bound 4 for the same cross; needs the forms only at cells with all pairs in the rims, and no vectors w_m, no condition that n is prime to 3. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.lem_dim4_odd`: STRONGER, Lemma 4.2, odd d: Same bound 4 with both signs and one apex; needs the forms only at cells with all pairs in the rims, and no vectors w_m, no condition that n is prime to 3. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+
+### 4.3, lemma
+
+**Informal statement** (printed text):
+
+> The span of all $V_i,U_j,W_w$ has dimension $5$. There are subspaces $\mathcal V$ and $\mathcal U$ of dimension $3$ that contain all $V_i$ and all $U_j$, respectively, and $\mathcal V\cap\mathcal U=\langle o^*\rangle$ has dimension $1$. Each three consecutive $V_i$ are a basis of $\mathcal V$, and each three consecutive $U_j$ are a basis of $\mathcal U$. After a change of the sign of $o^*$ we have $F_{t,r}(o^*)>0$ for all rim pairs $(t,r)$.
+
+**Status:** proved.
+
+**Lean theorem** `CountingPolytopes.lem_five` (file `CountingPolytopes/Statements.lean`):
+
+```lean
+theorem CountingPolytopes.lem_five {n : ℕ} [NeZero n] {E : Type} [AddCommGroup E] [_root_.Module ℝ E] [FiniteDimensional ℝ E]
+  (hn : 55 ≤ n) (h3 : IsUnit 3) (x : PT4.Dim.V4 n → E) (F : PT4.Cap.Cl n → Module.Dual ℝ E)
+  (Z : PT4.Cap.Cl n → Submodule ℝ E)
+  (H :
+    ∀ (s : PT4.Cap.Cl n), PT4.Cap.FB s → ∀ (a : PT4.Dim.V4 n), 0 ≤ (F s) (x a) ∧ ((F s) (x a) = 0 ↔ PT4.Dim.I4 s a))
+  (hZ : ∀ (s : PT4.Cap.Cl n), PT4.Cap.FB s → Module.finrank ℝ ↥(Z s) ≤ 4)
+  (hx : ∀ (s : PT4.Cap.Cl n), PT4.Cap.FB s → ∀ (a : PT4.Dim.V4 n), PT4.Dim.I4 s a → x a ∈ Z s) :
+  Module.finrank ℝ ↥(Submodule.span ℝ (Set.range x)) = 5 ∧
+    ∃ (𝒱 : Submodule ℝ E) (𝒰 : Submodule ℝ E) (o : E),
+      Module.finrank ℝ ↥𝒱 = 3 ∧
+        Module.finrank ℝ ↥𝒰 = 3 ∧
+          (∀ (i : ZMod n), x (Sum.inl (Sum.inl i)) ∈ 𝒱) ∧
+            (∀ (j : ZMod n), x (Sum.inl (Sum.inr j)) ∈ 𝒰) ∧
+              (∀ (i : ZMod n),
+                  LinearIndependent ℝ
+                      ![x (Sum.inl (Sum.inl (i - 1))), x (Sum.inl (Sum.inl i)), x (Sum.inl (Sum.inl (i + 1)))] ∧
+                    Submodule.span ℝ
+                        {x (Sum.inl (Sum.inl (i - 1))), x (Sum.inl (Sum.inl i)), x (Sum.inl (Sum.inl (i + 1)))} =
+                      𝒱) ∧
+                (∀ (j : ZMod n),
+                    LinearIndependent ℝ
+                        ![x (Sum.inl (Sum.inr (j - 1))), x (Sum.inl (Sum.inr j)), x (Sum.inl (Sum.inr (j + 1)))] ∧
+                      Submodule.span ℝ
+                          {x (Sum.inl (Sum.inr (j - 1))), x (Sum.inl (Sum.inr j)), x (Sum.inl (Sum.inr (j + 1)))} =
+                        𝒰) ∧
+                  o ≠ 0 ∧
+                    𝒱 ⊓ 𝒰 = ℝ ∙ o ∧
+                      𝒱 ⊔ 𝒰 = Submodule.span ℝ (Set.range x) ∧ ∀ (s : PT4.Cap.Cl n), PT4.Cap.FB s → 0 < (F s) o
+```
+
+```text
+'CountingPolytopes.lem_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `NeZero n` (instance)
+  - `FiniteDimensional ℝ E` (instance)
+  - `55 ≤ n` (named `hn`)
+  - `IsUnit 3` (named `h3`). Here `3` is an element of `ZMod n`, so the condition says that 3 does not divide `n`. Lean prints it without its type.
+  - `∀ (s : PT4.Cap.Cl n), PT4.Cap.FB s → ∀ (a : PT4.Dim.V4 n), 0 ≤ (F s) (x a) ∧ ((F s) (x a) = 0 ↔ PT4.Dim.I4 s a)` (named `H`)
+  - `∀ (s : PT4.Cap.Cl n), PT4.Cap.FB s → Module.finrank ℝ ↥(Z s) ≤ 4` (named `hZ`)
+  - `∀ (s : PT4.Cap.Cl n), PT4.Cap.FB s → ∀ (a : PT4.Dim.V4 n), PT4.Dim.I4 s a → x a ∈ Z s` (named `hx`)
+
+**Definitions of the project:** [`PT4.Dim.V4`](#def-pt4-dim-v4), [`PT4.Cap.Cl`](VERIFY.md#def-pt4-cap-cl), [`PT4.Cap.FB`](#def-pt4-cap-fb), [`PT4.Dim.I4`](#def-pt4-dim-i4).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- The spaces `Z s` are data with the two properties that Lemma 4.2 and the sentence after it give: dimension at most 4, and `Z s` contains the vectors at which the form of `s` is 0.
+- The lemma holds in any real vector space of finite dimension.
+- Lean also states `𝒱 + 𝒰` = the span of all vectors.
+- The proof is in `ShortProofs/FiveSpace.lean`; it follows the printed proof.
+
+Reader verdicts:
+
+- `CountingPolytopes.lem_five`: STRONGER, Lemma 4.3: All printed claims, for any vectors and forms with the zeros and signs of the rim pairs and with spaces of dimension at most 4 as in Lemma 4.2. The vectors and forms of the paper have these properties. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+
+### 4.4, lemma
+
+**Informal statement** (printed text):
+
+> There are numbers $\varsigma_i>0$ with $\ell_t(V_i)=\varsigma_i\,A(t-i)$ for all $t,i\in\mathbb Z/n$, where $A$ is the function in (3.2). In the same way $m_r(U_j)=\varsigma'_jA(r-j)$ with $\varsigma'_j>0$.
+
+**Status:** proved.
+
+**Lean theorem** `CountingPolytopes.lem_level` (file `CountingPolytopes/Statements.lean`):
+
+```lean
+theorem CountingPolytopes.lem_level {n : ℕ} [NeZero n] {E : Type} [AddCommGroup E] [_root_.Module ℝ E] [FiniteDimensional ℝ E]
+  {V U : ZMod n → E} {F : ZMod n → ZMod n → Module.Dual ℝ E} {ok : ZMod n → ZMod n → Prop} (hn : 10 ≤ n)
+  (hd : Module.finrank ℝ E = 5) (h : PT4.Cap.Side V U F ok)
+  (h' : PT4.Cap.Side U V (fun (r t : ZMod n) ↦ F t r) fun (r t : ZMod n) ↦ ok t r)
+  (pU : ∀ (j k : ZMod n), ∃ (a : ℝ) (b : ℝ) (c : ℝ), U k = a • U (j - 1) + b • U j + c • U (j + 1))
+  (pV : ∀ (i k : ZMod n), ∃ (a : ℝ) (b : ℝ) (c : ℝ), V k = a • V (i - 1) + b • V i + c • V (i + 1)) (o : E)
+  (o1 : o ∈ Submodule.span ℝ (Set.range V)) (o2 : o ∈ Submodule.span ℝ (Set.range U))
+  (o3 : ∀ (t r : ZMod n), ok t r → 0 < (F t r) o)
+  (o4 : ∀ (x : E), ∃ y ∈ Submodule.span ℝ (Set.range V), ∃ w ∈ Submodule.span ℝ (Set.range U), x = y + w)
+  (i : ZMod n) : ∃ (s : ℝ), 0 < s ∧ ∀ (t r : ZMod n), ok t r → (F t r) (V i) = (F t r) o * (s * PT4.Cap.A (t - i))
+```
+
+```text
+'CountingPolytopes.lem_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `NeZero n` (instance)
+  - `FiniteDimensional ℝ E` (instance)
+  - `10 ≤ n` (named `hn`)
+  - `Module.finrank ℝ E = 5` (named `hd`)
+  - `PT4.Cap.Side V U F ok` (named `h`)
+  - `PT4.Cap.Side U V (fun (r t : ZMod n) ↦ F t r) fun (r t : ZMod n) ↦ ok t r` (named `h'`)
+  - `∀ (j k : ZMod n), ∃ (a : ℝ) (b : ℝ) (c : ℝ), U k = a • U (j - 1) + b • U j + c • U (j + 1)` (named `pU`)
+  - `∀ (i k : ZMod n), ∃ (a : ℝ) (b : ℝ) (c : ℝ), V k = a • V (i - 1) + b • V i + c • V (i + 1)` (named `pV`)
+  - `o ∈ Submodule.span ℝ (Set.range V)` (named `o1`)
+  - `o ∈ Submodule.span ℝ (Set.range U)` (named `o2`)
+  - `∀ (t r : ZMod n), ok t r → 0 < (F t r) o` (named `o3`)
+  - `∀ (x : E), ∃ y ∈ Submodule.span ℝ (Set.range V), ∃ w ∈ Submodule.span ℝ (Set.range U), x = y + w` (named `o4`)
+
+**Definitions of the project:** [`PT4.Cap.Side`](#def-pt4-cap-side), [`PT4.Cap.A`](#def-pt4-cap-a).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- The forms are not scaled, so the formula has the factor `F t r o`. The values are given for rim pairs `(t, r)`.
+- `Side V U F ok` collects the zeros and signs of the forms and the caps `D` and `X` that the proof uses. The hypotheses `pU`, `pV`, `o1` to `o4` are Lemma 4.3.
+- The second formula is the same theorem with the two polygons exchanged.
+
+Reader verdicts:
+
+- `CountingPolytopes.lem_level`: SAME, Lemma 4.4: The formula for the first polygon, with the form divided by its value at o*. The hypotheses are symmetric in the two polygons, so the theorem with the polygons exchanged is the second sentence. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+
+### Section 4.3, text of the proof of Lemma 4.4: the positive eigenvector of the path
+
+**Informal statement** (printed text):
+
+> In other words, $(h(1),\dots,h(n-1))$ is a positive eigenvector of the adjacency matrix of a path with $n-1$ vertices, and only the largest eigenvalue $2\cos(\pi/n)$ has such an eigenvector.
+
+**Status:** proved.
+
+**Lean theorem** `CountingPolytopes.SmallRemarks.path_eigenvector` (file `CountingPolytopes/Remarks/SmallRemarks.lean`):
+
+```lean
+theorem CountingPolytopes.SmallRemarks.path_eigenvector (m : ℕ) (hm : 1 ≤ m) :
+  (∀ (i : Fin m), 0 < CountingPolytopes.SmallRemarks.heights m i) ∧
+    (CountingPolytopes.SmallRemarks.pathMatrix m).mulVec (CountingPolytopes.SmallRemarks.heights m) =
+        (2 * Real.cos (Real.pi / (↑m + 1))) • CountingPolytopes.SmallRemarks.heights m ∧
+      (∀ (κ : ℝ) (x : Fin m → ℝ),
+          x ≠ 0 →
+            (CountingPolytopes.SmallRemarks.pathMatrix m).mulVec x = κ • x →
+              |κ| ≤ 2 * Real.cos (Real.pi / (↑m + 1))) ∧
+        ∀ (κ : ℝ) (x : Fin m → ℝ),
+          (∀ (i : Fin m), 0 < x i) →
+            (CountingPolytopes.SmallRemarks.pathMatrix m).mulVec x = κ • x → κ = 2 * Real.cos (Real.pi / (↑m + 1))
+```
+
+```text
+'CountingPolytopes.SmallRemarks.path_eigenvector' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `1 ≤ m` (named `hm`)
+
+**Lean theorem** `CountingPolytopes.PathVector.positive_eigenvector_iff` (file `CountingPolytopes/Remarks/PathVector.lean`):
+
+```lean
+theorem CountingPolytopes.PathVector.positive_eigenvector_iff (m : ℕ) (hm : 1 ≤ m) (κ : ℝ) (x : Fin m → ℝ) :
+  (∀ (i : Fin m), 0 < x i) ∧ (CountingPolytopes.SmallRemarks.pathMatrix m).mulVec x = κ • x ↔
+    κ = 2 * Real.cos (Real.pi / (↑m + 1)) ∧ ∃ (c : ℝ), 0 < c ∧ x = c • CountingPolytopes.SmallRemarks.heights m
+```
+
+```text
+'CountingPolytopes.PathVector.positive_eigenvector_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `1 ≤ m` (named `hm`)
+
+**Definitions of the project:** [`CountingPolytopes.SmallRemarks.heights`](#def-countingpolytopes-smallremarks-heights), [`CountingPolytopes.SmallRemarks.pathMatrix`](#def-countingpolytopes-smallremarks-pathmatrix).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+`path_eigenvector`, with `m = n - 1 ≥ 1`: the vector `h(j) = sin(jπ/n)/sin(π/n)` is positive and has the eigenvalue `2cos(π/n)`; each eigenvalue is at most `2cos(π/n)` in absolute value; an eigenvalue with a positive eigenvector is `2cos(π/n)`.
+
+Reader verdicts:
+
+- `CountingPolytopes.SmallRemarks.path_eigenvector`: SAME, Section 4.3, the proof of Lemma 4.4: h is positive, it has the eigenvalue 2cos(pi/n), this is the largest eigenvalue, and only it has a positive eigenvector. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.PathVector.positive_eigenvector_iff`: WEAKER, Section 4.3, the proof of Lemma 4.4: Missing: 2cos(pi/n) is the largest eigenvalue. `CountingPolytopes.SmallRemarks.path_eigenvector` has it. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+
+### 4.5, lemma
+
+**Informal statement** (printed text):
+
+> There is a linear bijection $g_l$ from $\mathbb R^5=\mathbb R^2\times\mathbb R^2\times\mathbb R$ to $\mathcal V+\mathcal U$ with $g_l(o)=o^*$ and
+> \[
+> F_{t,r}(g_l(y,z,h))=h-a_t\cdot y-a_r\cdot z
+> \]
+> for all rim pairs. It maps the vectors $(a_{i+1/2},0,\cos\frac\theta2)$, $(0,a_{j+1/2},\cos\frac\theta2)$ and $w$ to positive multiples of $V_i$, $U_j$ and $W_w$, for all $i$, $j$ and all $8n$ caps $w$.
+
+**Status:** proved.
+
+**Lean theorem** `CountingPolytopes.lem_standard` (file `CountingPolytopes/Statements.lean`):
+
+```lean
+theorem CountingPolytopes.lem_standard {n : ℕ} [NeZero n] (hn : 55 ≤ n) (h3 : IsUnit 3) {E : Type} [AddCommGroup E]
+  [_root_.Module ℝ E] [FiniteDimensional ℝ E] (x : PT4.Dim.V4 n → E) (F : PT4.Cap.Cl n → Module.Dual ℝ E)
+  (Z : PT4.Cap.Cl n → Submodule ℝ E)
+  (H :
+    ∀ (s : PT4.Cap.Cl n), PT4.Cap.FB s → ∀ (a : PT4.Dim.V4 n), 0 ≤ (F s) (x a) ∧ ((F s) (x a) = 0 ↔ PT4.Dim.I4 s a))
+  (hZ : ∀ (s : PT4.Cap.Cl n), PT4.Cap.FB s → Module.finrank ℝ ↥(Z s) ≤ 4)
+  (hx : ∀ (s : PT4.Cap.Cl n), PT4.Cap.FB s → ∀ (a : PT4.Dim.V4 n), PT4.Dim.I4 s a → x a ∈ Z s) :
+  ∃ (o : E) (g : PT4.Cap.E5 →ₗ[ℝ] E),
+    Function.Injective ⇑g ∧
+      g.range = Submodule.span ℝ (Set.range x) ∧
+        g PT4.Cap.ctr = o ∧
+          (∀ (s : PT4.Cap.Cl n),
+              PT4.Cap.FB s → 0 < (F s) o ∧ ∀ (y : PT4.Cap.E5), (F s) (g y) = (F s) o * (PT4.Cap.T s) y) ∧
+            ∀ (a : PT4.Dim.V4 n), ∃ (c : ℝ), 0 < c ∧ x a = c • g (PT4.Dim.g4 n a)
+```
+
+```text
+'CountingPolytopes.lem_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `NeZero n` (instance)
+  - `55 ≤ n` (named `hn`)
+  - `IsUnit 3` (named `h3`). Here `3` is an element of `ZMod n`, so the condition says that 3 does not divide `n`. Lean prints it without its type.
+  - `FiniteDimensional ℝ E` (instance)
+  - `∀ (s : PT4.Cap.Cl n), PT4.Cap.FB s → ∀ (a : PT4.Dim.V4 n), 0 ≤ (F s) (x a) ∧ ((F s) (x a) = 0 ↔ PT4.Dim.I4 s a)` (named `H`)
+  - `∀ (s : PT4.Cap.Cl n), PT4.Cap.FB s → Module.finrank ℝ ↥(Z s) ≤ 4` (named `hZ`)
+  - `∀ (s : PT4.Cap.Cl n), PT4.Cap.FB s → ∀ (a : PT4.Dim.V4 n), PT4.Dim.I4 s a → x a ∈ Z s` (named `hx`)
+
+**Definitions of the project:** [`PT4.Dim.V4`](#def-pt4-dim-v4), [`PT4.Cap.Cl`](VERIFY.md#def-pt4-cap-cl), [`PT4.Cap.FB`](#def-pt4-cap-fb), [`PT4.Dim.I4`](#def-pt4-dim-i4), [`PT4.Cap.E5`](VERIFY.md#def-pt4-cap-e5), [`PT4.Cap.ctr`](VERIFY.md#def-pt4-cap-ctr), [`PT4.Cap.T`](#def-pt4-cap-t), [`PT4.Dim.g4`](#def-pt4-dim-g4).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- The forms are not scaled: `F s (g y) = F s o * T s y`. With `F s o = 1` this is the printed formula.
+- `g` is an injective linear map with the image `𝒱 + 𝒰`, which is the span of the vectors by Lemma 4.3.
+- The hypotheses are those of Lemma 4.3.
+- The proof is in `ShortProofs/StandardForm.lean`; it follows the printed proof.
+
+Reader verdicts:
+
+- `CountingPolytopes.lem_standard`: STRONGER, Lemma 4.5: The linear bijection onto the span, the values of the forms and the positive multiples, for any vectors and forms with the properties that the text has at this place. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+
+### 4.6, lemma
+
+**Informal statement** (printed text):
+
+> (a) For each valid cell $(t,\sigma)$ there is a number $\mu>0$ with $F_{t,\sigma}\circ g=\mu\,T_t$.
+> (b) If $x\in\mathcal E$ and $T_s(x)=0$ for all valid cells $s$, then $x=0$. In particular, $g$ is injective.
+
+**Status:** proved.
+
+**Lean theorem** `CountingPolytopes.lem_glue_even` (file `CountingPolytopes/Statements.lean`):
+
+```lean
+theorem CountingPolytopes.lem_glue_even {n m : ℕ} [NeZero n] {κ : Type} (hn : 55 ≤ n) (h3 : IsUnit 3) (hm : 1 ≤ m)
+  {w : κ → PT4.Dim.Sp (m + 1)} (hw : PT4.Dim.AdmE n w) {E : Type} [AddCommGroup E] [_root_.Module ℝ E]
+  (X : PT4.Dim.Vd m n κ → E) (F : PT4.Dim.Ce (m + 1) n → Module.Dual ℝ E)
+  (hF :
+    ∀ (t : PT4.Dim.Ce (m + 1) n),
+      PT4.Dim.Vl w t →
+        ∀ (a : PT4.Dim.Vd m n κ), 0 ≤ (F t) (X a) ∧ ((F t) (X a) = 0 ↔ (PT4.Dim.TT t) (PT4.Dim.gd n w a) = 0))
+  (g : Fin m → PT4.Cap.E5 →ₗ[ℝ] E)
+  (hg :
+    ∀ (l : Fin m) (a : PT4.Dim.V4 n), ∃ (c : ℝ), 0 < c ∧ (g l) (PT4.Dim.g4 n a) = c • X (Sum.inl (PT4.Dim.pr l a)))
+  (hc : ∀ (l l' : Fin m) (y : PT4.Cap.E5), y 2 = 0 → y 3 = 0 → (g l) y = (g l') y) :
+  (∀ (t : PT4.Dim.Ce (m + 1) n),
+      PT4.Dim.Vl w t → ∃ (μ : ℝ), 0 < μ ∧ F t ∘ₗ Short.Glue.glueMap hm g = μ • PT4.Dim.TT t) ∧
+    (∀ (x : PT4.Dim.Sp (m + 1)), (∀ (t : PT4.Dim.Ce (m + 1) n), PT4.Dim.Vl w t → (PT4.Dim.TT t) x = 0) → x = 0) ∧
+      Function.Injective ⇑(Short.Glue.glueMap hm g)
+```
+
+```text
+'CountingPolytopes.lem_glue_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `NeZero n` (instance)
+  - `55 ≤ n` (named `hn`)
+  - `IsUnit 3` (named `h3`). Here `3` is an element of `ZMod n`, so the condition says that 3 does not divide `n`. Lean prints it without its type.
+  - `1 ≤ m` (named `hm`)
+  - `PT4.Dim.AdmE n w` (named `hw`)
+  - `∀ (t : PT4.Dim.Ce (m + 1) n), PT4.Dim.Vl w t → ∀ (a : PT4.Dim.Vd m n κ), 0 ≤ (F t) (X a) ∧ ((F t) (X a) = 0 ↔ (PT4.Dim.TT t) (PT4.Dim.gd n w a) = 0)` (named `hF`)
+  - `∀ (l : Fin m) (a : PT4.Dim.V4 n), ∃ (c : ℝ), 0 < c ∧ (g l) (PT4.Dim.g4 n a) = c • X (Sum.inl (PT4.Dim.pr l a))` (named `hg`)
+  - `∀ (l l' : Fin m) (y : PT4.Cap.E5), y 2 = 0 → y 3 = 0 → (g l) y = (g l') y` (named `hc`)
+
+**Lean theorem** `CountingPolytopes.lem_glue_odd` (file `CountingPolytopes/Statements.lean`):
+
+```lean
+theorem CountingPolytopes.lem_glue_odd {n m : ℕ} [NeZero n] {κ : Type} (hn : 55 ≤ n) (h3 : IsUnit 3) (hm : 1 ≤ m)
+  {w : κ → PT4.Dim.Sp (m + 1) × ℝ} (hw : PT4.Dim.AdmO n w) {E : Type} [AddCommGroup E] [_root_.Module ℝ E]
+  (X : PT4.Dim.Vo m n κ → E) (F : PT4.Dim.Ce (m + 1) n × Bool → Module.Dual ℝ E)
+  (hF :
+    ∀ (s : PT4.Dim.Ce (m + 1) n × Bool),
+      PT4.Dim.Vlo w s →
+        ∀ (a : PT4.Dim.Vo m n κ), 0 ≤ (F s) (X a) ∧ ((F s) (X a) = 0 ↔ (PT4.Dim.TO s) (PT4.Dim.go n w a) = 0))
+  (g : Fin m → PT4.Cap.E5 →ₗ[ℝ] E)
+  (hg :
+    ∀ (l : Fin m) (a : PT4.Dim.V4 n),
+      ∃ (c : ℝ), 0 < c ∧ (g l) (PT4.Dim.g4 n a) = c • X (Sum.inl (Sum.inr (PT4.Dim.pr l a))))
+  (hc : ∀ (l l' : Fin m) (y : PT4.Cap.E5), y 2 = 0 → y 3 = 0 → (g l) y = (g l') y) :
+  (∀ (t : PT4.Dim.Ce (m + 1) n) (σ : Bool),
+      PT4.Dim.Vlo w (t, σ) → ∃ (μ : ℝ), 0 < μ ∧ F (t, σ) ∘ₗ Short.Glue.glueMap hm g = μ • PT4.Dim.TT t) ∧
+    (∀ (x : PT4.Dim.Sp (m + 1) × ℝ),
+        (∀ (s : PT4.Dim.Ce (m + 1) n × Bool), PT4.Dim.Vlo w s → (PT4.Dim.TO s) x = 0) → x = 0) ∧
+      Function.Injective ⇑(Short.Glue.glueMap hm g)
+```
+
+```text
+'CountingPolytopes.lem_glue_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `NeZero n` (instance)
+  - `55 ≤ n` (named `hn`)
+  - `IsUnit 3` (named `h3`). Here `3` is an element of `ZMod n`, so the condition says that 3 does not divide `n`. Lean prints it without its type.
+  - `1 ≤ m` (named `hm`)
+  - `PT4.Dim.AdmO n w` (named `hw`)
+  - `∀ (s : PT4.Dim.Ce (m + 1) n × Bool), PT4.Dim.Vlo w s → ∀ (a : PT4.Dim.Vo m n κ), 0 ≤ (F s) (X a) ∧ ((F s) (X a) = 0 ↔ (PT4.Dim.TO s) (PT4.Dim.go n w a) = 0)` (named `hF`)
+  - `∀ (l : Fin m) (a : PT4.Dim.V4 n), ∃ (c : ℝ), 0 < c ∧ (g l) (PT4.Dim.g4 n a) = c • X (Sum.inl (Sum.inr (PT4.Dim.pr l a)))` (named `hg`)
+  - `∀ (l l' : Fin m) (y : PT4.Cap.E5), y 2 = 0 → y 3 = 0 → (g l) y = (g l') y` (named `hc`)
+
+**Lean theorem** `CountingPolytopes.lem_glue_maps_even` (file `CountingPolytopes/Statements.lean`):
+
+```lean
+theorem CountingPolytopes.lem_glue_maps_even {n m : ℕ} [NeZero n] {κ : Type} (hn : 55 ≤ n) (h3 : IsUnit 3) (hm : 1 ≤ m)
+  {w : κ → PT4.Dim.Sp (m + 1)} (hw : PT4.Dim.AdmE n w) {E : Type} [AddCommGroup E] [_root_.Module ℝ E]
+  [FiniteDimensional ℝ E] (hd : Module.finrank ℝ E = 2 * (m + 1) + 1) (X : PT4.Dim.Vd m n κ → E)
+  (F : PT4.Dim.Ce (m + 1) n → Module.Dual ℝ E)
+  (hF :
+    ∀ (t : PT4.Dim.Ce (m + 1) n),
+      PT4.Dim.Vl w t →
+        ∀ (a : PT4.Dim.Vd m n κ), 0 ≤ (F t) (X a) ∧ ((F t) (X a) = 0 ↔ (PT4.Dim.TT t) (PT4.Dim.gd n w a) = 0)) :
+  ∃ (g : Fin m → PT4.Cap.E5 →ₗ[ℝ] E),
+    (∀ (l : Fin m) (a : PT4.Dim.V4 n), ∃ (c : ℝ), 0 < c ∧ (g l) (PT4.Dim.g4 n a) = c • X (Sum.inl (PT4.Dim.pr l a))) ∧
+      ∀ (l l' : Fin m) (y : PT4.Cap.E5), y 2 = 0 → y 3 = 0 → (g l) y = (g l') y
+```
+
+```text
+'CountingPolytopes.lem_glue_maps_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `NeZero n` (instance)
+  - `55 ≤ n` (named `hn`)
+  - `IsUnit 3` (named `h3`). Here `3` is an element of `ZMod n`, so the condition says that 3 does not divide `n`. Lean prints it without its type.
+  - `1 ≤ m` (named `hm`)
+  - `PT4.Dim.AdmE n w` (named `hw`)
+  - `FiniteDimensional ℝ E` (instance)
+  - `Module.finrank ℝ E = 2 * (m + 1) + 1` (named `hd`)
+  - `∀ (t : PT4.Dim.Ce (m + 1) n), PT4.Dim.Vl w t → ∀ (a : PT4.Dim.Vd m n κ), 0 ≤ (F t) (X a) ∧ ((F t) (X a) = 0 ↔ (PT4.Dim.TT t) (PT4.Dim.gd n w a) = 0)` (named `hF`)
+
+**Lean theorem** `CountingPolytopes.lem_glue_maps_odd` (file `CountingPolytopes/Statements.lean`):
+
+```lean
+theorem CountingPolytopes.lem_glue_maps_odd {n m : ℕ} [NeZero n] {κ : Type} (hn : 55 ≤ n) (h3 : IsUnit 3) (hm : 1 ≤ m)
+  {w : κ → PT4.Dim.Sp (m + 1) × ℝ} (hw : PT4.Dim.AdmO n w) {E : Type} [AddCommGroup E] [_root_.Module ℝ E]
+  [FiniteDimensional ℝ E] (hd : Module.finrank ℝ E = 2 * (m + 1) + 2) (X : PT4.Dim.Vo m n κ → E)
+  (F : PT4.Dim.Ce (m + 1) n × Bool → Module.Dual ℝ E)
+  (hF :
+    ∀ (s : PT4.Dim.Ce (m + 1) n × Bool),
+      PT4.Dim.Vlo w s →
+        ∀ (a : PT4.Dim.Vo m n κ), 0 ≤ (F s) (X a) ∧ ((F s) (X a) = 0 ↔ (PT4.Dim.TO s) (PT4.Dim.go n w a) = 0)) :
+  ∃ (g : Fin m → PT4.Cap.E5 →ₗ[ℝ] E),
+    (∀ (l : Fin m) (a : PT4.Dim.V4 n),
+        ∃ (c : ℝ), 0 < c ∧ (g l) (PT4.Dim.g4 n a) = c • X (Sum.inl (Sum.inr (PT4.Dim.pr l a)))) ∧
+      ∀ (l l' : Fin m) (y : PT4.Cap.E5), y 2 = 0 → y 3 = 0 → (g l) y = (g l') y
+```
+
+```text
+'CountingPolytopes.lem_glue_maps_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `NeZero n` (instance)
+  - `55 ≤ n` (named `hn`)
+  - `IsUnit 3` (named `h3`). Here `3` is an element of `ZMod n`, so the condition says that 3 does not divide `n`. Lean prints it without its type.
+  - `1 ≤ m` (named `hm`)
+  - `PT4.Dim.AdmO n w` (named `hw`)
+  - `FiniteDimensional ℝ E` (instance)
+  - `Module.finrank ℝ E = 2 * (m + 1) + 2` (named `hd`)
+  - `∀ (s : PT4.Dim.Ce (m + 1) n × Bool), PT4.Dim.Vlo w s → ∀ (a : PT4.Dim.Vo m n κ), 0 ≤ (F s) (X a) ∧ ((F s) (X a) = 0 ↔ (PT4.Dim.TO s) (PT4.Dim.go n w a) = 0)` (named `hF`)
+
+**Definitions of the project:** [`PT4.Dim.Sp`](VERIFY.md#def-pt4-dim-sp), [`PT4.Dim.AdmE`](VERIFY.md#def-pt4-dim-adme), [`PT4.Dim.Vd`](VERIFY.md#def-pt4-dim-vd), [`PT4.Dim.Ce`](VERIFY.md#def-pt4-dim-ce), [`PT4.Dim.Vl`](VERIFY.md#def-pt4-dim-vl), [`PT4.Dim.TT`](VERIFY.md#def-pt4-dim-tt), [`PT4.Dim.gd`](VERIFY.md#def-pt4-dim-gd), [`PT4.Cap.E5`](VERIFY.md#def-pt4-cap-e5), [`PT4.Dim.V4`](#def-pt4-dim-v4), [`PT4.Dim.g4`](#def-pt4-dim-g4), [`PT4.Dim.Bs`](VERIFY.md#def-pt4-dim-bs-2), [`PT4.Dim.pr`](#def-pt4-dim-pr), [`Short.Glue.glueMap`](#def-short-glue-gluemap), [`PT4.Dim.AdmO`](VERIFY.md#def-pt4-dim-admo), [`PT4.Dim.Vo`](VERIFY.md#def-pt4-dim-vo), [`PT4.Dim.Vlo`](VERIFY.md#def-pt4-dim-vlo), [`PT4.Dim.TO`](VERIFY.md#def-pt4-dim-to), [`PT4.Dim.go`](VERIFY.md#def-pt4-dim-go).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- The three parts of the conclusion of `lem_glue_even` and `lem_glue_odd` are (a), (b), and "`g` is injective". `glueMap hm g` is the map `g` of the paper, with the printed formula
+  (`Short.Glue.glueMap_apply` in `ShortProofs/GlueMap.lean`).
+- The paper takes the vectors and forms from a polytope with the same face lattice. Lean takes each family `X` of vectors and each family `F` of forms with the property that the paper uses: for a
+  valid cell the form is `≥ 0` at all vectors, and it is 0 exactly where the standard form is 0.
+- The maps `g_l` are given, with two properties: they take the standard vectors to positive multiples of the vectors `X`, and they agree on the vectors `(y, 0, h)`. `lem_glue_maps_even` and
+  `lem_glue_maps_odd` prove that such maps exist. In the paper this is Lemma 4.5 and the text before Lemma 4.6.
+- `pr l a` is the name, in the list of all vectors, of the vector `a` of the pair `(1, l + 2)` (`l` counts from 0), and `g4 n a` is the standard vector with the name `a` in `ℝ⁵`.
+- For odd `d` the form on the right side of (a) is `T_t` on `ℝ^(2k+1)`, as in the paper.
+
+Reader verdicts:
+
+- `CountingPolytopes.lem_glue_even`: SAME, Lemma 4.6, even d: Parts (a) and (b), and the map g is injective, for the printed map g. The maps g_l are given; `lem_glue_maps_even` proves that they exist. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `CountingPolytopes.lem_glue_odd`: SAME, Lemma 4.6, odd d: Parts (a) and (b), and the map g is injective, for the printed map g and both signs. The maps g_l are given; `lem_glue_maps_odd` proves that they exist. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `CountingPolytopes.lem_glue_maps_even`: SAME, Section 4.4, the text before Lemma 4.6, even d: Maps g_l that take the standard vectors to positive multiples of the given ones and agree on the vectors (y, 0, h). The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `CountingPolytopes.lem_glue_maps_odd`: SAME, Section 4.4, the text before Lemma 4.6, odd d: The same for odd d. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+
+### 5.1, lemma
+
+**Informal statement** (printed text):
+
+> There is exactly one ray of vectors $w=(y;h)\in\mathbb R^{2k+1}$ with $T_p(w)=0$ for the $2k$ points $p$ in (5.1) and $T_c(w)<0$. The $2k$ forms $T_p$ are independent. For the vector $w$ of this ray with $T_c(w)=-1$ we have:
+>
+> (a) $T_t(w)>0$ for each $t\notin Q(c)$;
+> (b) $a_{t_m}\cdot y_m>0$ for each $t\in Q(c)$ and each $m$;
+> (c) $T_t(w)<0$ for $t=c+a$ if all $|a_m|\le\eta R$;
+> (d) $h>0$.
+
+**Status:** proved.
+
+**Lean theorem** `CountingPolytopes.lem_box4` (file `CountingPolytopes/Statements.lean`):
+
+```lean
+theorem CountingPolytopes.lem_box4 {k n R : ℕ} [NeZero n] (hk : 1 ≤ k) (hR : 1 ≤ R) (hr : ↑R * PT4.Cap.th n ≤ 1 / (10 * ↑k))
+  (c : PT4.Dim.Ce k n) (e : PT4.Dim.Of k)
+  (he : ∀ (l : Fin k) (b : Bool) (i : Fin k), |↑(e l b i)| ≤ 1 / (100 * ↑k) * ↑R) :
+  (LinearIndependent ℝ fun (p : Fin k × Bool) ↦ PT4.Dim.TT (Short.Box.pt R c e p.1 p.2)) ∧
+    ∃ (w : PT4.Dim.Sp k),
+      (PT4.Dim.TT c) w = -1 ∧
+        (∀ (l : Fin k) (b : Bool), (PT4.Dim.TT (Short.Box.pt R c e l b)) w = 0) ∧
+          (∀ (x : PT4.Dim.Sp k),
+              (∀ (l : Fin k) (b : Bool), (PT4.Dim.TT (Short.Box.pt R c e l b)) x = 0) → ∃ (r : ℝ), x = r • w) ∧
+            (∀ (x : PT4.Dim.Sp k),
+                (∀ (l : Fin k) (b : Bool), (PT4.Dim.TT (Short.Box.pt R c e l b)) x = 0) →
+                  (PT4.Dim.TT c) x < 0 → ∃ (r : ℝ), 0 < r ∧ x = r • w) ∧
+              (∀ (t : PT4.Dim.Ce k n), ¬Short.Box.InBox R c t → 0 < (PT4.Dim.TT t) w) ∧
+                (∀ (t : PT4.Dim.Ce k n), Short.Box.InBox R c t → ∀ (i : Fin k), 0 < (PT4.Dim.dt (t i)) (w.1 i)) ∧
+                  (∀ (a : Fin k → ℤ),
+                      (∀ (i : Fin k), |↑(a i)| ≤ 1 / (100 * ↑k) * ↑R) →
+                        (PT4.Dim.TT fun (i : Fin k) ↦ c i + ↑(a i)) w < 0) ∧
+                    0 < w.2
+```
+
+```text
+'CountingPolytopes.lem_box4' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `NeZero n` (instance)
+  - `1 ≤ k` (named `hk`)
+  - `1 ≤ R` (named `hR`)
+  - `↑R * PT4.Cap.th n ≤ 1 / (10 * ↑k)` (named `hr`)
+  - `∀ (l : Fin k) (b : Bool) (i : Fin k), |↑(e l b i)| ≤ 1 / (100 * ↑k) * ↑R` (named `he`)
+
+**Definitions of the project:** [`PT4.Cap.th`](VERIFY.md#def-pt4-cap-th), [`PT4.Dim.Ce`](VERIFY.md#def-pt4-dim-ce), [`PT4.Dim.Of`](#def-pt4-dim-of), [`PT4.Dim.Sp`](VERIFY.md#def-pt4-dim-sp), [`PT4.Dim.TT`](VERIFY.md#def-pt4-dim-tt), [`Short.Box.pt`](#def-short-box-pt), [`Short.Box.InBox`](#def-short-box-inbox), [`PT4.Dim.dt`](VERIFY.md#def-pt4-dim-dt).
+
+**Second proof** `Short.Box.box_even_short` (file `CountingPolytopes/ShortProofs/BoxCaps.lean`):
+
+```lean
+theorem Short.Box.box_even_short {k n : ℕ} [NeZero n] (hk : 1 ≤ k) (q : ℕ) (hq : 1 ≤ q) (hqn : 6300 * k ^ 2 * q ≤ n)
+  (c : PT4.Dim.Ce k n) (e : PT4.Dim.Of k) (he : PT4.Dim.Small q e) :
+  ∃ (w : PT4.Dim.Sp k),
+    PT4.Dim.InBx q c w ∧
+      (∀ (l : Fin k) (b : Bool), (PT4.Dim.TT (PT4.Dim.pc q c e l b)) w = 0) ∧
+        (∀ (x : PT4.Dim.Sp k),
+            (∀ (l : Fin k) (b : Bool), (PT4.Dim.TT (PT4.Dim.pc q c e l b)) x = 0) → ∃ (r : ℝ), x = r • w) ∧
+          (∀ (t : PT4.Dim.Ce k n), PT4.Dim.Bx q c t → ∀ (i : Fin k), 0 < (PT4.Dim.dt (t i)) (w.1 i)) ∧
+            ∀ (a : Fin k → ℤ), (∀ (i : Fin k), |a i| ≤ ↑q) → (PT4.Dim.TT fun (i : Fin k) ↦ c i + ↑(a i)) w < 0
+```
+
+```text
+'Short.Box.box_even_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- A cell is written as `c` plus an integer vector modulo `n`.
+- "Exactly one ray" is stated as: `T_c(w) = -1`, and each common zero with `T_c < 0` is a positive multiple of `w`.
+- The proof is in `ShortProofs/BoxCaps.lean`; it follows the printed proof. Second proof: `Short.Box.box_even_short` in the same file. It is the form of the lemma that the count uses; the library has another proof of it.
+
+Reader verdicts:
+
+- `CountingPolytopes.lem_box4`: SAME, Lemma 5.1: Exactly one ray, the independence of the 2k forms, and parts (a) to (d) for the vector with the value -1 at the centre. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `Short.Box.box_even_short`: WEAKER, Lemma 5.1: The ray and parts (a) to (d) for R = 100kq with an integer q >= 1. Missing: the other values of R, and the sentence that the 2k forms are independent. `CountingPolytopes.lem_box4` has this. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+
+### 5.2, lemma
+
+**Informal statement** (printed text):
+
+> Let $\delta=1$. Let the points (5.1) be given, and let $p'=c+a'$ with $|a'_m|\le\eta R$ for all $m$. There is exactly one ray of vectors $w=(y;u;h)\in\mathcal E$ with $T_{p,1}(w)=0$ for the $2k$ points $p$, $T_{p',-1}(w)=0$ and $T_{c,1}(w)<0$. These $d$ forms are independent. Each cell $(t,\sigma)$ with $T_{t,\sigma}(w)\le0$ has $t\in Q(c)$. We have $h>0$, and $y$ is a positive multiple of the $y$ in Lemma 5.1.
+
+**Status:** proved.
+
+**Lean theorem** `CountingPolytopes.lem_box5` (file `CountingPolytopes/Statements.lean`):
+
+```lean
+theorem CountingPolytopes.lem_box5 {n k R : ℕ} [NeZero n] (hk : 1 ≤ k) (hR : 1 ≤ R) (hr : ↑R * PT4.Cap.th n ≤ 1 / (10 * ↑k))
+  (c : PT4.Dim.Ce k n) (e : PT4.Dim.Of k)
+  (he : ∀ (l : Fin k) (b : Bool) (i : Fin k), |↑(e l b i)| ≤ 1 / (100 * ↑k) * ↑R) (e' : Fin k → ℤ)
+  (he' : ∀ (i : Fin k), |↑(e' i)| ≤ 1 / (100 * ↑k) * ↑R) :
+  (LinearIndependent ℝ fun (o : Option (Fin k × Bool)) ↦ PT4.Dim.TO (Short.Box.ptO R c e e' o)) ∧
+    ∃ (w : PT4.Dim.Sp k × ℝ),
+      (PT4.Dim.TO (c, false)) w = -1 ∧
+        (∀ (o : Option (Fin k × Bool)), (PT4.Dim.TO (Short.Box.ptO R c e e' o)) w = 0) ∧
+          (∀ (x : PT4.Dim.Sp k × ℝ),
+              (∀ (o : Option (Fin k × Bool)), (PT4.Dim.TO (Short.Box.ptO R c e e' o)) x = 0) → ∃ (r : ℝ), x = r • w) ∧
+            (∀ (x : PT4.Dim.Sp k × ℝ),
+                (∀ (o : Option (Fin k × Bool)), (PT4.Dim.TO (Short.Box.ptO R c e e' o)) x = 0) →
+                  (PT4.Dim.TO (c, false)) x < 0 → ∃ (r : ℝ), 0 < r ∧ x = r • w) ∧
+              (∀ (s : PT4.Dim.Ce k n × Bool), (PT4.Dim.TO s) w ≤ 0 → Short.Box.InBox R c s.1) ∧
+                0 < w.2 ∧ 0 < 2 * w.1.2 + w.2 ∧ ∀ w0 ∈ Short.Box.capRay R c e, ∃ (r : ℝ), 0 < r ∧ w.1.1 = r • w0.1
+```
+
+```text
+'CountingPolytopes.lem_box5' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `NeZero n` (instance)
+  - `1 ≤ k` (named `hk`)
+  - `1 ≤ R` (named `hR`)
+  - `↑R * PT4.Cap.th n ≤ 1 / (10 * ↑k)` (named `hr`)
+  - `∀ (l : Fin k) (b : Bool) (i : Fin k), |↑(e l b i)| ≤ 1 / (100 * ↑k) * ↑R` (named `he`)
+  - `∀ (i : Fin k), |↑(e' i)| ≤ 1 / (100 * ↑k) * ↑R` (named `he'`)
+
+**Definitions of the project:** [`PT4.Cap.th`](VERIFY.md#def-pt4-cap-th), [`PT4.Dim.Ce`](VERIFY.md#def-pt4-dim-ce), [`PT4.Dim.Of`](#def-pt4-dim-of), [`PT4.Dim.Sp`](VERIFY.md#def-pt4-dim-sp), [`PT4.Dim.TO`](VERIFY.md#def-pt4-dim-to), [`Short.Box.ptO`](#def-short-box-pto), [`Short.Box.InBox`](#def-short-box-inbox), [`Short.Box.capRay`](#def-short-box-capray).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- `ptO R c e e'` gives the `d` signed cells: the `2k` points with the sign `+`, and `p'` with the sign `-`. `capRay R c e` is the ray of Lemma 5.1 for the same points.
+- "Exactly one ray" is stated as: `T_(c,1)(w) = -1`, and each common zero with `T_(c,1) < 0` is a positive multiple of `w`.
+- In the coordinates `((y; h - u), 2u)` the number `w.2` is `2u` and `2 * w.1.2 + w.2` is `2h`. Lean also states `u > 0`, which is in the printed proof.
+- Lean allows `k = 1`. It does not need that `n` is prime to 3.
+- The proof is in `ShortProofs/BoxCapsOdd.lean`; it follows the printed proof.
+
+Reader verdicts:
+
+- `CountingPolytopes.lem_box5`: SAME, Lemma 5.2: Exactly one ray, the independence of the d forms, the cells with a value at most 0 lie over the box, h > 0, and y is a positive multiple of the y in Lemma 5.1. It adds u > 0. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+
+### 5.3, lemma
+
+**Informal statement** (printed text):
+
+> We have $u>0$, $h>0$ and
+> \[
+> T_{t,1}(b_c)=\sum_mB_0(t_m-c_m)-B_0(2),\qquad T_{t,-1}(b_c)=\sum_mB_0(t_m-c_m)-B_0(1).
+> \]
+> The hole of $b_c$ contains $(c,\pm1)$, and each cell with $T_{t,\sigma}(b_c)\le0$ has $|t_m-c_m|\le2$ for all $m$. The forms $T_t$ with $t=c\pm2e_m$, $1\le m\le k$, have rank $2k$, and so have the forms $T_t$ with $t=c\pm e_m$. There are $d$ cells with independent forms that are $0$ at $b_c$. If $c\ne c'$, then the vectors $y$ of $b_c$ and $b_{c'}$ are independent.
+
+**Status:** proved.
+
+**Lean theorem** `CountingPolytopes.lem_link` (file `CountingPolytopes/Statements.lean`):
+
+```lean
+theorem CountingPolytopes.lem_link {k n : ℕ} [NeZero n] (hk : 1 ≤ k) (hn : 55 ≤ n) (ho : Odd n) :
+  (∀ (c : PT4.Dim.Ce k n),
+      0 < (Short.Link.cap c).2 ∧
+        0 < 2 * (Short.Link.cap c).1.2 + (Short.Link.cap c).2 ∧
+          (∀ (t : PT4.Dim.Ce k n),
+              (PT4.Dim.TO (t, false)) (Short.Link.cap c) =
+                  ∑ m : Fin k, PT4.Dim.DLk.V n (t m - c m).valMinAbs - PT4.Dim.DLk.V n 2 ∧
+                (PT4.Dim.TO (t, true)) (Short.Link.cap c) =
+                  ∑ m : Fin k, PT4.Dim.DLk.V n (t m - c m).valMinAbs - PT4.Dim.DLk.V n 1) ∧
+            (∀ (s : Bool), (PT4.Dim.TO (c, s)) (Short.Link.cap c) < 0) ∧
+              (∀ (t : PT4.Dim.Ce k n) (s : Bool),
+                  (PT4.Dim.TO (t, s)) (Short.Link.cap c) ≤ 0 → ∀ (m : Fin k), |(t m - c m).valMinAbs| ≤ 2) ∧
+                (LinearIndependent ℝ fun (p : Fin k × Bool) ↦
+                    PT4.Dim.TT (PT4.Dim.DLk.cu c p.1 (if p.2 = true then 2 else -2))) ∧
+                  (LinearIndependent ℝ fun (p : Fin k × Bool) ↦
+                      PT4.Dim.TT (PT4.Dim.DLk.cu c p.1 (if p.2 = true then 1 else -1))) ∧
+                    (∀ (m : Fin k) (b : Bool),
+                        (PT4.Dim.TO (PT4.Dim.DLk.cu c m (if b = true then 2 else -2), false)) (Short.Link.cap c) = 0 ∧
+                          (PT4.Dim.TO (PT4.Dim.DLk.cu c m (if b = true then 1 else -1), true)) (Short.Link.cap c) =
+                            0) ∧
+                      LinearIndependent ℝ fun (p : Option (Fin k × Bool)) ↦
+                        p.elim (PT4.Dim.TO (PT4.Dim.DLk.cu c ⟨0, hk⟩ 1, true)) fun (p : Fin k × Bool) ↦
+                          PT4.Dim.TO (PT4.Dim.DLk.cu c p.1 (if p.2 = true then 2 else -2), false)) ∧
+    ∀ (c c' : PT4.Dim.Ce k n),
+      c ≠ c' → ∀ (r s : ℝ), r • (Short.Link.cap c).1.1 = s • (Short.Link.cap c').1.1 → r = 0 ∧ s = 0
+```
+
+```text
+'CountingPolytopes.lem_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `NeZero n` (instance)
+  - `1 ≤ k` (named `hk`)
+  - `55 ≤ n` (named `hn`)
+  - `Odd n` (named `ho`)
+
+**Definitions of the project:** [`PT4.Dim.Ce`](VERIFY.md#def-pt4-dim-ce), [`PT4.Dim.Sp`](VERIFY.md#def-pt4-dim-sp), [`Short.Link.cap`](#def-short-link-cap), [`PT4.Dim.TO`](VERIFY.md#def-pt4-dim-to), [`PT4.Dim.DLk.V`](#def-pt4-dim-dlk-v), [`PT4.Dim.TT`](VERIFY.md#def-pt4-dim-tt), [`PT4.Dim.DLk.cu`](#def-pt4-dim-dlk-cu).
+
+**Second proof** `Short.Link.link_caps_short` (file `CountingPolytopes/ShortProofs/LinkingCaps.lean`):
+
+```lean
+theorem Short.Link.link_caps_short {k n : ℕ} [NeZero n] (hk : 1 ≤ k) (hn : 64 ≤ n) (ho : Odd n) (q : ℕ) (hq : 1 ≤ q) :
+  ∃ (b : PT4.Dim.Ce k n → PT4.Dim.Sp k × ℝ),
+    (∀ (c : PT4.Dim.Ce k n),
+        PT4.Dim.InBxO q c (b c) ∧
+          (∀ (x : PT4.Dim.Sp k),
+              (∀ (t : PT4.Dim.Ce k n), (PT4.Dim.TO (t, false)) (b c) = 0 → (PT4.Dim.TT t) x = 0) →
+                ∃ (r : ℝ), x = r • (b c).1) ∧
+            ∀ (x : PT4.Dim.Sp k),
+              (∀ (t : PT4.Dim.Ce k n), (PT4.Dim.TO (t, true)) (b c) = 0 → (PT4.Dim.TT t) x = 0) →
+                ∃ (r : ℝ), x = r • ((b c).1 + (b c).2 • PT4.Dim.ctrS k)) ∧
+      ∀ (c c' : PT4.Dim.Ce k n), c ≠ c' → ∀ (r s : ℝ), r • (b c).1.1 = s • (b c').1.1 → r = 0 ∧ s = 0
+```
+
+```text
+'Short.Link.link_caps_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- "Rank `2k`" is written as the independence of the `2k` forms.
+- The proof is in `ShortProofs/LinkingCaps.lean`; it follows the printed proof. Second proof: `Short.Link.link_caps_short` in the same file. It is the form of the lemma that the count uses; the library has another proof of it.
+
+Reader verdicts:
+
+- `CountingPolytopes.lem_link`: STRONGER, Lemma 5.3: Every printed clause is there, in the coordinates z = h - u and v = 2u. Lean names the d independent forms that are 0 at b_c, where the paper says that they exist, and it allows k = 1 also. No printed clause is missing. A separate AI reader read the Lean statement and its definitions alone, without the printed text and the proof, and then compared them with the printed text.
+- `Short.Link.link_caps_short`: WEAKER, Lemma 5.3: For n >= 64 there are vectors, one for each centre, whose cells with a value at most 0 lie in a box, with the kernels that Definition 3.2 needs and with independent y. Missing: that the vectors are the printed b_c, the display (5.4), the bound 2, and the printed cells that give the ranks. `CountingPolytopes.lem_link` has this. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+
+### 5.4, lemma
+
+**Informal statement** (printed text):
+
+> Let $n$ be a prime number with $n>(d+1)!$, let $R$ and $c$ be as above, and let $\bar q=\lfloor\eta R\rfloor$. The $(2\bar q+1)^{kd}$ choices of the $d$ vectors $a_{m,\pm}$ (and $a'$ if $\delta=1$) in Lemma 5.1 or Lemma 5.2 give at least $(2\bar q+1)^{kd}/C_d$ different rays. The number $C_d$ depends only on $d$.
+
+**Status:** proved.
+
+**Lean theorem** `CountingPolytopes.lem_rays_even` (file `CountingPolytopes/Statements.lean`):
+
+```lean
+theorem CountingPolytopes.lem_rays_even {n k R : ℕ} [Fact (Nat.Prime n)] (hk : 1 ≤ k) (hn : (2 * k + 1).factorial < n)
+  (hR : 1 ≤ R) (hr : ↑R * PT4.Cap.th n ≤ 1 / (10 * ↑k)) (c : PT4.Dim.Ce k n) :
+  (Short.Rays.Ch k R).ncard = (2 * Short.Rays.qb k R + 1) ^ (k * (2 * k)) ∧
+    (∀ e ∈ Short.Rays.Ch k R,
+        ∃ (w : PT4.Dim.Sp k), Short.Box.capRay R c e = {x : PT4.Dim.Sp k | ∃ (r : ℝ), 0 < r ∧ x = r • w}) ∧
+      ↑(2 * Short.Rays.qb k R + 1) ^ (k * (2 * k)) / ↑(Short.Rays.Cd (2 * k)) ≤
+        ↑((fun (e : PT4.Dim.Of k) ↦ Short.Box.capRay R c e) '' Short.Rays.Ch k R).ncard
+```
+
+```text
+'CountingPolytopes.lem_rays_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `Fact (Nat.Prime n)` (instance)
+  - `1 ≤ k` (named `hk`)
+  - `(2 * k + 1).factorial < n` (named `hn`)
+  - `1 ≤ R` (named `hR`)
+  - `↑R * PT4.Cap.th n ≤ 1 / (10 * ↑k)` (named `hr`)
+
+**Lean theorem** `CountingPolytopes.lem_rays_odd` (file `CountingPolytopes/Statements.lean`):
+
+```lean
+theorem CountingPolytopes.lem_rays_odd {n k R : ℕ} [Fact (Nat.Prime n)] (hk : 1 ≤ k) (hn : (2 * k + 2).factorial < n)
+  (hR : 1 ≤ R) (hr : ↑R * PT4.Cap.th n ≤ 1 / (10 * ↑k)) (c : PT4.Dim.Ce k n) :
+  (Short.Rays.ChO k R).ncard = (2 * Short.Rays.qb k R + 1) ^ (k * (2 * k + 1)) ∧
+    (∀ e ∈ Short.Rays.ChO k R,
+        ∃ (w : PT4.Dim.Sp k × ℝ),
+          Short.Box.capRayO R c e.1 e.2 = {x : PT4.Dim.Sp k × ℝ | ∃ (r : ℝ), 0 < r ∧ x = r • w}) ∧
+      ↑(2 * Short.Rays.qb k R + 1) ^ (k * (2 * k + 1)) / ↑(Short.Rays.Cd (2 * k + 1)) ≤
+        ↑((fun (e : PT4.Dim.Of k × (Fin k → ℤ)) ↦ Short.Box.capRayO R c e.1 e.2) '' Short.Rays.ChO k R).ncard
+```
+
+```text
+'CountingPolytopes.lem_rays_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `Fact (Nat.Prime n)` (instance)
+  - `1 ≤ k` (named `hk`)
+  - `(2 * k + 2).factorial < n` (named `hn`)
+  - `1 ≤ R` (named `hR`)
+  - `↑R * PT4.Cap.th n ≤ 1 / (10 * ↑k)` (named `hr`)
+
+**Definitions of the project:** [`PT4.Cap.th`](VERIFY.md#def-pt4-cap-th), [`PT4.Dim.Ce`](VERIFY.md#def-pt4-dim-ce), [`PT4.Dim.Of`](#def-pt4-dim-of), [`Short.Rays.Ch`](#def-short-rays-ch), [`Short.Rays.qb`](#def-short-rays-qb), [`PT4.Dim.Sp`](VERIFY.md#def-pt4-dim-sp), [`Short.Box.capRay`](#def-short-box-capray), [`Short.Rays.Cd`](#def-short-rays-cd), [`Short.Rays.ChO`](#def-short-rays-cho), [`Short.Box.capRayO`](#def-short-box-caprayo).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- The three parts of the conclusion: the number of the choices is `(2q̄+1)^(kd)`; each choice gives a ray; the number of the different rays of all choices is at least `(2q̄+1)^(kd) / C_d`, as an inequality
+  of real numbers.
+- `Ch k R` and `ChO k R` are the sets of the choices for even and for odd `d`, `qb k R` is `q̄ = ⌊ηR⌋`, and `capRay` and `capRayO` are the rays of Lemmas 5.1 and 5.2, as sets of vectors.
+- `C_d` is the explicit number `Cd d`, a function of `d` only. It is smaller than the number in the printed proof, because Lean counts the cells without their signs.
+- Lean allows `k = 1`.
+- The proof is in `ShortProofs/RaysInBox.lean`. It takes the step "few cells on one ray" from the library.
+
+Reader verdicts:
+
+- `CountingPolytopes.lem_rays_even`: SAME, Lemma 5.4, even d: The number of choices, each choice gives one ray, and the lower bound for the number of different rays with a constant that depends only on d. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `CountingPolytopes.lem_rays_odd`: SAME, Lemma 5.4, odd d: The same for odd d, with the additional vector a'. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+
+### 5.5, lemma
+
+**Informal statement** (printed text):
+
+> Let $R\theta\le1/(10k)$ and $M\le\lfloor L/(3R)\rfloor^k$. If $\delta=1$, let also $R\ge2$ and $M\ge2$. We take $M$ of these boxes. For $\delta=0$ we choose a vector as in Lemma 5.1 in each box. For $\delta=1$ we take the linking caps $b_c$ in the first two boxes $Q(c)$ and choose a vector as in Lemma 5.2 in each other box. These $M$ vectors are admissible.
+
+**Status:** proved.
+
+**Lean theorem** `CountingPolytopes.lem_families_even` (file `CountingPolytopes/Statements.lean`):
+
+```lean
+theorem CountingPolytopes.lem_families_even {n m : ℕ} [NeZero n] (hn : 200 ≤ n) {R : ℕ} (hR : 1 ≤ R)
+  (hr : ↑R * PT4.Cap.th n ≤ 1 / (10 * ↑(m + 1))) :
+  ∃ (c : Fin ((n / 16 / (3 * R)) ^ (m + 1)) → PT4.Dim.Ce (m + 1) n),
+    (∀ (i : Fin ((n / 16 / (3 * R)) ^ (m + 1))) (t : PT4.Dim.Ce (m + 1) n),
+        Short.Box.InBox R (c i) t → Short.Fam.Om0 t) ∧
+      (∀ (i j : Fin ((n / 16 / (3 * R)) ^ (m + 1))) (t : PT4.Dim.Ce (m + 1) n),
+          Short.Box.InBox R (c i) t → Short.Box.InBox R (c j) t → i = j) ∧
+        ∀ (M : ℕ) (σ : Fin M → Fin ((n / 16 / (3 * R)) ^ (m + 1))),
+          Function.Injective σ →
+            ∀ (w : Fin M → PT4.Dim.Sp (m + 1)),
+              (∀ (i : Fin M), ∃ e ∈ Short.Rays.Ch (m + 1) R, w i ∈ Short.Box.capRay R (c (σ i)) e) →
+                Short.Adm.AdmPE n w ∧ PT4.Dim.AdmE n w
+```
+
+```text
+'CountingPolytopes.lem_families_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `NeZero n` (instance)
+  - `200 ≤ n` (named `hn`)
+  - `1 ≤ R` (named `hR`)
+  - `↑R * PT4.Cap.th n ≤ 1 / (10 * ↑(m + 1))` (named `hr`)
+
+**Lean theorem** `CountingPolytopes.lem_families_odd` (file `CountingPolytopes/Statements.lean`):
+
+```lean
+theorem CountingPolytopes.lem_families_odd {n m : ℕ} [NeZero n] (hn : 200 ≤ n) (ho : Odd n) {R : ℕ} (hR : 2 ≤ R)
+  (hr : ↑R * PT4.Cap.th n ≤ 1 / (10 * ↑(m + 1))) :
+  ∃ (c : Fin ((n / 16 / (3 * R)) ^ (m + 1)) → PT4.Dim.Ce (m + 1) n),
+    (∀ (i : Fin ((n / 16 / (3 * R)) ^ (m + 1))) (t : PT4.Dim.Ce (m + 1) n),
+        Short.Box.InBox R (c i) t → Short.Fam.Om0 t) ∧
+      (∀ (i j : Fin ((n / 16 / (3 * R)) ^ (m + 1))) (t : PT4.Dim.Ce (m + 1) n),
+          Short.Box.InBox R (c i) t → Short.Box.InBox R (c j) t → i = j) ∧
+        ∀ (M : ℕ) (hM : 2 ≤ M) (σ : Fin M → Fin ((n / 16 / (3 * R)) ^ (m + 1))),
+          Function.Injective σ →
+            ∀ (w : Fin M → PT4.Dim.Sp (m + 1) × ℝ),
+              w ⟨0, Decidable.byContradiction fun (a : ¬0 < M) ↦ CountingPolytopes.lem_families_odd._proof_1 M hM a⟩ =
+                  Short.Link.cap
+                    (c
+                      (σ
+                        ⟨0,
+                          Decidable.byContradiction fun (a : ¬0 < M) ↦
+                            CountingPolytopes.lem_families_odd._proof_1 M hM a⟩)) →
+                w
+                      ⟨1,
+                        Decidable.byContradiction fun (a : ¬1 < M) ↦
+                          CountingPolytopes.lem_families_odd._proof_2 M hM a⟩ =
+                    Short.Link.cap
+                      (c
+                        (σ
+                          ⟨1,
+                            Decidable.byContradiction fun (a : ¬1 < M) ↦
+                              CountingPolytopes.lem_families_odd._proof_2 M hM a⟩)) →
+                  (∀ (i : Fin M),
+                      2 ≤ ↑i → ∃ e ∈ Short.Rays.ChO (m + 1) R, w i ∈ Short.Box.capRayO R (c (σ i)) e.1 e.2) →
+                    Short.Adm.AdmPO n w ∧ PT4.Dim.AdmO n w
+```
+
+```text
+'CountingPolytopes.lem_families_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `NeZero n` (instance)
+  - `200 ≤ n` (named `hn`)
+  - `Odd n` (named `ho`)
+  - `2 ≤ R` (named `hR`)
+  - `↑R * PT4.Cap.th n ≤ 1 / (10 * ↑(m + 1))` (named `hr`)
+
+**Definitions of the project:** [`PT4.Cap.th`](VERIFY.md#def-pt4-cap-th), [`PT4.Dim.Ce`](VERIFY.md#def-pt4-dim-ce), [`Short.Box.InBox`](#def-short-box-inbox), [`Short.Fam.Om0`](#def-short-fam-om0), [`PT4.Dim.Sp`](VERIFY.md#def-pt4-dim-sp), [`PT4.Dim.Of`](#def-pt4-dim-of), [`Short.Rays.Ch`](#def-short-rays-ch), [`Short.Box.capRay`](#def-short-box-capray), [`Short.Adm.AdmPE`](#def-short-adm-admpe), [`PT4.Dim.AdmE`](VERIFY.md#def-pt4-dim-adme), [`Short.Link.cap`](#def-short-link-cap), [`Short.Rays.ChO`](#def-short-rays-cho), [`Short.Box.capRayO`](#def-short-box-caprayo), [`Short.Adm.AdmPO`](#def-short-adm-admpo), [`PT4.Dim.AdmO`](VERIFY.md#def-pt4-dim-admo).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- `n / 16` is `L`, and `Om0` is the printed set `Ω₀`. The paper fixes `⌊L/(3R)⌋^k` disjoint boxes in `Ω₀`. Lean says that such boxes exist, and it proves the lemma for each choice of `M` of them. The
+  choice is the injective map `σ`; it exists exactly if `M ≤ ⌊L/(3R)⌋^k`.
+- The vector is chosen separately in each box. For odd `d` the first two boxes have the numbers 0 and 1, and `Short.Link.cap c` is the linking cap `b_c`.
+- The conclusion is Definition 3.2 in the printed form (`AdmPE`, `AdmPO`) and in the kernel form (`AdmE`, `AdmO`).
+- The paper has `n` prime. Lean uses only `n ≥ 200`, and for odd `d` that `n` is odd. Lean allows `k = 1` for even and for odd `d`.
+- The proof is in `ShortProofs/BoxFamilies.lean`; it follows the printed proof.
+
+Reader verdicts:
+
+- `CountingPolytopes.lem_families_even`: SAME, Lemma 5.5, even d: The disjoint boxes are fixed first; then each choice of M of them and of a ray in each gives admissible vectors. It does not need that n is a prime number. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `CountingPolytopes.lem_families_odd`: SAME, Lemma 5.5, odd d: The same for odd d with R >= 2, M >= 2 and the linking caps in the first two boxes. It needs only that n is odd. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+
+### 5.6, proposition
+
+**Informal statement** (printed text):
+
+> (a) Each combinatorial type of $d$-polytopes with $N$ vertices has at least $N!/N^d$ labelled types.
+>
+> (b) Let $d\ge4$ and $\varepsilon>0$. For all sufficiently large $N$ there are at least
+> \[
+> N^{(d(\lfloor d/2\rfloor-1)+1-\varepsilon)N}
+> \]
+> labelled types of projectively unique $d$-polytopes with $N$ vertices.
+>
+> (c) Let $d\ge1$ and $\varepsilon>0$. For all sufficiently large $N$ there are at most $N^{(d^2-1+\varepsilon)N}$ combinatorial types of $d$-polytopes with $N$ vertices.
+
+**Status:** proved relative to a cited hypothesis.
+
+**Assumption of this entry** (from `CLAIMS.tsv`): (a) and (b): none; (c), types_upper: Alon 1986, The number of polytopes, configurations and real matroids, Theorem 5.1
+
+**Lean theorem** `CountingPolytopes.Labelled.labelled_of_type` (file `CountingPolytopes/Remarks/LabelledTypes.lean`):
+
+```lean
+theorem CountingPolytopes.Labelled.labelled_of_type {N d : ℕ} {v : Fin N → Fin d → ℝ} (hv : PU6.IsPolytope v) :
+  ↑N.factorial / ↑N ^ d ≤
+    ↑(Nat.card (CountingPolytopes.Labelled.LabelledTypes d N fun (w : Fin N → Fin d → ℝ) ↦ PU6.CombEquiv v w))
+```
+
+```text
+'CountingPolytopes.Labelled.labelled_of_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none** for this theorem. The assumption of this entry concerns another theorem of the entry.
+- Conditions of the statement itself:
+  - `PU6.IsPolytope v` (named `hv`)
+
+**Lean theorem** `CountingPolytopes.Labelled.labelled_lower` (file `CountingPolytopes/Remarks/LabelledTypes.lean`):
+
+```lean
+theorem CountingPolytopes.Labelled.labelled_lower (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) :
+  ∃ (N0 : ℕ),
+    ∀ (N : ℕ),
+      N0 ≤ N →
+        ↑N ^ ((↑d * (↑(d / 2) - 1) + 1 - ε) * ↑N) ≤
+          ↑(Nat.card (CountingPolytopes.Labelled.LabelledTypes d N PU6.ProjectivelyUnique))
+```
+
+```text
+'CountingPolytopes.Labelled.labelled_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none** for this theorem. The assumption of this entry concerns another theorem of the entry.
+- Conditions of the statement itself:
+  - `4 ≤ d` (named `hd`)
+  - `0 < ε` (named `hε`)
+
+**Lean theorem** `CountingPolytopes.Labelled.types_upper` (file `CountingPolytopes/Remarks/LabelledTypes.lean`):
+
+```lean
+theorem CountingPolytopes.Labelled.types_upper (d : ℕ)
+  (alon :
+    ∀ (ε : ℝ),
+      0 < ε →
+        ∃ (N0 : ℕ),
+          ∀ (N : ℕ),
+            N0 ≤ N →
+              ↑(Nat.card (CountingPolytopes.Labelled.LabelledTypes d N fun (x : Fin N → Fin d → ℝ) ↦ True)) ≤
+                ↑N ^ ((↑d ^ 2 + ε) * ↑N))
+  (ε : ℝ) (hε : 0 < ε) :
+  ∃ (N0 : ℕ),
+    ∀ (N : ℕ),
+      N0 ≤ N →
+        ↑(Nat.card (CountingPolytopes.Labelled.Types d N fun (x : Fin N → Fin d → ℝ) ↦ True)) ≤
+          ↑N ^ ((↑d ^ 2 - 1 + ε) * ↑N)
+```
+
+```text
+'CountingPolytopes.Labelled.types_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- **Published theorem, assumed and not proved here:** `alon : ∀ (ε : ℝ), 0 < ε → ∃ (N0 : ℕ), ∀ (N : ℕ), N0 ≤ N → ↑(Nat.card (CountingPolytopes.Labelled.LabelledTypes d N fun (x : Fin N → Fin d → ℝ) ↦ True)) ≤ ↑N ^ ((↑d ^ 2 + ε) * ↑N)`. Source: N. Alon, The number of polytopes, configurations and real matroids, Mathematika 33 (1986), Theorem 5.1, in the form in which the paper cites it: for each fixed `d` and each `ε > 0` there are at most `N^((d² + ε)N)` labelled types of `d`-polytopes with `N` vertices, for all large `N`.
+- Conditions of the statement itself:
+  - `0 < ε` (named `hε`)
+
+**Lean theorem** `CountingPolytopes.Labelled.card_aut_le` (file `CountingPolytopes/Remarks/LabelledTypes.lean`):
+
+```lean
+theorem CountingPolytopes.Labelled.card_aut_le {N d : ℕ} {v : Fin N → Fin d → ℝ} (hv : PU6.IsPolytope v) :
+  Nat.card { σ : Equiv.Perm (Fin N) // PU6.IsCombIso v v σ } ≤ N ^ d
+```
+
+```text
+'CountingPolytopes.Labelled.card_aut_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none** for this theorem. The assumption of this entry concerns another theorem of the entry.
+- Conditions of the statement itself:
+  - `PU6.IsPolytope v` (named `hv`)
+
+**Definitions of the project:** [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`CountingPolytopes.Labelled.LabelledTypes`](VERIFY.md#def-countingpolytopes-labelled-labelledtypes), [`PU6.CombEquiv`](VERIFY.md#def-pu6-combequiv), [`PU6.ProjectivelyUnique`](VERIFY.md#def-pu6-projectivelyunique), [`CountingPolytopes.Labelled.Types`](VERIFY.md#def-countingpolytopes-labelled-types), [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+Printed display (1.2): "Let $u(d,N)$ be the number of types of projectively unique $d$-polytopes with $N$ vertices. For each $d\ge4$, each $\varepsilon>0$ and all large $N$ we have $N^{(d(\lfloor d/2\rfloor-1)-\varepsilon)N} \le u(d,N) \le N^{(d^2-1+\varepsilon)N}$, where the second inequality uses [Al, Theorem 5.1]."
+* LabelledTypes d N P : the sets of the vertex sets of the faces of the d-polytopes with the vertices v 0, ..., v (N-1) and the property P. So two polytopes have the same labelled type exactly if the identity of the labels is an isomorphism of the face lattices. Types d N P : the classes of these polytopes up to combinatorial equivalence. Both are finite, so `Nat.card` is the true number.
+* card_aut_le : a d-polytope with N vertices has at most N^d combinatorial automorphisms.
+* labelled_of_type : part (a). The labelled types of the type of v are those of the polytopes that are combinatorially equivalent to v.
+* labelled_lower : part (b), with no hypothesis.
+* types_upper : part (c). The hypothesis `alon` is N. Alon, The number of polytopes, configurations and real matroids (1986), Theorem 5.1, as the paper cites it: "the number of labelled types is at most $N^{(d^2+\varepsilon)N}$ for each $\varepsilon>0$ and all large $N$".
+* unique_types_upper : the same bound for u(d, N), with the same hypothesis. With Theorem 1.1 it is display (1.2) with d² - 1 in the place of d².
+Differences from the text: (1) The library counts a labelled type by its set of faces. (2) `alon` is assumed only for the given d. (3) In the proof the d vertices come from successive quotients by rays, not from a complete flag that is chosen first.
+
+Reader verdicts:
+
+- `CountingPolytopes.Labelled.labelled_of_type`: SAME, Proposition 5.6 (a): Every d-polytope with N vertices, no hypothesis; at least N!/N^d labelled face systems are realized by polytopes of its type. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.Labelled.labelled_lower`: SAME, Proposition 5.6 (b): The same exponent, labelled projectively unique types, the bound on N after epsilon; d >= 4 is the printed range. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.Labelled.types_upper`: SAME, Proposition 5.6 (c): The same exponent, all unlabelled types; conditional on the hypothesis `alon`, which is word for word the bound of Alon (Theorem 5.1) as the paper cites it. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.Labelled.card_aut_le`: SAME, the step |Aut| <= N^d in the proof of Proposition 5.6 (a): For all N and d, at most N^d permutations of the labels keep the faces. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+
+### 5.7, theorem
+
+**Informal statement** (printed text):
+
+> Let $d\ge4$ and $\varepsilon>0$. There is a number $c>0$ with the following property. For all sufficiently large $N$ there is a prime number $n\ge cN$ such that at least $N^{(d(\lfloor d/2\rfloor-1)-\varepsilon)N}$ combinatorial types of projectively unique $d$-polytopes with exactly $N$ vertices satisfy:
+>
+> (a) the least field of the type is $\mathbb Q\bigl(\cos\frac{2\pi}n\bigr)$, and this field has degree $\frac{n-1}2$ over $\mathbb Q$;
+>
+> (b) no polytope of the type has all its vertices on a sphere.
+
+**Status:** proved.
+
+**Lean theorem** `CountingPolytopes.OneLeast.count_one_field` (file `CountingPolytopes/Remarks/OneLeastField.lean`):
+
+```lean
+theorem CountingPolytopes.OneLeast.count_one_field (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) :
+  ∃ (c : ℝ),
+    0 < c ∧
+      ∃ (N0 : ℕ),
+        ∀ (N : ℕ),
+          N0 ≤ N →
+            ∃ (n : ℕ),
+              Nat.Prime n ∧
+                c * ↑N ≤ ↑n ∧
+                  2 * Module.finrank ℚ ↥ℚ⟮Real.cos (2 * Real.pi / ↑n)⟯ + 1 = n ∧
+                    ∃ (K : ℕ) (v : Fin K → Fin N → Fin d → ℝ),
+                      ↑N ^ ((↑d * (↑(d / 2) - 1) - ε) * ↑N) ≤ ↑K ∧
+                        (∀ (t : Fin K), PU6.IsPolytope (v t) ∧ PU6.ProjectivelyUnique (v t)) ∧
+                          (∀ (t t' : Fin K), t ≠ t' → ¬PU6.CombEquiv (v t) (v t')) ∧
+                            ∀ (t : Fin K),
+                              CountingPolytopes.HubField.IsLeastField (v t) ℚ⟮Real.cos (2 * Real.pi / ↑n)⟯ ∧
+                                ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ),
+                                  PU6.IsPolytope w →
+                                    PU6.CombEquiv (v t) w →
+                                      ∀ (z : Fin d → ℝ) (R : ℝ), ¬∀ (i : κ), ∑ j : Fin d, (w i j - z j) ^ 2 = R
+```
+
+```text
+'CountingPolytopes.OneLeast.count_one_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `4 ≤ d` (named `hd`)
+  - `0 < ε` (named `hε`)
+
+**Lean theorem** `CountingPolytopes.CountLaws.count_large_fields` (file `CountingPolytopes/Remarks/CountLaws.lean`):
+
+```lean
+theorem CountingPolytopes.CountLaws.count_large_fields (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) :
+  ∃ (c : ℝ),
+    0 < c ∧
+      ∃ (N0 : ℕ),
+        ∀ (N : ℕ),
+          N0 ≤ N →
+            ∃ (K : ℕ) (v : Fin K → Fin N → Fin d → ℝ),
+              ↑N ^ ((↑d * (↑(d / 2) - 1) - ε) * ↑N) ≤ ↑K ∧
+                (∀ (t : Fin K), PU6.IsPolytope (v t) ∧ PU6.ProjectivelyUnique (v t)) ∧
+                  (∀ (t t' : Fin K), t ≠ t' → ¬PU6.CombEquiv (v t) (v t')) ∧
+                    ∀ (t : Fin K) (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ),
+                      PU6.IsPolytope w →
+                        PU6.CombEquiv (v t) w →
+                          (∀ (z : Fin d → ℝ) (R : ℝ), ¬∀ (i : κ), ∑ j : Fin d, (w i j - z j) ^ 2 = R) ∧
+                            ∀ (L : IntermediateField ℚ ℝ) [FiniteDimensional ℚ ↥L],
+                              (∀ (i : κ) (j : Fin d), w i j ∈ L) → c * ↑N ≤ ↑(Module.finrank ℚ ↥L)
+```
+
+```text
+'CountingPolytopes.CountLaws.count_large_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `4 ≤ d` (named `hd`)
+  - `0 < ε` (named `hε`)
+
+**Definitions of the project:** [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.ProjectivelyUnique`](VERIFY.md#def-pu6-projectivelyunique), [`PU6.CombEquiv`](VERIFY.md#def-pu6-combequiv), [`CountingPolytopes.HubField.IsLeastField`](VERIFY.md#def-countingpolytopes-hubfield-isleastfield).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+* count_one_field : the theorem. The types are given as a list of `K` polytopes, no two of them combinatorially equivalent, with `K` at least the printed number. The degree `f` is stated as `2 f + 1 = n`. `IsLeastField v K` is the definition of Section 2: for each subfield `L` of `ℝ`, some polytope of the type has all vertex coordinates in `L` if and only if `K ⊆ L`. No published result is assumed.
+* For the vectors in boxes the Lean proof applies an `L`-linear projection of `ℝ` onto `L` to the coordinates. The print takes each vertex as the common kernel of the valid forms (Lemma 3.4), whose coefficients are in `L`. For odd `d` Lean divides by another positive form of the same kind.
+* count_large_fields : an earlier form of (a): each number field `L ⊂ ℝ` that contains all vertex coordinates of a polytope of one of the types has degree at least `cN` over `ℚ`. It follows from the printed (a), with another `c`. The entry on the slack ideals uses this form.
+
+Reader verdicts:
+
+- `CountingPolytopes.OneLeast.count_one_field`: SAME, Theorem 5.7: c depends on d and epsilon, as printed; both (a) and (b) are there. The Lean statement was read without its proof and compared with the printed text.
+- `CountingPolytopes.CountLaws.count_large_fields`: SAME, Theorem 5.7: c is chosen after d and epsilon and before N; the count, the degree >= cN and "not on a sphere" hold for every equivalent polytope. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+
+The verdict on `count_large_fields` is older: it compares with an earlier printed text, in which (a) was the lower bound for the degree. No reader repeated it.
+
+### Section 5.7, text of the section: rational coordinates and slack ideals of the types of Theorem 5.7
+
+**Informal statement** (printed text):
+
+> More generally, each number field $L\subset\RR$ that contains all vertex coordinates of a polytope of these types has degree at least $\frac{n-1}2$, so at least $\frac c3N$. The slack ideals of these types are not toric, by [GMTW, Corollary 5.1].
+
+**Status:** proved.
+
+**Lean theorem** `CountingPolytopes.ToricRational.not_toric_of_degree` (file `CountingPolytopes/Remarks/ToricRational.lean`):
+
+```lean
+theorem CountingPolytopes.ToricRational.not_toric_of_degree {d N : ℕ} {v : Fin N → Fin d → ℝ} (hv : PU6.IsPolytope v)
+  (hu : PU6.ProjectivelyUnique v) {c : ℝ} (hc : 0 < c) (hN : 1 / c < ↑N)
+  (h :
+    ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ),
+      PU6.IsPolytope w →
+        PU6.CombEquiv v w →
+          ∀ (L : IntermediateField ℚ ℝ) [FiniteDimensional ℚ ↥L],
+            (∀ (i : κ) (j : Fin d), w i j ∈ L) → c * ↑N ≤ ↑(Module.finrank ℚ ↥L)) :
+  ¬PL.F2.IsToric (PL.F2.slackIdeal v)
+```
+
+```text
+'CountingPolytopes.ToricRational.not_toric_of_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PU6.IsPolytope v` (named `hv`)
+  - `PU6.ProjectivelyUnique v` (named `hu`)
+  - `0 < c` (named `hc`)
+  - `1 / c < ↑N` (named `hN`)
+  - `∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ), PU6.IsPolytope w → PU6.CombEquiv v w → ∀ (L : IntermediateField ℚ ℝ) [FiniteDimensional ℚ ↥L], (∀ (i : κ) (j : Fin d), w i j ∈ L) → c * ↑N ≤ ↑(Module.finrank ℚ ↥L)` (named `h`)
+
+**Lean theorem** `CountingPolytopes.ToricRational.rational_of_toric` (file `CountingPolytopes/Remarks/ToricRational.lean`):
+
+```lean
+theorem CountingPolytopes.ToricRational.rational_of_toric {ι : Type} [Fintype ι] {d : ℕ} {v : ι → Fin d → ℝ}
+  (hv : PU6.IsPolytope v) (hu : PU6.ProjectivelyUnique v) (hT : PL.F2.IsToric (PL.F2.slackIdeal v)) :
+  ∃ (w : ι → Fin d → ℚ),
+    (PU6.IsPolytope fun (i : ι) (k : Fin d) ↦ ↑(w i k)) ∧
+      (PU6.CombEquiv v fun (i : ι) (k : Fin d) ↦ ↑(w i k)) ∧
+        PU6.IsProjIso v (fun (i : ι) (k : Fin d) ↦ ↑(w i k)) (Equiv.refl ι)
+```
+
+```text
+'CountingPolytopes.ToricRational.rational_of_toric' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PU6.IsPolytope v` (named `hv`)
+  - `PU6.ProjectivelyUnique v` (named `hu`)
+  - `PL.F2.IsToric (PL.F2.slackIdeal v)` (named `hT`)
+
+**Lean theorem** `CountingPolytopes.SlackLargeFields.large_types_not_toric` (file `CountingPolytopes/Remarks/SlackLargeFields.lean`):
+
+```lean
+theorem CountingPolytopes.SlackLargeFields.large_types_not_toric (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) :
+  ∃ (c : ℝ),
+    0 < c ∧
+      ∃ (N0 : ℕ),
+        ∀ (N : ℕ),
+          N0 ≤ N →
+            ∃ (K : ℕ) (v : Fin K → Fin N → Fin d → ℝ),
+              ↑N ^ ((↑d * (↑(d / 2) - 1) - ε) * ↑N) ≤ ↑K ∧
+                (∀ (t : Fin K), PU6.IsPolytope (v t) ∧ PU6.ProjectivelyUnique (v t)) ∧
+                  (∀ (t t' : Fin K), t ≠ t' → ¬PU6.CombEquiv (v t) (v t')) ∧
+                    (1 / c < ↑N →
+                      ∀ (t : Fin K),
+                        (∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℚ),
+                            (PU6.IsPolytope fun (i : κ) (k : Fin d) ↦ ↑(w i k)) →
+                              ¬PU6.CombEquiv (v t) fun (i : κ) (k : Fin d) ↦ ↑(w i k)) ∧
+                          ¬PL.F2.IsToric (PL.F2.slackIdeal (v t)))
+```
+
+```text
+'CountingPolytopes.SlackLargeFields.large_types_not_toric' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `4 ≤ d` (named `hd`)
+  - `0 < ε` (named `hε`)
+
+**Lean theorem** `CountingPolytopes.LargeFieldTypes.large_field_types` (file `CountingPolytopes/Remarks/LargeFieldTypes.lean`):
+
+```lean
+theorem CountingPolytopes.LargeFieldTypes.large_field_types (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) :
+  ∃ (c : ℝ),
+    0 < c ∧
+      ∃ (N0 : ℕ),
+        ∀ (N : ℕ),
+          N0 ≤ N →
+            ∃ (K : ℕ) (v : Fin K → Fin N → Fin d → ℝ),
+              ↑N ^ ((↑d * (↑(d / 2) - 1) - ε) * ↑N) ≤ ↑K ∧
+                (∀ (t : Fin K), PU6.IsPolytope (v t) ∧ PU6.ProjectivelyUnique (v t)) ∧
+                  (∀ (t t' : Fin K), t ≠ t' → ¬PU6.CombEquiv (v t) (v t')) ∧
+                    ∀ (t : Fin K) (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ),
+                      PU6.IsPolytope w →
+                        PU6.CombEquiv (v t) w →
+                          (∀ (L : IntermediateField ℚ ℝ) [FiniteDimensional ℚ ↥L],
+                              (∀ (i : κ) (j : Fin d), w i j ∈ L) → c * ↑N ≤ ↑(Module.finrank ℚ ↥L)) ∧
+                            (∀ (z : Fin d → ℝ) (R : ℝ), ¬∀ (i : κ), ∑ j : Fin d, (w i j - z j) ^ 2 = R) ∧
+                              (1 / c < ↑N →
+                                (¬∀ (i : κ) (j : Fin d), ∃ (q : ℚ), w i j = ↑q) ∧ ¬PL.F2.IsToric (PL.F2.slackIdeal w))
+```
+
+```text
+'CountingPolytopes.LargeFieldTypes.large_field_types' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `4 ≤ d` (named `hd`)
+  - `0 < ε` (named `hε`)
+
+**Definitions of the project:** [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.ProjectivelyUnique`](VERIFY.md#def-pu6-projectivelyunique), [`PU6.CombEquiv`](VERIFY.md#def-pu6-combequiv), [`PL.F2.IsToric`](#def-pl-f2-istoric), [`PL.F2.NI`](#def-pl-f2-ni), [`PL.F2.slackIdeal`](#def-pl-f2-slackideal), [`PU6.IsProjIso`](VERIFY.md#def-pu6-isprojiso).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+`not_toric_of_degree`: if each combinatorially equivalent polytope with coordinates in a number field `L` has `c N ≤ [L:ℚ]`, which is the earlier form of part (a) of Theorem 5.7 (see the entry on this theorem), and `N > 1/c`, then the slack ideal is not toric. `rational_of_toric` is the step for which the paper cites [GMTW]; it is proved for projectively unique polytopes and is not a hypothesis. `large_types_not_toric` gives, for large `N`, a family of the size of Theorem 5.7 without rational coordinates and without toric slack ideals.
+
+`large_field_types` (file `Remarks/LargeFieldTypes.lean`) has the earlier form of Theorem 5.7 and both sentences for one family of types and one number `c`. In this form (a) is only the lower bound `c N ≤ [L:ℚ]`; the prime number `n`, the least field and its degree are in `CountingPolytopes.OneLeast.count_one_field`. The theorem has, for each polytope that is combinatorially equivalent to one of the family, this lower bound, part (b), and, if `N > 1/c`, "not all coordinates are rational" and "the slack ideal is not toric". The condition `N > 1/c` holds for all sufficiently large `N`. The corollary that the paper cites is not a hypothesis. The first printed sentence is `count_large_fields` of the entry on Theorem 5.7, with some constant in the place of `c/3`.
+
+Reader verdicts:
+
+- `CountingPolytopes.ToricRational.not_toric_of_degree`: SAME, after Theorem 5.7, the slack ideals are not toric: Its hypotheses are projective uniqueness, part (a) with the same c, and N > 1/c. The printed sentence on rational coordinates is not a conclusion. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.ToricRational.rational_of_toric`: WEAKER, Sections 9 and 5, the cited step from a toric slack ideal to rational coordinates: Missing: polytopes that are not projectively unique. It is enough for both uses in the paper. `CountingPolytopes.SlackIdealsNotToric.slack_not_toric` and `CountingPolytopes.LargeFieldTypes.large_field_types` are the two uses. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.SlackLargeFields.large_types_not_toric`: WEAKER, after Theorem 5.7: Missing: that its types are those of Theorem 5.7. It gives a family of the same size with both conclusions, but without part (a) and part (b), so its c is not tied to the printed one. `LargeFieldTypes.large_field_types` has all of this for one family. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.LargeFieldTypes.large_field_types`: SAME, Theorem 5.7 and the two sentences after its proof: c depends on d and epsilon only and comes before N; the count, exactly N vertices, uniqueness, inequivalence, (a), (b), and for N > 1/c no rational coordinates and a slack ideal that is not toric. "Toric" is the definition of the cited paper. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+
+The verdicts on `not_toric_of_degree`, `large_types_not_toric` and `large_field_types` are older: they compare with an earlier printed text, in which part (a) of Theorem 5.7 was the lower bound for the degree. No reader repeated them.
+
+### 5.9, addition after the theorem: one least field
+
+**Informal statement** (printed text):
+
+> [...] there is a constant $c'>0$ that depends only on $d$ such that for all sufficiently large $N$ there is a prime number $n\ge N/(c'\log N)$ with the following property. The bound of Theorem 5.9 holds for the number of the types of projectively unique $d$-polytopes with exactly $N$ vertices that have two further properties. They have the least field $\mathbb Q(\cos\frac{2\pi}n)$, of degree $\frac{n-1}2$ over $\mathbb Q$, and they have no realization with all vertices on a sphere.
+
+**Status:** proved.
+
+**Lean theorem** `CountingPolytopes.OneLeast.second_one_field` (file `CountingPolytopes/Remarks/OneLeastField.lean`):
+
+```lean
+theorem CountingPolytopes.OneLeast.second_one_field (d : ℕ) (hd : 4 ≤ d) :
+  ∃ (c : ℝ) (c' : ℝ),
+    0 < c' ∧
+      ∃ (N0 : ℕ),
+        ∀ (N : ℕ),
+          N0 ≤ N →
+            ∃ (n : ℕ),
+              Nat.Prime n ∧
+                ↑N / (c' * Real.log ↑N) ≤ ↑n ∧
+                  2 * Module.finrank ℚ ↥ℚ⟮Real.cos (2 * Real.pi / ↑n)⟯ + 1 = n ∧
+                    ∃ (K : ℕ) (v : Fin K → Fin N → Fin d → ℝ),
+                      Real.exp
+                            (↑d * (↑(d / 2) - 1) * ↑N * Real.log ↑N - ↑d * ↑(d / 2) * ↑N * Real.log (Real.log ↑N) -
+                              c * ↑N) ≤
+                          ↑K ∧
+                        (∀ (t : Fin K), PU6.IsPolytope (v t) ∧ PU6.ProjectivelyUnique (v t)) ∧
+                          (∀ (t t' : Fin K), t ≠ t' → ¬PU6.CombEquiv (v t) (v t')) ∧
+                            ∀ (t : Fin K),
+                              CountingPolytopes.HubField.IsLeastField (v t) ℚ⟮Real.cos (2 * Real.pi / ↑n)⟯ ∧
+                                ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ),
+                                  PU6.IsPolytope w →
+                                    PU6.CombEquiv (v t) w →
+                                      ∀ (z : Fin d → ℝ) (R : ℝ), ¬∀ (i : κ), ∑ j : Fin d, (w i j - z j) ^ 2 = R
+```
+
+```text
+'CountingPolytopes.OneLeast.second_one_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `4 ≤ d` (named `hd`)
+
+**Definitions of the project:** [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.ProjectivelyUnique`](VERIFY.md#def-pu6-projectivelyunique), [`PU6.CombEquiv`](VERIFY.md#def-pu6-combequiv), [`CountingPolytopes.HubField.IsLeastField`](VERIFY.md#def-countingpolytopes-hubfield-isleastfield).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+* The constant `c` of the bound is a new constant for this family; Lean does not say that it is the `c` of Theorem 5.9. Both constants depend only on `d`. No published result is assumed.
+
+Reader verdicts:
+
+- `CountingPolytopes.OneLeast.second_one_field`: SAME, the text after Theorem 5.9. The Lean statement was read without its proof and compared with the printed text.
+
+### Section 5.10, text of the section: the largest order of the number of facets
+
+**Informal statement** (printed text):
+
+> By the Upper Bound Theorem a $d$-polytope with $N$ vertices has at most a constant times $N^{\lfloor d/2\rfloor}$ facets, where the constant depends only on $d$. The next proposition shows that very many projectively unique polytopes reach this order.
+
+**Status:** proved.
+
+**Lean theorem** `CountingPolytopes.FacetBound.facets_order` (file `CountingPolytopes/Remarks/FacetBound.lean`):
+
+```lean
+theorem CountingPolytopes.FacetBound.facets_order (d : ℕ) :
+  ∃ (c : ℕ),
+    ∀ (N : ℕ) (v : Fin N → Fin d → ℝ),
+      PU6.IsPolytope v → Nat.card { Z : Set (Fin N) // PT4Fin.IsFacet v Z } ≤ c * N ^ (d / 2)
+```
+
+```text
+'CountingPolytopes.FacetBound.facets_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `CountingPolytopes.FacetBound.facets_le` (file `CountingPolytopes/Remarks/FacetBound.lean`):
+
+```lean
+theorem CountingPolytopes.FacetBound.facets_le {ι : Type} [Fintype ι] {d : ℕ} {v : ι → Fin d → ℝ} (hv : PU6.IsPolytope v) :
+  Nat.card { Z : Set ι // PT4Fin.IsFacet v Z } ≤ 2 * ∑ j ∈ Finset.range (d / 2 + 1), (Fintype.card ι).choose j
+```
+
+```text
+'CountingPolytopes.FacetBound.facets_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PU6.IsPolytope v` (named `hv`)
+
+**Definitions of the project:** [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PT4Fin.IsFacet`](#def-pt4fin-isfacet).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+`facets_order`: the first sentence, with the constant `2^(⌊d/2⌋+1)`. `facets_le`: at most `2 ∑_(j ≤ ⌊d/2⌋) C(N, j)` facets. Both have a proof of their own; the Upper Bound Theorem, which gives the exact maximum, is not stated and not used. The second sentence is Proposition 5.10.
+
+Reader verdicts:
+
+- `CountingPolytopes.FacetBound.facets_order`: SAME, Section 5.10, the first sentence: The constant depends only on d. That the order is reached is not stated. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.FacetBound.facets_le`: STRONGER, Section 5.10, the first sentence: An explicit bound, 2 times the sum of C(N,j) for j <= floor(d/2). The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+
+### Section 5.10, text of the section: the dual, and Theorems 1.1 and 1.2 for facets
+
+**Informal statement** (printed text):
+
+> The dual of a projectively unique polytope is projectively unique [McMullen, Theorem 3.3]. So Theorem 1.1, and also Theorem 1.2, which is proved in Sections 7 to 9, are true with the number of facets in the place of the number of vertices.
+
+**Status:** proved.
+
+**Lean theorem** `CountingPolytopes.Duals.dual_unique` (file `CountingPolytopes/Remarks/Duals.lean`):
+
+```lean
+theorem CountingPolytopes.Duals.dual_unique {ι κ : Type} [Fintype ι] [Fintype κ] {d : ℕ} {v : ι → Fin d → ℝ}
+  {w : κ → Fin d → ℝ} (hv : PU6.IsPolytope v) (hu : PU6.ProjectivelyUnique v) (hw : PU6.IsPolytope w)
+  (h : CountingPolytopes.Duals.IsDual v w) : PU6.ProjectivelyUnique w
+```
+
+```text
+'CountingPolytopes.Duals.dual_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PU6.IsPolytope v` (named `hv`)
+  - `PU6.ProjectivelyUnique v` (named `hu`)
+  - `PU6.IsPolytope w` (named `hw`)
+  - `CountingPolytopes.Duals.IsDual v w` (named `h`)
+
+**Lean theorem** `CountingPolytopes.Duals.exists_dual` (file `CountingPolytopes/Remarks/Duals.lean`):
+
+```lean
+theorem CountingPolytopes.Duals.exists_dual {ι : Type} [Fintype ι] {d : ℕ} (v : ι → Fin d → ℝ) (hv : PU6.IsPolytope v) :
+  ∃ (w : Fin (CountingPolytopes.Duals.facetNumber v) → Fin d → ℝ),
+    PU6.IsPolytope w ∧ CountingPolytopes.Duals.IsDual v w ∧ CountingPolytopes.Duals.facetNumber w = Nat.card ι
+```
+
+```text
+'CountingPolytopes.Duals.exists_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PU6.IsPolytope v` (named `hv`)
+
+**Lean theorem** `CountingPolytopes.Duals.theorem_1_1_facets` (file `CountingPolytopes/Remarks/Duals.lean`):
+
+```lean
+theorem CountingPolytopes.Duals.theorem_1_1_facets (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) :
+  ∃ (N0 : ℕ),
+    ∀ (N : ℕ),
+      N0 ≤ N →
+        ∃ (K : ℕ) (n : Fin K → ℕ) (w : (t : Fin K) → Fin (n t) → Fin d → ℝ),
+          ↑N ^ ((↑d * (↑(d / 2) - 1) - ε) * ↑N) ≤ ↑K ∧
+            (∀ (t : Fin K),
+                PU6.IsPolytope (w t) ∧ PU6.ProjectivelyUnique (w t) ∧ CountingPolytopes.Duals.facetNumber (w t) = N) ∧
+              ∀ (s t : Fin K), s ≠ t → ¬PU6.CombEquiv (w s) (w t)
+```
+
+```text
+'CountingPolytopes.Duals.theorem_1_1_facets' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `4 ≤ d` (named `hd`)
+  - `0 < ε` (named `hε`)
+
+**Lean theorem** `CountingPolytopes.Duals.theorem_1_2_facets` (file `CountingPolytopes/Remarks/Duals.lean`):
+
+```lean
+theorem CountingPolytopes.Duals.theorem_1_2_facets (d : ℕ) (hd : 4 ≤ d) (N : ℕ) (hN : d + 17 ≤ N) :
+  ∃ (n : ℕ) (w : Fin n → Fin d → ℝ),
+    PU6.IsPolytope w ∧ PU6.ProjectivelyUnique w ∧ CountingPolytopes.Duals.facetNumber w = N
+```
+
+```text
+'CountingPolytopes.Duals.theorem_1_2_facets' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `4 ≤ d` (named `hd`)
+  - `d + 17 ≤ N` (named `hN`)
+
+**Definitions of the project:** [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.ProjectivelyUnique`](VERIFY.md#def-pu6-projectivelyunique), [`CountingPolytopes.Duals.IsDual`](#def-countingpolytopes-duals-isdual), [`CountingPolytopes.Duals.facetNumber`](#def-countingpolytopes-duals-facetnumber), [`PU6.CombEquiv`](VERIFY.md#def-pu6-combequiv).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+`Faces v` is the face lattice, and `IsDual v w` says that there is an order-reversing bijection of the face lattices. `facetNumber v` counts the maximal proper faces. The theorem that the paper cites is proved here and is not a hypothesis.
+
+Reader verdicts:
+
+- `CountingPolytopes.Duals.dual_unique`: SAME, Section 5.10, the first sentence of the last paragraph: Every combinatorial dual of a projectively unique d-polytope is projectively unique. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.Duals.exists_dual`: WEAKER, Section 5.10, the first sentence of the last paragraph: Missing: the projective uniqueness of the dual, which `dual_unique` gives. Given: each d-polytope has a dual, with the numbers of vertices and facets exchanged. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.Duals.theorem_1_2_facets`: SAME, Section 5.10, Theorem 1.2 for facets: d >= 4 and each N >= d+17, exactly N facets. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.Duals.theorem_1_1_facets`: SAME, Section 5.10, Theorem 1.1 for facets: The same d, exponent and large N, exactly N facets, pairwise not equivalent. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+
+### 6.2, theorem
+
+**Informal statement** (printed text):
+
+> Let $d\ge4$, and let
+> \[
+> e=d(\lfloor d/2\rfloor-1).
+> \]
+> Let $F\subset\RR$ be a number field, and let $\varepsilon>0$. For all sufficiently large $N$ there are at least $N^{(e-\varepsilon)N}$ combinatorial types of projectively unique $d$-polytopes with exactly $N$ vertices and with the least field $F$. For $F=\mathbb Q$ each of these types has a realization with rational coordinates.
+
+**Status:** proved.
+
+**Lean theorem** `UniquePolytopes.Seg.every_dimension` (file `CountingPolytopes/Remarks/GivenField/OddFieldCount.lean`):
+
+```lean
+theorem UniquePolytopes.Seg.every_dimension (d : ℕ) (hd : 4 ≤ d) (F : Subfield ℝ) (hF : FiniteDimensional ℚ ↥F) (ε : ℝ)
+  (hε : 0 < ε) :
+  ∃ (N0 : ℕ),
+    ∀ (N : ℕ),
+      N0 ≤ N →
+        ∃ (k : ℕ) (v : Fin k → Fin N → Fin d → ℝ),
+          ↑N ^ ((↑d * (↑(d / 2) - 1) - ε) * ↑N) ≤ ↑k ∧
+            (∀ (t : Fin k),
+                UniquePolytopes.Challenge.IsPolytope (v t) ∧
+                  UniquePolytopes.Challenge.ProjectivelyUnique (v t) ∧
+                    ∀ (L : Subfield ℝ), UniquePolytopes.Challenge.HasRealizationOver (v t) L ↔ F ≤ L) ∧
+              ∀ (t t' : Fin k), t ≠ t' → ¬UniquePolytopes.Challenge.CombEquiv (v t) (v t')
+```
+
+```text
+'UniquePolytopes.Seg.every_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `4 ≤ d` (named `hd`)
+  - `FiniteDimensional ℚ ↥F` (named `hF`)
+  - `0 < ε` (named `hε`)
+
+**Lean theorem** `UniquePolytopes.Product.even_dimensions` (file `CountingPolytopes/Remarks/GivenField/GivenFieldCount.lean`):
+
+```lean
+theorem UniquePolytopes.Product.even_dimensions (d : ℕ) (hd : 4 ≤ d) (h2 : Even d) (F : Subfield ℝ)
+  (hF : FiniteDimensional ℚ ↥F) (ε : ℝ) (hε : 0 < ε) :
+  ∃ (N0 : ℕ),
+    ∀ (N : ℕ),
+      N0 ≤ N →
+        ∃ (k : ℕ) (v : Fin k → Fin N → Fin d → ℝ),
+          ↑N ^ ((↑d * (↑(d / 2) - 1) - ε) * ↑N) ≤ ↑k ∧
+            (∀ (t : Fin k),
+                UniquePolytopes.Challenge.IsPolytope (v t) ∧
+                  UniquePolytopes.Challenge.ProjectivelyUnique (v t) ∧
+                    ∀ (L : Subfield ℝ), UniquePolytopes.Challenge.HasRealizationOver (v t) L ↔ F ≤ L) ∧
+              ∀ (t t' : Fin k), t ≠ t' → ¬UniquePolytopes.Challenge.CombEquiv (v t) (v t')
+```
+
+```text
+'UniquePolytopes.Product.even_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `4 ≤ d` (named `hd`)
+  - `Even d` (named `h2`)
+  - `FiniteDimensional ℚ ↥F` (named `hF`)
+  - `0 < ε` (named `hε`)
+
+**Lean theorem** `UniquePolytopes.Seg.odd_dimensions` (file `CountingPolytopes/Remarks/GivenField/OddFieldCount.lean`):
+
+```lean
+theorem UniquePolytopes.Seg.odd_dimensions (d : ℕ) (hd : 5 ≤ d) (h2 : Odd d) (F : Subfield ℝ) (hF : FiniteDimensional ℚ ↥F)
+  (ε : ℝ) (hε : 0 < ε) :
+  ∃ (N0 : ℕ),
+    ∀ (N : ℕ),
+      N0 ≤ N →
+        ∃ (k : ℕ) (v : Fin k → Fin N → Fin d → ℝ),
+          ↑N ^ ((↑d * (↑(d / 2) - 1) - ε) * ↑N) ≤ ↑k ∧
+            (∀ (t : Fin k),
+                UniquePolytopes.Challenge.IsPolytope (v t) ∧
+                  UniquePolytopes.Challenge.ProjectivelyUnique (v t) ∧
+                    ∀ (L : Subfield ℝ), UniquePolytopes.Challenge.HasRealizationOver (v t) L ↔ F ≤ L) ∧
+              ∀ (t t' : Fin k), t ≠ t' → ¬UniquePolytopes.Challenge.CombEquiv (v t) (v t')
+```
+
+```text
+'UniquePolytopes.Seg.odd_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `5 ≤ d` (named `hd`)
+  - `Odd d` (named `h2`)
+  - `FiniteDimensional ℚ ↥F` (named `hF`)
+  - `0 < ε` (named `hε`)
+
+**Definitions of the project:** [`UniquePolytopes.Challenge.IsPolytope`](VERIFY.md#def-uniquepolytopes-challenge-ispolytope), [`UniquePolytopes.Challenge.ProjectivelyUnique`](VERIFY.md#def-uniquepolytopes-challenge-projectivelyunique), [`UniquePolytopes.Challenge.HasRealizationOver`](VERIFY.md#def-uniquepolytopes-challenge-hasrealizationover), [`UniquePolytopes.Challenge.CombEquiv`](VERIFY.md#def-uniquepolytopes-challenge-combequiv).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+* `every_dimension` is the whole theorem. Its proof has two cases: `even_dimensions` (file `Remarks/GivenField/GivenFieldCount.lean`) is the same statement for even `d`, and `odd_dimensions` (file `Remarks/GivenField/OddFieldCount.lean`) is the same statement for odd `d ≥ 5`.
+* The types are given as a list of `k` polytopes, no two of them combinatorially equivalent, with `k` at least the printed number. The least field is written out as in Section 2; `Challenge` is the namespace `UniquePolytopes.Challenge`. `d / 2` between natural numbers is `⌊d/2⌋`.
+* The sentence on `F = ℚ` has no theorem of its own. It is the case `F = L = ℚ` of the last property: the type has a polytope with all coordinates in the smallest subfield of `ℝ`.
+* The hand proof is in the comments of the 24 modules of `Remarks/GivenField/`. The printed proof takes the same way; nobody has compared the two line by line.
+* For `d = 4` the theorem uses Proposition 6.1. No published result is a hypothesis.
+* `UniquePolytopes.Product.odd_dimensions` in `GivenFieldCount.lean` is a weaker bound for odd `d`, with the exponent `(d-1)(⌊d/2⌋-1)`. The paper does not state it.
+
+Reader verdicts:
+
+- `UniquePolytopes.Seg.every_dimension`: SAME, Theorem 6.2, for all `d ≥ 4`, with the sentence on `F = ℚ`. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `UniquePolytopes.Product.even_dimensions`: SAME, the statement for even `d`, with the sentence on `F = ℚ`. The Lean statement was read without its proof and compared with a text for all `d ≥ 4` that has the exponent `2⌊d/2⌋(⌊d/2⌋-1)`, which is `d(⌊d/2⌋-1)` for even `d`.
+- `UniquePolytopes.Seg.odd_dimensions`: WEAKER, Theorem 6.2: only odd `d`. For odd `d` it is the same statement, and `every_dimension` has all `d`. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+
+### 7.1, definition
 
 **Informal statement** (printed text):
 
@@ -786,8 +3198,8 @@ theorem CountingPolytopes.PrintedTables.table22_properties :
 
 - The definitions are in `ShortProofs/TableCriterion.lean`. `V` is the set of the vertices, `F` the index set of the rows, and `T f` the set of the vertices on the row `f`. Two rows can be equal, as
   in a list.
-- `Realization T d x h` and `Rigid T d` are the printed notions in `ℝ^(d+1)`. That the sets of vertices and rows are finite is a hypothesis of Lemma 2.2.
-- The library has the condition (2.1) for the tables of the paper also in its own words: `PT4.HubS.Real n x h` for `ℋ_n`, and `PT4.T21.Re T nv fs x h` for a finite table `T` with `nv` vertices and
+- `Realization T d x h` and `Rigid T d` are the printed notions in `ℝ^(d+1)`. That the sets of vertices and rows are finite is a hypothesis of Lemma 7.2.
+- The library has the condition (7.1) for the tables of the paper also in its own words: `PT4.HubS.Real n x h` for `ℋ_n`, and `PT4.T21.Re T nv fs x h` for a finite table `T` with `nv` vertices and
   the rows `fs`. These two do not ask that the vectors `x_v` span the space. `PrintedTables.lean` proves for the three tables
   that they are the same as `Realization`.
 - `hubTable n`, `table21` and `table22` have the printed rows. The vertices and the rows of `ℋ_n` are the names that are present for `n`. The vertices of `𝒯₂₁` and `𝒯₂₂` are the numbers 0 to 20 and
@@ -795,19 +3207,19 @@ theorem CountingPolytopes.PrintedTables.table22_properties :
 
 Reader verdicts:
 
-- `Short.Table.IncidenceTable`: SAME, Definition 2.1, the table: A family of sets of vertices, so a row can occur twice, as in a list. That there are finitely many vertices and rows is a hypothesis of the theorems. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-- `Short.Table.Realization`: SAME, Definition 2.1, a realization: The vectors span the space, and the form of a row is 0 on the row and positive off it. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-- `Short.Table.Separating`: SAME, Definition 2.1, separating: For each ordered pair of different vertices there is a row that the first is on and the second is off. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-- `Short.Table.Rigid`: SAME, Definition 2.1, rigid: For each two realizations there are a linear bijection and positive factors, as printed. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-- `CountingPolytopes.PrintedTables.hub_table`: SAME, Sections 3.1 to 3.5, the table H_n: For each n >= 6 the table has n+17 vertices, is separating, is rigid and has a realization. The 21 fixed rows and the rows L, M, J, W, U agree with the printed ones. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-- `CountingPolytopes.PrintedTables.table21_properties`: SAME, Section 4, the table T_21: Separating, rigid, and a realization; the 25 rows agree with Table 4.1. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-- `CountingPolytopes.PrintedTables.table22_properties`: SAME, Section 4.5, the table T_22: Separating, rigid, and a realization; the row F_21 is removed and the vertex 21 is on F_14, F_18, F_22, F_24, as printed. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `Short.Table.IncidenceTable`: SAME, Definition 7.1, the table: A family of sets of vertices, so a row can occur twice, as in a list. That there are finitely many vertices and rows is a hypothesis of the theorems. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `Short.Table.Realization`: SAME, Definition 7.1, a realization: The vectors span the space, and the form of a row is 0 on the row and positive off it. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `Short.Table.Separating`: SAME, Definition 7.1, separating: For each ordered pair of different vertices there is a row that the first is on and the second is off. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `Short.Table.Rigid`: SAME, Definition 7.1, rigid: For each two realizations there are a linear bijection and positive factors, as printed. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `CountingPolytopes.PrintedTables.hub_table`: SAME, Sections 8.1 to 8.5, the table H_n: For each n >= 6 the table has n+17 vertices, is separating, is rigid and has a realization. The 21 fixed rows and the rows L, M, J, W, U agree with the printed ones. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `CountingPolytopes.PrintedTables.table21_properties`: SAME, Section 9, the table T_21: Separating, rigid, and a realization; the 25 rows agree with Table 9.1. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `CountingPolytopes.PrintedTables.table22_properties`: SAME, Section 9.5, the table T_22: Separating, rigid, and a realization; the row F_21 is removed and the vertex 21 is on F_14, F_18, F_22, F_24, as printed. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
 
-### Section 2, text of the section: triangular patterns and the rules for spans and factors
+### Section 7, text of the section: triangular patterns and the rules for spans and factors
 
 **Informal statement** (printed text):
 
-Printed text (Section 2, "Triangular patterns"): "Let v_1,...,v_m be vertices and f_1,...,f_m rows such that v_i is off f_i and v_j is on f_i for all j>i. Then x_{v_1},...,x_{v_m} are
+Printed text (Section 7, "Triangular patterns"): "Let v_1,...,v_m be vertices and f_1,...,f_m rows such that v_i is off f_i and v_j is on f_i for all j>i. Then x_{v_1},...,x_{v_m} are
 independent, and h_{f_1},...,h_{f_m} are independent. [...] If only the independence of f_1,...,f_m is needed, then the last vertex v_m can be any vertex off f_m. If a vertex v is on d rows with
 independent forms, then these forms determine x_v up to a factor. If d independent vertices are on a row, then they determine the form of the row up to a factor. Sometimes we know only two rows that contain v. Suppose that two rows with
 independent forms contain v and d-1 vertices with independent vectors. The common kernel of the two forms contains the span of these d-1 vectors, and both have dimension d-1. So the two spaces are equal, and x_v is in the span. [...] The same statement holds with vertices and rows exchanged. In each
@@ -966,15 +3378,15 @@ theorem CountingPolytopes.PatternRules.factor_pos.{u_1} {E : Type u_1} [AddCommG
 
 Reader verdicts:
 
-- `CountingPolytopes.PatternRules.pattern`: STRONGER, Section 2, triangular pattern v/f: Any real vector space and any vectors and forms with this zero pattern; both independence claims. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.PatternRules.pattern_forms`: STRONGER, Section 2, triangular pattern f/v: Any real vector space; both independence claims. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.PatternRules.vertex_of_rows`: SAME, Section 2, rule 1: d independent forms fix the vertex vector up to a factor. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.PatternRules.row_of_vertices`: SAME, Section 2, rule 2: d independent vertices on a row fix its form up to a factor. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.PatternRules.span_of_vertices`: SAME, Section 2, rule 3: Two independent forms, d-1 independent vertices, dimension d+1: the printed rule. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.PatternRules.span_of_rows`: SAME, Section 2, rule 3 with vertices and rows exchanged: Two independent vertices on d-1 independent rows and on one more row put that row in their span. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.PatternRules.factor_pos`: SAME, Section 2, sign of the factor: A positive value at both vectors gives a positive factor. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.PatternRules.pattern`: STRONGER, Section 7, triangular pattern v/f: Any real vector space and any vectors and forms with this zero pattern; both independence claims. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.PatternRules.pattern_forms`: STRONGER, Section 7, triangular pattern f/v: Any real vector space; both independence claims. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.PatternRules.vertex_of_rows`: SAME, Section 7, rule 1: d independent forms fix the vertex vector up to a factor. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.PatternRules.row_of_vertices`: SAME, Section 7, rule 2: d independent vertices on a row fix its form up to a factor. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.PatternRules.span_of_vertices`: SAME, Section 7, rule 3: Two independent forms, d-1 independent vertices, dimension d+1: the printed rule. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.PatternRules.span_of_rows`: SAME, Section 7, rule 3 with vertices and rows exchanged: Two independent vertices on d-1 independent rows and on one more row put that row in their span. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.PatternRules.factor_pos`: SAME, Section 7, sign of the factor: A positive value at both vectors gives a positive factor. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 
-### 2.2, lemma
+### 7.2, lemma
 
 **Informal statement** (printed text):
 
@@ -1011,50 +3423,13 @@ theorem Short.Table.lem_criterion {V F : Type} [Finite V] [Finite F] (T : Short.
 - The conclusion is the printed one: a list of points of `ℝ^d`, as many as the table has vertices, which are the vertices of a projectively unique `d`-polytope.
 - `Short.Table.criterion_named` in the same file says more: the vertices have the names of the vertices of the table, and the polytope is an affine chart of the given realization.
 - For the tables of the paper the library makes the same argument without this lemma: `PT4.HubS.hpoly` and `PT4.HubS.hpu` for `ℋ_n`, and `PT4.T21.hpoly` and `PT4.T21.hpu` for the two finite
-  tables. For the table `𝒯₂₁` the last example of `ShortProofs/SixNumbers.lean` gets Proposition 4.1 from Lemma 2.2.
+  tables. For the table `𝒯₂₁` the last example of `ShortProofs/SixNumbers.lean` gets Proposition 9.1 from Lemma 7.2.
 
 Reader verdicts:
 
-- `Short.Table.lem_criterion`: SAME, Lemma 2.2: A finite table that is separating and rigid and has a realization, d >= 1: a projectively unique d-polytope with as many vertices as the table. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `Short.Table.lem_criterion`: SAME, Lemma 7.2: A finite table that is separating and rigid and has a realization, d >= 1: a projectively unique d-polytope with as many vertices as the table. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
 
-### 2.3, lemma
-
-**Informal statement** (printed text):
-
-> A pyramid over a projectively unique $d$-polytope is a projectively unique $(d+1)$-polytope.
-
-**Status:** proved.
-
-**Lean theorem** `CountingPolytopes.lem_pyr` (file `CountingPolytopes/Statements.lean`):
-
-```lean
-theorem CountingPolytopes.lem_pyr {V : Type} [Fintype V] {d : ℕ} {v : V → Fin d → ℝ} (hv : PU6.IsPolytope v)
-  (hu : PU6.ProjectivelyUnique v) {w : Option V → Fin (d + 1) → ℝ} (h : PL.U1.IsPyramidOver v w) :
-  PU6.IsPolytope w ∧ PU6.ProjectivelyUnique w
-```
-
-```text
-'CountingPolytopes.lem_pyr' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `PU6.IsPolytope v` (named `hv`)
-  - `PU6.ProjectivelyUnique v` (named `hu`)
-  - `PL.U1.IsPyramidOver v w` (named `h`)
-
-**Definitions of the project:** [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.ProjectivelyUnique`](VERIFY.md#def-pu6-projectivelyunique), [`PL.U1.IsPyramidOver`](#def-pl-u1-ispyramidover).
-
-**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
-
-- `PL.U1.IsPyramidOver v w` says that `w` is a pyramid over `v`: the base of `w` lies in a hyperplane that does not contain the apex, and the base is an affine copy of `v`.
-- Lean also proves that the pyramid is a polytope.
-
-Reader verdicts:
-
-- `CountingPolytopes.lem_pyr`: SAME, Lemma 2.3: For each pyramid over the polytope: it is a (d+1)-polytope, and it is projectively unique. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-
-### Section 2, text of the section: the excess
+### Section 7, text of the section: the excess
 
 **Informal statement** (printed text):
 
@@ -1070,26 +3445,26 @@ Printed: "For a,b≥2 consider the prisms over simplices of dimensions a-1 and b
 Printed: "For the products we take (a,b)=(1,1),(1,2),(1,3),(2,2),(2,3),(2,4),(3,3),(2,5),(3,4), and for the second construction (a,b)=(2,3),(2,4),(3,4). Together they give each excess from 1 to 12 in a dimension at most 7."
 * excess_1_to_12 : for each e with 1 ≤ e ≤ 12 there is a dimension d ≤ 7 with HasExcess d e; the proof uses these twelve pairs.
 Printed: "Vertex sums of at most seven of these polytopes and pyramids give each excess from 0 to 83 in each dimension d≥49."
-* excess_0_to_83 : HasExcess d e for d ≥ 49 and e ≤ 83. The Lean proof uses Theorem 1.1 and prisms, not vertex sums. The printed way, with the number of the summands, is `excess_0_to_83_by_vertex_sums`; see (5).
+* excess_0_to_83 : HasExcess d e for d ≥ 49 and e ≤ 83. The Lean proof uses Theorem 1.2 and prisms, not vertex sums. The printed way, with the number of the summands, is `excess_0_to_83_by_vertex_sums`; see (5).
 Differences: (1) The words "is the dual of their direct sum" are in `product_is_dual`. For the second polytope the words "we take the vertex sum of these duals … The dual of this vertex sum" are in `second_construction`. (2) The product is given by the vertex vectors (e_o, e_p, 1).
 
-(1) Printed text (Section 2): "For a,b≥2 consider the prisms over simplices of dimensions a-1 and b-1. We take the duals of the two prisms. Then we take the vertex sum of these duals at the vertices that correspond to a base of each prism. The dual of this vertex sum is a projectively unique
+(1) Printed text (Section 7): "For a,b≥2 consider the prisms over simplices of dimensions a-1 and b-1. We take the duals of the two prisms. Then we take the vertex sum of these duals at the vertices that correspond to a base of each prism. The dual of this vertex sum is a projectively unique
 polytope with a+b+ab vertices and dimension a+b [McM, Section 6], so its excess is ab-1." and "The vertex sum of P and Q at a vertex of P and a vertex of Q is the convex hull of copies of P and Q whose affine spans meet in exactly one point,
 and this point is the chosen vertex of both copies." Lean: `second_construction`. The polytope with the vertex vectors `SimplexExcess.second a b` is the one of `SimplexExcess.second_excess` (dimension, number of vertices, projective uniqueness).
 Polytopes are given by vertex vectors and cones: `Cone v` is the set of the nonnegative combinations, and the dual of the polytope of the forms `f` is the set where all `f` are nonnegative. In this form "affine spans meet in exactly one
 point" is "linear spans meet in the line of the common vector".
-(2) Printed text (Section 2): "a pyramid over a projectively unique polytope is projectively unique (Lemma 2.3 [...]), and it has the same excess as its base." Lean: `pyramid_excess_printed`, for each pyramid `w` over `v`.
+(2) Printed text (Section 7): "a pyramid over a projectively unique polytope is projectively unique (Lemma 2.1 [...]), and it has the same excess as its base." Lean: `pyramid_excess_printed`, for each pyramid `w` over `v`.
 
-(3) Printed text (Section 2): "The vertex sum of P and Q at a vertex of P and a vertex of Q is the convex hull of copies of P and Q whose affine spans meet in exactly one point, and this point is the chosen vertex of both copies.
+(3) Printed text (Section 7): "The vertex sum of P and Q at a vertex of P and a vertex of Q is the convex hull of copies of P and Q whose affine spans meet in exactly one point, and this point is the chosen vertex of both copies.
 If P and Q are projectively unique, then so is their vertex sum [McM, Theorem 5.2]; its dimension is the sum of the two dimensions, and its excess is the sum of the two excesses." Lean: `vertex_sum` (file `Remarks/VertexSum.lean`), for polytopes that are given by points.
 `IsVertexSum` is the printed definition. A copy is the image under an injective affine map, so it can also be an affine image that is not congruent. `IsVertexSum.hull` says that the listed points span the convex hull of the two copies. `vertex_sum`: for each choice of the two vertices,
 (1) each vertex sum in `ℝ^(d+e)` is a polytope with exactly the listed vertices, and it is projectively unique; (2) a vertex sum exists; (3) its dimension is `d + e` in each `ℝ^n`; (4) its excess is `e₁ + e₂`. `excess_add` is the consequence for `HasExcess`.
 The paper cites McMullen for this theorem. Here it is proved, and it is not a hypothesis.
-(4) Printed text (Section 2): "the direct sum of two simplices is projectively unique [McM, Theorem 5.1]". Lean: `direct_sum` (file `Remarks/SimplexSum.lean`), for dimensions `a, b ≥ 1`; it is proved, not cited. The paper does not print a definition of the direct sum. Here it is the usual one: the convex hull of two
+(4) Printed text (Section 7): "the direct sum of two simplices is projectively unique [McM, Theorem 5.1]". Lean: `direct_sum` (file `Remarks/SimplexSum.lean`), for dimensions `a, b ≥ 1`; it is proved, not cited. The paper does not print a definition of the direct sum. Here it is the usual one: the convex hull of two
 simplices whose affine spans meet in exactly one point, and this point is in the relative interior of both (`IsDirectSum`, `IsDirectSum.of_intrinsic`, `IsDirectSum.hull`). For `a = 0` the common point is the only vertex of the first simplex, and it is not a vertex of the convex hull. `direct_sum` also gives that a direct sum
 exists and that its excess is 1.
 
-The other cited sentence, "The dual of a projectively unique polytope is projectively unique", is `Duals.dual_unique`; see the entry on Section 7.10.
+The other cited sentence, "The dual of a projectively unique polytope is projectively unique", is `Duals.dual_unique`; see the entry on Section 5.10.
 
 (5) The two passages on how the paper gets the excesses (file `Remarks/ExcessSentences.lean`):
 
@@ -1516,27 +3891,27 @@ theorem CountingPolytopes.ExcessSentences.excess_from_83 (Z : (j : ℕ) → Fin 
 
 Reader verdicts:
 
-- `CountingPolytopes.SimplexExcess.product_hpoly_hpu`: STRONGER, Section 2, product of simplices: Product of simplices, all a,b >= 0; uniqueness holds under a one-way face condition, which is weaker than the printed hypothesis. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.SimplexExcess.product_excess`: SAME, Section 2, excess ab: Dimension a+b and excess ab. The polytope is named as the product in `SimplexExcess.product_hpoly_hpu`, not here. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.SimplexExcess.second_hpoly_hpu`: WEAKER, Section 2, second construction: The explicit points are the vertices of a projectively unique polytope; missing: that this polytope is the printed one (dual of a vertex sum of duals of prisms). `CountingPolytopes.SecondConstruction.second_construction` has this. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.SimplexExcess.second_excess`: STRONGER, Section 2, excess ab-1: Existence with a+b+ab vertices in dimension a+b, also for a=1 or b=1 (printed: a,b >= 2). It does not name the printed construction. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.SimplexExcess.pyramid_excess`: WEAKER, Section 2, a pyramid keeps the excess: Excess e in dimension d gives excess e in dimension d+1; missing: that the new polytope is the pyramid over the given one. `CountingPolytopes.SecondConstruction.pyramid_excess_printed` has this. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.SimplexExcess.excess_1_to_12`: SAME, Section 2, excesses 1 to 12 in dimension at most 7: Each excess 1 to 12 in some dimension at most 7. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.SimplexExcess.excess_0_to_83`: SAME, Section 2, excesses 0 to 83 for d >= 49: Each excess 0 to 83 in each dimension d >= 49 (another proof than printed). The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.SecondConstruction.second_construction`: SAME, Section 2, the second construction: In the language of cones: prisms, duals joined in one common line, the dual cone, projectively unique, dimension a+b, a+b+ab vertices, excess ab-1, for a,b >= 2. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.SecondConstruction.pyramid_excess_printed`: SAME, Section 2, a pyramid keeps the excess: Each pyramid over a projectively unique polytope is one again and has the same excess; a pyramid exists. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.ProductDual.product_is_dual`: SAME, Section 2, the product of two simplices is the dual of their direct sum: Duality of the cones both ways, the product is projectively unique, dimension a+b, a+b+1+ab vertices (excess ab), for all a, b >= 1. This is all of the two printed sentences. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.VertexSum.vertex_sum`: SAME, Section 2, vertex sum: For every choice of the two vertices the vertex sum is projectively unique, has the dimension d+e and the excess e1+e2, and a vertex sum exists. This is all of the printed sentence. A separate AI reader read the Lean statement and its definitions alone, without the printed text and the proof, and then compared them with the printed text.
-- `CountingPolytopes.VertexSum.IsVertexSum.hull`: SAME, Section 2, vertex sum: The vertex sum is the convex hull of the two copies, as in the printed definition. The clause that the affine spans meet in one point is in the definition `IsVertexSum`. A separate AI reader read the Lean statement and its definitions alone, without the printed text and the proof, and then compared them with the printed text.
-- `CountingPolytopes.VertexSum.excess_add`: WEAKER, Section 2, vertex sum: There is a projectively unique polytope with the added dimension and the added excess. Missing: that it is the vertex sum of P and Q; `VertexSum.vertex_sum` gives this. A separate AI reader read the Lean statement and its definitions alone, without the printed text and the proof, and then compared them with the printed text.
-- `CountingPolytopes.SimplexSum.direct_sum`: SAME, Section 2, direct sum of two simplices: Each direct sum of a simplex of dimension a and one of dimension b is projectively unique, and one exists, for a, b >= 1. For a = 0 or b = 0 the direct sum is only a simplex. The paper prints no definition and no range. A separate AI reader read the Lean statement and its definitions alone, without the printed text and the proof, and then compared them with the printed text.
-- `CountingPolytopes.SimplexSum.IsDirectSum.of_intrinsic`: SAME, Section 2, direct sum of two simplices: The link to the usual meaning: the affine spans meet in one point, and it is in the relative interior of both simplices. It has one direction only, and this is the one that is needed. The paper prints no definition. A separate AI reader read the Lean statement and its definitions alone, without the printed text and the proof, and then compared them with the printed text.
-- `CountingPolytopes.SimplexSum.IsDirectSum.hull`: SAME, Section 2, direct sum of two simplices: The direct sum is the convex hull of the two simplices. The hypothesis is not used, so this theorem alone says nothing about direct sums. A separate AI reader read the Lean statement and its definitions alone, without the printed text and the proof, and then compared them with the printed text.
-- `CountingPolytopes.ExcessSentences.excess_0_to_83_by_vertex_sums`: SAME, Section 2, at most seven of these polytopes, vertex sums and pyramids: Each excess 0 to 83 in each dimension d >= 49; the lists of pairs agree with the paper. A separate reader read the Lean statement and its definitions alone, without the proof, and then compared them with the printed text.
-- `CountingPolytopes.ExcessSentences.family_exists`: SAME, Section 2, the 69-dimensional polytopes, read as existence: A projectively unique 69-polytope with the excess 83+12j for each j, with no hypothesis. It does not identify them as the polytopes of the cited theorem. A separate reader read the Lean statement and its definitions alone, without the proof, and then compared them with the printed text.
-- `CountingPolytopes.ExcessSentences.excess_from_83`: SAME, Section 2, the vertex sums of these polytopes: Each excess from 83 on in a dimension at most 76. The 69-dimensional family is a premise, and `family_exists` gives one. It holds for every choice of the vertices and every vertex sum. A separate reader read the Lean statement and its definitions alone, without the proof, and then compared them with the printed text.
+- `CountingPolytopes.SimplexExcess.product_hpoly_hpu`: STRONGER, Section 7, product of simplices: Product of simplices, all a,b >= 0; uniqueness holds under a one-way face condition, which is weaker than the printed hypothesis. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.SimplexExcess.product_excess`: SAME, Section 7, excess ab: Dimension a+b and excess ab. The polytope is named as the product in `SimplexExcess.product_hpoly_hpu`, not here. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.SimplexExcess.second_hpoly_hpu`: WEAKER, Section 7, second construction: The explicit points are the vertices of a projectively unique polytope; missing: that this polytope is the printed one (dual of a vertex sum of duals of prisms). `CountingPolytopes.SecondConstruction.second_construction` has this. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.SimplexExcess.second_excess`: STRONGER, Section 7, excess ab-1: Existence with a+b+ab vertices in dimension a+b, also for a=1 or b=1 (printed: a,b >= 2). It does not name the printed construction. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.SimplexExcess.pyramid_excess`: WEAKER, Section 7, a pyramid keeps the excess: Excess e in dimension d gives excess e in dimension d+1; missing: that the new polytope is the pyramid over the given one. `CountingPolytopes.SecondConstruction.pyramid_excess_printed` has this. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.SimplexExcess.excess_1_to_12`: SAME, Section 7, excesses 1 to 12 in dimension at most 7: Each excess 1 to 12 in some dimension at most 7. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.SimplexExcess.excess_0_to_83`: SAME, Section 7, excesses 0 to 83 for d >= 49: Each excess 0 to 83 in each dimension d >= 49 (another proof than printed). The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.SecondConstruction.second_construction`: SAME, Section 7, the second construction: In the language of cones: prisms, duals joined in one common line, the dual cone, projectively unique, dimension a+b, a+b+ab vertices, excess ab-1, for a,b >= 2. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.SecondConstruction.pyramid_excess_printed`: SAME, Section 7, a pyramid keeps the excess: Each pyramid over a projectively unique polytope is one again and has the same excess; a pyramid exists. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.ProductDual.product_is_dual`: SAME, Section 7, the product of two simplices is the dual of their direct sum: Duality of the cones both ways, the product is projectively unique, dimension a+b, a+b+1+ab vertices (excess ab), for all a, b >= 1. This is all of the two printed sentences. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.VertexSum.vertex_sum`: SAME, Section 7, vertex sum: For every choice of the two vertices the vertex sum is projectively unique, has the dimension d+e and the excess e1+e2, and a vertex sum exists. This is all of the printed sentence. A separate AI reader read the Lean statement and its definitions alone, without the printed text and the proof, and then compared them with the printed text.
+- `CountingPolytopes.VertexSum.IsVertexSum.hull`: SAME, Section 7, vertex sum: The vertex sum is the convex hull of the two copies, as in the printed definition. The clause that the affine spans meet in one point is in the definition `IsVertexSum`. A separate AI reader read the Lean statement and its definitions alone, without the printed text and the proof, and then compared them with the printed text.
+- `CountingPolytopes.VertexSum.excess_add`: WEAKER, Section 7, vertex sum: There is a projectively unique polytope with the added dimension and the added excess. Missing: that it is the vertex sum of P and Q; `VertexSum.vertex_sum` gives this. A separate AI reader read the Lean statement and its definitions alone, without the printed text and the proof, and then compared them with the printed text.
+- `CountingPolytopes.SimplexSum.direct_sum`: SAME, Section 7, direct sum of two simplices: Each direct sum of a simplex of dimension a and one of dimension b is projectively unique, and one exists, for a, b >= 1. For a = 0 or b = 0 the direct sum is only a simplex. The paper prints no definition and no range. A separate AI reader read the Lean statement and its definitions alone, without the printed text and the proof, and then compared them with the printed text.
+- `CountingPolytopes.SimplexSum.IsDirectSum.of_intrinsic`: SAME, Section 7, direct sum of two simplices: The link to the usual meaning: the affine spans meet in one point, and it is in the relative interior of both simplices. It has one direction only, and this is the one that is needed. The paper prints no definition. A separate AI reader read the Lean statement and its definitions alone, without the printed text and the proof, and then compared them with the printed text.
+- `CountingPolytopes.SimplexSum.IsDirectSum.hull`: SAME, Section 7, direct sum of two simplices: The direct sum is the convex hull of the two simplices. The hypothesis is not used, so this theorem alone says nothing about direct sums. A separate AI reader read the Lean statement and its definitions alone, without the printed text and the proof, and then compared them with the printed text.
+- `CountingPolytopes.ExcessSentences.excess_0_to_83_by_vertex_sums`: SAME, Section 7, at most seven of these polytopes, vertex sums and pyramids: Each excess 0 to 83 in each dimension d >= 49; the lists of pairs agree with the paper. A separate reader read the Lean statement and its definitions alone, without the proof, and then compared them with the printed text.
+- `CountingPolytopes.ExcessSentences.family_exists`: SAME, Section 7, the 69-dimensional polytopes, read as existence: A projectively unique 69-polytope with the excess 83+12j for each j, with no hypothesis. It does not identify them as the polytopes of the cited theorem. A separate reader read the Lean statement and its definitions alone, without the proof, and then compared them with the printed text.
+- `CountingPolytopes.ExcessSentences.excess_from_83`: SAME, Section 7, the vertex sums of these polytopes: Each excess from 83 on in a dimension at most 76. The 69-dimensional family is a premise, and `family_exists` gives one. It holds for every choice of the vertices and every vertex sum. A separate reader read the Lean statement and its definitions alone, without the proof, and then compared them with the printed text.
 
-### Section 2, text of the section: the products do not give every small excess, and the second construction supplies the missing ones
+### Section 7, text of the section: the products do not give every small excess, and the second construction supplies the missing ones
 
 **Informal statement** (printed text):
 
@@ -1553,11 +3928,11 @@ Differences:
 
 Reader verdicts:
 
-- `CountingPolytopes.ProductsMissExcess.second_construction_supplies_missing`: SAME, Section 2, "In small dimensions the products do not give every small excess, and a second construction supplies the missing ones": both halves, with "small" read as dimension at most 7 and excess 1 to 12.
-- `CountingPolytopes.ProductsMissExcess.product_excesses_to_twelve`: STRONGER, Section 2, "In small dimensions the products do not give every small excess, and a second construction supplies the missing ones": Of the excesses 1 to 12, the products with a+b <= 7 give all but 7 and 11. The paper does not print the list 7, 11. The excess is written as the number ab, and no polytope is named. A separate reader read the Lean statement and its definitions alone, without the proof, and then compared them with the printed text.
-- `CountingPolytopes.ProductsMissExcess.products_miss_seven_eleven`: STRONGER, Section 2, "In small dimensions the products do not give every small excess, and a second construction supplies the missing ones": In dimension at most 7 the products, and the pyramids over them, do not have the excesses 7 and 11. Added: the two values, the bound 7 and the pyramids. It counts vertices and dimensions. A separate reader read the Lean statement and its definitions alone, without the proof, and then compared them with the printed text.
-- `CountingPolytopes.ProductsMissExcess.products_miss_an_excess`: STRONGER, Section 2, "In small dimensions the products do not give every small excess, and a second construction supplies the missing ones": The same for each bound D >= 1, with a missing number e, D < e <= 2D. For D <= 7 the number e = 2D is larger than each product, so for these D this theorem alone shows no gap; the two theorems above do. A separate reader read the Lean statement and its definitions alone, without the proof, and then compared them with the printed text.
-- `CountingPolytopes.ProductsMissExcess.second_supplies_missing`: WEAKER, Section 2, "In small dimensions the products do not give every small excess, and a second construction supplies the missing ones": Projectively unique polytopes with the excess 7 in dimension 6 and the excess 11 in dimension 7. Missing: that they come from the second construction. `ProductsMissExcess.second_construction_supplies_missing` has this. A separate reader read the Lean statement and its definitions alone, without the proof, and then compared them with the printed text.
+- `CountingPolytopes.ProductsMissExcess.second_construction_supplies_missing`: SAME, Section 7, "In small dimensions the products do not give every small excess, and a second construction supplies the missing ones": both halves, with "small" read as dimension at most 7 and excess 1 to 12.
+- `CountingPolytopes.ProductsMissExcess.product_excesses_to_twelve`: STRONGER, Section 7, "In small dimensions the products do not give every small excess, and a second construction supplies the missing ones": Of the excesses 1 to 12, the products with a+b <= 7 give all but 7 and 11. The paper does not print the list 7, 11. The excess is written as the number ab, and no polytope is named. A separate reader read the Lean statement and its definitions alone, without the proof, and then compared them with the printed text.
+- `CountingPolytopes.ProductsMissExcess.products_miss_seven_eleven`: STRONGER, Section 7, "In small dimensions the products do not give every small excess, and a second construction supplies the missing ones": In dimension at most 7 the products, and the pyramids over them, do not have the excesses 7 and 11. Added: the two values, the bound 7 and the pyramids. It counts vertices and dimensions. A separate reader read the Lean statement and its definitions alone, without the proof, and then compared them with the printed text.
+- `CountingPolytopes.ProductsMissExcess.products_miss_an_excess`: STRONGER, Section 7, "In small dimensions the products do not give every small excess, and a second construction supplies the missing ones": The same for each bound D >= 1, with a missing number e, D < e <= 2D. For D <= 7 the number e = 2D is larger than each product, so for these D this theorem alone shows no gap; the two theorems above do. A separate reader read the Lean statement and its definitions alone, without the proof, and then compared them with the printed text.
+- `CountingPolytopes.ProductsMissExcess.second_supplies_missing`: WEAKER, Section 7, "In small dimensions the products do not give every small excess, and a second construction supplies the missing ones": Projectively unique polytopes with the excess 7 in dimension 6 and the excess 11 in dimension 7. Missing: that they come from the second construction. `ProductsMissExcess.second_construction_supplies_missing` has this. A separate reader read the Lean statement and its definitions alone, without the proof, and then compared them with the printed text.
 - `CountingPolytopes.SecondConstruction.second_construction`: SAME; its line is in the entry before this one.
 
 **Status:** proved.
@@ -1718,14 +4093,14 @@ theorem CountingPolytopes.SecondConstruction.second_construction {a b : ℕ} (ha
 
 Reader verdicts:
 
-- `CountingPolytopes.ProductsMissExcess.second_construction_supplies_missing`: SAME, Section 2, "In small dimensions the products do not give every small excess, and a second construction supplies the missing ones": both halves, with "small" read as dimension at most 7 and excess 1 to 12.
-- `CountingPolytopes.ProductsMissExcess.product_excesses_to_twelve`: STRONGER, Section 2, "In small dimensions the products do not give every small excess, and a second construction supplies the missing ones": Of the excesses 1 to 12, the products with a+b <= 7 give all but 7 and 11. The paper does not print the list 7, 11. The excess is written as the number ab, and no polytope is named. A separate reader read the Lean statement and its definitions alone, without the proof, and then compared them with the printed text.
-- `CountingPolytopes.ProductsMissExcess.products_miss_seven_eleven`: STRONGER, Section 2, "In small dimensions the products do not give every small excess, and a second construction supplies the missing ones": In dimension at most 7 the products, and the pyramids over them, do not have the excesses 7 and 11. Added: the two values, the bound 7 and the pyramids. It counts vertices and dimensions. A separate reader read the Lean statement and its definitions alone, without the proof, and then compared them with the printed text.
-- `CountingPolytopes.ProductsMissExcess.products_miss_an_excess`: STRONGER, Section 2, "In small dimensions the products do not give every small excess, and a second construction supplies the missing ones": The same for each bound D >= 1, with a missing number e, D < e <= 2D. For D <= 7 the number e = 2D is larger than each product, so for these D this theorem alone shows no gap; the two theorems above do. A separate reader read the Lean statement and its definitions alone, without the proof, and then compared them with the printed text.
-- `CountingPolytopes.ProductsMissExcess.second_supplies_missing`: WEAKER, Section 2, "In small dimensions the products do not give every small excess, and a second construction supplies the missing ones": Projectively unique polytopes with the excess 7 in dimension 6 and the excess 11 in dimension 7. Missing: that they come from the second construction. `ProductsMissExcess.second_construction_supplies_missing` has this. A separate reader read the Lean statement and its definitions alone, without the proof, and then compared them with the printed text.
+- `CountingPolytopes.ProductsMissExcess.second_construction_supplies_missing`: SAME, Section 7, "In small dimensions the products do not give every small excess, and a second construction supplies the missing ones": both halves, with "small" read as dimension at most 7 and excess 1 to 12.
+- `CountingPolytopes.ProductsMissExcess.product_excesses_to_twelve`: STRONGER, Section 7, "In small dimensions the products do not give every small excess, and a second construction supplies the missing ones": Of the excesses 1 to 12, the products with a+b <= 7 give all but 7 and 11. The paper does not print the list 7, 11. The excess is written as the number ab, and no polytope is named. A separate reader read the Lean statement and its definitions alone, without the proof, and then compared them with the printed text.
+- `CountingPolytopes.ProductsMissExcess.products_miss_seven_eleven`: STRONGER, Section 7, "In small dimensions the products do not give every small excess, and a second construction supplies the missing ones": In dimension at most 7 the products, and the pyramids over them, do not have the excesses 7 and 11. Added: the two values, the bound 7 and the pyramids. It counts vertices and dimensions. A separate reader read the Lean statement and its definitions alone, without the proof, and then compared them with the printed text.
+- `CountingPolytopes.ProductsMissExcess.products_miss_an_excess`: STRONGER, Section 7, "In small dimensions the products do not give every small excess, and a second construction supplies the missing ones": The same for each bound D >= 1, with a missing number e, D < e <= 2D. For D <= 7 the number e = 2D is larger than each product, so for these D this theorem alone shows no gap; the two theorems above do. A separate reader read the Lean statement and its definitions alone, without the proof, and then compared them with the printed text.
+- `CountingPolytopes.ProductsMissExcess.second_supplies_missing`: WEAKER, Section 7, "In small dimensions the products do not give every small excess, and a second construction supplies the missing ones": Projectively unique polytopes with the excess 7 in dimension 6 and the excess 11 in dimension 7. Missing: that they come from the second construction. `ProductsMissExcess.second_construction_supplies_missing` has this. A separate reader read the Lean statement and its definitions alone, without the proof, and then compared them with the printed text.
 - `CountingPolytopes.SecondConstruction.second_construction`: SAME; its line is in the entry before this one.
 
-### 2.4, proposition
+### 7.3, proposition
 
 **Informal statement** (printed text):
 
@@ -1770,22 +4145,22 @@ theorem CountingPolytopes.FromEight.four_numbers (a b c e d : ℕ) (hb : 1 ≤ b
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-Differences from the text: (1) The number `e` of the Lean theorem `four_numbers` is the number `f` of the paper, and the paper writes `e` for the excess. (2) For some of the excesses 0 to 15 the Lean proof uses other numbers than Table 2.1 of the paper. The list of the 29 open pairs in the dimensions 4 to 7 is not a part of the statement.
+Differences from the text: (1) The number `e` of the Lean theorem `four_numbers` is the number `f` of the paper, and the paper writes `e` for the excess. (2) For some of the excesses 0 to 15 the Lean proof uses other numbers than Table 7.1 of the paper. The list of the 29 open pairs in the dimensions 4 to 7 is not a part of the statement.
 * four_numbers : for natural numbers a, c ≥ 0, b, e ≥ 1 and d ≥ a + b + c + e there is a projectively unique d-polytope with exactly d + 1 + (ab + ac + ce) vertices.
 * all_from_eight : for each d ≥ 8 and each N ≥ d + 1 there is a projectively unique d-polytope with exactly N vertices. No hypothesis.
 `PU6.IsPolytope v`: the points v i span ℝ^d affinely and are in convex position, so they are the vertices of a d-polytope. `Fin N` has N elements, and the points are different.
 
 Reader verdicts:
 
-- `CountingPolytopes.FromEight.all_from_eight`: SAME, Proposition 2.4: d >= 8, every N >= d+1, a projectively unique d-polytope with exactly N vertices. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.FromEight.four_numbers`: SAME, Proposition 2.4, the first claim of the proof: a,c >= 0, b,e >= 1, d >= a+b+c+e, excess ab+ac+ce, so N = d+1+ab+ac+ce. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.FromEight.all_from_eight`: SAME, Proposition 7.3: d >= 8, every N >= d+1, a projectively unique d-polytope with exactly N vertices. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.FromEight.four_numbers`: SAME, Proposition 7.3, the first claim of the proof: a,c >= 0, b,e >= 1, d >= a+b+c+e, excess ab+ac+ce, so N = d+1+ab+ac+ce. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 
-### Section 2, text of the section: dimensions four to seven, display (2.2)
+### Section 7, text of the section: dimensions four to seven, display (7.2)
 
 **Informal statement** (printed text):
 
-> With Theorem 1.1 we get all $N\ge d+1$ except the following $29$ pairs $(d,N)$, which our constructions do not reach:
-> $d=4$: $10\le N\le20$, $d=5$: $13\le N\le21$, $d=6$: $17\le N\le22$, $d=7$: $21\le N\le23$. (2.2)
+> With Theorem 1.2 we get all $N\ge d+1$ except the following $29$ pairs $(d,N)$, which our constructions do not reach:
+> $d=4$: $10\le N\le20$, $d=5$: $13\le N\le21$, $d=6$: $17\le N\le22$, $d=7$: $21\le N\le23$. (7.2)
 
 **Status:** proved.
 
@@ -1825,14 +4200,14 @@ theorem CountingPolytopes.DimsFourToSeven.card_openPairs : CountingPolytopes.Dim
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-`openPairs` is the list (2.2). `four_to_seven`: for `4 ≤ d ≤ 7` and each `N ≥ d + 1` with `(d, N)` not in the list there is a projectively unique `d`-polytope with exactly `N` vertices. That the constructions do not reach the 29 pairs is a remark on the text. Lean claims nothing about these pairs.
+`openPairs` is the list (7.2). `four_to_seven`: for `4 ≤ d ≤ 7` and each `N ≥ d + 1` with `(d, N)` not in the list there is a projectively unique `d`-polytope with exactly `N` vertices. That the constructions do not reach the 29 pairs is a remark on the text. Lean claims nothing about these pairs.
 
 Reader verdicts:
 
-- `CountingPolytopes.DimsFourToSeven.four_to_seven`: SAME, Section 2, display (2.2): Existence for 4 <= d <= 7 and all N >= d+1 except the printed pairs. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.DimsFourToSeven.card_openPairs`: SAME, Section 2, display (2.2), the number 29: The list is the printed one, pair for pair, and it has 29 elements. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.DimsFourToSeven.four_to_seven`: SAME, Section 7, display (7.2): Existence for 4 <= d <= 7 and all N >= d+1 except the printed pairs. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.DimsFourToSeven.card_openPairs`: SAME, Section 7, display (7.2), the number 29: The list is the printed one, pair for pair, and it has 29 elements. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 
-### 3.1, proposition
+### 8.1, proposition
 
 **Informal statement** (printed text):
 
@@ -1863,9 +4238,9 @@ theorem CountingPolytopes.prop_hub (n : ℕ) (hn : 6 ≤ n) :
 
 Reader verdicts:
 
-- `CountingPolytopes.prop_hub`: SAME, Proposition 3.1: For each n >= 6 a projectively unique 4-polytope with n+17 vertices. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `CountingPolytopes.prop_hub`: SAME, Proposition 8.1: For each n >= 6 a projectively unique 4-polytope with n+17 vertices. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
 
-### 3.2, lemma
+### 8.2, lemma
 
 **Informal statement** (printed text):
 
@@ -1899,30 +4274,30 @@ theorem CountingPolytopes.lem_hubsep {n : ℕ} (hn : 6 ≤ n) (v w : PT4.HubN.V)
 
 Reader verdicts:
 
-- `CountingPolytopes.lem_hubsep`: SAME, Lemma 3.2: For each ordered pair of different vertices of H_n there is a row that contains the first and not the second. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `CountingPolytopes.lem_hubsep`: SAME, Lemma 8.2: For each ordered pair of different vertices of H_n there is a row that contains the first and not the second. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
 
-### Section 3.3, text of the section: Steps 1 to 14 with the same numbers, and the sentence after Step 14
+### Section 8.3, text of the section: Steps 1 to 14 with the same numbers, and the sentence after Step 14
 
 **Informal statement** (printed text):
 
-Printed (Appendix A): "The following triangular patterns, in the notation of Section 2, are listed by the place where Section 3.2 or Section 3.3 uses them. In the first two patterns z is any chain vertex [...] So all patterns hold for all n>=6."
+Printed (Appendix A): "The following triangular patterns, in the notation of Section 7, are listed by the place where Section 8.2 or Section 8.3 uses them. In the first two patterns z is any chain vertex [...] So all patterns hold for all n>=6."
 * patterns : the 42 patterns without z, with the same text as in the source of the paper. patterns_hold : they are triangular patterns in H_n for each n. patterns_chain : the two patterns with z, for each vertex A_k and Z_k.
-Printed (Appendix A): the vectors k2, y4, ..., y8, y10 and the forms A', G1, G2, G3, E1, E2, P; display (3.13): e1, e2, e3.
+Printed (Appendix A): the vectors k2, y4, ..., y8, y10 and the forms A', G1, G2, G3, E1, E2, P; display (8.13): e1, e2, e3.
 * printed_points, printed_forms, printed_equations : these are the vectors, forms and polynomials of the library, with the same text as in the source of the paper.
 Printed (Step 4): "y4=(HT^2-2HD-D^2)Z2-(H^2+HD-D)Z3+(T^2-D)y3=((H-1)(T^2-D);-G,0;-(G+HD^2),D^2)." (Step 6): "The coordinate q1 of the right side is D^4(H-K)>0"
 * steps_4_to_6.
-Printed (Step 7): "We multiply χ(y6) by t-K-D and eliminate E with (3.6). The result is D(D^2+T-t)(H-K)(HK+DK-tK-D+t-K)(T^2-D)=0." "This gives (K(T-E)-D)(t-K-D)=-D(HK+DK-tK-D+t-K)." "Then E=H+sD/(1+s), and (3.6) becomes K=H-D^2s. The second inequality of (3.5) becomes Lambda:=H-1-s(D^2+1)>0."
+Printed (Step 7): "We multiply χ(y6) by t-K-D and eliminate E with (8.5). The result is D(D^2+T-t)(H-K)(HK+DK-tK-D+t-K)(T^2-D)=0." "This gives (K(T-E)-D)(t-K-D)=-D(HK+DK-tK-D+t-K)." "Then E=H+sD/(1+s), and (8.5) becomes K=H-D^2s. The second inequality of (8.4) becomes Lambda:=H-1-s(D^2+1)>0."
 * step_7 : the value of C at the printed right side for D^2 y6, times t-K-D, is D^2 times the printed product; and the second identity. step_7_end : the last two sentences, for D > 0 and s > 0.
-Printed (Steps 8 to 10): the values G3(k1)=s Lambda (T^2-D)D^4, E1(Z1)=Lambda D^3, E2(Z1)=Lambda(T^2+H)D^3, G3(y8)=s Lambda (T^2-D)^2D^5, A'(k1)=(H+2D)s^2D^4, P(k1)=(T+1)(T^2-D)s^2D^4, the formula (3.10) for y9, and "A'(Z2)P(Z3)-A'(Z3)P(Z2)=-s(T^2-D)D^3 e1(H,D,s)".
+Printed (Steps 8 to 10): the values G3(k1)=s Lambda (T^2-D)D^4, E1(Z1)=Lambda D^3, E2(Z1)=Lambda(T^2+H)D^3, G3(y8)=s Lambda (T^2-D)^2D^5, A'(k1)=(H+2D)s^2D^4, P(k1)=(T+1)(T^2-D)s^2D^4, the formula (8.10) for y9, and "A'(Z2)P(Z3)-A'(Z3)P(Z2)=-s(T^2-D)D^3 e1(H,D,s)".
 * steps_8_to_10 : these eight formulas.
 Printed (Steps 11, 12): "Its value there is -s Lambda (T^2-D)^3D^5(Lambda e1+e2)."; "r=(T;T+D,0;T+D,0)=-DA0+(T+D)A1=(T+1)A2-A3"; the formulas for y11, p2 and y12; "f3(y11)=0, f3(p2)=D>0"; "G1(y12)=-Lambda(T^2-D)D^3 e3(H,D,s)".
 * steps_11_12 : these formulas.
-Printed (Section 3.3): "in each realization of H_n there are a basis of R^5 and numbers H,D,s with (3.8) and e1=e2=e3=0 such that each vertex is a positive multiple of a vector that depends only on (H,D,s)."
+Printed (Section 8.3): "in each realization of H_n there are a basis of R^5 and numbers H,D,s with (8.9) and e1=e2=e3=0 such that each vertex is a positive multiple of a vector that depends only on (H,D,s)."
 * normal_form : this sentence, for n >= 6, and also: each fixed row different from E3, and E3 if n >= 8, is a positive multiple of the form of Appendix A. The forms Z, Z', f5, f6, f7, X, O, E3, Q are the library forms fm2, fm3, fm8, fm9, fm10, fm14, fm18, fm17, fm20.
 Differences: (1) The labels of the displays can differ by one from those of the text. (2) The sentences of the steps that say why a vertex is determined are proof steps of the library theorem normal; in `normal_form` only their result is stated; `steps_1_to_14` has the spans and the forms of these sentences too. (3) The printed text does not say that E3 is not determined by its own vertices for n = 6, 7; it does not claim the contrary.
 * PT4.HubS.Real.step1, step2, step3, step13, step14 : the steps with these numbers, in the file of `Library/` that has the coordinates of the fixed vertices.
 
-Printed text (Section 3.3, Step 3): "The rows f_1 and J contain h_2,k_1,y_2,y_3,y_7,y_8. So y_3,y_7,y_8 are in the span of h_2,k_1,y_2. The form (0; T-E,K(T-E); -D,-DE) is 0 at these three vertices. So it is 0 at y_3:
+Printed text (Section 8.3, Step 3): "The rows f_1 and J contain h_2,k_1,y_2,y_3,y_7,y_8. So y_3,y_7,y_8 are in the span of h_2,k_1,y_2. The form (0; T-E,K(T-E); -D,-DE) is 0 at these three vertices. So it is 0 at y_3:
 (T-E)(K-t)+D(t-E)=0." (Step 7): "Let c be the number such that C=(c; T-E,K(T-E); -D,-DE) is 0 at Z_3. By Step 3, C is 0 at y_7 and y_8".
 (Step 4): "With G=T^2(t-T)+T^2-D(t-T)-D+D^3 this gives y_4 = ((H-1)(T^2-D); -G, 0; -(G+HD^2), D^2)."
 (Step 5): "G_2=(0;0,0;D^2,G+HD^2). [...] y_5=((H-1)(T^2-D)-D^2(H-K); -(G+HD^2), D^2; -(G+HD^2), D^2)."
@@ -1931,7 +4306,7 @@ Lean: `steps_3_to_6`: in each realization of `H_n` (`n ≥ 6`) with the coordina
 vertices and the form are positive multiples of the printed vectors (`Pm u P`: `u = r P` with `r > 0`). The library names are `s 0 = h₁`, `s 1 = h₂`, `s 2 = k₁`, `s 3 = k₂`, `s j = y_{j-2}` for `4 ≤ j ≤ 14`, `f 12 = G₂`.
 The coordinates `0, …, 4` are `α, p₀, p₁, q₀, q₁`. The number `c` is arbitrary, so the statement on `C` contains the one of Step 7.
 
-Lean: `steps_1_to_14` (file `Remarks/HubStepsTogether.lean`): in each realization of `H_n` (`n ≥ 6`) with the coordinates of Section 3.2 (`Fr x`) there is one list of numbers `H, D, s, E, K, K', t, T, G, V, c, Λ, Θ` for which the statements of all fourteen steps hold. The conclusion is the structure `Steps`, with one field for each step, and the comment of the field says what it contains.
+Lean: `steps_1_to_14` (file `Remarks/HubStepsTogether.lean`): in each realization of `H_n` (`n ≥ 6`) with the coordinates of Section 8.2 (`Fr x`) there is one list of numbers `H, D, s, E, K, K', t, T, G, V, c, Λ, Θ` for which the statements of all fourteen steps hold. The conclusion is the structure `Steps`, with one field for each step, and the comment of the field says what it contains.
 In Lean `V` is `W`, `Λ` is `L` and `Θ` is `Th`. `In3 v a b c` says that `v` is in the span of `a, b, c`. That a row contains a vertex is a part of the hypothesis (the table), so the conclusion does not repeat it.
 
 What the older theorems on single steps do not have is in their reader lines, and `steps_1_to_14` has it. The sentence after Step 14, "in each realization of H_n there are a basis of R^5 and numbers H,D,s with [the seven inequalities] and e1=e2=e3=0 such that each vertex is a positive multiple of a vector that depends only on (H,D,s)", is `normal_form`; there the basis is a part of the conclusion, and all chain vertices are included.
@@ -2369,23 +4744,23 @@ theorem CountingPolytopes.HubStepsTogether.steps_1_to_14 {n : ℕ} {x : PT4.HubN
 
 Reader verdicts:
 
-- `CountingPolytopes.HubSteps.normal_form`: STRONGER, Section 3.3, conclusion: All seven inequalities of (3.9), e1=e2=e3=0 and all vertices as printed; also the fixed forms, and no span condition is assumed. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.HubSteps.steps_4_to_6`: WEAKER, Section 3.3, Steps 4 to 6: The y4 display and the q1 coordinate of D^2 y6; missing: that the vertices are these vectors, the displays for y5 and G2, and the formula for D^2 y6. `CountingPolytopes.HubStepsThreeToSix.steps_3_to_6` has these. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.HubSteps.step_7`: WEAKER, Section 3.3, Step 7, display (3.7): It gives the elimination behind the display of Step 7 and the identity for K(T-E)-D exactly. Missing: C(y6) = 0, hence "= 0", and the claim t = D^2+T; `normal_form` gives both results. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.HubSteps.step_7_end`: SAME, Section 3.3, Step 7, last part: (3.5) is equivalent to K=H-D^2 s, and the second inequality of (3.4) becomes Lambda>0. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.HubSteps.steps_8_to_10`: WEAKER, Section 3.3, Steps 8 to 10: All 8 printed values and formulas; missing: the zeros of the forms, the positions of y7, y8, y9, the signs, and e1=0. `HubSteps.normal_form` gives these. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.HubSteps.steps_11_12`: WEAKER, Section 3.3, Steps 11 and 12: All printed values and formulas for y9, r, y11, p2, y12; missing: the positions of the vertices, G3(y11)>0, e2=0 and e3=0. `HubSteps.normal_form` gives these. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.HubSteps.printed_equations`: SAME, Section 3.3, polynomials e1, e2, e3: e1, e2, e3 with c0, c1, c2 as printed. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `PT4.HubS.Real.step1`: WEAKER, Section 3.3, Step 1: y2, T=H+D and D>0 as printed; missing: the printed form A=(0;1,H;-1,-H). `HubSteps.normal_form` gives it. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `PT4.HubS.Real.step2`: SAME, Section 3.3, Step 2: y3=(0;-t,1;-t,1) for some t. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `PT4.HubS.Real.step3`: WEAKER, Section 3.3, Step 3: E>H, H>K, both inequalities (3.4) and equation (3.5); missing: the printed form Z (`HubSteps.normal_form` gives it) and that the form C is 0 at y7 and y8. `CountingPolytopes.HubStepsThreeToSix.steps_3_to_6` has the zeros at y7 and y8. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `PT4.HubS.Real.step13`: SAME, Section 3.3, Step 13: k2 with the printed coordinates; kappa_2 is the printed quotient. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `PT4.HubS.Real.step14`: SAME, Section 3.3, Step 14: y10 is a positive multiple of the printed vector. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.HubStepsThreeToSix.steps_3_to_6`: WEAKER, Section 3.3, Steps 3 to 6; the form C at y_7 and y_8: Missing: the form Z of Step 3 (`HubSteps.normal_form` gives it) and in Step 4 the expression of y_4 by Z_2, Z_3 and y_3 (`HubSteps.steps_4_to_6` gives it). All other results of Steps 3 to 6 and the form C at y_7, y_8 are there, in the basis of Section 3.2. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.HubStepsThreeFour.form_Z_and_y4`: SAME, Section 3.3, the form Z of Step 3 and y_4 of Step 4: The form Z, its two inequalities, G and both printed expressions of y_4 agree, up to positive factors. The frame is a hypothesis. E > H > K and the equation of Step 3 for t are not stated. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.HubStepsTogether.steps_1_to_14`: SAME, Section 3.3, Steps 1 to 14 with the same numbers: All displayed vectors, forms, identities, signs and e_1 = e_2 = e_3 = 0 of the fourteen steps, with one list of numbers. The coordinates of Section 3.2 are a hypothesis, as in the text. The sentence after Step 14 ("in each realization ... there are a basis ... and numbers ...") is not covered by this theorem alone; `HubSteps.normal_form` states it. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.HubSteps.normal_form`: STRONGER, Section 8.3, conclusion: All seven inequalities of (8.9), e1=e2=e3=0 and all vertices as printed; also the fixed forms, and no span condition is assumed. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.HubSteps.steps_4_to_6`: WEAKER, Section 8.3, Steps 4 to 6: The y4 display and the q1 coordinate of D^2 y6; missing: that the vertices are these vectors, the displays for y5 and G2, and the formula for D^2 y6. `CountingPolytopes.HubStepsThreeToSix.steps_3_to_6` has these. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.HubSteps.step_7`: WEAKER, Section 8.3, Step 7, display (8.6): It gives the elimination behind the display of Step 7 and the identity for K(T-E)-D exactly. Missing: C(y6) = 0, hence "= 0", and the claim t = D^2+T; `normal_form` gives both results. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.HubSteps.step_7_end`: SAME, Section 8.3, Step 7, last part: (8.5) is equivalent to K=H-D^2 s, and the second inequality of (8.4) becomes Lambda>0. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.HubSteps.steps_8_to_10`: WEAKER, Section 8.3, Steps 8 to 10: All 8 printed values and formulas; missing: the zeros of the forms, the positions of y7, y8, y9, the signs, and e1=0. `HubSteps.normal_form` gives these. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.HubSteps.steps_11_12`: WEAKER, Section 8.3, Steps 11 and 12: All printed values and formulas for y9, r, y11, p2, y12; missing: the positions of the vertices, G3(y11)>0, e2=0 and e3=0. `HubSteps.normal_form` gives these. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.HubSteps.printed_equations`: SAME, Section 8.3, polynomials e1, e2, e3: e1, e2, e3 with c0, c1, c2 as printed. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `PT4.HubS.Real.step1`: WEAKER, Section 8.3, Step 1: y2, T=H+D and D>0 as printed; missing: the printed form A=(0;1,H;-1,-H). `HubSteps.normal_form` gives it. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `PT4.HubS.Real.step2`: SAME, Section 8.3, Step 2: y3=(0;-t,1;-t,1) for some t. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `PT4.HubS.Real.step3`: WEAKER, Section 8.3, Step 3: E>H, H>K, both inequalities (8.4) and equation (8.5); missing: the printed form Z (`HubSteps.normal_form` gives it) and that the form C is 0 at y7 and y8. `CountingPolytopes.HubStepsThreeToSix.steps_3_to_6` has the zeros at y7 and y8. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `PT4.HubS.Real.step13`: SAME, Section 8.3, Step 13: k2 with the printed coordinates; kappa_2 is the printed quotient. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `PT4.HubS.Real.step14`: SAME, Section 8.3, Step 14: y10 is a positive multiple of the printed vector. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.HubStepsThreeToSix.steps_3_to_6`: WEAKER, Section 8.3, Steps 3 to 6; the form C at y_7 and y_8: Missing: the form Z of Step 3 (`HubSteps.normal_form` gives it) and in Step 4 the expression of y_4 by Z_2, Z_3 and y_3 (`HubSteps.steps_4_to_6` gives it). All other results of Steps 3 to 6 and the form C at y_7, y_8 are there, in the basis of Section 8.2. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.HubStepsThreeFour.form_Z_and_y4`: SAME, Section 8.3, the form Z of Step 3 and y_4 of Step 4: The form Z, its two inequalities, G and both printed expressions of y_4 agree, up to positive factors. The frame is a hypothesis. E > H > K and the equation of Step 3 for t are not stated. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.HubStepsTogether.steps_1_to_14`: SAME, Section 8.3, Steps 1 to 14 with the same numbers: All displayed vectors, forms, identities, signs and e_1 = e_2 = e_3 = 0 of the fourteen steps, with one list of numbers. The coordinates of Section 8.2 are a hypothesis, as in the text. The sentence after Step 14 ("in each realization ... there are a basis ... and numbers ...") is not covered by this theorem alone; `HubSteps.normal_form` states it. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 
-### 3.3, lemma
+### 8.3, lemma
 
 **Informal statement** (printed text):
 
@@ -2444,10 +4819,10 @@ theorem Short.Hub.state_short {H D s H' D' s' : ℝ} (h1 : 1 < H) (h2 : 0 < D) (
 
 Reader verdicts:
 
-- `CountingPolytopes.lem_state`: SAME, Lemma 3.3: Two triples with H > 1, D > 0, Theta > 0 and e_1 = e_2 = e_3 = 0 are equal; the three polynomials agree with the printed ones term by term. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-- `Short.Hub.state_short`: SAME, Lemma 3.3: The same statement as `lem_state`. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `CountingPolytopes.lem_state`: SAME, Lemma 8.3: Two triples with H > 1, D > 0, Theta > 0 and e_1 = e_2 = e_3 = 0 are equal; the three polynomials agree with the printed ones term by term. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `Short.Hub.state_short`: SAME, Lemma 8.3: The same statement as `lem_state`. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
 
-### 3.4, lemma
+### 8.4, lemma
 
 **Informal statement** (printed text):
 
@@ -2486,9 +4861,9 @@ theorem CountingPolytopes.lem_box :
 
 Reader verdicts:
 
-- `CountingPolytopes.lem_box`: SAME, Lemma 3.4: A common zero with the three printed centres and the three printed bounds. Proposition 4.11 uses this triple. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `CountingPolytopes.lem_box`: SAME, Lemma 8.4: A common zero with the three printed centres and the three printed bounds. Proposition 9.11 uses this triple. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
 
-### 3.5, lemma
+### 8.5, lemma
 
 **Informal statement** (printed text):
 
@@ -2568,25 +4943,25 @@ theorem CountingPolytopes.lem_growth_c {T D : ℝ} (hD : 0 < D) (hw : 0 ≤ T - 
 
 Reader verdicts:
 
-- `CountingPolytopes.lem_growth_a`: STRONGER, Lemma 3.5 (a): The hypotheses and the conclusion agree, with every real T and D with D > 0 and omega >= 0; the paper has omega > 0. No printed clause is missing. A separate AI reader first read the Lean statement alone and then compared it with the printed text.
-- `CountingPolytopes.lem_growth_b`: STRONGER, Lemma 3.5 (b): The hypotheses and the conclusion agree, with every real T and D with D > 0 and omega >= 0; the paper has omega > 0. No printed clause is missing. A separate AI reader first read the Lean statement alone and then compared it with the printed text.
-- `CountingPolytopes.lem_growth_c`: STRONGER, Lemma 3.5 (c): Both clauses agree, with every real T and D with D > 0 and omega >= 0; the paper has omega > 0. The sequence is defined by its recurrence. No printed clause is missing. A separate AI reader read the Lean statement and its definitions alone, without the printed text and the proof, and then compared them with the printed text.
+- `CountingPolytopes.lem_growth_a`: STRONGER, Lemma 8.5 (a): The hypotheses and the conclusion agree, with every real T and D with D > 0 and omega >= 0; the paper has omega > 0. No printed clause is missing. A separate AI reader first read the Lean statement alone and then compared it with the printed text.
+- `CountingPolytopes.lem_growth_b`: STRONGER, Lemma 8.5 (b): The hypotheses and the conclusion agree, with every real T and D with D > 0 and omega >= 0; the paper has omega > 0. No printed clause is missing. A separate AI reader first read the Lean statement alone and then compared it with the printed text.
+- `CountingPolytopes.lem_growth_c`: STRONGER, Lemma 8.5 (c): Both clauses agree, with every real T and D with D > 0 and omega >= 0; the paper has omega > 0. The sequence is defined by its recurrence. No printed clause is missing. A separate AI reader read the Lean statement and its definitions alone, without the printed text and the proof, and then compared them with the printed text.
 
-### Section 3.4, text of the section: a_1 > 0, (3.14), the equivalent system, the table of the sign changes and the separators; Table 3.2
+### Section 8.4, text of the section: a_1 > 0, (8.14), the equivalent system, the table of the sign changes and the separators; Table 8.2
 
 **Informal statement** (printed text):
 
-Printed text (proof of Lemma 3.3): "Put omega=H-1>0 and write e_i=a_i s-b_i for i=1,2. Then a_1=D^4(T^2+H+1)>0. Expansion of (3.13) gives, with Phi,Psi of lists (A1) and (A2),
-a_2b_1-a_1b_2=D^2 Phi(omega,D), c_2b_1^2-c_1a_1b_1-c_0a_1^2=D^3 Theta Psi(omega,D). (3.14) At s=b_1/a_1 the left sides are a_1e_2 and a_1^2e_3. Thus the system is equivalent to s=b_1/a_1 and
+Printed text (proof of Lemma 8.3): "Put omega=H-1>0 and write e_i=a_i s-b_i for i=1,2. Then a_1=D^4(T^2+H+1)>0. Expansion of (8.13) gives, with Phi,Psi of lists (A1) and (A2),
+a_2b_1-a_1b_2=D^2 Phi(omega,D), c_2b_1^2-c_1a_1b_1-c_0a_1^2=D^3 Theta Psi(omega,D). (8.14) At s=b_1/a_1 the left sides are a_1e_2 and a_1^2e_3. Thus the system is equivalent to s=b_1/a_1 and
 Phi=Psi=0." Lean: `F5`, `F6` are `Φ`, `Ψ`; the lists `N5`, `N6` of the library are the printed lists (A1), (A2). `E1, E2, E3, c0, c1, c2` are the printed `e₁, e₂, e₃, c₀, c₁, c₂`.
-`a1, b1, a2, b2` below are defined by the printed (3.13). `system_iff` is stated for `D > 0`, `Θ > 0`, `H > 1`.
+`a1, b1, a2, b2` below are defined by the printed (8.13). `system_iff` is stated for `D > 0`, `Θ > 0`, `H > 1`.
 Printed text (same proof): "The last column gives the separators, one for each pair of adjacent rows of the block, in the same order. If we substitute a separator, then the first row of its pair is
 positive and the second one is negative." Lean: `separators`, for the four printed lines of the table (the block of list (A1) has one row and no separator).
 Lean: `equivalent_system` (file `Remarks/OneSolutionText.lean`) has the whole first passage in one theorem: `a₁ = D⁴(T²+H+1) > 0`, the values `D²Φ` of `a₁e₂` and `D³ΘΨ` of `a₁²e₃` at `s = b₁/a₁`, and the equivalence.
 Printed text (same proof): "In the blocks below the coefficients of each row have the indicated single sign change, if we ignore zeros." and "Rows preceding each block are positive and those following it negative." Lean: `table` (same file), for the four lists with the columns "List and rows", "Change" and "Separators".
 A row is a finite list of integers, and the kernel of Lean compares its signs. "Positive" for a row before a block means that all its coefficients are `≥ 0` and one is `> 0`; "negative" is the same with the other sign.
-Printed text (Table 3.2): the five differences with `i`, `a`, `b`, and "have the form a(Delta_i)_1+b(Delta_i)_2 with i=j or i=j+1 and 0<a<=b". Lean: `table_differences` gives the five equations for all
-`H, D, s`, and `table_coefficients` the inequalities `0 < a ≤ b` for `H > 1`, `D > 0`, `s > 0`, `Λ > 0`, which are part of (3.12). `chi`, `cw`, `cu` are `χ_J`, `χ_W`, `χ_U`; `PA`, `PZ` are `A_k`, `Z_k` of (3.8);
+Printed text (Table 8.2): the five differences with `i`, `a`, `b`, and "have the form a(Delta_i)_1+b(Delta_i)_2 with i=j or i=j+1 and 0<a<=b". Lean: `table_differences` gives the five equations for all
+`H, D, s`, and `table_coefficients` the inequalities `0 < a ≤ b` for `H > 1`, `D > 0`, `s > 0`, `Λ > 0`, which are part of (8.9). `chi`, `cw`, `cu` are `χ_J`, `χ_W`, `χ_U`; `PA`, `PZ` are `A_k`, `Z_k` of (8.3);
 `ck T D k` is `Δ_k`.
 
 **Status:** proved.
@@ -2761,15 +5136,15 @@ theorem CountingPolytopes.OneSolutionText.table :
 
 Reader verdicts:
 
-- `CountingPolytopes.HubPrinted.identities`: SAME, (3.14): Both identities; e_1, e_2, c_0, c_1, c_2, a_1 and lists (A1), (A2) equal the printed ones (exact check). The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.HubPrinted.system_iff`: SAME, Section 3.4, equivalent system: a_1>0 and the printed equivalence; the hypothesis Theta>0 is redundant but is also printed. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.HubPrinted.separators`: SAME, Section 3.4, the separators: All 29 printed separators, with the printed rows and signs. The "Change" column is not part of it. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.HubPrinted.table_differences`: SAME, Table 3.2, the differences (3.15): All five rows, with the printed i, a, b, for every j; Delta_k enters through the printed recursion Delta_{k+1}=M Delta_k. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.HubPrinted.table_coefficients`: SAME, Table 3.2 and the text after (3.15), 0<a<=b: All pairs a, b of the five rows, under H>1, D>0, s>0, Lambda>0 from (3.9). The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.OneSolutionText.equivalent_system`: SAME, Section 3.4, proof of Lemma 3.3, a_1 > 0 and the equivalent system: a_1 = D^4(T^2+H+1) > 0, both identities in the form a_1 e_2 and a_1^2 e_3 at s = b_1/a_1, and the equivalence, for H > 1, D > 0, Theta > 0 as in the lemma. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.OneSolutionText.table`: SAME, Section 3.4, the table in the proof of Lemma 3.3: All four lines (rows, change, separators) and the signs of the rows before and after each block; the four lists of integers are the printed ones. The rule of Descartes, property (S) and the link of the lists (A3), (A4) to Phi and Psi are not part of it. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.HubPrinted.identities`: SAME, (8.14): Both identities; e_1, e_2, c_0, c_1, c_2, a_1 and lists (A1), (A2) equal the printed ones (exact check). The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.HubPrinted.system_iff`: SAME, Section 8.4, equivalent system: a_1>0 and the printed equivalence; the hypothesis Theta>0 is redundant but is also printed. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.HubPrinted.separators`: SAME, Section 8.4, the separators: All 29 printed separators, with the printed rows and signs. The "Change" column is not part of it. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.HubPrinted.table_differences`: SAME, Table 8.2, the differences (8.15): All five rows, with the printed i, a, b, for every j; Delta_k enters through the printed recursion Delta_{k+1}=M Delta_k. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.HubPrinted.table_coefficients`: SAME, Table 8.2 and the text after (8.15), 0<a<=b: All pairs a, b of the five rows, under H>1, D>0, s>0, Lambda>0 from (8.9). The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.OneSolutionText.equivalent_system`: SAME, Section 8.4, proof of Lemma 8.3, a_1 > 0 and the equivalent system: a_1 = D^4(T^2+H+1) > 0, both identities in the form a_1 e_2 and a_1^2 e_3 at s = b_1/a_1, and the equivalence, for H > 1, D > 0, Theta > 0 as in the lemma. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.OneSolutionText.table`: SAME, Section 8.4, the table in the proof of Lemma 8.3: All four lines (rows, change, separators) and the signs of the rows before and after each block; the four lists of integers are the printed ones. The rule of Descartes, property (S) and the link of the lists (A3), (A4) to Phi and Psi are not part of it. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 
-### Section 3.4, text of the proof of Lemma 3.3: the two expansions, property (S) for the lists (A1) to (A4), the zeros of the rows, and the comparison along the rays
+### Section 8.4, text of the proof of Lemma 8.3: the two expansions, property (S) for the lists (A1) to (A4), the zeros of the rows, and the comparison along the rays
 
 **Informal statement** (printed text):
 
@@ -3121,56 +5496,56 @@ theorem CountingPolytopes.HubZeros.identical_signs {w D2 : ℝ} (hw : 0 < w) (hD
 
 - The theorems `desN6`, `desM5`, `desM6` are for the lists (A2), (A3), (A4) of the coefficients: after an entry `≤ 0` all later entries are `≤ 0`.
 
-- Printed text (proof of Lemma 3.3): "write e_i = a_i s - b_i for i = 1, 2. Then a_1 = D⁴(T²+H+1) > 0. Expansion of (3.13) gives, with Φ, Ψ of lists (A1) and (A2), a_2 b_1 - a_1 b_2 = D² Φ(ω,D),
+- Printed text (proof of Lemma 8.3): "write e_i = a_i s - b_i for i = 1, 2. Then a_1 = D⁴(T²+H+1) > 0. Expansion of (8.13) gives, with Φ, Ψ of lists (A1) and (A2), a_2 b_1 - a_1 b_2 = D² Φ(ω,D),
 c_2 b_1² - c_1 a_1 b_1 - c_0 a_1² = D³ Θ Ψ(ω,D)." Lean: `expansion`, with `ω = H - 1`, `T = H + D`.
-- Printed text (proof of Lemma 3.3): "Say p(t) has property (S) if its coefficients in ascending order are first positive (m ≥ 1 terms) and then nonpositive." and "Hence a nonpositive row forces every
+- Printed text (proof of Lemma 8.3): "Say p(t) has property (S) if its coefficients in ascending order are first positive (m ≥ 1 terms) and then nonpositive." and "Hence a nonpositive row forces every
 subsequent row to be negative. This gives (S) in all four lists except when the first coefficient of -Ψ on a ray is nonpositive, in which case -Ψ < 0 throughout that ray." Lean: `PropS`, `property_S`.
 - `Short.Hub.propS`, in `ShortProofs/UniqueState.lean`: for a list with a positive first entry in which each entry after one that is `≤ 0` is negative, `p(t)/t^m` decreases strictly on `t > 0` for some `m`.
 
-- Printed text (proof of Lemma 3.3): "Then p(t)/t^m decreases strictly on t>0. [...] Thus any positive zero separates positive from negative values." Lean: `strictAnti` and `separates`, for each polynomial with property (S), where `m` is the number of the positive terms. `Short.Hub.propS` is an earlier theorem with less.
+- Printed text (proof of Lemma 8.3): "Then p(t)/t^m decreases strictly on t>0. [...] Thus any positive zero separates positive from negative values." Lean: `strictAnti` and `separates`, for each polynomial with property (S), where `m` is the number of the positive terms. `Short.Hub.propS` is an earlier theorem with less.
 
 - `Short.Hub.ray` (file `ShortProofs/UniqueState.lean`): the sentence "Along this ray (S) gives Φ < 0 < Ψ for every ω > ω₁", for each common zero with `ω₁, D₁ > 0`.
 - `Short.Hub.agree` (same file): if `Φ` and `Ψ` have a common zero in `D > 0` for the fixed `ω > 0`, then `Φ < 0 < Ψ` holds for no `D > 0`. With `ray` this gives "Thus ω is unique".
 - `Short.Hub.Block.zeros` (same file): for any list of rows with the change `-→+` and with separators, each row has one positive zero, and the zeros increase strictly. The change `+→-` is this statement for the negatives of the rows in the reversed order.
-- Printed text (proof of Lemma 3.3): "By Descartes' rule each such row has one positive zero. The zeros of two adjacent rows lie on different sides of their separator. Hence from row to row the zeros increase strictly in the -→+ blocks and decrease strictly in the +→- block."
+- Printed text (proof of Lemma 8.3): "By Descartes' rule each such row has one positive zero. The zeros of two adjacent rows lie on different sides of their separator. Hence from row to row the zeros increase strictly in the -→+ blocks and decrease strictly in the +→- block."
 Lean: `printed_zeros` (file `Remarks/HubZeros.lean`), for the rows of the four printed lists: (A1) row 6; (A2) rows 5 to 11, increasing; (A3) rows 2 to 10, decreasing; (A4) rows 0 to 15, increasing. Each row has exactly one positive zero, and the printed separators are strictly between the zeros of adjacent rows.
 `descartes_up` and `descartes_down` are the rule of Descartes for each row with one change of sign; it is proved, not cited. The multiplicity of the zero is not stated.
-- Printed text (proof of Lemma 3.3): "If ω is fixed and there is a common zero for this ω, then Φ and Ψ have the same sign for each D>0." and "But at any fixed ω admitting a common positive zero in D, property (S) in D gives Φ,Ψ identical signs everywhere on D>0."
+- Printed text (proof of Lemma 8.3): "If ω is fixed and there is a common zero for this ω, then Φ and Ψ have the same sign for each D>0." and "But at any fixed ω admitting a common positive zero in D, property (S) in D gives Φ,Ψ identical signs everywhere on D>0."
 Lean: `identical_signs` (same file), for `ω > 0`: both signs are positive before the common zero, both values are 0 at it, and both signs are negative after it. So this zero is the only positive zero of `Φ` in `D` ("Property (S) for Φ determines D").
 
 The sentences of the proof that are in other entries, or that follow from more than one theorem:
 
-- `a₁ > 0`, (3.14) at `s = b₁/a₁`, the equivalent system, the table of the separators, and "Rows preceding each block are positive and those following it negative": `OneSolutionText.equivalent_system` and `OneSolutionText.table`, in the entry before this one.
+- `a₁ > 0`, (8.14) at `s = b₁/a₁`, the equivalent system, the table of the separators, and "Rows preceding each block are positive and those following it negative": `OneSolutionText.equivalent_system` and `OneSolutionText.table`, in the entry before this one.
 - "and e₁ determines s": `equivalent_system` has `a₁ > 0`, and `e₁ = a₁s - b₁`, so `e₁ = 0` is `s = b₁/a₁`.
 - "It remains to show that Φ and Ψ have at most one common zero with ω,D>0", "So there is no second common zero with a larger ω" and "Thus ω is unique": from `ray` and `identical_signs`. At a second common zero with a larger `ω` the ray through the first one has a point with `Φ < 0 < Ψ`, and the signs there are equal.
-- Lemma 3.3 itself is `lem_state`; see its entry.
-- Figure 3.3 is a picture for this proof. The rounded numbers and the signs in its caption are not part of this entry.
+- Lemma 8.3 itself is `lem_state`; see its entry.
+- Figure 8.3 is a picture for this proof. The rounded numbers and the signs in its caption are not part of this entry.
 
-- Printed text (proof of Lemma 3.3): "Indeed, no term increases, and the term that comes from the positive constant term of p decreases strictly." Lean: `term_antitoneOn` and `constant_term_strictAntiOn` (file `Remarks/PropertySignTerms.lean`). The terms are `a_i t^(i-m)`, one for each natural number `i`, on `t > 0`;
+- Printed text (proof of Lemma 8.3): "Indeed, no term increases, and the term that comes from the positive constant term of p decreases strictly." Lean: `term_antitoneOn` and `constant_term_strictAntiOn` (file `Remarks/PropertySignTerms.lean`). The terms are `a_i t^(i-m)`, one for each natural number `i`, on `t > 0`;
   `p(t)/t^m` is their sum (`div_pow_eq_sum_terms`, a step). `strictAnti_by_terms` is the statement of `strictAnti`, and its proof is the printed one.
 
 Reader verdicts:
 
-- `PT4.HubN.desN6`: WEAKER, Section 3.4, property (S) for list (A2), Psi in D: Says only: after an entry <= 0 all later entries are <= 0. Missing: the first coefficient is positive (clear from row 0) and "negative" (strict). `CountingPolytopes.HubAppendix.property_S` has both. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `PT4.HubN.desM5`: WEAKER, Section 3.4, property (S) for list (A3), Phi on rays: Says only: after an entry <= 0 all later entries are <= 0. Missing: the first coefficient is positive (clear from row 0), "negative" (strict), and the link of the list to Phi(w,c(2w+1)). `CountingPolytopes.HubAppendix.property_S` has the first two, and `CountingPolytopes.HubAppendix.rays` has the link. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `PT4.HubN.desM6`: WEAKER, Section 3.4, property (S) for list (A4), -Psi on rays: Says only: after an entry <= 0 all later entries are <= 0. Missing: "negative" (strict), so -Psi<0 on rays with nonpositive first coefficient does not follow; the link of the list to -Psi(w,c(2w+1)). `CountingPolytopes.HubAppendix.property_S` has the strict signs and -Psi < 0 on these rays, and `CountingPolytopes.HubAppendix.rays` has the link. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.HubAppendix.property_S`: SAME, Section 3.4, proof of Lemma 3.3, property (S): Property (S) for the four lists for all omega > 0 and c > 0, with the printed exception (first coefficient of -Psi nonpositive, then -Psi < 0 on the ray). The table of separators is not in it. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.HubAppendix.expansion`: SAME, Section 3.4, proof of Lemma 3.3, the two expansions: Both expansions, a_1 and the shape of e_3; e_1, e_2, c_0, c_1, c_2 equal the printed polynomials. "a_1 > 0" is not stated; `OneSolutionText.equivalent_system` states it. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `Short.Hub.propS`: WEAKER, Section 3.4, proof of Lemma 3.3, p(t)/t^m decreases strictly: Missing: lists that have (S) but have a zero entry followed by a zero, for example (1,0,0); and that m is the number of the positive terms (Lean: some m). It is enough for the four lists of `CountingPolytopes.HubAppendix.property_S`. `CountingPolytopes.PropertySign.strictAnti` has the printed property in general. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.PropertySign.strictAnti`: SAME, Section 3.4, proof of Lemma 3.3: Property (S) as printed, and p(t)/t^m decreases strictly on t > 0. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.PropertySign.term_antitoneOn`: SAME, Section 3.4, proof of Lemma 3.3, "no term increases": This clause only. A separate reader read the Lean statement and its definitions alone, without the proof, and then compared them with the printed text.
-- `CountingPolytopes.PropertySign.constant_term_strictAntiOn`: SAME, Section 3.4, proof of Lemma 3.3, "the term that comes from the positive constant term of p decreases strictly": The constant term is positive, and its term decreases strictly on t > 0. A separate reader read the Lean statement and its definitions alone, without the proof, and then compared them with the printed text.
-- `CountingPolytopes.PropertySign.strictAnti_by_terms`: SAME, Section 3.4, proof of Lemma 3.3, "Then p(t)/t^m decreases strictly on t>0": This sentence, for each polynomial with property (S). A separate reader read the Lean statement and its definitions alone, without the proof, and then compared them with the printed text.
-- `CountingPolytopes.PropertySign.separates`: SAME, Section 3.4, proof of Lemma 3.3, "any positive zero separates positive from negative values": Positive before the zero and negative after it. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.HubZeros.printed_zeros`: SAME, Section 3.4, the zeros of the rows: One positive zero in each row of the four printed blocks, all 29 printed separators strictly between the zeros of adjacent rows, and the increase and the decrease as printed. A separate AI reader read the Lean statement and its definitions alone, without the printed text and the proof, and then compared them with the printed text.
-- `CountingPolytopes.HubZeros.descartes_up`: STRONGER, Section 3.4, the zeros of the rows: The rule of Descartes for the change - to +, for every list of integers, with the sign on each side of the zero. The paper uses it only for the printed rows. A separate AI reader read the Lean statement and its definitions alone, without the printed text and the proof, and then compared them with the printed text.
-- `CountingPolytopes.HubZeros.descartes_down`: STRONGER, Section 3.4, the zeros of the rows: The rule of Descartes for the change + to -, for every list of integers, with the sign on each side of the zero. The paper uses it only for the printed rows. A separate AI reader read the Lean statement and its definitions alone, without the printed text and the proof, and then compared them with the printed text.
-- `CountingPolytopes.HubZeros.identical_signs`: STRONGER, Section 3.4, equal signs of Φ and Ψ: Equal signs for every D > 0 under the printed condition, a common positive zero at this omega. It also gives the sign before the zero and after it. A separate AI reader read the Lean statement and its definitions alone, without the printed text and the proof, and then compared them with the printed text.
-- `Short.Hub.ray`: SAME, Section 3.4, proof of Lemma 3.3: Phi < 0 < Psi on the ray D = c(2 omega + 1) with c = D_1/(2 omega_1 + 1), for every omega > omega_1. A separate AI reader read the Lean statement and its definitions alone, without the printed text and the proof, and then compared them with the printed text.
-- `Short.Hub.agree`: WEAKER, Section 3.4, proof of Lemma 3.3: It excludes only the signs Phi < 0 < Psi. Missing: equal signs for every D > 0; `CountingPolytopes.HubZeros.identical_signs` gives this. A separate AI reader read the Lean statement and its definitions alone, without the printed text and the proof, and then compared them with the printed text.
-- `Short.Hub.Block.zeros`: WEAKER, Section 3.4, proof of Lemma 3.3: In a general list of rows with the change - to + the zeros increase strictly. Missing: the decreasing block with the change + to -, the place of the zeros between the separators, and the printed lists; `CountingPolytopes.HubZeros.printed_zeros` gives these. A separate AI reader read the Lean statement and its definitions alone, without the printed text and the proof, and then compared them with the printed text.
+- `PT4.HubN.desN6`: WEAKER, Section 8.4, property (S) for list (A2), Psi in D: Says only: after an entry <= 0 all later entries are <= 0. Missing: the first coefficient is positive (clear from row 0) and "negative" (strict). `CountingPolytopes.HubAppendix.property_S` has both. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `PT4.HubN.desM5`: WEAKER, Section 8.4, property (S) for list (A3), Phi on rays: Says only: after an entry <= 0 all later entries are <= 0. Missing: the first coefficient is positive (clear from row 0), "negative" (strict), and the link of the list to Phi(w,c(2w+1)). `CountingPolytopes.HubAppendix.property_S` has the first two, and `CountingPolytopes.HubAppendix.rays` has the link. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `PT4.HubN.desM6`: WEAKER, Section 8.4, property (S) for list (A4), -Psi on rays: Says only: after an entry <= 0 all later entries are <= 0. Missing: "negative" (strict), so -Psi<0 on rays with nonpositive first coefficient does not follow; the link of the list to -Psi(w,c(2w+1)). `CountingPolytopes.HubAppendix.property_S` has the strict signs and -Psi < 0 on these rays, and `CountingPolytopes.HubAppendix.rays` has the link. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.HubAppendix.property_S`: SAME, Section 8.4, proof of Lemma 8.3, property (S): Property (S) for the four lists for all omega > 0 and c > 0, with the printed exception (first coefficient of -Psi nonpositive, then -Psi < 0 on the ray). The table of separators is not in it. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.HubAppendix.expansion`: SAME, Section 8.4, proof of Lemma 8.3, the two expansions: Both expansions, a_1 and the shape of e_3; e_1, e_2, c_0, c_1, c_2 equal the printed polynomials. "a_1 > 0" is not stated; `OneSolutionText.equivalent_system` states it. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `Short.Hub.propS`: WEAKER, Section 8.4, proof of Lemma 8.3, p(t)/t^m decreases strictly: Missing: lists that have (S) but have a zero entry followed by a zero, for example (1,0,0); and that m is the number of the positive terms (Lean: some m). It is enough for the four lists of `CountingPolytopes.HubAppendix.property_S`. `CountingPolytopes.PropertySign.strictAnti` has the printed property in general. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.PropertySign.strictAnti`: SAME, Section 8.4, proof of Lemma 8.3: Property (S) as printed, and p(t)/t^m decreases strictly on t > 0. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.PropertySign.term_antitoneOn`: SAME, Section 8.4, proof of Lemma 8.3, "no term increases": This clause only. A separate reader read the Lean statement and its definitions alone, without the proof, and then compared them with the printed text.
+- `CountingPolytopes.PropertySign.constant_term_strictAntiOn`: SAME, Section 8.4, proof of Lemma 8.3, "the term that comes from the positive constant term of p decreases strictly": The constant term is positive, and its term decreases strictly on t > 0. A separate reader read the Lean statement and its definitions alone, without the proof, and then compared them with the printed text.
+- `CountingPolytopes.PropertySign.strictAnti_by_terms`: SAME, Section 8.4, proof of Lemma 8.3, "Then p(t)/t^m decreases strictly on t>0": This sentence, for each polynomial with property (S). A separate reader read the Lean statement and its definitions alone, without the proof, and then compared them with the printed text.
+- `CountingPolytopes.PropertySign.separates`: SAME, Section 8.4, proof of Lemma 8.3, "any positive zero separates positive from negative values": Positive before the zero and negative after it. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.HubZeros.printed_zeros`: SAME, Section 8.4, the zeros of the rows: One positive zero in each row of the four printed blocks, all 29 printed separators strictly between the zeros of adjacent rows, and the increase and the decrease as printed. A separate AI reader read the Lean statement and its definitions alone, without the printed text and the proof, and then compared them with the printed text.
+- `CountingPolytopes.HubZeros.descartes_up`: STRONGER, Section 8.4, the zeros of the rows: The rule of Descartes for the change - to +, for every list of integers, with the sign on each side of the zero. The paper uses it only for the printed rows. A separate AI reader read the Lean statement and its definitions alone, without the printed text and the proof, and then compared them with the printed text.
+- `CountingPolytopes.HubZeros.descartes_down`: STRONGER, Section 8.4, the zeros of the rows: The rule of Descartes for the change + to -, for every list of integers, with the sign on each side of the zero. The paper uses it only for the printed rows. A separate AI reader read the Lean statement and its definitions alone, without the printed text and the proof, and then compared them with the printed text.
+- `CountingPolytopes.HubZeros.identical_signs`: STRONGER, Section 8.4, equal signs of Φ and Ψ: Equal signs for every D > 0 under the printed condition, a common positive zero at this omega. It also gives the sign before the zero and after it. A separate AI reader read the Lean statement and its definitions alone, without the printed text and the proof, and then compared them with the printed text.
+- `Short.Hub.ray`: SAME, Section 8.4, proof of Lemma 8.3: Phi < 0 < Psi on the ray D = c(2 omega + 1) with c = D_1/(2 omega_1 + 1), for every omega > omega_1. A separate AI reader read the Lean statement and its definitions alone, without the printed text and the proof, and then compared them with the printed text.
+- `Short.Hub.agree`: WEAKER, Section 8.4, proof of Lemma 8.3: It excludes only the signs Phi < 0 < Psi. Missing: equal signs for every D > 0; `CountingPolytopes.HubZeros.identical_signs` gives this. A separate AI reader read the Lean statement and its definitions alone, without the printed text and the proof, and then compared them with the printed text.
+- `Short.Hub.Block.zeros`: WEAKER, Section 8.4, proof of Lemma 8.3: In a general list of rows with the change - to + the zeros increase strictly. Missing: the decreasing block with the change + to -, the place of the zeros between the separators, and the printed lists; `CountingPolytopes.HubZeros.printed_zeros` gives these. A separate AI reader read the Lean statement and its definitions alone, without the printed text and the proof, and then compared them with the printed text.
 
-### 4.1, proposition
+### 9.1, proposition
 
 **Informal statement** (printed text):
 
@@ -3199,9 +5574,9 @@ theorem CountingPolytopes.prop_21 : ∃ (v : Fin 21 → Fin 4 → ℝ), PU6.IsPo
 
 Reader verdicts:
 
-- `CountingPolytopes.prop_21`: SAME, Proposition 4.1: A projectively unique 4-polytope with 21 vertices. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `CountingPolytopes.prop_21`: SAME, Proposition 9.1: A projectively unique 4-polytope with 21 vertices. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
 
-### 4.2, lemma
+### 9.2, lemma
 
 **Informal statement** (printed text):
 
@@ -3255,7 +5630,7 @@ theorem CountingPolytopes.lem_frame21 {X : ℕ → Fin 5 → ℝ} (G : PT4.T21.G
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-- `T21` is the printed table, and `Realization` is Definition 2.1. `Frame g x` is the first display of the lemma and `Shape g x h p` the second one, up to factors that are not 0. The map `g` is
+- `T21` is the printed table, and `Realization` is Definition 7.1. `Frame g x` is the first display of the lemma and `Shape g x h p` the second one, up to factors that are not 0. The map `g` is
   the inverse of the printed change of coordinates.
 - `Short.Six.lem_frame21` says more than the paper: the six numbers are also the same for all such coordinates.
 - `T21_realization`, `T21_separating` and `T21_rigid` in the same file say that the table has a realization, is separating and is rigid. So the hypothesis of the lemma can be satisfied.
@@ -3265,10 +5640,10 @@ theorem CountingPolytopes.lem_frame21 {X : ℕ → Fin 5 → ℝ} (G : PT4.T21.G
 
 Reader verdicts:
 
-- `Short.Six.lem_frame21`: SAME, Lemma 4.2: The coordinates exist, and there is exactly one choice of the six numbers. It adds that the numbers are the same for all such coordinates. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-- `CountingPolytopes.lem_frame21`: WEAKER, Lemma 4.2: It has the coordinates and the existence of the six numbers. Missing: the six numbers are unique. `Short.Six.lem_frame21` has this. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `Short.Six.lem_frame21`: SAME, Lemma 9.2: The coordinates exist, and there is exactly one choice of the six numbers. It adds that the numbers are the same for all such coordinates. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `CountingPolytopes.lem_frame21`: WEAKER, Lemma 9.2: It has the coordinates and the existence of the six numbers. Missing: the six numbers are unique. `Short.Six.lem_frame21` has this. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
 
-### 4.3, lemma
+### 9.3, lemma
 
 **Informal statement** (printed text):
 
@@ -3325,18 +5700,18 @@ theorem CountingPolytopes.lem_steps21 {X : ℕ → Fin 5 → ℝ} (G : PT4.T21.G
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-- "Determine" is written for two realizations with the same six numbers: in the coordinates of Lemma 4.2 each vector and each form of the second one is a multiple, not 0, of that of the first one.
+- "Determine" is written for two realizations with the same six numbers: in the coordinates of Lemma 9.2 each vector and each form of the second one is a multiple, not 0, of that of the first one.
   This is for all 21 vectors and all 25 forms.
 - The theorem in `Statements.lean` gives formulas for 44 of the 46 objects: all 21 vertices and 23 of the 25 forms. The forms `F₂₁` and `F₂₂` are not in this list. The formulas are those after the
   two eliminations, in the numbers `x`, `P`, `Y`, `u`. `ob` gives the number of an object in the list, `vc` its coordinates as polynomials, and `evV (rr x P Y u 0 0)` their values.
-- The proof makes the two eliminations of Lemma 4.4 first and then finds all objects. So its steps are not in the order of the printed table.
+- The proof makes the two eliminations of Lemma 9.4 first and then finds all objects. So its steps are not in the order of the printed table.
 
 Reader verdicts:
 
-- `Short.Six.lem_steps21`: SAME, Lemma 4.3: Two realizations with the same six numbers have the same 21 vectors and the same 25 forms in these coordinates, up to factors that are not 0. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-- `CountingPolytopes.lem_steps21`: WEAKER, Lemma 4.3: It gives 44 of the 46 vectors and forms as polynomial vectors in the four numbers x, P, Y, u, for one choice of coordinates. Missing: that the six numbers x, q, a, u, k, C determine all 46 objects, in each choice of the coordinates. `Short.Six.lem_steps21` has this. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `Short.Six.lem_steps21`: SAME, Lemma 9.3: Two realizations with the same six numbers have the same 21 vectors and the same 25 forms in these coordinates, up to factors that are not 0. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `CountingPolytopes.lem_steps21`: WEAKER, Lemma 9.3: It gives 44 of the 46 vectors and forms as polynomial vectors in the four numbers x, P, Y, u, for one choice of coordinates. Missing: that the six numbers x, q, a, u, k, C determine all 46 objects, in each choice of the coordinates. `Short.Six.lem_steps21` has this. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
 
-### 4.4, lemma
+### 9.4, lemma
 
 **Informal statement** (printed text):
 
@@ -3390,25 +5765,25 @@ theorem CountingPolytopes.lem_two21 {Y : ℕ → Fin 5 → ℝ} {x q a u k C : �
 
 Reader verdicts:
 
-- `Short.Six.lem_two21`: SAME, Lemma 4.4: C = u, and k is written out as a quotient in x, q, a, u with a denominator that is not 0. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-- `CountingPolytopes.lem_two21`: WEAKER, Lemma 4.4: It has C = u. Missing: k is a rational function of x, q, a, u. `Short.Six.lem_two21` has this. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `Short.Six.lem_two21`: SAME, Lemma 9.4: C = u, and k is written out as a quotient in x, q, a, u with a denominator that is not 0. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `CountingPolytopes.lem_two21`: WEAKER, Lemma 9.4: It has C = u. Missing: k is a rational function of x, q, a, u. `Short.Six.lem_two21` has this. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
 
-### Section 4.2, text of the section: the 46 objects, the 160 incidences, and display (4.1)
+### Section 9.2, text of the section: the 46 objects, the 160 incidences, and display (9.1)
 
 **Informal statement** (printed text):
 
-Printed text (Section 4.2): "all 46 vectors and forms are polynomial vectors in the four numbers x,u,P,Y. We take the coordinates without common factor. For example, F_5=(-x, x^2-xu+x+u, x(u-x), 0, 0),
+Printed text (Section 9.2): "all 46 vectors and forms are polynomial vectors in the four numbers x,u,P,Y. We take the coordinates without common factor. For example, F_5=(-x, x^2-xu+x+u, x(u-x), 0, 0),
 F_14=(xu, 0, xu-x-u+P, -xu-P, x+u-xu), v_8=-(xu+P, xu+P, 0, xu, 0), v_10=(2xu-x-u, xu-x, xu-x-u, xu-x-u, xu-x-u). The file table21.txt gives all of them." Lean: `W` is the table of that file, `examples` the
-four printed vectors, `objects46` the statement for each realization, in the coordinates and with the numbers of Lemma 4.2, `P = xu(q-1)`, `Y = (u-1)/(1-a)`. "Without common factor" is `no_common_factor`: a polynomial with integer coefficients that divides the five coordinates of one of the 46 vectors is `1` or `-1`.
+four printed vectors, `objects46` the statement for each realization, in the coordinates and with the numbers of Lemma 9.2, `P = xu(q-1)`, `Y = (u-1)/(1-a)`. "Without common factor" is `no_common_factor`: a polynomial with integer coefficients that divides the five coordinates of one of the 46 vectors is `1` or `-1`.
 
-Printed text: "Table 4.1 has 160 incidences. The value F_j(v) is 0 as a polynomial for 155 of them. The other five values are products of polynomials that divide values off the table, times one of
-four polynomials R_0,R_1,R_2,R_3 [...] F_19(v_2) and F_23(v_2) give R_0=0, F_19(v_5) gives R_1=0, F_19(v_4) gives R_2=0, F_17(v_20) gives R_3=0. (4.1)" Lean, in Incidences and FiveValues: `incidences` (the count, and the value 0 for all
+Printed text: "Table 9.1 has 160 incidences. The value F_j(v) is 0 as a polynomial for 155 of them. The other five values are products of polynomials that divide values off the table, times one of
+four polynomials R_0,R_1,R_2,R_3 [...] F_19(v_2) and F_23(v_2) give R_0=0, F_19(v_5) gives R_1=0, F_19(v_4) gives R_2=0, F_17(v_20) gives R_3=0. (9.1)" Lean, in Incidences and FiveValues: `incidences` (the count, and the value 0 for all
 real `x, u, P, Y`, which is the same as the polynomial 0), `five` (the products in factored form, for the printed `R0` to `R3` of Appendix B), `five_zero` (in each realization the factors are not 0 and `R0 = R1 = R2 = R3 = 0`).
 
-Printed text (Section 4.2): "The other five values are products of polynomials that divide values off the table, times one of four polynomials R_0,R_1,R_2,R_3". Lean: `factors_divide`, for the eleven factors that occur in `five`. `IsP φ` says
+Printed text (Section 9.2): "The other five values are products of polynomials that divide values off the table, times one of four polynomials R_0,R_1,R_2,R_3". Lean: `factors_divide`, for the eleven factors that occur in `five`. `IsP φ` says
 that the function `φ` of `x, u, P, Y` is given by a polynomial with integer coefficients (a term of the type `H` of the library).
 
-The theorems do not name the numbers and the frame of Lemma 4.2 as existing; that lemma gives them.
+The theorems do not name the numbers and the frame of Lemma 9.2 as existing; that lemma gives them.
 
 The polynomials `R0` to `R3` of these theorems are the printed ones; see the entry "Appendix B: the polynomials R_0 to R_3".
 
@@ -3606,16 +5981,16 @@ theorem CountingPolytopes.NoCommonFactor.no_common_factor :
 
 Reader verdicts:
 
-- `CountingPolytopes.SixPrinted.objects46`: WEAKER, Section 4.2, the 46 objects: Missing: "We take the coordinates without common factor". The part "all 46 vectors and forms are polynomial vectors in the four numbers x,u,P,Y", up to factors, is complete, and the 46 vectors are those of the file with the data of the paper. `CountingPolytopes.NoCommonFactor.no_common_factor` has this for the same 46 vectors. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.SixPrinted.examples`: SAME, Section 4.2, the four printed examples: F_5, F_14, v_8, v_10 as printed. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.SixPrinted.incidences`: SAME, Section 4.2, 160 incidences, 155 identities: 160 incidences, the value 0 for all but the five named ones, so 155; the rows equal Table 4.1. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.SixPrinted.others_not_zero`: WEAKER, Section 4.2, the five other values are not the polynomial 0: Missing: the link from the encoded product to the value F(v); the statement is only on the encoded coefficients. The printed sentence itself is given by `incidences`, `five` and `factors_divide`. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.SixPrinted.five`: SAME, Section 4.2, display (4.1), the five values as products: The five values as explicit products times R_0, R_0, R_1, R_2, R_3, in the printed assignment; `factors_divide` is on the factors. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.SixPrinted.five_zero`: SAME, Section 4.2, display (4.1): R_0 = R_1 = R_2 = R_3 = 0 at (x,u,P,Y) in each realization, in the coordinates and with the numbers of Lemma 4.2. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.SixPrinted.factors_divide`: SAME, Section 4.2, the factors divide values off the table: All 11 factors that occur in `five` divide a value off the table, as polynomials with integer coefficients. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.NoCommonFactor.no_common_factor`: SAME, Section 4.2, "without common factor": All 46 vectors have only the common factors 1 and -1. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.SixPrinted.objects46`: WEAKER, Section 9.2, the 46 objects: Missing: "We take the coordinates without common factor". The part "all 46 vectors and forms are polynomial vectors in the four numbers x,u,P,Y", up to factors, is complete, and the 46 vectors are those of the file with the data of the paper. `CountingPolytopes.NoCommonFactor.no_common_factor` has this for the same 46 vectors. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.SixPrinted.examples`: SAME, Section 9.2, the four printed examples: F_5, F_14, v_8, v_10 as printed. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.SixPrinted.incidences`: SAME, Section 9.2, 160 incidences, 155 identities: 160 incidences, the value 0 for all but the five named ones, so 155; the rows equal Table 9.1. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.SixPrinted.others_not_zero`: WEAKER, Section 9.2, the five other values are not the polynomial 0: Missing: the link from the encoded product to the value F(v); the statement is only on the encoded coefficients. The printed sentence itself is given by `incidences`, `five` and `factors_divide`. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.SixPrinted.five`: SAME, Section 9.2, display (9.1), the five values as products: The five values as explicit products times R_0, R_0, R_1, R_2, R_3, in the printed assignment; `factors_divide` is on the factors. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.SixPrinted.five_zero`: SAME, Section 9.2, display (9.1): R_0 = R_1 = R_2 = R_3 = 0 at (x,u,P,Y) in each realization, in the coordinates and with the numbers of Lemma 9.2. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.SixPrinted.factors_divide`: SAME, Section 9.2, the factors divide values off the table: All 11 factors that occur in `five` divide a value off the table, as polynomials with integer coefficients. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.NoCommonFactor.no_common_factor`: SAME, Section 9.2, "without common factor": All 46 vectors have only the common factors 1 and -1. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 
-### 4.5, lemma
+### 9.5, lemma
 
 **Informal statement** (printed text):
 
@@ -3681,22 +6056,22 @@ theorem CountingPolytopes.SixNumbersPrinted.lem_end21 :
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-- One theorem states Lemmas 4.5 and 4.6 and the bounds of Lemma 4.7, for the four numbers of one realization. The first line of the conclusion is Lemma 4.5.
-- `SixNumbersPrinted.lem_end21` has the four numbers for each realization and each choice of the coordinates of Lemma 4.2; so the inequalities hold for each choice.
+- One theorem states Lemmas 9.5 and 9.6 and the bounds of Lemma 9.7, for the four numbers of one realization. The first line of the conclusion is Lemma 9.5.
+- `SixNumbersPrinted.lem_end21` has the four numbers for each realization and each choice of the coordinates of Lemma 9.2; so the inequalities hold for each choice.
 
 Reader verdicts:
 
-- `CountingPolytopes.lem_chain21`: WEAKER, Lemma 4.5: All six inequalities, but only for one choice of coordinates. Missing: every choice; `SixNumbersPrinted.lem_end21` supplies it. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.SixNumbersPrinted.lem_end21`: STRONGER, Lemma 4.7 with the decimals after it: One set of values for every realization and every choice of coordinates, 1<u<5/4, the decimals, and also C=u of Lemma 4.4; that coordinates exist comes from `CountingPolytopes.lem_chain21`. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.lem_chain21`: WEAKER, Lemma 9.5: All six inequalities, but only for one choice of coordinates. Missing: every choice; `SixNumbersPrinted.lem_end21` supplies it. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.SixNumbersPrinted.lem_end21`: STRONGER, Lemma 9.7 with the decimals after it: One set of values for every realization and every choice of coordinates, 1<u<5/4, the decimals, and also C=u of Lemma 9.4; that coordinates exist comes from `CountingPolytopes.lem_chain21`. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 
-### Section 4.3, text of the section: the rule of four, and Table 4.2
+### Section 9.3, text of the section: the rule of four, and Table 9.2
 
 **Informal statement** (printed text):
 
-Printed text (Section 4.3): "For vertices v,w and rows F,F' with v and w off both rows, the product F(v)F(w)F'(w)F'(v) has a sign that does not depend on these factors, because each factor occurs in it twice. Hence it is positive by (2.1)." and
-Table 4.2 with its twelve lines. Lean, in ObjectsTwentyOne and RuleOfFour: `rule_of_four`, `table42` (the 48 printed values), `table42_conclusions` (all conclusions, from the twelve products alone), `signs21` (in each realization).
+Printed text (Section 9.3): "For vertices v,w and rows F,F' with v and w off both rows, the product F(v)F(w)F'(w)F'(v) has a sign that does not depend on these factors, because each factor occurs in it twice. Hence it is positive by (7.1)." and
+Table 9.2 with its twelve lines. Lean, in ObjectsTwentyOne and RuleOfFour: `rule_of_four`, `table92` (the 48 printed values), `table92_conclusions` (all conclusions, from the twelve products alone), `signs21` (in each realization).
 
-`signs21` is for a realization in the coordinates and with the numbers of Lemma 4.2.
+`signs21` is for a realization in the coordinates and with the numbers of Lemma 9.2.
 
 **Status:** proved.
 
@@ -3724,10 +6099,10 @@ theorem CountingPolytopes.SixPrinted.rule_of_four {x : Fin 21 → PT4.E5} {h : F
   - `v ∉ Short.Six.T21 f'` (named `a'`)
   - `w ∉ Short.Six.T21 f'` (named `b'`)
 
-**Lean theorem** `CountingPolytopes.SixPrinted.table42` (file `CountingPolytopes/Remarks/RuleOfFour.lean`):
+**Lean theorem** `CountingPolytopes.SixPrinted.table92` (file `CountingPolytopes/Remarks/RuleOfFour.lean`):
 
 ```lean
-theorem CountingPolytopes.SixPrinted.table42 (x u P Y : ℝ) :
+theorem CountingPolytopes.SixPrinted.table92 (x u P Y : ℝ) :
   CountingPolytopes.SixPrinted.val 4 1 x u P Y = 1 ∧
     CountingPolytopes.SixPrinted.val 4 7 x u P Y = -1 ∧
       CountingPolytopes.SixPrinted.val 7 7 x u P Y = -x ∧
@@ -3823,16 +6198,16 @@ theorem CountingPolytopes.SixPrinted.table42 (x u P Y : ℝ) :
 ```
 
 ```text
-'CountingPolytopes.SixPrinted.table42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountingPolytopes.SixPrinted.table92' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 - Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
 - Conditions in front of the statement: none. Lean lists none.
 
-**Lean theorem** `CountingPolytopes.SixPrinted.table42_conclusions` (file `CountingPolytopes/Remarks/RuleOfFour.lean`):
+**Lean theorem** `CountingPolytopes.SixPrinted.table92_conclusions` (file `CountingPolytopes/Remarks/RuleOfFour.lean`):
 
 ```lean
-theorem CountingPolytopes.SixPrinted.table42_conclusions {x u P Y : ℝ}
+theorem CountingPolytopes.SixPrinted.table92_conclusions {x u P Y : ℝ}
   (h :
     ∀ l ∈ CountingPolytopes.SixPrinted.lines,
       0 < CountingPolytopes.SixPrinted.prod4 l.1 l.2.1 l.2.2.1 l.2.2.2 x u P Y) :
@@ -3844,7 +6219,7 @@ theorem CountingPolytopes.SixPrinted.table42_conclusions {x u P Y : ℝ}
 ```
 
 ```text
-'CountingPolytopes.SixPrinted.table42_conclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountingPolytopes.SixPrinted.table92_conclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 - Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
@@ -3885,12 +6260,12 @@ theorem CountingPolytopes.SixPrinted.signs21 {x : Fin 21 → PT4.E5} {h : Fin 25
 
 Reader verdicts:
 
-- `CountingPolytopes.SixPrinted.rule_of_four`: SAME, Section 4.3, the rule of four: For any representatives with nonzero factors of either sign. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.SixPrinted.table42`: SAME, Section 4.3, Table 4.2, the 48 values: All 48 printed values, line by line. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.SixPrinted.table42_conclusions`: SAME, Section 4.3, Table 4.2, the conclusions: The 12 printed quadruples and all 12 conclusions; the lines are used together, not one by one. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.SixPrinted.signs21`: SAME, Section 4.3, Table 4.2 and Lemma 4.5, the signs in each realization: All inequalities of Lemma 4.5 and of the last column of Table 4.2 in each realization, in the coordinates and with the numbers of Lemma 4.2. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.SixPrinted.rule_of_four`: SAME, Section 9.3, the rule of four: For any representatives with nonzero factors of either sign. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.SixPrinted.table92`: SAME, Section 9.3, Table 9.2, the 48 values: All 48 printed values, line by line. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.SixPrinted.table92_conclusions`: SAME, Section 9.3, Table 9.2, the conclusions: The 12 printed quadruples and all 12 conclusions; the lines are used together, not one by one. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.SixPrinted.signs21`: SAME, Section 9.3, Table 9.2 and Lemma 9.5, the signs in each realization: All inequalities of Lemma 9.5 and of the last column of Table 9.2 in each realization, in the coordinates and with the numbers of Lemma 9.2. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 
-### 4.6, lemma
+### 9.6, lemma
 
 **Informal statement** (printed text):
 
@@ -3957,15 +6332,15 @@ theorem CountingPolytopes.SixNumbersPrinted.lem_chain21 {x : Fin 21 → PT4.E5} 
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-- See Lemma 4.5. The four equations are the second part of the conclusion, with `q₁(u)` written out.
-- `SixNumbersPrinted.lem_chain21` has the four equations in the coordinates of Lemma 4.2 that are given, so for each choice of them. `CountingPolytopes.lem_chain21` shows that such coordinates exist.
+- See Lemma 9.5. The four equations are the second part of the conclusion, with `q₁(u)` written out.
+- `SixNumbersPrinted.lem_chain21` has the four equations in the coordinates of Lemma 9.2 that are given, so for each choice of them. `CountingPolytopes.lem_chain21` shows that such coordinates exist.
 
 Reader verdicts:
 
-- `CountingPolytopes.lem_chain21`: WEAKER, Lemma 4.6: All four equations, but only for one choice of coordinates. Missing: every choice; `SixNumbersPrinted.lem_chain21` supplies it. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.SixNumbersPrinted.lem_chain21`: SAME, Lemma 4.6, in the coordinates of Lemma 4.2: All four equations (4.2)-(4.5) with the printed P and Y; that such coordinates exist is a hypothesis here and comes from `CountingPolytopes.lem_chain21`. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.lem_chain21`: WEAKER, Lemma 9.6: All four equations, but only for one choice of coordinates. Missing: every choice; `SixNumbersPrinted.lem_chain21` supplies it. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.SixNumbersPrinted.lem_chain21`: SAME, Lemma 9.6, in the coordinates of Lemma 9.2: All four equations (9.2)-(9.5) with the printed P and Y; that such coordinates exist is a hypothesis here and comes from `CountingPolytopes.lem_chain21`. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 
-### 4.7, lemma
+### 9.7, lemma
 
 **Informal statement** (printed text):
 
@@ -4094,18 +6469,18 @@ theorem CountingPolytopes.SixNumbersPrinted.decimals {x u P Y : ℝ} (h1 : 1 < x
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
 - `lem_end21` takes two realizations and gives one quadruple `x, P, Y, u` for both. `lem_chain21` gives `1 < u < 5/4`.
-- `SixNumbersPrinted.lem_end21`: there are four numbers with these decimals (and `1 < u < 5/4`, and the four equations of Lemma 4.6) such that in each realization, in all coordinates of Lemma 4.2, the numbers are these. `u_lt` is the printed argument for the bound: it uses only `1 < x < u` and the third equation of Lemma 4.6.
+- `SixNumbersPrinted.lem_end21`: there are four numbers with these decimals (and `1 < u < 5/4`, and the four equations of Lemma 9.6) such that in each realization, in all coordinates of Lemma 9.2, the numbers are these. `u_lt` is the printed argument for the bound: it uses only `1 < x < u` and the third equation of Lemma 9.6.
 - `decimals` has the sentence after the lemma: The values are $u=1.206892\ldots$, $x=1.073790\ldots$, $P=0.790858\ldots$ and $Y=0.333618\ldots$.
 
 Reader verdicts:
 
-- `CountingPolytopes.lem_end21`: WEAKER, Lemma 4.7: Two realizations have coordinates with common x, u, P, Y. Missing: 1<u<5/4, and every choice of coordinates; `SixNumbersPrinted.lem_end21` supplies both. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.lem_chain21`: WEAKER, Lemma 4.7: Gives 1<u<5/4 for one choice of coordinates. Missing: x, u, P, Y are the same in all realizations; `SixNumbersPrinted.lem_end21` supplies it. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.SixNumbersPrinted.lem_end21`: STRONGER, Lemma 4.7 with the decimals after it: One set of values for every realization and every choice of coordinates, 1<u<5/4, the decimals, and also C=u of Lemma 4.4; that coordinates exist comes from `CountingPolytopes.lem_chain21`. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.SixNumbersPrinted.u_lt`: SAME, Lemma 4.7, the bound u<5/4: This bound only, from 1<x<u and (4.4), as in the printed proof; the bound u>1 is immediate from the hypotheses. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.SixNumbersPrinted.decimals`: SAME, Section 4.4, decimals of u, x, P, Y: All four printed values, from 1<x<u and (4.2)-(4.5). The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.lem_end21`: WEAKER, Lemma 9.7: Two realizations have coordinates with common x, u, P, Y. Missing: 1<u<5/4, and every choice of coordinates; `SixNumbersPrinted.lem_end21` supplies both. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.lem_chain21`: WEAKER, Lemma 9.7: Gives 1<u<5/4 for one choice of coordinates. Missing: x, u, P, Y are the same in all realizations; `SixNumbersPrinted.lem_end21` supplies it. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.SixNumbersPrinted.lem_end21`: STRONGER, Lemma 9.7 with the decimals after it: One set of values for every realization and every choice of coordinates, 1<u<5/4, the decimals, and also C=u of Lemma 9.4; that coordinates exist comes from `CountingPolytopes.lem_chain21`. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.SixNumbersPrinted.u_lt`: SAME, Lemma 9.7, the bound u<5/4: This bound only, from 1<x<u and (9.4), as in the printed proof; the bound u>1 is immediate from the hypotheses. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.SixNumbersPrinted.decimals`: SAME, Section 9.4, decimals of u, x, P, Y: All four printed values, from 1<x<u and (9.2)-(9.5). The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 
-### 4.8, proposition
+### 9.8, proposition
 
 **Informal statement** (printed text):
 
@@ -4134,15 +6509,15 @@ theorem CountingPolytopes.prop_22 : ∃ (v : Fin 22 → Fin 4 → ℝ), PU6.IsPo
 
 Reader verdicts:
 
-- `CountingPolytopes.prop_22`: SAME, Proposition 4.8: A projectively unique 4-polytope with 22 vertices. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `CountingPolytopes.prop_22`: SAME, Proposition 9.8: A projectively unique 4-polytope with 22 vertices. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
 
-### Section 4.5, text of the section: the new vertex
+### Section 9.5, text of the section: the new vertex
 
 **Informal statement** (printed text):
 
-Printed text (Section 4.5): "In the polytope, the new vertex is beyond the tetrahedral facet F_21 and on the hyperplanes of its four neighbouring facets." and "z=(1, 0.548171..., -1.278531..., 3.239091..., 5.296396...).
+Printed text (Section 9.5): "In the polytope, the new vertex is beyond the tetrahedral facet F_21 and on the hyperplanes of its four neighbouring facets." and "z=(1, 0.548171..., -1.278531..., 3.239091..., 5.296396...).
 Interval arithmetic shows that, for the correct sign of z, the form of F_21 is negative at z and the forms of the other 20 rows are positive at z." Lean: `new_vertex`, for one realization of `𝒯₂₁` in the
-coordinates of Lemma 4.2 (the realization is unique up to the coordinates by the rigidity).
+coordinates of Lemma 9.2 (the realization is unique up to the coordinates by the rigidity).
 
 **Status:** proved.
 
@@ -4174,13 +6549,13 @@ theorem CountingPolytopes.SixNewVertex.new_vertex :
 
 Reader verdicts:
 
-- `CountingPolytopes.SixNewVertex.new_vertex`: SAME, Section 4.5, the new vertex: One realization in the printed frame, z with the four printed decimals, zero on the four rows, negative on F21, positive on the other 20. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.SixNewVertex.new_vertex`: SAME, Section 9.5, the new vertex: One realization in the printed frame, z with the four printed decimals, zero on the four rows, negative on F21, positive on the other 20. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 
-### 4.9, proposition
+### 9.9, proposition
 
 **Informal statement** (printed text):
 
-> Let $u$ be the zero of the polynomial in (4.5) in the interval $(1,\frac54)$. The field $\mathbb{Q}(u)$ has degree ten over $\mathbb{Q}$. Let $P$ be a $4$-polytope that Lemma 2.2 gives for a realization of $\mathcal T_{21}$ or of $\mathcal T_{22}$. Then $\mathbb{Q}(u)$ is the least field of $P$.
+> Let $u$ be the zero of the polynomial in (9.5) in the interval $(1,\frac54)$. The field $\mathbb{Q}(u)$ has degree ten over $\mathbb{Q}$. Let $P$ be a $4$-polytope that Lemma 7.2 gives for a realization of $\mathcal T_{21}$ or of $\mathcal T_{22}$. Then $\mathbb{Q}(u)$ is the least field of $P$.
 
 **Status:** proved.
 
@@ -4261,23 +6636,23 @@ theorem CountingPolytopes.LeastField.degree {u : ℝ} (h : CountingPolytopes.Lea
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-Section 4.6 defines the least field: a subfield $K$ of $\mathbb R$ is the least field of $P$ if for each subfield $L$ of $\mathbb R$ there is a polytope that is combinatorially equivalent to $P$ and has all its vertex coordinates in $L$ if and only if $K\subseteq L$. The Lean statements write this out.
+Section 2 defines the least field: a subfield $K$ of $\mathbb R$ is the least field of $P$ if for each subfield $L$ of $\mathbb R$ there is a polytope that is combinatorially equivalent to $P$ and has all its vertex coordinates in $L$ if and only if $K\subseteq L$. The Lean statements write this out.
 
-Printed equation (4.5): "$0=3u^{10}-9u^8-12u^7+16u^6+23u^5-5u^4-21u^3-u^2+6u-1$."
-* IsU u : u is in (1, 5/4) and satisfies (4.5). existsUnique_u : there is exactly one such u.
+Printed equation (9.5): "$0=3u^{10}-9u^8-12u^7+16u^6+23u^5-5u^4-21u^3-u^2+6u-1$."
+* IsU u : u is in (1, 5/4) and satisfies (9.5). existsUnique_u : there is exactly one such u.
 * degree : ℚ(u) has degree ten over ℚ.
-* IsPolytopeOf T v : v is a 4-polytope whose vertices are the points of a realization of the table T in ℝ⁵ in an affine chart (the polytope of Lemma 2.2).
+* IsPolytopeOf T v : v is a 4-polytope whose vertices are the points of a realization of the table T in ℝ⁵ in an affine chart (the polytope of Lemma 7.2).
 * least_field_21, least_field_22 : the tables table21 and table22 have such polytopes, and each of them is projectively unique. For each such polytope and each subfield L of ℝ: some 4-polytope with all vertex coordinates in L is combinatorially equivalent to it exactly if ℚ(u) ⊆ L.
 Differences from the text: (1) The polytopes of one table are all projectively equivalent. (2) "A polytope with all vertex coordinates in L" is the statement that Theorem 1.4 of "Projectively unique polytopes in every dimension at least four: their number and their fields of realization" uses in Lean: a polytope of the same combinatorial type with all vertex coordinates in L. (3) The chart uses a rational form and not the sum of the facet forms.
 
 Reader verdicts:
 
-- `CountingPolytopes.LeastField.least_field_21`: STRONGER, Proposition 4.9 for 21 vertices: Q(u) is the least field, with the definition of Section 4.6 written out, for every polytope of the table. It adds the existence and the projective uniqueness. The degree is in `LeastField.degree`. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-- `CountingPolytopes.LeastField.least_field_22`: STRONGER, Proposition 4.9 for 22 vertices: The same for the table with 22 vertices. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-- `CountingPolytopes.LeastField.existsUnique_u`: SAME, the root u of (4.5) in Proposition 4.9: Exactly one root in (1,5/4); the polynomial agrees with (4.5) term by term. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.LeastField.degree`: SAME, Proposition 4.9, the degree ten: Q(u) has the degree 10 over Q for this root u. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.LeastField.least_field_21`: STRONGER, Proposition 9.9 for 21 vertices: Q(u) is the least field, with the definition of Section 2 written out, for every polytope of the table. It adds the existence and the projective uniqueness. The degree is in `LeastField.degree`. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `CountingPolytopes.LeastField.least_field_22`: STRONGER, Proposition 9.9 for 22 vertices: The same for the table with 22 vertices. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `CountingPolytopes.LeastField.existsUnique_u`: SAME, the root u of (9.5) in Proposition 9.9: Exactly one root in (1,5/4); the polynomial agrees with (9.5) term by term. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.LeastField.degree`: SAME, Proposition 9.9, the degree ten: Q(u) has the degree 10 over Q for this root u. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 
-### Section 4, text of the section: the slack ideals of the two types are not toric
+### Section 9, text of the section: the slack ideals of the two types are not toric
 
 **Informal statement** (printed text):
 
@@ -4308,21 +6683,21 @@ theorem CountingPolytopes.SlackIdealsNotToric.slack_not_toric :
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-`slack_not_toric`: for each polytope of the table `T₂₁` and for each polytope of the table `T₂₂`. `slackIdeal v` is the saturation of the ideal of the `(d+2)`-minors of the symbolic slack matrix, over `ℂ`. `IsToric I`: `I` is the kernel of a map that sends each variable to a Laurent monomial. The cited corollary is not a hypothesis. The first sentence is Proposition 4.9 for `L = ℚ`. The theorem does not say that the two types exist; Propositions 4.1 and 4.8 say it.
+`slack_not_toric`: for each polytope of the table `T₂₁` and for each polytope of the table `T₂₂`. `slackIdeal v` is the saturation of the ideal of the `(d+2)`-minors of the symbolic slack matrix, over `ℂ`. `IsToric I`: `I` is the kernel of a map that sends each variable to a Laurent monomial. The cited corollary is not a hypothesis. The first sentence is Proposition 9.9 for `L = ℚ`. The theorem does not say that the two types exist; Propositions 9.1 and 9.8 say it.
 
 Reader verdicts:
 
-- `CountingPolytopes.SlackIdealsNotToric.slack_not_toric`: SAME, Section 4, after Proposition 4.9: For every polytope that realizes one of the two tables. That such polytopes exist is not in the theorem. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.SlackIdealsNotToric.slack_not_toric`: SAME, Section 9, after Proposition 9.9: For every polytope that realizes one of the two tables. That such polytopes exist is not in the theorem. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 
-### 4.11, proposition
+### 9.11, proposition
 
 **Informal statement** (printed text):
 
-> Let $(H,D,s)$ be the triple in Lemma 3.4, and let $\omega=H-1$.
+> Let $(H,D,s)$ be the triple in Lemma 8.4, and let $\omega=H-1$.
 >
 > (a) The field $\mathbb Q(\omega)$ has degree $55$ over $\mathbb Q$, and it contains $D$ and $s$.
 >
-> (b) Let $n\ge6$, and let $P$ be a $4$-polytope that Lemma 2.2 gives for a realization of $\mathcal H_n$. Then $\mathbb Q(\omega)$ is the least field of $P$.
+> (b) Let $n\ge6$, and let $P$ be a $4$-polytope that Lemma 7.2 gives for a realization of $\mathcal H_n$. Then $\mathbb Q(\omega)$ is the least field of $P$.
 >
 > (c) For each $d\ge4$ and each $N\ge d+19$ there is a projectively unique $d$-polytope with exactly $N$ vertices whose least field is $\mathbb Q(\omega)$.
 
@@ -4465,2257 +6840,24 @@ theorem CountingPolytopes.lem_box :
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-Section 4.6 defines the least field: a subfield $K$ of $\mathbb R$ is the least field of $P$ if for each subfield $L$ of $\mathbb R$ there is a polytope that is combinatorially equivalent to $P$ and has all its vertex coordinates in $L$ if and only if $K\subseteq L$. The Lean statements write this out.
+Section 2 defines the least field: a subfield $K$ of $\mathbb R$ is the least field of $P$ if for each subfield $L$ of $\mathbb R$ there is a polytope that is combinatorially equivalent to $P$ and has all its vertex coordinates in $L$ if and only if $K\subseteq L$. The Lean statements write this out.
 
-`hub_field` is part (a) for each triple `(H, D, s)` with `H > 1`, `D > 0`, `Θ > 0` and `e₁ = e₂ = e₃ = 0`; the triple of Lemma 3.4 is one, and `lem_box` gives it. It says also that `ω = H - 1` is the positive zero of the polynomial `R55` with the 56 printed coefficients (list (A5)).
+`hub_field` is part (a) for each triple `(H, D, s)` with `H > 1`, `D > 0`, `Θ > 0` and `e₁ = e₂ = e₃ = 0`; the triple of Lemma 8.4 is one, and `lem_box` gives it. It says also that `ω = H - 1` is the positive zero of the polynomial `R55` with the 56 printed coefficients (list (A5)).
 `degree`: `ℚ(w)` has degree 55 for each real zero `w` of this polynomial.
 `least_field_hub` is part (b). There `ω` is given as the positive zero of the polynomial, and `hub_field` joins it to `H - 1`. The theorem adds that the polytope exists and is projectively unique.
-`least_fields` is part (c) for all `d ≥ 4` and `N ≥ d + 19`. It adds the types with `d + 17` and `d + 18` vertices and the least field `ℚ(u)` of Proposition 4.9. The number `u` is an argument of the theorem, and `LeastField.existsUnique_u` gives it.
+`least_fields` is part (c) for all `d ≥ 4` and `N ≥ d + 19`. It adds the types with `d + 17` and `d + 18` vertices and the least field `ℚ(u)` of Proposition 9.9. The number `u` is an argument of the theorem, and `LeastField.existsUnique_u` gives it.
 `existsUnique_omega` is a helper without a printed statement: the polynomial has exactly one positive zero.
 Differences in the proofs: the paper proves the irreducibility modulo 283, and Lean uses a prime value; the paper finds `H` from two linear forms, and Lean uses seven chain vertices.
 
 Reader verdicts:
 
-- `CountingPolytopes.HubField.hub_field`: STRONGER, Proposition 4.11 (a): Degree 55, and D and s in Q(omega), for each triple with the named properties; the triple of Lemma 3.4 is one. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.HubField.degree`: STRONGER, Proposition 4.11 (a), the degree: Degree 55 for every real zero of the polynomial. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.HubField.least_field_hub`: STRONGER, Proposition 4.11 (b): Q(omega) is the least field, with the definition of Section 4.6 written out, for each n >= 6 and every polytope of the table. It adds the existence and the projective uniqueness. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-- `CountingPolytopes.HubField.least_fields`: STRONGER, Proposition 4.11 (c): All d >= 4 and N >= d+19, with the least field Q(omega); it adds N = d+17 and d+18 with the least field Q(u). The number u is a hypothesis here, and `LeastField.existsUnique_u` gives it. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `CountingPolytopes.HubField.hub_field`: STRONGER, Proposition 9.11 (a): Degree 55, and D and s in Q(omega), for each triple with the named properties; the triple of Lemma 8.4 is one. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.HubField.degree`: STRONGER, Proposition 9.11 (a), the degree: Degree 55 for every real zero of the polynomial. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.HubField.least_field_hub`: STRONGER, Proposition 9.11 (b): Q(omega) is the least field, with the definition of Section 2 written out, for each n >= 6 and every polytope of the table. It adds the existence and the projective uniqueness. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `CountingPolytopes.HubField.least_fields`: STRONGER, Proposition 9.11 (c): All d >= 4 and N >= d+19, with the least field Q(omega); it adds N = d+17 and d+18 with the least field Q(u). The number u is a hypothesis here, and `LeastField.existsUnique_u` gives it. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
 - `CountingPolytopes.HubField.existsUnique_omega`: no printed statement corresponds to it; it gives the number for the other theorems. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 
-### Section 5, text of the section: the vertices and the facets of a direct sum of polygons
-
-**Informal statement** (printed text):
-
-> A direct sum of $k$ polygons with $n$ vertices each has $kn$ vertices and $n^k$ facets.
-
-**Status:** proved.
-
-**Lean theorem** `CountingPolytopes.DirectSum.direct_sum` (file `CountingPolytopes/Remarks/DirectSum.lean`):
-
-```lean
-theorem CountingPolytopes.DirectSum.direct_sum {k n : ℕ} (hk : 1 ≤ k) (v : Fin k → Fin n → Fin 2 → ℝ)
-  (hv : ∀ (l : Fin k), PU6.IsPolytope (v l)) (h0 : ∀ (l : Fin k), 0 ∈ interior ((convexHull ℝ) (Set.range (v l)))) :
-  PU6.IsPolytope (CountingPolytopes.DirectSum.sumPoint v) ∧
-    Nat.card (Fin k × Fin n) = k * n ∧
-      CountingPolytopes.Duals.facetNumber (CountingPolytopes.DirectSum.sumPoint v) = n ^ k
-```
-
-```text
-'CountingPolytopes.DirectSum.direct_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `1 ≤ k` (named `hk`)
-  - `∀ (l : Fin k), PU6.IsPolytope (v l)` (named `hv`)
-  - `∀ (l : Fin k), 0 ∈ interior ((convexHull ℝ) (Set.range (v l)))` (named `h0`)
-
-**Lean theorem** `CountingPolytopes.DirectSum.polygon_edges` (file `CountingPolytopes/Remarks/DirectSum.lean`):
-
-```lean
-theorem CountingPolytopes.DirectSum.polygon_edges {ι : Type} [Fintype ι] {u : ι → Fin 2 → ℝ} (hu : PU6.IsPolytope u) :
-  CountingPolytopes.Duals.facetNumber u = Nat.card ι
-```
-
-```text
-'CountingPolytopes.DirectSum.polygon_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `PU6.IsPolytope u` (named `hu`)
-
-**Lean theorem** `CountingPolytopes.FacetNumber.sum_facets` (file `CountingPolytopes/Remarks/FacetNumber.lean`):
-
-```lean
-theorem CountingPolytopes.FacetNumber.sum_facets {k n : ℕ} [NeZero n] (hk : 1 ≤ k) (hn : 7 ≤ n) :
-  PU6.IsPolytope (CountingPolytopes.FacetNumber.point k n) ∧
-    Nat.card (Fin k × ZMod n) = k * n ∧
-      CountingPolytopes.ManyFacets.facets (CountingPolytopes.FacetNumber.point k n) = n ^ k
-```
-
-```text
-'CountingPolytopes.FacetNumber.sum_facets' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `NeZero n` (instance)
-  - `1 ≤ k` (named `hk`)
-  - `7 ≤ n` (named `hn`)
-
-**Definitions of the project:** [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`CountingPolytopes.DirectSum.sumPoint`](#def-countingpolytopes-directsum-sumpoint), [`CountingPolytopes.Duals.facetNumber`](#def-countingpolytopes-duals-facetnumber), [`CountingPolytopes.FacetNumber.point`](#def-countingpolytopes-facetnumber-point), [`CountingPolytopes.ManyFacets.facets`](VERIFY.md#def-countingpolytopes-manyfacets-facets).
-
-**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
-
-`direct_sum`: `k ≥ 1` polygons with `n` vertices each, with `0` as an interior point of each one; this is a part of the definition of a direct sum, after a translation. `sumPoint v (l, j)` is the vertex `j` of the polygon `l` in the `l`-th plane of `ℝ^(2k)`. `Duals.facetNumber` counts the maximal proper faces. `polygon_edges`: a polygon has as many facets as vertices. `sum_facets` is a second proof for regular polygons with `n ≥ 7`; it gives the facets by the cells of Section 5.1.
-
-Reader verdicts:
-
-- `CountingPolytopes.DirectSum.direct_sum`: SAME, Section 5, the first paragraph: Any k polygons with n vertices each, with the origin in the interior of each one; k = 1 is also allowed. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.DirectSum.polygon_edges`: WEAKER, Section 5, the first paragraph: Only the case k = 1. `direct_sum` gives the rest. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.FacetNumber.sum_facets`: WEAKER, Section 5, the first paragraph: Missing: polygons that are not regular, and n < 7. `direct_sum` gives the whole sentence. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-
-### Section 5.1, text of the section: each cell gives a facet of the direct sum
-
-**Informal statement** (printed text):
-
-Printed text (Section 5.1): "So T_{t,sigma} is 0 exactly at the vertices v^l_{t_l-1}, v^l_{t_l} of the k polygons and at a_sigma. These d vectors are independent. So each cell gives a facet of the direct sum of
-the k polygons and, for delta=1, of the segment with the ends a_+-." Lean: `facet_even` and `facet_odd`. The statement is on the vectors: the form of the cell is at least 0 at all vertex vectors of the direct
-sum, it is 0 exactly at the printed ones, and these are independent; their number is `d` and the space has dimension `d + 1` (`2k + 1` and `2k + 2`). The word "facet" is read as this. For odd `d` the
-library uses the coordinates `((y; h - u), 2u)`; `ap false` and `ap true` are `a_+` and a positive multiple of `a_-`, and the sign `+` is `false`.
-
-**Status:** proved.
-
-**Lean theorem** `CountingPolytopes.SumPrinted.facet_even` (file `CountingPolytopes/Remarks/SumPrinted.lean`):
-
-```lean
-theorem CountingPolytopes.SumPrinted.facet_even {n : ℕ} [NeZero n] {k : ℕ} (hn : 7 ≤ n) (t : PT4.Dim.Ce k n) :
-  Module.finrank ℝ (PT4.Dim.Sp k) = 2 * k + 1 ∧
-    (∀ (l : Fin k) (j : ZMod n),
-        0 ≤ (PT4.Dim.TT t) (PT4.Dim.pv l j) ∧ ((PT4.Dim.TT t) (PT4.Dim.pv l j) = 0 ↔ j = t l ∨ j = t l - 1)) ∧
-      (LinearIndependent ℝ fun (a : Fin k × Bool) ↦ PT4.Dim.pv a.1 (CountingPolytopes.SumPrinted.edge t a)) ∧
-        Fintype.card (Fin k × Bool) = 2 * k
-```
-
-```text
-'CountingPolytopes.SumPrinted.facet_even' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `NeZero n` (instance)
-  - `7 ≤ n` (named `hn`)
-
-**Lean theorem** `CountingPolytopes.SumPrinted.facet_odd` (file `CountingPolytopes/Remarks/SumPrinted.lean`):
-
-```lean
-theorem CountingPolytopes.SumPrinted.facet_odd {n : ℕ} [NeZero n] {m : ℕ} (hn : 7 ≤ n) (t : PT4.Dim.Ce (m + 1) n) (b : Bool) :
-  Module.finrank ℝ (PT4.Dim.Sp (m + 1) × ℝ) = 2 * (m + 1) + 1 + 1 ∧
-    (∀ (l : Fin (m + 1)) (j : ZMod n),
-        0 ≤ (PT4.Dim.TO (t, b)) (PT4.Dim.pv l j, 0) ∧
-          ((PT4.Dim.TO (t, b)) (PT4.Dim.pv l j, 0) = 0 ↔ j = t l ∨ j = t l - 1)) ∧
-      (∀ (b' : Bool),
-          0 ≤ (PT4.Dim.TO (t, b)) (PT4.Dim.ap (m + 1) b') ∧
-            ((PT4.Dim.TO (t, b)) (PT4.Dim.ap (m + 1) b') = 0 ↔ b' = b)) ∧
-        (LinearIndependent ℝ fun (a : Option (Fin (m + 1) × Bool)) ↦
-            a.elim (PT4.Dim.ap (m + 1) b) fun (a : Fin (m + 1) × Bool) ↦
-              (PT4.Dim.pv a.1 (CountingPolytopes.SumPrinted.edge t a), 0)) ∧
-          Fintype.card (Option (Fin (m + 1) × Bool)) = 2 * (m + 1) + 1
-```
-
-```text
-'CountingPolytopes.SumPrinted.facet_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `NeZero n` (instance)
-  - `7 ≤ n` (named `hn`)
-
-**Definitions of the project:** [`PT4.Dim.Ce`](VERIFY.md#def-pt4-dim-ce), [`PT4.Dim.Sp`](VERIFY.md#def-pt4-dim-sp), [`PT4.Dim.TT`](VERIFY.md#def-pt4-dim-tt), [`PT4.Dim.pv`](VERIFY.md#def-pt4-dim-pv), [`CountingPolytopes.SumPrinted.edge`](#def-countingpolytopes-sumprinted-edge), [`PT4.Dim.TO`](VERIFY.md#def-pt4-dim-to), [`PT4.Dim.ap`](VERIFY.md#def-pt4-dim-ap).
-
-**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
-
-Reader verdicts:
-
-- `CountingPolytopes.SumPrinted.facet_even`: SAME, Section 5.1, cells are facets, even d: Form >= 0 at the polygon vertices, zero at exactly the printed 2k ones, these independent, dimension 2k+1; also for n>=7. The word "facet" itself is not in the Lean text. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.SumPrinted.facet_odd`: SAME, Section 5.1, cells are facets, odd d: As `SumPrinted.facet_even` with the two apexes: the form is zero at a_sigma, positive at the other apex, and the d zero vectors are independent; coordinates (h-u, 2u). The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-
-### 5.1, lemma
-
-**Informal statement** (printed text):
-
-> Let $w$ be one of these caps. Then $T_{t,r}(w)$ is negative, zero or positive as follows. The cells are written relative to the centre: $(a,b)$ stands for $(i+a,j+b)$.
->
-> | cap | negative (the *hole*) | zero (the *rim*) |
-> |---|---|---|
-> | $D$ | $(0,0),(1,0)$ | $(-1,0),(2,0),(0,\pm1),(1,\pm1)$ |
-> | $D'$ | $(0,0),(0,1)$ | $(0,-1),(0,2),(\pm1,0),(\pm1,1)$ |
-> | $X$ | $(0,0),(\pm1,0),(0,\pm1)$ | $(\pm2,0),(1,\pm1),(-1,\pm1)$ |
-> | $X'$ | $(0,0),(\pm1,0),(0,\pm1)$ | $(0,\pm2),(1,\pm1),(-1,\pm1)$ |
->
-> At all other cells it is positive. The common kernel of the forms of the cells in the rim is the line of $w$.
-
-**Status:** proved.
-
-**Lean theorem** `CountingPolytopes.lem_holes` (file `CountingPolytopes/Statements.lean`):
-
-```lean
-theorem CountingPolytopes.lem_holes {n : ℕ} [NeZero n] (hn : 7 ≤ n) (k : PT4.Cap.Kind) (hk : k ≠ PT4.Cap.Kind.O)
-  (c : PT4.Cap.Cl n) :
-  (∀ (s : PT4.Cap.Cl n),
-      (PT4.Cap.InHole k c s → (PT4.Cap.T s) (PT4.Cap.cap k c) < 0) ∧
-        (PT4.Cap.InBd k c s → (PT4.Cap.T s) (PT4.Cap.cap k c) = 0) ∧
-          (¬PT4.Cap.InHole k c s → ¬PT4.Cap.InBd k c s → 0 < (PT4.Cap.T s) (PT4.Cap.cap k c))) ∧
-    ∀ (x : PT4.Cap.E5),
-      (∀ (s : PT4.Cap.Cl n), PT4.Cap.InBd k c s → (PT4.Cap.T s) x = 0) ↔ ∃ (r : ℝ), x = r • PT4.Cap.cap k c
-```
-
-```text
-'CountingPolytopes.lem_holes' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `NeZero n` (instance)
-  - `7 ≤ n` (named `hn`)
-  - `k ≠ PT4.Cap.Kind.O` (named `hk`)
-
-**Definitions of the project:** [`PT4.Cap.Kind`](VERIFY.md#def-pt4-cap-kind), [`PT4.Cap.Cl`](VERIFY.md#def-pt4-cap-cl), [`PT4.Cap.InHole`](VERIFY.md#def-pt4-cap-inhole), [`PT4.Cap.E5`](VERIFY.md#def-pt4-cap-e5), [`PT4.Cap.T`](#def-pt4-cap-t), [`PT4.Cap.cap`](VERIFY.md#def-pt4-cap-cap), [`PT4.Cap.InBd`](#def-pt4-cap-inbd).
-
-**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
-
-- `InHole k c s` and `InBd k c s` are the two columns of the printed table for the cap of the kind `k` with the centre `c`.
-- The library has a fifth kind `O` of caps, which the lemma does not concern. The hypothesis `k ≠ .O` excludes it.
-- Lean needs only `n ≥ 7`. The paper has `n ≥ 55` and `n` prime to 3.
-- The proof is in `ShortProofs/PairCaps.lean`.
-
-Reader verdicts:
-
-- `CountingPolytopes.lem_holes`: STRONGER, Lemma 5.1: The signs at all cells for the four caps, with the printed holes and rims, and the common kernel of the rim. It holds for each n >= 7. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-
-### Section 5.2, text of the section: the classes H and B, (5.4), the holes are disjoint
-
-**Informal statement** (printed text):
-
-Printed text (Section 5.2): "the cells in the holes of these 8n caps have the classes H={0,1,5,6,10,11,15,18,20,23,25,28,32,34,35,36,38,42,44,45,46,48}, and those in the rims have the classes
-B={-3,-2,-1,2,3,4,7,8,9,12,13,14,16,17,19,21,22,24,26,27,29,31,33,37,39,41,43,47,49,51}. [...] The number of the pairs of a cap family and a cell of its hole is 22=|H|. [...] So the holes of different caps are
-disjoint. The sets H and B are disjoint, and |B|=30. [...] each row and each column of (Z/n)^2 contains exactly 30 rim pairs. (5.4)" Lean: `holeClasses`, `rimClasses` are the printed lists; `class_sets` has their
-lengths and that they are disjoint, also modulo `n`; `hole_iff` and `rim_iff` say that a pair is in a hole (a rim) of one of the caps exactly if its class is in the list; `holes_disjoint` says that the holes of
-different caps are disjoint; `thirty` is (5.4), for `n ≥ 55` and `3` a unit modulo `n`.
-
-**Status:** proved.
-
-**Lean theorem** `CountingPolytopes.SumPrinted.class_sets` (file `CountingPolytopes/Remarks/SumPrinted.lean`):
-
-```lean
-theorem CountingPolytopes.SumPrinted.class_sets {n : ℕ} (hn : 55 ≤ n) :
-  CountingPolytopes.SumPrinted.holeClasses.length = 22 ∧
-    CountingPolytopes.SumPrinted.holeClasses.Nodup ∧
-      CountingPolytopes.SumPrinted.rimClasses.length = 30 ∧
-        CountingPolytopes.SumPrinted.rimClasses.Nodup ∧
-          ∑ i : Fin 8, (PT4.Cap.fam i).1.hole.length = 22 ∧
-            (∀ c ∈ CountingPolytopes.SumPrinted.holeClasses,
-                ∀ c' ∈ CountingPolytopes.SumPrinted.rimClasses, ↑c ≠ ↑c') ∧
-              (List.map (fun (c : ℤ) ↦ ↑c) CountingPolytopes.SumPrinted.holeClasses).Nodup ∧
-                (List.map (fun (c : ℤ) ↦ ↑c) CountingPolytopes.SumPrinted.rimClasses).Nodup
-```
-
-```text
-'CountingPolytopes.SumPrinted.class_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `55 ≤ n` (named `hn`)
-
-**Lean theorem** `CountingPolytopes.SumPrinted.hole_iff` (file `CountingPolytopes/Remarks/SumPrinted.lean`):
-
-```lean
-theorem CountingPolytopes.SumPrinted.hole_iff {n : ℕ} (s : PT4.Cap.Cl n) :
-  (∃ (a : Fin 8 × ZMod n), PT4.Cap.InHole (PT4.Cap.fam a.1).1 (PT4.Cap.fce a) s) ↔
-    ∃ c ∈ CountingPolytopes.SumPrinted.holeClasses, s.1 - 3 * s.2 = ↑c
-```
-
-```text
-'CountingPolytopes.SumPrinted.hole_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions in front of the statement: none. Lean lists none.
-
-**Lean theorem** `CountingPolytopes.SumPrinted.rim_iff` (file `CountingPolytopes/Remarks/SumPrinted.lean`):
-
-```lean
-theorem CountingPolytopes.SumPrinted.rim_iff {n : ℕ} (s : PT4.Cap.Cl n) :
-  PT4.Cap.FB s ↔ ∃ c ∈ CountingPolytopes.SumPrinted.rimClasses, s.1 - 3 * s.2 = ↑c
-```
-
-```text
-'CountingPolytopes.SumPrinted.rim_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions in front of the statement: none. Lean lists none.
-
-**Lean theorem** `CountingPolytopes.SumPrinted.holes_disjoint` (file `CountingPolytopes/Remarks/SumPrinted.lean`):
-
-```lean
-theorem CountingPolytopes.SumPrinted.holes_disjoint {n : ℕ} (hn : 55 ≤ n) {a a' : Fin 8 × ZMod n} {s : PT4.Cap.Cl n}
-  (h : PT4.Cap.InHole (PT4.Cap.fam a.1).1 (PT4.Cap.fce a) s)
-  (h' : PT4.Cap.InHole (PT4.Cap.fam a'.1).1 (PT4.Cap.fce a') s) : a = a'
-```
-
-```text
-'CountingPolytopes.SumPrinted.holes_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `55 ≤ n` (named `hn`)
-  - `PT4.Cap.InHole (PT4.Cap.fam a.1).1 (PT4.Cap.fce a) s` (named `h`)
-  - `PT4.Cap.InHole (PT4.Cap.fam a'.1).1 (PT4.Cap.fce a') s` (named `h'`)
-
-**Lean theorem** `CountingPolytopes.SumPrinted.thirty` (file `CountingPolytopes/Remarks/SumPrinted.lean`):
-
-```lean
-theorem CountingPolytopes.SumPrinted.thirty {n : ℕ} (hn : 55 ≤ n) (h3 : IsUnit 3) :
-  (∀ (t : ZMod n), {r : ZMod n | PT4.Cap.FB (t, r)}.ncard = 30) ∧
-    ∀ (r : ZMod n), {t : ZMod n | PT4.Cap.FB (t, r)}.ncard = 30
-```
-
-```text
-'CountingPolytopes.SumPrinted.thirty' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `55 ≤ n` (named `hn`)
-  - `IsUnit 3` (named `h3`). Here `3` is an element of `ZMod n`, so the condition says that 3 does not divide `n`. Lean prints it without its type.
-
-**Definitions of the project:** [`CountingPolytopes.SumPrinted.holeClasses`](#def-countingpolytopes-sumprinted-holeclasses), [`CountingPolytopes.SumPrinted.rimClasses`](#def-countingpolytopes-sumprinted-rimclasses), [`PT4.Cap.Kind.hole`](VERIFY.md#def-pt4-cap-kind-hole), [`PT4.Cap.Kind`](VERIFY.md#def-pt4-cap-kind), [`PT4.Cap.fam`](VERIFY.md#def-pt4-cap-fam), [`PT4.Cap.Cl`](VERIFY.md#def-pt4-cap-cl), [`PT4.Cap.InHole`](VERIFY.md#def-pt4-cap-inhole), [`PT4.Cap.fce`](VERIFY.md#def-pt4-cap-fce), [`PT4.Cap.FB`](#def-pt4-cap-fb).
-
-**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
-
-Reader verdicts:
-
-- `CountingPolytopes.SumPrinted.class_sets`: SAME, Section 5.2, the class sets H and B: Sizes 22 and 30, disjoint and distinct mod n, hole cells add to 22; the two lists equal the printed ones. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.SumPrinted.hole_iff`: SAME, Section 5.2, classes of the holes: Hole cells are exactly the cells with class in H; holes are the lists of Lemma 5.1. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.SumPrinted.rim_iff`: SAME, Section 5.2, classes of the rims: Rim cells are exactly the cells with class in B; rims are the lists of Lemma 5.1. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.SumPrinted.holes_disjoint`: SAME, Section 5.2, holes of different caps are disjoint: All 8n caps; holes are the lists of Lemma 5.1. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.SumPrinted.thirty`: SAME, (5.4): Exactly 30 rim pairs in each row and in each column, n>=55 prime to 3. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-
-### 5.2, definition
-
-**Informal statement** (printed text):
-
-> Vectors $w_1,\dots,w_M$ of $\mathcal E$ with $h>0$ are *admissible* if the following holds. The *hole* of $w_m$ is the set of the cells $s$ with $T_s(w_m)<0$. A cell is *valid* if it is in no hole of a pair cap or of one of the $w_m$.
->
-> (i) The holes of $w_1,\dots,w_M$ are not empty, they are contained in $\Omega$, and they are disjoint.
-> (ii) For each $m$ there are $d$ valid cells with independent forms that are $0$ at $w_m$.
-> (iii) If $\delta=1$, then there are two of these vectors, $(y;u;h)$ and $(y';u';h')$, with $u,u'\ne0$ and with $y,y'$ independent in $\mathbb R^{2k}$, such that the following holds for each of them and for each sign $\sigma$. The forms $h-\sum_la_{t_l}\cdot y_l$ on $\mathbb R^{2k+1}$, for the valid cells $(t,\sigma)$ whose forms are $0$ at the vector, have rank $2k$.
->
-> We call the vectors $w_1,\dots,w_M$ the *general caps*, and the two of them in (iii) the *linking caps*. Condition (iii) is used only in the proof of Theorem 6.1 for odd $d$, where it fixes the position of the segment.
-
-**Status:** definition.
-
-**Lean definition** `CountingPolytopes.GeneralCaps.Admissible` (file `CountingPolytopes/AdmissibleCaps.lean`):
-
-```lean
-structure CountingPolytopes.GeneralCaps.Admissible (n : ℕ) {m δ M : ℕ}
-  (w : Fin M → CountingPolytopes.GeneralCaps.Space (m + 1) δ) : Prop
-number of parameters: 5
-fields:
-  CountingPolytopes.GeneralCaps.Admissible.height : ∀ (a : Fin M), 0 < (w a).2.2
-  CountingPolytopes.GeneralCaps.Admissible.hole_nonempty : ∀ (a : Fin M),
-      (CountingPolytopes.GeneralCaps.hole n (w a)).Nonempty
-  CountingPolytopes.GeneralCaps.Admissible.hole_free : ∀ (a : Fin M),
-      CountingPolytopes.GeneralCaps.hole n (w a) ⊆ CountingPolytopes.GeneralCaps.freeRegion m δ n
-  CountingPolytopes.GeneralCaps.Admissible.hole_disjoint : ∀ (a b : Fin M),
-      a ≠ b → Disjoint (CountingPolytopes.GeneralCaps.hole n (w a)) (CountingPolytopes.GeneralCaps.hole n (w b))
-  CountingPolytopes.GeneralCaps.Admissible.rim : ∀ (a : Fin M),
-      ∃ (s : Fin (2 * (m + 1) + δ) → CountingPolytopes.GeneralCaps.Cell (m + 1) δ n),
-        (∀ (i : Fin (2 * (m + 1) + δ)),
-            CountingPolytopes.GeneralCaps.Valid w (s i) ∧ (CountingPolytopes.GeneralCaps.cellForm (s i)) (w a) = 0) ∧
-          LinearIndependent ℝ fun (i : Fin (2 * (m + 1) + δ)) ↦ CountingPolytopes.GeneralCaps.cellForm (s i)
-  CountingPolytopes.GeneralCaps.Admissible.link : δ = 1 →
-      ∃ (a : Fin M) (b : Fin M),
-        (w a).2.1 ≠ 0 ∧
-          (w b).2.1 ≠ 0 ∧
-            LinearIndependent ℝ ![(w a).1, (w b).1] ∧
-              ∀ (c : Fin M),
-                c = a ∨ c = b →
-                  ∀ (σ : Fin δ → ℤˣ),
-                    Module.finrank ℝ
-                        ↥(Submodule.span ℝ
-                            {f : Module.Dual ℝ ((Fin (m + 1) → Fin 2 → ℝ) × ℝ) |
-                              ∃ (t : Fin (m + 1) → ZMod n),
-                                CountingPolytopes.GeneralCaps.Valid w (t, σ) ∧
-                                  (CountingPolytopes.GeneralCaps.cellForm (t, σ)) (w c) = 0 ∧
-                                    f = CountingPolytopes.GeneralCaps.planeForm t}) =
-                      2 * (m + 1)
-constructor:
-  CountingPolytopes.GeneralCaps.Admissible.mk {n m δ M : ℕ} {w : Fin M → CountingPolytopes.GeneralCaps.Space (m + 1) δ}
-    (height : ∀ (a : Fin M), 0 < (w a).2.2)
-    (hole_nonempty : ∀ (a : Fin M), (CountingPolytopes.GeneralCaps.hole n (w a)).Nonempty)
-    (hole_free :
-      ∀ (a : Fin M), CountingPolytopes.GeneralCaps.hole n (w a) ⊆ CountingPolytopes.GeneralCaps.freeRegion m δ n)
-    (hole_disjoint :
-      ∀ (a b : Fin M),
-        a ≠ b → Disjoint (CountingPolytopes.GeneralCaps.hole n (w a)) (CountingPolytopes.GeneralCaps.hole n (w b)))
-    (rim :
-      ∀ (a : Fin M),
-        ∃ (s : Fin (2 * (m + 1) + δ) → CountingPolytopes.GeneralCaps.Cell (m + 1) δ n),
-          (∀ (i : Fin (2 * (m + 1) + δ)),
-              CountingPolytopes.GeneralCaps.Valid w (s i) ∧ (CountingPolytopes.GeneralCaps.cellForm (s i)) (w a) = 0) ∧
-            LinearIndependent ℝ fun (i : Fin (2 * (m + 1) + δ)) ↦ CountingPolytopes.GeneralCaps.cellForm (s i))
-    (link :
-      δ = 1 →
-        ∃ (a : Fin M) (b : Fin M),
-          (w a).2.1 ≠ 0 ∧
-            (w b).2.1 ≠ 0 ∧
-              LinearIndependent ℝ ![(w a).1, (w b).1] ∧
-                ∀ (c : Fin M),
-                  c = a ∨ c = b →
-                    ∀ (σ : Fin δ → ℤˣ),
-                      Module.finrank ℝ
-                          ↥(Submodule.span ℝ
-                              {f : Module.Dual ℝ ((Fin (m + 1) → Fin 2 → ℝ) × ℝ) |
-                                ∃ (t : Fin (m + 1) → ZMod n),
-                                  CountingPolytopes.GeneralCaps.Valid w (t, σ) ∧
-                                    (CountingPolytopes.GeneralCaps.cellForm (t, σ)) (w c) = 0 ∧
-                                      f = CountingPolytopes.GeneralCaps.planeForm t}) =
-                        2 * (m + 1)) :
-    CountingPolytopes.GeneralCaps.Admissible n w
-```
-
-```text
-'CountingPolytopes.GeneralCaps.Admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-**Lean definition** `Short.Adm.AdmPE` (file `CountingPolytopes/ShortProofs/Admissible.lean`):
-
-```lean
-structure Short.Adm.AdmPE (n : ℕ) {m : ℕ} {κ : Type} (w : κ → PT4.Dim.Sp (m + 1)) : Prop
-number of parameters: 4
-fields:
-  Short.Adm.AdmPE.height : ∀ (a : κ), 0 < (w a).2
-  Short.Adm.AdmPE.hole_ne : ∀ (a : κ), ∃ (t : PT4.Dim.Ce (m + 1) n), (PT4.Dim.TT t) (w a) < 0
-  Short.Adm.AdmPE.hole_free : ∀ (a : κ) (t : PT4.Dim.Ce (m + 1) n), (PT4.Dim.TT t) (w a) < 0 → PT4.Dim.Fr t
-  Short.Adm.AdmPE.hole_disj : ∀ (a b : κ) (t : PT4.Dim.Ce (m + 1) n),
-      (PT4.Dim.TT t) (w a) < 0 → (PT4.Dim.TT t) (w b) < 0 → a = b
-  Short.Adm.AdmPE.rim : ∀ (a : κ),
-      ∃ (s : Fin (2 * (m + 1)) → PT4.Dim.Ce (m + 1) n),
-        (∀ (i : Fin (2 * (m + 1))), PT4.Dim.Vl w (s i) ∧ (PT4.Dim.TT (s i)) (w a) = 0) ∧
-          LinearIndependent ℝ fun (i : Fin (2 * (m + 1))) ↦ PT4.Dim.TT (s i)
-constructor:
-  Short.Adm.AdmPE.mk {n m : ℕ} {κ : Type} {w : κ → PT4.Dim.Sp (m + 1)} (height : ∀ (a : κ), 0 < (w a).2)
-    (hole_ne : ∀ (a : κ), ∃ (t : PT4.Dim.Ce (m + 1) n), (PT4.Dim.TT t) (w a) < 0)
-    (hole_free : ∀ (a : κ) (t : PT4.Dim.Ce (m + 1) n), (PT4.Dim.TT t) (w a) < 0 → PT4.Dim.Fr t)
-    (hole_disj : ∀ (a b : κ) (t : PT4.Dim.Ce (m + 1) n), (PT4.Dim.TT t) (w a) < 0 → (PT4.Dim.TT t) (w b) < 0 → a = b)
-    (rim :
-      ∀ (a : κ),
-        ∃ (s : Fin (2 * (m + 1)) → PT4.Dim.Ce (m + 1) n),
-          (∀ (i : Fin (2 * (m + 1))), PT4.Dim.Vl w (s i) ∧ (PT4.Dim.TT (s i)) (w a) = 0) ∧
-            LinearIndependent ℝ fun (i : Fin (2 * (m + 1))) ↦ PT4.Dim.TT (s i)) :
-    Short.Adm.AdmPE n w
-```
-
-```text
-'Short.Adm.AdmPE' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-**Lean definition** `Short.Adm.AdmPO` (file `CountingPolytopes/ShortProofs/Admissible.lean`):
-
-```lean
-structure Short.Adm.AdmPO (n : ℕ) {m : ℕ} {κ : Type} (w : κ → PT4.Dim.Sp (m + 1) × ℝ) : Prop
-number of parameters: 4
-fields:
-  Short.Adm.AdmPO.height : ∀ (a : κ), 0 < 2 * (w a).1.2 + (w a).2
-  Short.Adm.AdmPO.hole_ne : ∀ (a : κ), ∃ (s : PT4.Dim.Ce (m + 1) n × Bool), (PT4.Dim.TO s) (w a) < 0
-  Short.Adm.AdmPO.hole_free : ∀ (a : κ) (s : PT4.Dim.Ce (m + 1) n × Bool), (PT4.Dim.TO s) (w a) < 0 → PT4.Dim.Fr s.1
-  Short.Adm.AdmPO.hole_disj : ∀ (a b : κ) (s : PT4.Dim.Ce (m + 1) n × Bool),
-      (PT4.Dim.TO s) (w a) < 0 → (PT4.Dim.TO s) (w b) < 0 → a = b
-  Short.Adm.AdmPO.rim : ∀ (a : κ),
-      ∃ (s : Fin (2 * (m + 1) + 1) → PT4.Dim.Ce (m + 1) n × Bool),
-        (∀ (i : Fin (2 * (m + 1) + 1)), PT4.Dim.Vlo w (s i) ∧ (PT4.Dim.TO (s i)) (w a) = 0) ∧
-          LinearIndependent ℝ fun (i : Fin (2 * (m + 1) + 1)) ↦ PT4.Dim.TO (s i)
-  Short.Adm.AdmPO.link : ∃ (a : κ) (b : κ),
-      Short.Adm.LkP n w a ∧ Short.Adm.LkP n w b ∧ LinearIndependent ℝ ![(w a).1.1, (w b).1.1]
-constructor:
-  Short.Adm.AdmPO.mk {n m : ℕ} {κ : Type} {w : κ → PT4.Dim.Sp (m + 1) × ℝ}
-    (height : ∀ (a : κ), 0 < 2 * (w a).1.2 + (w a).2)
-    (hole_ne : ∀ (a : κ), ∃ (s : PT4.Dim.Ce (m + 1) n × Bool), (PT4.Dim.TO s) (w a) < 0)
-    (hole_free : ∀ (a : κ) (s : PT4.Dim.Ce (m + 1) n × Bool), (PT4.Dim.TO s) (w a) < 0 → PT4.Dim.Fr s.1)
-    (hole_disj :
-      ∀ (a b : κ) (s : PT4.Dim.Ce (m + 1) n × Bool), (PT4.Dim.TO s) (w a) < 0 → (PT4.Dim.TO s) (w b) < 0 → a = b)
-    (rim :
-      ∀ (a : κ),
-        ∃ (s : Fin (2 * (m + 1) + 1) → PT4.Dim.Ce (m + 1) n × Bool),
-          (∀ (i : Fin (2 * (m + 1) + 1)), PT4.Dim.Vlo w (s i) ∧ (PT4.Dim.TO (s i)) (w a) = 0) ∧
-            LinearIndependent ℝ fun (i : Fin (2 * (m + 1) + 1)) ↦ PT4.Dim.TO (s i))
-    (link :
-      ∃ (a : κ) (b : κ), Short.Adm.LkP n w a ∧ Short.Adm.LkP n w b ∧ LinearIndependent ℝ ![(w a).1.1, (w b).1.1]) :
-    Short.Adm.AdmPO n w
-```
-
-```text
-'Short.Adm.AdmPO' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-**Lean definition** `PT4.Dim.AdmE` (file `Library/CapsAllDims/Defs.lean`):
-
-```lean
-structure PT4.Dim.AdmE (n : ℕ) {m : ℕ} {κ : Type} (w : κ → PT4.Dim.Sp (m + 1)) : Prop
-number of parameters: 4
-fields:
-  PT4.Dim.AdmE.ht : ∀ (a : κ), 0 < (w a).2
-  PT4.Dim.AdmE.ne : ∀ (a : κ), ∃ (t : PT4.Dim.Ce (m + 1) n), (PT4.Dim.TT t) (w a) < 0
-  PT4.Dim.AdmE.dj : ∀ (a b : κ) (t : PT4.Dim.Ce (m + 1) n), (PT4.Dim.TT t) (w a) < 0 → (PT4.Dim.TT t) (w b) < 0 → a = b
-  PT4.Dim.AdmE.fr : ∀ (a : κ) (t : PT4.Dim.Ce (m + 1) n), (PT4.Dim.TT t) (w a) < 0 → PT4.Dim.Fr t
-  PT4.Dim.AdmE.ker : ∀ (a : κ) (x : PT4.Dim.Sp (m + 1)),
-      (∀ (t : PT4.Dim.Ce (m + 1) n), PT4.Dim.Vl w t → (PT4.Dim.TT t) (w a) = 0 → (PT4.Dim.TT t) x = 0) →
-        ∃ (c : ℝ), x = c • w a
-constructor:
-  PT4.Dim.AdmE.mk {n m : ℕ} {κ : Type} {w : κ → PT4.Dim.Sp (m + 1)} (ht : ∀ (a : κ), 0 < (w a).2)
-    (ne : ∀ (a : κ), ∃ (t : PT4.Dim.Ce (m + 1) n), (PT4.Dim.TT t) (w a) < 0)
-    (dj : ∀ (a b : κ) (t : PT4.Dim.Ce (m + 1) n), (PT4.Dim.TT t) (w a) < 0 → (PT4.Dim.TT t) (w b) < 0 → a = b)
-    (fr : ∀ (a : κ) (t : PT4.Dim.Ce (m + 1) n), (PT4.Dim.TT t) (w a) < 0 → PT4.Dim.Fr t)
-    (ker :
-      ∀ (a : κ) (x : PT4.Dim.Sp (m + 1)),
-        (∀ (t : PT4.Dim.Ce (m + 1) n), PT4.Dim.Vl w t → (PT4.Dim.TT t) (w a) = 0 → (PT4.Dim.TT t) x = 0) →
-          ∃ (c : ℝ), x = c • w a) :
-    PT4.Dim.AdmE n w
-```
-
-```text
-'PT4.Dim.AdmE' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-**Lean definition** `PT4.Dim.AdmO` (file `Library/CapsAllDims/Defs.lean`):
-
-```lean
-structure PT4.Dim.AdmO (n : ℕ) {m : ℕ} {κ : Type} (w : κ → PT4.Dim.Sp (m + 1) × ℝ) : Prop
-number of parameters: 4
-fields:
-  PT4.Dim.AdmO.ht : ∀ (a : κ), 0 < 2 * (w a).1.2 + (w a).2
-  PT4.Dim.AdmO.ne : ∀ (a : κ), ∃ (s : PT4.Dim.Ce (m + 1) n × Bool), (PT4.Dim.TO s) (w a) < 0
-  PT4.Dim.AdmO.dj : ∀ (a b : κ) (s : PT4.Dim.Ce (m + 1) n × Bool),
-      (PT4.Dim.TO s) (w a) < 0 → (PT4.Dim.TO s) (w b) < 0 → a = b
-  PT4.Dim.AdmO.fr : ∀ (a : κ) (s : PT4.Dim.Ce (m + 1) n × Bool), (PT4.Dim.TO s) (w a) < 0 → PT4.Dim.Fr s.1
-  PT4.Dim.AdmO.ker : ∀ (a : κ) (x : PT4.Dim.Sp (m + 1) × ℝ),
-      (∀ (s : PT4.Dim.Ce (m + 1) n × Bool), PT4.Dim.Vlo w s → (PT4.Dim.TO s) (w a) = 0 → (PT4.Dim.TO s) x = 0) →
-        ∃ (c : ℝ), x = c • w a
-  PT4.Dim.AdmO.lk : ∃ (a : κ) (b : κ),
-      PT4.Dim.Lk n w a ∧ PT4.Dim.Lk n w b ∧ ∀ (r s : ℝ), r • (w a).1.1 = s • (w b).1.1 → r = 0 ∧ s = 0
-constructor:
-  PT4.Dim.AdmO.mk {n m : ℕ} {κ : Type} {w : κ → PT4.Dim.Sp (m + 1) × ℝ} (ht : ∀ (a : κ), 0 < 2 * (w a).1.2 + (w a).2)
-    (ne : ∀ (a : κ), ∃ (s : PT4.Dim.Ce (m + 1) n × Bool), (PT4.Dim.TO s) (w a) < 0)
-    (dj : ∀ (a b : κ) (s : PT4.Dim.Ce (m + 1) n × Bool), (PT4.Dim.TO s) (w a) < 0 → (PT4.Dim.TO s) (w b) < 0 → a = b)
-    (fr : ∀ (a : κ) (s : PT4.Dim.Ce (m + 1) n × Bool), (PT4.Dim.TO s) (w a) < 0 → PT4.Dim.Fr s.1)
-    (ker :
-      ∀ (a : κ) (x : PT4.Dim.Sp (m + 1) × ℝ),
-        (∀ (s : PT4.Dim.Ce (m + 1) n × Bool), PT4.Dim.Vlo w s → (PT4.Dim.TO s) (w a) = 0 → (PT4.Dim.TO s) x = 0) →
-          ∃ (c : ℝ), x = c • w a)
-    (lk :
-      ∃ (a : κ) (b : κ),
-        PT4.Dim.Lk n w a ∧ PT4.Dim.Lk n w b ∧ ∀ (r s : ℝ), r • (w a).1.1 = s • (w b).1.1 → r = 0 ∧ s = 0) :
-    PT4.Dim.AdmO n w
-```
-
-```text
-'PT4.Dim.AdmO' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-**Definitions of the project:** [`CountingPolytopes.GeneralCaps.Space`](#def-countingpolytopes-generalcaps-space), [`PT4.Dim.Sp`](VERIFY.md#def-pt4-dim-sp).
-
-**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
-
-- `Admissible` in `AdmissibleCaps.lean` is the printed definition with the printed formulas, in the coordinates `(y; u; h)` and for both parities. `δ` is a natural number, and `u` and `σ` are functions
-  on a set with `δ` elements. The hypotheses `n ≥ 55`, `n` prime to 3 and `k ≥ 2` are not a part of the definition; they are in the theorems. The same file proves for `n ≥ 7` that the definition
-  is equivalent to `AdmE` for `δ = 0` and to `AdmO` for `δ = 1`.
-- `AdmPE` (even `d`) and `AdmPO` (odd `d`) in `ShortProofs/Admissible.lean` are the same definition in the coordinates of the proofs. "Rank `2k`" in (iii) is written as: `2k` of these forms are independent. A larger rank is not
-  possible, because the forms are 0 at a vector that is not 0.
-- `AdmE` and `AdmO` are the forms that the theorems use as a hypothesis. They write (ii) and (iii) with kernels: "the common kernel of the valid forms that are 0 at `w_m` is the line of `w_m`".
-- `Short.Adm.admE_iff` and `Short.Adm.admO_iff` prove that the two forms are equivalent.
-- For odd `d` the coordinates are `((y; h - u), 2u)`.
-
-Reader verdicts:
-
-- `CountingPolytopes.GeneralCaps.Admissible`: SAME, Definition 5.2: The holes, the free region, the valid cells and the conditions (i), (ii), (iii), for both values of delta, with the printed coordinates. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-- `Short.Adm.AdmPE`: SAME, Definition 5.2, even d: The printed conditions for delta = 0 in the coordinates of the proofs. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-- `Short.Adm.AdmPO`: SAME, Definition 5.2, odd d: The printed conditions for delta = 1 in the coordinates ((y; h-u), 2u). The rank 2k in (iii) is given as 2k independent forms, and the rank cannot be larger. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-- `PT4.Dim.AdmE`: SAME, Definition 5.2, even d: Condition (ii) is written with the common kernel: it is the line of the vector. This is equivalent, because the vector is not 0. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-- `PT4.Dim.AdmO`: SAME, Definition 5.2, odd d: Conditions (ii) and (iii) are written with common kernels, which are lines. This is equivalent, because the vectors are not 0. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-
-### 5.3, lemma
-
-**Informal statement** (printed text):
-
-> All cells of a cross are valid.
-
-**Status:** proved.
-
-**Lean theorem** `CountingPolytopes.lem_cross_even` (file `CountingPolytopes/Statements.lean`):
-
-```lean
-theorem CountingPolytopes.lem_cross_even {n m : ℕ} [NeZero n] (hn : 55 ≤ n) (hm : 1 ≤ m) {κ : Type}
-  {w : κ → PT4.Dim.Sp (m + 1)} (hw : PT4.Dim.AdmE n w) (l : Fin m) {t r c : ZMod n} (h : PT4.Cap.FB (t, r))
-  (hc : t - 3 * c = 16) {e : Fin m → ZMod n} (he : ∀ (j : Fin m), e j = 0 ∨ e j = 1 ∨ e j = -1) :
-  PT4.Dim.Vl w (PT4.Dim.crs l t r c e)
-```
-
-```text
-'CountingPolytopes.lem_cross_even' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `NeZero n` (instance)
-  - `55 ≤ n` (named `hn`)
-  - `1 ≤ m` (named `hm`)
-  - `PT4.Dim.AdmE n w` (named `hw`)
-  - `PT4.Cap.FB (t, r)` (named `h`)
-  - `t - 3 * c = 16` (named `hc`)
-  - `∀ (j : Fin m), e j = 0 ∨ e j = 1 ∨ e j = -1` (named `he`)
-
-**Lean theorem** `CountingPolytopes.lem_cross_odd` (file `CountingPolytopes/Statements.lean`):
-
-```lean
-theorem CountingPolytopes.lem_cross_odd {n m : ℕ} [NeZero n] (hn : 55 ≤ n) (hm : 1 ≤ m) {κ : Type}
-  {w : κ → PT4.Dim.Sp (m + 1) × ℝ} (hw : PT4.Dim.AdmO n w) (l : Fin m) {t r c : ZMod n} (h : PT4.Cap.FB (t, r))
-  (hc : t - 3 * c = 16) {e : Fin m → ZMod n} (he : ∀ (j : Fin m), e j = 0 ∨ e j = 1 ∨ e j = -1) (b : Bool) :
-  PT4.Dim.Vlo w (PT4.Dim.crs l t r c e, b)
-```
-
-```text
-'CountingPolytopes.lem_cross_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `NeZero n` (instance)
-  - `55 ≤ n` (named `hn`)
-  - `1 ≤ m` (named `hm`)
-  - `PT4.Dim.AdmO n w` (named `hw`)
-  - `PT4.Cap.FB (t, r)` (named `h`)
-  - `t - 3 * c = 16` (named `hc`)
-  - `∀ (j : Fin m), e j = 0 ∨ e j = 1 ∨ e j = -1` (named `he`)
-
-**Definitions of the project:** [`PT4.Dim.Sp`](VERIFY.md#def-pt4-dim-sp), [`PT4.Dim.AdmE`](VERIFY.md#def-pt4-dim-adme), [`PT4.Cap.FB`](#def-pt4-cap-fb), [`PT4.Dim.Vl`](VERIFY.md#def-pt4-dim-vl), [`PT4.Dim.crs`](#def-pt4-dim-crs), [`PT4.Dim.AdmO`](VERIFY.md#def-pt4-dim-admo), [`PT4.Dim.Vlo`](VERIFY.md#def-pt4-dim-vlo), [`PT4.Dim.Ce`](VERIFY.md#def-pt4-dim-ce).
-
-**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
-
-- The cells of a cross have at most one place with `c ± 1`. Lean permits a step at each place, so the statement is more general.
-- The case `c` with `t₁ - 3c = 16` is the hypothesis `hc`.
-
-Reader verdicts:
-
-- `CountingPolytopes.lem_cross_even`: STRONGER, Lemma 5.3, even d: Every place may deviate by +-1, not only one. "Hole of a pair cap" is the list of Lemma 5.1, not the sign of the form. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.lem_cross_odd`: STRONGER, Lemma 5.3, odd d: Every place may deviate by +-1, not only one; both signs. "Hole of a pair cap" is the list of Lemma 5.1, not the sign of the form. Empty for n=55, 56, as in the paper (free region empty). The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-
-### 5.4, lemma
-
-**Informal statement** (printed text):
-
-> Let $x$ be a listed vector. If $x^*\in\mathcal E$ satisfies $T_s(x^*)=0$ for all valid cells $s$ with $T_s(x)=0$, then $x^*$ is a multiple of $x$.
-
-**Status:** proved.
-
-**Lean theorem** `CountingPolytopes.lem_kernel_even` (file `CountingPolytopes/Statements.lean`):
-
-```lean
-theorem CountingPolytopes.lem_kernel_even {n m : ℕ} [NeZero n] {κ : Type} (hn : 55 ≤ n) (h3 : IsUnit 3) (hm : 1 ≤ m)
-  {w : κ → PT4.Dim.Sp (m + 1)} (hw : PT4.Dim.AdmE n w) (a : PT4.Dim.Vd m n κ) (y : PT4.Dim.Sp (m + 1))
-  (h : ∀ (t : PT4.Dim.Ce (m + 1) n), PT4.Dim.Vl w t → (PT4.Dim.TT t) (PT4.Dim.gd n w a) = 0 → (PT4.Dim.TT t) y = 0) :
-  ∃ (r : ℝ), y = r • PT4.Dim.gd n w a
-```
-
-```text
-'CountingPolytopes.lem_kernel_even' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `NeZero n` (instance)
-  - `55 ≤ n` (named `hn`)
-  - `IsUnit 3` (named `h3`). Here `3` is an element of `ZMod n`, so the condition says that 3 does not divide `n`. Lean prints it without its type.
-  - `1 ≤ m` (named `hm`)
-  - `PT4.Dim.AdmE n w` (named `hw`)
-  - `∀ (t : PT4.Dim.Ce (m + 1) n), PT4.Dim.Vl w t → (PT4.Dim.TT t) (PT4.Dim.gd n w a) = 0 → (PT4.Dim.TT t) y = 0` (named `h`)
-
-**Lean theorem** `CountingPolytopes.lem_kernel_odd` (file `CountingPolytopes/Statements.lean`):
-
-```lean
-theorem CountingPolytopes.lem_kernel_odd {n m : ℕ} [NeZero n] {κ : Type} (hn : 55 ≤ n) (h3 : IsUnit 3) (hm : 1 ≤ m)
-  {w : κ → PT4.Dim.Sp (m + 1) × ℝ} (hw : PT4.Dim.AdmO n w) (a : PT4.Dim.Vo m n κ) (y : PT4.Dim.Sp (m + 1) × ℝ)
-  (h :
-    ∀ (s : PT4.Dim.Ce (m + 1) n × Bool),
-      PT4.Dim.Vlo w s → (PT4.Dim.TO s) (PT4.Dim.go n w a) = 0 → (PT4.Dim.TO s) y = 0) :
-  ∃ (r : ℝ), y = r • PT4.Dim.go n w a
-```
-
-```text
-'CountingPolytopes.lem_kernel_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `NeZero n` (instance)
-  - `55 ≤ n` (named `hn`)
-  - `IsUnit 3` (named `h3`). Here `3` is an element of `ZMod n`, so the condition says that 3 does not divide `n`. Lean prints it without its type.
-  - `1 ≤ m` (named `hm`)
-  - `PT4.Dim.AdmO n w` (named `hw`)
-  - `∀ (s : PT4.Dim.Ce (m + 1) n × Bool), PT4.Dim.Vlo w s → (PT4.Dim.TO s) (PT4.Dim.go n w a) = 0 → (PT4.Dim.TO s) y = 0` (named `h`)
-
-**Definitions of the project:** [`PT4.Dim.Sp`](VERIFY.md#def-pt4-dim-sp), [`PT4.Dim.AdmE`](VERIFY.md#def-pt4-dim-adme), [`PT4.Dim.Vd`](VERIFY.md#def-pt4-dim-vd), [`PT4.Dim.Ce`](VERIFY.md#def-pt4-dim-ce), [`PT4.Dim.Vl`](VERIFY.md#def-pt4-dim-vl), [`PT4.Dim.TT`](VERIFY.md#def-pt4-dim-tt), [`PT4.Dim.gd`](VERIFY.md#def-pt4-dim-gd), [`PT4.Dim.AdmO`](VERIFY.md#def-pt4-dim-admo), [`PT4.Dim.Vo`](VERIFY.md#def-pt4-dim-vo), [`PT4.Dim.Vlo`](VERIFY.md#def-pt4-dim-vlo), [`PT4.Dim.TO`](VERIFY.md#def-pt4-dim-to), [`PT4.Dim.go`](VERIFY.md#def-pt4-dim-go).
-
-**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
-
-- `gd n w` and `go n w` are the families of the listed vectors for even and for odd `d`.
-- "`n` prime to 3" is the hypothesis that 3 is invertible in `ℤ/n`.
-
-Reader verdicts:
-
-- `CountingPolytopes.lem_kernel_even`: SAME, Lemma 5.4, even d: For each listed vector: polygon vertex, pair cap or general cap. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-- `CountingPolytopes.lem_kernel_odd`: SAME, Lemma 5.4, odd d: For each listed vector, with the two apexes. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-
-### 5.5, proposition
-
-**Informal statement** (printed text):
-
-> $\mathcal P$ is a $d$-polytope. Its vertices are the $kn+2\delta+8(k-1)n+M$ listed points, and these are different.
-
-**Status:** proved.
-
-**Lean theorem** `CountingPolytopes.prop_vertices_even` (file `CountingPolytopes/Statements.lean`):
-
-```lean
-theorem CountingPolytopes.prop_vertices_even {n m : ℕ} [NeZero n] {κ : Type} (hn : 55 ≤ n) (h3 : IsUnit 3) (hm : 1 ≤ m)
-  {w : κ → PT4.Dim.Sp (m + 1)} (hw : PT4.Dim.AdmE n w) : PU6.HPoly (PT4.Dim.gd n w)
-```
-
-```text
-'CountingPolytopes.prop_vertices_even' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `NeZero n` (instance)
-  - `55 ≤ n` (named `hn`)
-  - `IsUnit 3` (named `h3`). Here `3` is an element of `ZMod n`, so the condition says that 3 does not divide `n`. Lean prints it without its type.
-  - `1 ≤ m` (named `hm`)
-  - `PT4.Dim.AdmE n w` (named `hw`)
-
-**Lean theorem** `CountingPolytopes.prop_vertices_odd` (file `CountingPolytopes/Statements.lean`):
-
-```lean
-theorem CountingPolytopes.prop_vertices_odd {n m : ℕ} [NeZero n] {κ : Type} (hn : 55 ≤ n) (h3 : IsUnit 3) (hm : 1 ≤ m)
-  {w : κ → PT4.Dim.Sp (m + 1) × ℝ} (hw : PT4.Dim.AdmO n w) : PU6.HPoly (PT4.Dim.go n w)
-```
-
-```text
-'CountingPolytopes.prop_vertices_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `NeZero n` (instance)
-  - `55 ≤ n` (named `hn`)
-  - `IsUnit 3` (named `h3`). Here `3` is an element of `ZMod n`, so the condition says that 3 does not divide `n`. Lean prints it without its type.
-  - `1 ≤ m` (named `hm`)
-  - `PT4.Dim.AdmO n w` (named `hw`)
-
-**Lean theorem** `CountingPolytopes.prop_vertices_number` (file `CountingPolytopes/Statements.lean`):
-
-```lean
-theorem CountingPolytopes.prop_vertices_number {n m M : ℕ} [NeZero n] :
-  Fintype.card (PT4.Dim.Vd m n (Fin M)) = (m + 1) * n + 8 * m * n + M ∧
-    Fintype.card (PT4.Dim.Vo m n (Fin M)) = (m + 1) * n + 2 + 8 * m * n + M
-```
-
-```text
-'CountingPolytopes.prop_vertices_number' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `NeZero n` (instance)
-
-**Definitions of the project:** [`PT4.Dim.Sp`](VERIFY.md#def-pt4-dim-sp), [`PT4.Dim.AdmE`](VERIFY.md#def-pt4-dim-adme), [`PU6.HPoly`](VERIFY.md#def-pu6-hpoly), [`PT4.Dim.Vd`](VERIFY.md#def-pt4-dim-vd), [`PT4.Dim.gd`](VERIFY.md#def-pt4-dim-gd), [`PT4.Dim.AdmO`](VERIFY.md#def-pt4-dim-admo), [`PT4.Dim.Vo`](VERIFY.md#def-pt4-dim-vo), [`PT4.Dim.go`](VERIFY.md#def-pt4-dim-go), [`PT4.Dim.Bs`](VERIFY.md#def-pt4-dim-bs-2).
-
-**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
-
-- `PU6.HPoly` is the vector form of "these are the vertices of a polytope": the vectors span the space, one form is positive at all of them, and for each of them there is a form that is 0 at it and positive at all others. So the points are different.
-- `prop_vertices_number` counts the names of the listed vectors.
-
-Reader verdicts:
-
-- `CountingPolytopes.prop_vertices_even`: SAME, Proposition 5.5, even d: The listed vectors span the space, a form is positive at all of them, and each has a form that is 0 at it and positive at all others. So they are the different vertices of a d-polytope. The number is in `prop_vertices_number`. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-- `CountingPolytopes.prop_vertices_odd`: SAME, Proposition 5.5, odd d: The same for odd d, with the two apexes. The number is in `prop_vertices_number`. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-- `CountingPolytopes.prop_vertices_number`: SAME, Proposition 5.5, the number: kn + 8(k-1)n + M for even d and two more for odd d, with k = m+1. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-
-### 6.2, lemma
-
-**Informal statement** (printed text):
-
-> $\dim Z(t_1,r)\le4$.
-
-**Status:** proved.
-
-**Lean theorem** `CountingPolytopes.lem_dim4_even` (file `CountingPolytopes/Statements.lean`):
-
-```lean
-theorem CountingPolytopes.lem_dim4_even {n m : ℕ} [NeZero n] {E : Type} [AddCommGroup E] [_root_.Module ℝ E]
-  [FiniteDimensional ℝ E] (hn : 55 ≤ n) (hd : Module.finrank ℝ E = 2 * (m + 1) + 1) (x : PT4.Dim.Bs m n → E)
-  (F : PT4.Dim.Ce (m + 1) n → Module.Dual ℝ E)
-  (H :
-    ∀ (t : PT4.Dim.Ce (m + 1) n),
-      (∀ (l : Fin m), PT4.Cap.FB (t 0, t l.succ)) →
-        ∀ (a : PT4.Dim.Bs m n), 0 ≤ (F t) (x a) ∧ ((F t) (x a) = 0 ↔ (PT4.Dim.TT t) (PT4.Dim.bs a) = 0))
-  (l : Fin m) {t r c : ZMod n} (hs : PT4.Cap.FB (t, r)) (hc : t - 3 * c = 16) (Z : Submodule ℝ E)
-  (hZ :
-    ∀ z ∈ Z,
-      (F (PT4.Dim.crs l t r c 0)) z = 0 ∧
-        ∀ (j : Fin m), j ≠ l → ∀ (b : Bool), (F (PT4.Dim.crs l t r c (PT4.Dim.Cross.off n j b))) z = 0) :
-  Module.finrank ℝ ↥Z ≤ 4
-```
-
-```text
-'CountingPolytopes.lem_dim4_even' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `NeZero n` (instance)
-  - `FiniteDimensional ℝ E` (instance)
-  - `55 ≤ n` (named `hn`)
-  - `Module.finrank ℝ E = 2 * (m + 1) + 1` (named `hd`)
-  - `∀ (t : PT4.Dim.Ce (m + 1) n), (∀ (l : Fin m), PT4.Cap.FB (t 0, t l.succ)) → ∀ (a : PT4.Dim.Bs m n), 0 ≤ (F t) (x a) ∧ ((F t) (x a) = 0 ↔ (PT4.Dim.TT t) (PT4.Dim.bs a) = 0)` (named `H`)
-  - `PT4.Cap.FB (t, r)` (named `hs`)
-  - `t - 3 * c = 16` (named `hc`)
-  - `∀ z ∈ Z, (F (PT4.Dim.crs l t r c 0)) z = 0 ∧ ∀ (j : Fin m), j ≠ l → ∀ (b : Bool), (F (PT4.Dim.crs l t r c (PT4.Dim.Cross.off n j b))) z = 0` (named `hZ`)
-
-**Lean theorem** `CountingPolytopes.lem_dim4_odd` (file `CountingPolytopes/Statements.lean`):
-
-```lean
-theorem CountingPolytopes.lem_dim4_odd {n m : ℕ} [NeZero n] {E : Type} [AddCommGroup E] [_root_.Module ℝ E]
-  [FiniteDimensional ℝ E] (hn : 55 ≤ n) (hd : Module.finrank ℝ E = 2 * (m + 1) + 2) (x : PT4.Dim.Bs m n → E)
-  (F : PT4.Dim.Ce (m + 1) n × Bool → Module.Dual ℝ E) (A : E)
-  (H :
-    ∀ (t : PT4.Dim.Ce (m + 1) n),
-      (∀ (l : Fin m), PT4.Cap.FB (t 0, t l.succ)) →
-        ∀ (b : Bool) (a : PT4.Dim.Bs m n),
-          0 ≤ (F (t, b)) (x a) ∧ ((F (t, b)) (x a) = 0 ↔ (PT4.Dim.TT t) (PT4.Dim.bs a) = 0))
-  (hA :
-    ∀ (t : PT4.Dim.Ce (m + 1) n),
-      (∀ (l : Fin m), PT4.Cap.FB (t 0, t l.succ)) → (F (t, false)) A = 0 ∧ 0 < (F (t, true)) A)
-  (l : Fin m) {t r c : ZMod n} (hs : PT4.Cap.FB (t, r)) (hc : t - 3 * c = 16) (Z : Submodule ℝ E)
-  (hZ :
-    ∀ z ∈ Z,
-      (∀ (s : Bool), (F (PT4.Dim.crs l t r c 0, s)) z = 0) ∧
-        ∀ (j : Fin m), j ≠ l → ∀ (b s : Bool), (F (PT4.Dim.crs l t r c (PT4.Dim.Cross.off n j b), s)) z = 0) :
-  Module.finrank ℝ ↥Z ≤ 4
-```
-
-```text
-'CountingPolytopes.lem_dim4_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `NeZero n` (instance)
-  - `FiniteDimensional ℝ E` (instance)
-  - `55 ≤ n` (named `hn`)
-  - `Module.finrank ℝ E = 2 * (m + 1) + 2` (named `hd`)
-  - `∀ (t : PT4.Dim.Ce (m + 1) n), (∀ (l : Fin m), PT4.Cap.FB (t 0, t l.succ)) → ∀ (b : Bool) (a : PT4.Dim.Bs m n), 0 ≤ (F (t, b)) (x a) ∧ ((F (t, b)) (x a) = 0 ↔ (PT4.Dim.TT t) (PT4.Dim.bs a) = 0)` (named `H`)
-  - `∀ (t : PT4.Dim.Ce (m + 1) n), (∀ (l : Fin m), PT4.Cap.FB (t 0, t l.succ)) → (F (t, false)) A = 0 ∧ 0 < (F (t, true)) A` (named `hA`)
-  - `PT4.Cap.FB (t, r)` (named `hs`)
-  - `t - 3 * c = 16` (named `hc`)
-  - `∀ z ∈ Z, (∀ (s : Bool), (F (PT4.Dim.crs l t r c 0, s)) z = 0) ∧ ∀ (j : Fin m), j ≠ l → ∀ (b s : Bool), (F (PT4.Dim.crs l t r c (PT4.Dim.Cross.off n j b), s)) z = 0` (named `hZ`)
-
-**Definitions of the project:** [`PT4.Dim.Bs`](VERIFY.md#def-pt4-dim-bs-2), [`PT4.Dim.Ce`](VERIFY.md#def-pt4-dim-ce), [`PT4.Cap.FB`](#def-pt4-cap-fb), [`PT4.Dim.Sp`](VERIFY.md#def-pt4-dim-sp), [`PT4.Dim.TT`](VERIFY.md#def-pt4-dim-tt), [`PT4.Dim.bs`](VERIFY.md#def-pt4-dim-bs), [`PT4.Dim.crs`](#def-pt4-dim-crs), [`PT4.Dim.Cross.off`](#def-pt4-dim-cross-off).
-
-**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
-
-- The hypotheses on `x`, `F` and `A` are (6.1) at the cells of the crosses. This is all that the printed proof uses.
-- Lean states the bound for each subspace `Z` on which all forms of the cross are 0. The common kernel is the largest one.
-
-Reader verdicts:
-
-- `CountingPolytopes.lem_dim4_even`: STRONGER, Lemma 6.2, even d: Same bound 4 for the same cross; needs the forms only at cells with all pairs in the rims, and no vectors w_m, no condition that n is prime to 3. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.lem_dim4_odd`: STRONGER, Lemma 6.2, odd d: Same bound 4 with both signs and one apex; needs the forms only at cells with all pairs in the rims, and no vectors w_m, no condition that n is prime to 3. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-
-### 6.3, lemma
-
-**Informal statement** (printed text):
-
-> The span of all $V_i,U_j,W_w$ has dimension $5$. There are subspaces $\mathcal V$ and $\mathcal U$ of dimension $3$ that contain all $V_i$ and all $U_j$, respectively, and $\mathcal V\cap\mathcal U=\langle o^*\rangle$ has dimension $1$. Each three consecutive $V_i$ are a basis of $\mathcal V$, and each three consecutive $U_j$ are a basis of $\mathcal U$. After a change of the sign of $o^*$ we have $F_{t,r}(o^*)>0$ for all rim pairs $(t,r)$.
-
-**Status:** proved.
-
-**Lean theorem** `CountingPolytopes.lem_five` (file `CountingPolytopes/Statements.lean`):
-
-```lean
-theorem CountingPolytopes.lem_five {n : ℕ} [NeZero n] {E : Type} [AddCommGroup E] [_root_.Module ℝ E] [FiniteDimensional ℝ E]
-  (hn : 55 ≤ n) (h3 : IsUnit 3) (x : PT4.Dim.V4 n → E) (F : PT4.Cap.Cl n → Module.Dual ℝ E)
-  (Z : PT4.Cap.Cl n → Submodule ℝ E)
-  (H :
-    ∀ (s : PT4.Cap.Cl n), PT4.Cap.FB s → ∀ (a : PT4.Dim.V4 n), 0 ≤ (F s) (x a) ∧ ((F s) (x a) = 0 ↔ PT4.Dim.I4 s a))
-  (hZ : ∀ (s : PT4.Cap.Cl n), PT4.Cap.FB s → Module.finrank ℝ ↥(Z s) ≤ 4)
-  (hx : ∀ (s : PT4.Cap.Cl n), PT4.Cap.FB s → ∀ (a : PT4.Dim.V4 n), PT4.Dim.I4 s a → x a ∈ Z s) :
-  Module.finrank ℝ ↥(Submodule.span ℝ (Set.range x)) = 5 ∧
-    ∃ (𝒱 : Submodule ℝ E) (𝒰 : Submodule ℝ E) (o : E),
-      Module.finrank ℝ ↥𝒱 = 3 ∧
-        Module.finrank ℝ ↥𝒰 = 3 ∧
-          (∀ (i : ZMod n), x (Sum.inl (Sum.inl i)) ∈ 𝒱) ∧
-            (∀ (j : ZMod n), x (Sum.inl (Sum.inr j)) ∈ 𝒰) ∧
-              (∀ (i : ZMod n),
-                  LinearIndependent ℝ
-                      ![x (Sum.inl (Sum.inl (i - 1))), x (Sum.inl (Sum.inl i)), x (Sum.inl (Sum.inl (i + 1)))] ∧
-                    Submodule.span ℝ
-                        {x (Sum.inl (Sum.inl (i - 1))), x (Sum.inl (Sum.inl i)), x (Sum.inl (Sum.inl (i + 1)))} =
-                      𝒱) ∧
-                (∀ (j : ZMod n),
-                    LinearIndependent ℝ
-                        ![x (Sum.inl (Sum.inr (j - 1))), x (Sum.inl (Sum.inr j)), x (Sum.inl (Sum.inr (j + 1)))] ∧
-                      Submodule.span ℝ
-                          {x (Sum.inl (Sum.inr (j - 1))), x (Sum.inl (Sum.inr j)), x (Sum.inl (Sum.inr (j + 1)))} =
-                        𝒰) ∧
-                  o ≠ 0 ∧
-                    𝒱 ⊓ 𝒰 = ℝ ∙ o ∧
-                      𝒱 ⊔ 𝒰 = Submodule.span ℝ (Set.range x) ∧ ∀ (s : PT4.Cap.Cl n), PT4.Cap.FB s → 0 < (F s) o
-```
-
-```text
-'CountingPolytopes.lem_five' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `NeZero n` (instance)
-  - `FiniteDimensional ℝ E` (instance)
-  - `55 ≤ n` (named `hn`)
-  - `IsUnit 3` (named `h3`). Here `3` is an element of `ZMod n`, so the condition says that 3 does not divide `n`. Lean prints it without its type.
-  - `∀ (s : PT4.Cap.Cl n), PT4.Cap.FB s → ∀ (a : PT4.Dim.V4 n), 0 ≤ (F s) (x a) ∧ ((F s) (x a) = 0 ↔ PT4.Dim.I4 s a)` (named `H`)
-  - `∀ (s : PT4.Cap.Cl n), PT4.Cap.FB s → Module.finrank ℝ ↥(Z s) ≤ 4` (named `hZ`)
-  - `∀ (s : PT4.Cap.Cl n), PT4.Cap.FB s → ∀ (a : PT4.Dim.V4 n), PT4.Dim.I4 s a → x a ∈ Z s` (named `hx`)
-
-**Definitions of the project:** [`PT4.Dim.V4`](#def-pt4-dim-v4), [`PT4.Cap.Cl`](VERIFY.md#def-pt4-cap-cl), [`PT4.Cap.FB`](#def-pt4-cap-fb), [`PT4.Dim.I4`](#def-pt4-dim-i4).
-
-**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
-
-- The spaces `Z s` are data with the two properties that Lemma 6.2 and the sentence after it give: dimension at most 4, and `Z s` contains the vectors at which the form of `s` is 0.
-- The lemma holds in any real vector space of finite dimension.
-- Lean also states `𝒱 + 𝒰` = the span of all vectors.
-- The proof is in `ShortProofs/FiveSpace.lean`; it follows the printed proof.
-
-Reader verdicts:
-
-- `CountingPolytopes.lem_five`: STRONGER, Lemma 6.3: All printed claims, for any vectors and forms with the zeros and signs of the rim pairs and with spaces of dimension at most 4 as in Lemma 6.2. The vectors and forms of the paper have these properties. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-
-### 6.4, lemma
-
-**Informal statement** (printed text):
-
-> There are numbers $\varsigma_i>0$ with $\ell_t(V_i)=\varsigma_i\,A(t-i)$ for all $t,i\in\mathbb Z/n$, where $A$ is the function in (5.2). In the same way $m_r(U_j)=\varsigma'_jA(r-j)$ with $\varsigma'_j>0$.
-
-**Status:** proved.
-
-**Lean theorem** `CountingPolytopes.lem_level` (file `CountingPolytopes/Statements.lean`):
-
-```lean
-theorem CountingPolytopes.lem_level {n : ℕ} [NeZero n] {E : Type} [AddCommGroup E] [_root_.Module ℝ E] [FiniteDimensional ℝ E]
-  {V U : ZMod n → E} {F : ZMod n → ZMod n → Module.Dual ℝ E} {ok : ZMod n → ZMod n → Prop} (hn : 10 ≤ n)
-  (hd : Module.finrank ℝ E = 5) (h : PT4.Cap.Side V U F ok)
-  (h' : PT4.Cap.Side U V (fun (r t : ZMod n) ↦ F t r) fun (r t : ZMod n) ↦ ok t r)
-  (pU : ∀ (j k : ZMod n), ∃ (a : ℝ) (b : ℝ) (c : ℝ), U k = a • U (j - 1) + b • U j + c • U (j + 1))
-  (pV : ∀ (i k : ZMod n), ∃ (a : ℝ) (b : ℝ) (c : ℝ), V k = a • V (i - 1) + b • V i + c • V (i + 1)) (o : E)
-  (o1 : o ∈ Submodule.span ℝ (Set.range V)) (o2 : o ∈ Submodule.span ℝ (Set.range U))
-  (o3 : ∀ (t r : ZMod n), ok t r → 0 < (F t r) o)
-  (o4 : ∀ (x : E), ∃ y ∈ Submodule.span ℝ (Set.range V), ∃ w ∈ Submodule.span ℝ (Set.range U), x = y + w)
-  (i : ZMod n) : ∃ (s : ℝ), 0 < s ∧ ∀ (t r : ZMod n), ok t r → (F t r) (V i) = (F t r) o * (s * PT4.Cap.A (t - i))
-```
-
-```text
-'CountingPolytopes.lem_level' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `NeZero n` (instance)
-  - `FiniteDimensional ℝ E` (instance)
-  - `10 ≤ n` (named `hn`)
-  - `Module.finrank ℝ E = 5` (named `hd`)
-  - `PT4.Cap.Side V U F ok` (named `h`)
-  - `PT4.Cap.Side U V (fun (r t : ZMod n) ↦ F t r) fun (r t : ZMod n) ↦ ok t r` (named `h'`)
-  - `∀ (j k : ZMod n), ∃ (a : ℝ) (b : ℝ) (c : ℝ), U k = a • U (j - 1) + b • U j + c • U (j + 1)` (named `pU`)
-  - `∀ (i k : ZMod n), ∃ (a : ℝ) (b : ℝ) (c : ℝ), V k = a • V (i - 1) + b • V i + c • V (i + 1)` (named `pV`)
-  - `o ∈ Submodule.span ℝ (Set.range V)` (named `o1`)
-  - `o ∈ Submodule.span ℝ (Set.range U)` (named `o2`)
-  - `∀ (t r : ZMod n), ok t r → 0 < (F t r) o` (named `o3`)
-  - `∀ (x : E), ∃ y ∈ Submodule.span ℝ (Set.range V), ∃ w ∈ Submodule.span ℝ (Set.range U), x = y + w` (named `o4`)
-
-**Definitions of the project:** [`PT4.Cap.Side`](#def-pt4-cap-side), [`PT4.Cap.A`](#def-pt4-cap-a).
-
-**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
-
-- The forms are not scaled, so the formula has the factor `F t r o`. The values are given for rim pairs `(t, r)`.
-- `Side V U F ok` collects the zeros and signs of the forms and the caps `D` and `X` that the proof uses. The hypotheses `pU`, `pV`, `o1` to `o4` are Lemma 6.3.
-- The second formula is the same theorem with the two polygons exchanged.
-
-Reader verdicts:
-
-- `CountingPolytopes.lem_level`: SAME, Lemma 6.4: The formula for the first polygon, with the form divided by its value at o*. The hypotheses are symmetric in the two polygons, so the theorem with the polygons exchanged is the second sentence. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-
-### Section 6.3, text of the proof of Lemma 6.4: the positive eigenvector of the path
-
-**Informal statement** (printed text):
-
-> In other words, $(h(1),\dots,h(n-1))$ is a positive eigenvector of the adjacency matrix of a path with $n-1$ vertices, and only the largest eigenvalue $2\cos(\pi/n)$ has such an eigenvector.
-
-**Status:** proved.
-
-**Lean theorem** `CountingPolytopes.SmallRemarks.path_eigenvector` (file `CountingPolytopes/Remarks/SmallRemarks.lean`):
-
-```lean
-theorem CountingPolytopes.SmallRemarks.path_eigenvector (m : ℕ) (hm : 1 ≤ m) :
-  (∀ (i : Fin m), 0 < CountingPolytopes.SmallRemarks.heights m i) ∧
-    (CountingPolytopes.SmallRemarks.pathMatrix m).mulVec (CountingPolytopes.SmallRemarks.heights m) =
-        (2 * Real.cos (Real.pi / (↑m + 1))) • CountingPolytopes.SmallRemarks.heights m ∧
-      (∀ (κ : ℝ) (x : Fin m → ℝ),
-          x ≠ 0 →
-            (CountingPolytopes.SmallRemarks.pathMatrix m).mulVec x = κ • x →
-              |κ| ≤ 2 * Real.cos (Real.pi / (↑m + 1))) ∧
-        ∀ (κ : ℝ) (x : Fin m → ℝ),
-          (∀ (i : Fin m), 0 < x i) →
-            (CountingPolytopes.SmallRemarks.pathMatrix m).mulVec x = κ • x → κ = 2 * Real.cos (Real.pi / (↑m + 1))
-```
-
-```text
-'CountingPolytopes.SmallRemarks.path_eigenvector' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `1 ≤ m` (named `hm`)
-
-**Lean theorem** `CountingPolytopes.PathVector.positive_eigenvector_iff` (file `CountingPolytopes/Remarks/PathVector.lean`):
-
-```lean
-theorem CountingPolytopes.PathVector.positive_eigenvector_iff (m : ℕ) (hm : 1 ≤ m) (κ : ℝ) (x : Fin m → ℝ) :
-  (∀ (i : Fin m), 0 < x i) ∧ (CountingPolytopes.SmallRemarks.pathMatrix m).mulVec x = κ • x ↔
-    κ = 2 * Real.cos (Real.pi / (↑m + 1)) ∧ ∃ (c : ℝ), 0 < c ∧ x = c • CountingPolytopes.SmallRemarks.heights m
-```
-
-```text
-'CountingPolytopes.PathVector.positive_eigenvector_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `1 ≤ m` (named `hm`)
-
-**Definitions of the project:** [`CountingPolytopes.SmallRemarks.heights`](#def-countingpolytopes-smallremarks-heights), [`CountingPolytopes.SmallRemarks.pathMatrix`](#def-countingpolytopes-smallremarks-pathmatrix).
-
-**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
-
-`path_eigenvector`, with `m = n - 1 ≥ 1`: the vector `h(j) = sin(jπ/n)/sin(π/n)` is positive and has the eigenvalue `2cos(π/n)`; each eigenvalue is at most `2cos(π/n)` in absolute value; an eigenvalue with a positive eigenvector is `2cos(π/n)`.
-
-Reader verdicts:
-
-- `CountingPolytopes.SmallRemarks.path_eigenvector`: SAME, Section 6.3, the proof of Lemma 6.4: h is positive, it has the eigenvalue 2cos(pi/n), this is the largest eigenvalue, and only it has a positive eigenvector. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.PathVector.positive_eigenvector_iff`: WEAKER, Section 6.3, the proof of Lemma 6.4: Missing: 2cos(pi/n) is the largest eigenvalue. `CountingPolytopes.SmallRemarks.path_eigenvector` has it. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-
-### 6.5, lemma
-
-**Informal statement** (printed text):
-
-> There is a linear bijection $g_l$ from $\mathbb R^5=\mathbb R^2\times\mathbb R^2\times\mathbb R$ to $\mathcal V+\mathcal U$ with $g_l(o)=o^*$ and
-> \[
-> F_{t,r}(g_l(y,z,h))=h-a_t\cdot y-a_r\cdot z
-> \]
-> for all rim pairs. It maps the vectors $(a_{i+1/2},0,\cos\frac\theta2)$, $(0,a_{j+1/2},\cos\frac\theta2)$ and $w$ to positive multiples of $V_i$, $U_j$ and $W_w$, for all $i$, $j$ and all $8n$ caps $w$.
-
-**Status:** proved.
-
-**Lean theorem** `CountingPolytopes.lem_standard` (file `CountingPolytopes/Statements.lean`):
-
-```lean
-theorem CountingPolytopes.lem_standard {n : ℕ} [NeZero n] (hn : 55 ≤ n) (h3 : IsUnit 3) {E : Type} [AddCommGroup E]
-  [_root_.Module ℝ E] [FiniteDimensional ℝ E] (x : PT4.Dim.V4 n → E) (F : PT4.Cap.Cl n → Module.Dual ℝ E)
-  (Z : PT4.Cap.Cl n → Submodule ℝ E)
-  (H :
-    ∀ (s : PT4.Cap.Cl n), PT4.Cap.FB s → ∀ (a : PT4.Dim.V4 n), 0 ≤ (F s) (x a) ∧ ((F s) (x a) = 0 ↔ PT4.Dim.I4 s a))
-  (hZ : ∀ (s : PT4.Cap.Cl n), PT4.Cap.FB s → Module.finrank ℝ ↥(Z s) ≤ 4)
-  (hx : ∀ (s : PT4.Cap.Cl n), PT4.Cap.FB s → ∀ (a : PT4.Dim.V4 n), PT4.Dim.I4 s a → x a ∈ Z s) :
-  ∃ (o : E) (g : PT4.Cap.E5 →ₗ[ℝ] E),
-    Function.Injective ⇑g ∧
-      g.range = Submodule.span ℝ (Set.range x) ∧
-        g PT4.Cap.ctr = o ∧
-          (∀ (s : PT4.Cap.Cl n),
-              PT4.Cap.FB s → 0 < (F s) o ∧ ∀ (y : PT4.Cap.E5), (F s) (g y) = (F s) o * (PT4.Cap.T s) y) ∧
-            ∀ (a : PT4.Dim.V4 n), ∃ (c : ℝ), 0 < c ∧ x a = c • g (PT4.Dim.g4 n a)
-```
-
-```text
-'CountingPolytopes.lem_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `NeZero n` (instance)
-  - `55 ≤ n` (named `hn`)
-  - `IsUnit 3` (named `h3`). Here `3` is an element of `ZMod n`, so the condition says that 3 does not divide `n`. Lean prints it without its type.
-  - `FiniteDimensional ℝ E` (instance)
-  - `∀ (s : PT4.Cap.Cl n), PT4.Cap.FB s → ∀ (a : PT4.Dim.V4 n), 0 ≤ (F s) (x a) ∧ ((F s) (x a) = 0 ↔ PT4.Dim.I4 s a)` (named `H`)
-  - `∀ (s : PT4.Cap.Cl n), PT4.Cap.FB s → Module.finrank ℝ ↥(Z s) ≤ 4` (named `hZ`)
-  - `∀ (s : PT4.Cap.Cl n), PT4.Cap.FB s → ∀ (a : PT4.Dim.V4 n), PT4.Dim.I4 s a → x a ∈ Z s` (named `hx`)
-
-**Definitions of the project:** [`PT4.Dim.V4`](#def-pt4-dim-v4), [`PT4.Cap.Cl`](VERIFY.md#def-pt4-cap-cl), [`PT4.Cap.FB`](#def-pt4-cap-fb), [`PT4.Dim.I4`](#def-pt4-dim-i4), [`PT4.Cap.E5`](VERIFY.md#def-pt4-cap-e5), [`PT4.Cap.ctr`](VERIFY.md#def-pt4-cap-ctr), [`PT4.Cap.T`](#def-pt4-cap-t), [`PT4.Dim.g4`](#def-pt4-dim-g4).
-
-**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
-
-- The forms are not scaled: `F s (g y) = F s o * T s y`. With `F s o = 1` this is the printed formula.
-- `g` is an injective linear map with the image `𝒱 + 𝒰`, which is the span of the vectors by Lemma 6.3.
-- The hypotheses are those of Lemma 6.3.
-- The proof is in `ShortProofs/StandardForm.lean`; it follows the printed proof.
-
-Reader verdicts:
-
-- `CountingPolytopes.lem_standard`: STRONGER, Lemma 6.5: The linear bijection onto the span, the values of the forms and the positive multiples, for any vectors and forms with the properties that the text has at this place. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-
-### 6.6, lemma
-
-**Informal statement** (printed text):
-
-> (a) For each valid cell $(t,\sigma)$ there is a number $\mu>0$ with $F_{t,\sigma}\circ g=\mu\,T_t$.
-> (b) If $x\in\mathcal E$ and $T_s(x)=0$ for all valid cells $s$, then $x=0$. In particular, $g$ is injective.
-
-**Status:** proved.
-
-**Lean theorem** `CountingPolytopes.lem_glue_even` (file `CountingPolytopes/Statements.lean`):
-
-```lean
-theorem CountingPolytopes.lem_glue_even {n m : ℕ} [NeZero n] {κ : Type} (hn : 55 ≤ n) (h3 : IsUnit 3) (hm : 1 ≤ m)
-  {w : κ → PT4.Dim.Sp (m + 1)} (hw : PT4.Dim.AdmE n w) {E : Type} [AddCommGroup E] [_root_.Module ℝ E]
-  (X : PT4.Dim.Vd m n κ → E) (F : PT4.Dim.Ce (m + 1) n → Module.Dual ℝ E)
-  (hF :
-    ∀ (t : PT4.Dim.Ce (m + 1) n),
-      PT4.Dim.Vl w t →
-        ∀ (a : PT4.Dim.Vd m n κ), 0 ≤ (F t) (X a) ∧ ((F t) (X a) = 0 ↔ (PT4.Dim.TT t) (PT4.Dim.gd n w a) = 0))
-  (g : Fin m → PT4.Cap.E5 →ₗ[ℝ] E)
-  (hg :
-    ∀ (l : Fin m) (a : PT4.Dim.V4 n), ∃ (c : ℝ), 0 < c ∧ (g l) (PT4.Dim.g4 n a) = c • X (Sum.inl (PT4.Dim.pr l a)))
-  (hc : ∀ (l l' : Fin m) (y : PT4.Cap.E5), y 2 = 0 → y 3 = 0 → (g l) y = (g l') y) :
-  (∀ (t : PT4.Dim.Ce (m + 1) n),
-      PT4.Dim.Vl w t → ∃ (μ : ℝ), 0 < μ ∧ F t ∘ₗ Short.Glue.glueMap hm g = μ • PT4.Dim.TT t) ∧
-    (∀ (x : PT4.Dim.Sp (m + 1)), (∀ (t : PT4.Dim.Ce (m + 1) n), PT4.Dim.Vl w t → (PT4.Dim.TT t) x = 0) → x = 0) ∧
-      Function.Injective ⇑(Short.Glue.glueMap hm g)
-```
-
-```text
-'CountingPolytopes.lem_glue_even' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `NeZero n` (instance)
-  - `55 ≤ n` (named `hn`)
-  - `IsUnit 3` (named `h3`). Here `3` is an element of `ZMod n`, so the condition says that 3 does not divide `n`. Lean prints it without its type.
-  - `1 ≤ m` (named `hm`)
-  - `PT4.Dim.AdmE n w` (named `hw`)
-  - `∀ (t : PT4.Dim.Ce (m + 1) n), PT4.Dim.Vl w t → ∀ (a : PT4.Dim.Vd m n κ), 0 ≤ (F t) (X a) ∧ ((F t) (X a) = 0 ↔ (PT4.Dim.TT t) (PT4.Dim.gd n w a) = 0)` (named `hF`)
-  - `∀ (l : Fin m) (a : PT4.Dim.V4 n), ∃ (c : ℝ), 0 < c ∧ (g l) (PT4.Dim.g4 n a) = c • X (Sum.inl (PT4.Dim.pr l a))` (named `hg`)
-  - `∀ (l l' : Fin m) (y : PT4.Cap.E5), y 2 = 0 → y 3 = 0 → (g l) y = (g l') y` (named `hc`)
-
-**Lean theorem** `CountingPolytopes.lem_glue_odd` (file `CountingPolytopes/Statements.lean`):
-
-```lean
-theorem CountingPolytopes.lem_glue_odd {n m : ℕ} [NeZero n] {κ : Type} (hn : 55 ≤ n) (h3 : IsUnit 3) (hm : 1 ≤ m)
-  {w : κ → PT4.Dim.Sp (m + 1) × ℝ} (hw : PT4.Dim.AdmO n w) {E : Type} [AddCommGroup E] [_root_.Module ℝ E]
-  (X : PT4.Dim.Vo m n κ → E) (F : PT4.Dim.Ce (m + 1) n × Bool → Module.Dual ℝ E)
-  (hF :
-    ∀ (s : PT4.Dim.Ce (m + 1) n × Bool),
-      PT4.Dim.Vlo w s →
-        ∀ (a : PT4.Dim.Vo m n κ), 0 ≤ (F s) (X a) ∧ ((F s) (X a) = 0 ↔ (PT4.Dim.TO s) (PT4.Dim.go n w a) = 0))
-  (g : Fin m → PT4.Cap.E5 →ₗ[ℝ] E)
-  (hg :
-    ∀ (l : Fin m) (a : PT4.Dim.V4 n),
-      ∃ (c : ℝ), 0 < c ∧ (g l) (PT4.Dim.g4 n a) = c • X (Sum.inl (Sum.inr (PT4.Dim.pr l a))))
-  (hc : ∀ (l l' : Fin m) (y : PT4.Cap.E5), y 2 = 0 → y 3 = 0 → (g l) y = (g l') y) :
-  (∀ (t : PT4.Dim.Ce (m + 1) n) (σ : Bool),
-      PT4.Dim.Vlo w (t, σ) → ∃ (μ : ℝ), 0 < μ ∧ F (t, σ) ∘ₗ Short.Glue.glueMap hm g = μ • PT4.Dim.TT t) ∧
-    (∀ (x : PT4.Dim.Sp (m + 1) × ℝ),
-        (∀ (s : PT4.Dim.Ce (m + 1) n × Bool), PT4.Dim.Vlo w s → (PT4.Dim.TO s) x = 0) → x = 0) ∧
-      Function.Injective ⇑(Short.Glue.glueMap hm g)
-```
-
-```text
-'CountingPolytopes.lem_glue_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `NeZero n` (instance)
-  - `55 ≤ n` (named `hn`)
-  - `IsUnit 3` (named `h3`). Here `3` is an element of `ZMod n`, so the condition says that 3 does not divide `n`. Lean prints it without its type.
-  - `1 ≤ m` (named `hm`)
-  - `PT4.Dim.AdmO n w` (named `hw`)
-  - `∀ (s : PT4.Dim.Ce (m + 1) n × Bool), PT4.Dim.Vlo w s → ∀ (a : PT4.Dim.Vo m n κ), 0 ≤ (F s) (X a) ∧ ((F s) (X a) = 0 ↔ (PT4.Dim.TO s) (PT4.Dim.go n w a) = 0)` (named `hF`)
-  - `∀ (l : Fin m) (a : PT4.Dim.V4 n), ∃ (c : ℝ), 0 < c ∧ (g l) (PT4.Dim.g4 n a) = c • X (Sum.inl (Sum.inr (PT4.Dim.pr l a)))` (named `hg`)
-  - `∀ (l l' : Fin m) (y : PT4.Cap.E5), y 2 = 0 → y 3 = 0 → (g l) y = (g l') y` (named `hc`)
-
-**Lean theorem** `CountingPolytopes.lem_glue_maps_even` (file `CountingPolytopes/Statements.lean`):
-
-```lean
-theorem CountingPolytopes.lem_glue_maps_even {n m : ℕ} [NeZero n] {κ : Type} (hn : 55 ≤ n) (h3 : IsUnit 3) (hm : 1 ≤ m)
-  {w : κ → PT4.Dim.Sp (m + 1)} (hw : PT4.Dim.AdmE n w) {E : Type} [AddCommGroup E] [_root_.Module ℝ E]
-  [FiniteDimensional ℝ E] (hd : Module.finrank ℝ E = 2 * (m + 1) + 1) (X : PT4.Dim.Vd m n κ → E)
-  (F : PT4.Dim.Ce (m + 1) n → Module.Dual ℝ E)
-  (hF :
-    ∀ (t : PT4.Dim.Ce (m + 1) n),
-      PT4.Dim.Vl w t →
-        ∀ (a : PT4.Dim.Vd m n κ), 0 ≤ (F t) (X a) ∧ ((F t) (X a) = 0 ↔ (PT4.Dim.TT t) (PT4.Dim.gd n w a) = 0)) :
-  ∃ (g : Fin m → PT4.Cap.E5 →ₗ[ℝ] E),
-    (∀ (l : Fin m) (a : PT4.Dim.V4 n), ∃ (c : ℝ), 0 < c ∧ (g l) (PT4.Dim.g4 n a) = c • X (Sum.inl (PT4.Dim.pr l a))) ∧
-      ∀ (l l' : Fin m) (y : PT4.Cap.E5), y 2 = 0 → y 3 = 0 → (g l) y = (g l') y
-```
-
-```text
-'CountingPolytopes.lem_glue_maps_even' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `NeZero n` (instance)
-  - `55 ≤ n` (named `hn`)
-  - `IsUnit 3` (named `h3`). Here `3` is an element of `ZMod n`, so the condition says that 3 does not divide `n`. Lean prints it without its type.
-  - `1 ≤ m` (named `hm`)
-  - `PT4.Dim.AdmE n w` (named `hw`)
-  - `FiniteDimensional ℝ E` (instance)
-  - `Module.finrank ℝ E = 2 * (m + 1) + 1` (named `hd`)
-  - `∀ (t : PT4.Dim.Ce (m + 1) n), PT4.Dim.Vl w t → ∀ (a : PT4.Dim.Vd m n κ), 0 ≤ (F t) (X a) ∧ ((F t) (X a) = 0 ↔ (PT4.Dim.TT t) (PT4.Dim.gd n w a) = 0)` (named `hF`)
-
-**Lean theorem** `CountingPolytopes.lem_glue_maps_odd` (file `CountingPolytopes/Statements.lean`):
-
-```lean
-theorem CountingPolytopes.lem_glue_maps_odd {n m : ℕ} [NeZero n] {κ : Type} (hn : 55 ≤ n) (h3 : IsUnit 3) (hm : 1 ≤ m)
-  {w : κ → PT4.Dim.Sp (m + 1) × ℝ} (hw : PT4.Dim.AdmO n w) {E : Type} [AddCommGroup E] [_root_.Module ℝ E]
-  [FiniteDimensional ℝ E] (hd : Module.finrank ℝ E = 2 * (m + 1) + 2) (X : PT4.Dim.Vo m n κ → E)
-  (F : PT4.Dim.Ce (m + 1) n × Bool → Module.Dual ℝ E)
-  (hF :
-    ∀ (s : PT4.Dim.Ce (m + 1) n × Bool),
-      PT4.Dim.Vlo w s →
-        ∀ (a : PT4.Dim.Vo m n κ), 0 ≤ (F s) (X a) ∧ ((F s) (X a) = 0 ↔ (PT4.Dim.TO s) (PT4.Dim.go n w a) = 0)) :
-  ∃ (g : Fin m → PT4.Cap.E5 →ₗ[ℝ] E),
-    (∀ (l : Fin m) (a : PT4.Dim.V4 n),
-        ∃ (c : ℝ), 0 < c ∧ (g l) (PT4.Dim.g4 n a) = c • X (Sum.inl (Sum.inr (PT4.Dim.pr l a)))) ∧
-      ∀ (l l' : Fin m) (y : PT4.Cap.E5), y 2 = 0 → y 3 = 0 → (g l) y = (g l') y
-```
-
-```text
-'CountingPolytopes.lem_glue_maps_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `NeZero n` (instance)
-  - `55 ≤ n` (named `hn`)
-  - `IsUnit 3` (named `h3`). Here `3` is an element of `ZMod n`, so the condition says that 3 does not divide `n`. Lean prints it without its type.
-  - `1 ≤ m` (named `hm`)
-  - `PT4.Dim.AdmO n w` (named `hw`)
-  - `FiniteDimensional ℝ E` (instance)
-  - `Module.finrank ℝ E = 2 * (m + 1) + 2` (named `hd`)
-  - `∀ (s : PT4.Dim.Ce (m + 1) n × Bool), PT4.Dim.Vlo w s → ∀ (a : PT4.Dim.Vo m n κ), 0 ≤ (F s) (X a) ∧ ((F s) (X a) = 0 ↔ (PT4.Dim.TO s) (PT4.Dim.go n w a) = 0)` (named `hF`)
-
-**Definitions of the project:** [`PT4.Dim.Sp`](VERIFY.md#def-pt4-dim-sp), [`PT4.Dim.AdmE`](VERIFY.md#def-pt4-dim-adme), [`PT4.Dim.Vd`](VERIFY.md#def-pt4-dim-vd), [`PT4.Dim.Ce`](VERIFY.md#def-pt4-dim-ce), [`PT4.Dim.Vl`](VERIFY.md#def-pt4-dim-vl), [`PT4.Dim.TT`](VERIFY.md#def-pt4-dim-tt), [`PT4.Dim.gd`](VERIFY.md#def-pt4-dim-gd), [`PT4.Cap.E5`](VERIFY.md#def-pt4-cap-e5), [`PT4.Dim.V4`](#def-pt4-dim-v4), [`PT4.Dim.g4`](#def-pt4-dim-g4), [`PT4.Dim.Bs`](VERIFY.md#def-pt4-dim-bs-2), [`PT4.Dim.pr`](#def-pt4-dim-pr), [`Short.Glue.glueMap`](#def-short-glue-gluemap), [`PT4.Dim.AdmO`](VERIFY.md#def-pt4-dim-admo), [`PT4.Dim.Vo`](VERIFY.md#def-pt4-dim-vo), [`PT4.Dim.Vlo`](VERIFY.md#def-pt4-dim-vlo), [`PT4.Dim.TO`](VERIFY.md#def-pt4-dim-to), [`PT4.Dim.go`](VERIFY.md#def-pt4-dim-go).
-
-**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
-
-- The three parts of the conclusion of `lem_glue_even` and `lem_glue_odd` are (a), (b), and "`g` is injective". `glueMap hm g` is the map `g` of the paper, with the printed formula
-  (`Short.Glue.glueMap_apply` in `ShortProofs/GlueMap.lean`).
-- The paper takes the vectors and forms from a polytope with the same face lattice. Lean takes each family `X` of vectors and each family `F` of forms with the property that the paper uses: for a
-  valid cell the form is `≥ 0` at all vectors, and it is 0 exactly where the standard form is 0.
-- The maps `g_l` are given, with two properties: they take the standard vectors to positive multiples of the vectors `X`, and they agree on the vectors `(y, 0, h)`. `lem_glue_maps_even` and
-  `lem_glue_maps_odd` prove that such maps exist. In the paper this is Lemma 6.5 and the text before Lemma 6.6.
-- `pr l a` is the name, in the list of all vectors, of the vector `a` of the pair `(1, l + 2)` (`l` counts from 0), and `g4 n a` is the standard vector with the name `a` in `ℝ⁵`.
-- For odd `d` the form on the right side of (a) is `T_t` on `ℝ^(2k+1)`, as in the paper.
-
-Reader verdicts:
-
-- `CountingPolytopes.lem_glue_even`: SAME, Lemma 6.6, even d: Parts (a) and (b), and the map g is injective, for the printed map g. The maps g_l are given; `lem_glue_maps_even` proves that they exist. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-- `CountingPolytopes.lem_glue_odd`: SAME, Lemma 6.6, odd d: Parts (a) and (b), and the map g is injective, for the printed map g and both signs. The maps g_l are given; `lem_glue_maps_odd` proves that they exist. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-- `CountingPolytopes.lem_glue_maps_even`: SAME, Section 6.4, the text before Lemma 6.6, even d: Maps g_l that take the standard vectors to positive multiples of the given ones and agree on the vectors (y, 0, h). The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-- `CountingPolytopes.lem_glue_maps_odd`: SAME, Section 6.4, the text before Lemma 6.6, odd d: The same for odd d. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-
-### 7.1, lemma
-
-**Informal statement** (printed text):
-
-> There is exactly one ray of vectors $w=(y;h)\in\mathbb R^{2k+1}$ with $T_p(w)=0$ for the $2k$ points $p$ in (7.1) and $T_c(w)<0$. The $2k$ forms $T_p$ are independent. For the vector $w$ of this ray with $T_c(w)=-1$ we have:
->
-> (a) $T_t(w)>0$ for each $t\notin Q(c)$;
-> (b) $a_{t_m}\cdot y_m>0$ for each $t\in Q(c)$ and each $m$;
-> (c) $T_t(w)<0$ for $t=c+a$ if all $|a_m|\le\eta R$;
-> (d) $h>0$.
-
-**Status:** proved.
-
-**Lean theorem** `CountingPolytopes.lem_box4` (file `CountingPolytopes/Statements.lean`):
-
-```lean
-theorem CountingPolytopes.lem_box4 {k n R : ℕ} [NeZero n] (hk : 1 ≤ k) (hR : 1 ≤ R) (hr : ↑R * PT4.Cap.th n ≤ 1 / (10 * ↑k))
-  (c : PT4.Dim.Ce k n) (e : PT4.Dim.Of k)
-  (he : ∀ (l : Fin k) (b : Bool) (i : Fin k), |↑(e l b i)| ≤ 1 / (100 * ↑k) * ↑R) :
-  (LinearIndependent ℝ fun (p : Fin k × Bool) ↦ PT4.Dim.TT (Short.Box.pt R c e p.1 p.2)) ∧
-    ∃ (w : PT4.Dim.Sp k),
-      (PT4.Dim.TT c) w = -1 ∧
-        (∀ (l : Fin k) (b : Bool), (PT4.Dim.TT (Short.Box.pt R c e l b)) w = 0) ∧
-          (∀ (x : PT4.Dim.Sp k),
-              (∀ (l : Fin k) (b : Bool), (PT4.Dim.TT (Short.Box.pt R c e l b)) x = 0) → ∃ (r : ℝ), x = r • w) ∧
-            (∀ (x : PT4.Dim.Sp k),
-                (∀ (l : Fin k) (b : Bool), (PT4.Dim.TT (Short.Box.pt R c e l b)) x = 0) →
-                  (PT4.Dim.TT c) x < 0 → ∃ (r : ℝ), 0 < r ∧ x = r • w) ∧
-              (∀ (t : PT4.Dim.Ce k n), ¬Short.Box.InBox R c t → 0 < (PT4.Dim.TT t) w) ∧
-                (∀ (t : PT4.Dim.Ce k n), Short.Box.InBox R c t → ∀ (i : Fin k), 0 < (PT4.Dim.dt (t i)) (w.1 i)) ∧
-                  (∀ (a : Fin k → ℤ),
-                      (∀ (i : Fin k), |↑(a i)| ≤ 1 / (100 * ↑k) * ↑R) →
-                        (PT4.Dim.TT fun (i : Fin k) ↦ c i + ↑(a i)) w < 0) ∧
-                    0 < w.2
-```
-
-```text
-'CountingPolytopes.lem_box4' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `NeZero n` (instance)
-  - `1 ≤ k` (named `hk`)
-  - `1 ≤ R` (named `hR`)
-  - `↑R * PT4.Cap.th n ≤ 1 / (10 * ↑k)` (named `hr`)
-  - `∀ (l : Fin k) (b : Bool) (i : Fin k), |↑(e l b i)| ≤ 1 / (100 * ↑k) * ↑R` (named `he`)
-
-**Definitions of the project:** [`PT4.Cap.th`](VERIFY.md#def-pt4-cap-th), [`PT4.Dim.Ce`](VERIFY.md#def-pt4-dim-ce), [`PT4.Dim.Of`](#def-pt4-dim-of), [`PT4.Dim.Sp`](VERIFY.md#def-pt4-dim-sp), [`PT4.Dim.TT`](VERIFY.md#def-pt4-dim-tt), [`Short.Box.pt`](#def-short-box-pt), [`Short.Box.InBox`](#def-short-box-inbox), [`PT4.Dim.dt`](VERIFY.md#def-pt4-dim-dt).
-
-**Second proof** `Short.Box.box_even_short` (file `CountingPolytopes/ShortProofs/BoxCaps.lean`):
-
-```lean
-theorem Short.Box.box_even_short {k n : ℕ} [NeZero n] (hk : 1 ≤ k) (q : ℕ) (hq : 1 ≤ q) (hqn : 6300 * k ^ 2 * q ≤ n)
-  (c : PT4.Dim.Ce k n) (e : PT4.Dim.Of k) (he : PT4.Dim.Small q e) :
-  ∃ (w : PT4.Dim.Sp k),
-    PT4.Dim.InBx q c w ∧
-      (∀ (l : Fin k) (b : Bool), (PT4.Dim.TT (PT4.Dim.pc q c e l b)) w = 0) ∧
-        (∀ (x : PT4.Dim.Sp k),
-            (∀ (l : Fin k) (b : Bool), (PT4.Dim.TT (PT4.Dim.pc q c e l b)) x = 0) → ∃ (r : ℝ), x = r • w) ∧
-          (∀ (t : PT4.Dim.Ce k n), PT4.Dim.Bx q c t → ∀ (i : Fin k), 0 < (PT4.Dim.dt (t i)) (w.1 i)) ∧
-            ∀ (a : Fin k → ℤ), (∀ (i : Fin k), |a i| ≤ ↑q) → (PT4.Dim.TT fun (i : Fin k) ↦ c i + ↑(a i)) w < 0
-```
-
-```text
-'Short.Box.box_even_short' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
-
-- A cell is written as `c` plus an integer vector modulo `n`.
-- "Exactly one ray" is stated as: `T_c(w) = -1`, and each common zero with `T_c < 0` is a positive multiple of `w`.
-- The proof is in `ShortProofs/BoxCaps.lean`; it follows the printed proof. Second proof: `Short.Box.box_even_short` in the same file. It is the form of the lemma that the count uses; the library has another proof of it.
-
-Reader verdicts:
-
-- `CountingPolytopes.lem_box4`: SAME, Lemma 7.1: Exactly one ray, the independence of the 2k forms, and parts (a) to (d) for the vector with the value -1 at the centre. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-- `Short.Box.box_even_short`: WEAKER, Lemma 7.1: The ray and parts (a) to (d) for R = 100kq with an integer q >= 1. Missing: the other values of R, and the sentence that the 2k forms are independent. `CountingPolytopes.lem_box4` has this. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-
-### 7.2, lemma
-
-**Informal statement** (printed text):
-
-> Let $\delta=1$. Let the points (7.1) be given, and let $p'=c+a'$ with $|a'_m|\le\eta R$ for all $m$. There is exactly one ray of vectors $w=(y;u;h)\in\mathcal E$ with $T_{p,1}(w)=0$ for the $2k$ points $p$, $T_{p',-1}(w)=0$ and $T_{c,1}(w)<0$. These $d$ forms are independent. Each cell $(t,\sigma)$ with $T_{t,\sigma}(w)\le0$ has $t\in Q(c)$. We have $h>0$, and $y$ is a positive multiple of the $y$ in Lemma 7.1.
-
-**Status:** proved.
-
-**Lean theorem** `CountingPolytopes.lem_box5` (file `CountingPolytopes/Statements.lean`):
-
-```lean
-theorem CountingPolytopes.lem_box5 {n k R : ℕ} [NeZero n] (hk : 1 ≤ k) (hR : 1 ≤ R) (hr : ↑R * PT4.Cap.th n ≤ 1 / (10 * ↑k))
-  (c : PT4.Dim.Ce k n) (e : PT4.Dim.Of k)
-  (he : ∀ (l : Fin k) (b : Bool) (i : Fin k), |↑(e l b i)| ≤ 1 / (100 * ↑k) * ↑R) (e' : Fin k → ℤ)
-  (he' : ∀ (i : Fin k), |↑(e' i)| ≤ 1 / (100 * ↑k) * ↑R) :
-  (LinearIndependent ℝ fun (o : Option (Fin k × Bool)) ↦ PT4.Dim.TO (Short.Box.ptO R c e e' o)) ∧
-    ∃ (w : PT4.Dim.Sp k × ℝ),
-      (PT4.Dim.TO (c, false)) w = -1 ∧
-        (∀ (o : Option (Fin k × Bool)), (PT4.Dim.TO (Short.Box.ptO R c e e' o)) w = 0) ∧
-          (∀ (x : PT4.Dim.Sp k × ℝ),
-              (∀ (o : Option (Fin k × Bool)), (PT4.Dim.TO (Short.Box.ptO R c e e' o)) x = 0) → ∃ (r : ℝ), x = r • w) ∧
-            (∀ (x : PT4.Dim.Sp k × ℝ),
-                (∀ (o : Option (Fin k × Bool)), (PT4.Dim.TO (Short.Box.ptO R c e e' o)) x = 0) →
-                  (PT4.Dim.TO (c, false)) x < 0 → ∃ (r : ℝ), 0 < r ∧ x = r • w) ∧
-              (∀ (s : PT4.Dim.Ce k n × Bool), (PT4.Dim.TO s) w ≤ 0 → Short.Box.InBox R c s.1) ∧
-                0 < w.2 ∧ 0 < 2 * w.1.2 + w.2 ∧ ∀ w0 ∈ Short.Box.capRay R c e, ∃ (r : ℝ), 0 < r ∧ w.1.1 = r • w0.1
-```
-
-```text
-'CountingPolytopes.lem_box5' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `NeZero n` (instance)
-  - `1 ≤ k` (named `hk`)
-  - `1 ≤ R` (named `hR`)
-  - `↑R * PT4.Cap.th n ≤ 1 / (10 * ↑k)` (named `hr`)
-  - `∀ (l : Fin k) (b : Bool) (i : Fin k), |↑(e l b i)| ≤ 1 / (100 * ↑k) * ↑R` (named `he`)
-  - `∀ (i : Fin k), |↑(e' i)| ≤ 1 / (100 * ↑k) * ↑R` (named `he'`)
-
-**Definitions of the project:** [`PT4.Cap.th`](VERIFY.md#def-pt4-cap-th), [`PT4.Dim.Ce`](VERIFY.md#def-pt4-dim-ce), [`PT4.Dim.Of`](#def-pt4-dim-of), [`PT4.Dim.Sp`](VERIFY.md#def-pt4-dim-sp), [`PT4.Dim.TO`](VERIFY.md#def-pt4-dim-to), [`Short.Box.ptO`](#def-short-box-pto), [`Short.Box.InBox`](#def-short-box-inbox), [`Short.Box.capRay`](#def-short-box-capray).
-
-**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
-
-- `ptO R c e e'` gives the `d` signed cells: the `2k` points with the sign `+`, and `p'` with the sign `-`. `capRay R c e` is the ray of Lemma 7.1 for the same points.
-- "Exactly one ray" is stated as: `T_(c,1)(w) = -1`, and each common zero with `T_(c,1) < 0` is a positive multiple of `w`.
-- In the coordinates `((y; h - u), 2u)` the number `w.2` is `2u` and `2 * w.1.2 + w.2` is `2h`. Lean also states `u > 0`, which is in the printed proof.
-- Lean allows `k = 1`. It does not need that `n` is prime to 3.
-- The proof is in `ShortProofs/BoxCapsOdd.lean`; it follows the printed proof.
-
-Reader verdicts:
-
-- `CountingPolytopes.lem_box5`: SAME, Lemma 7.2: Exactly one ray, the independence of the d forms, the cells with a value at most 0 lie over the box, h > 0, and y is a positive multiple of the y in Lemma 7.1. It adds u > 0. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-
-### 7.3, lemma
-
-**Informal statement** (printed text):
-
-> We have $u>0$, $h>0$ and
-> \[
-> T_{t,1}(b_c)=\sum_mB_0(t_m-c_m)-B_0(2),\qquad T_{t,-1}(b_c)=\sum_mB_0(t_m-c_m)-B_0(1).
-> \]
-> The hole of $b_c$ contains $(c,\pm1)$, and each cell with $T_{t,\sigma}(b_c)\le0$ has $|t_m-c_m|\le2$ for all $m$. The forms $T_t$ with $t=c\pm2e_m$, $1\le m\le k$, have rank $2k$, and so have the forms $T_t$ with $t=c\pm e_m$. There are $d$ cells with independent forms that are $0$ at $b_c$. If $c\ne c'$, then the vectors $y$ of $b_c$ and $b_{c'}$ are independent.
-
-**Status:** proved.
-
-**Lean theorem** `CountingPolytopes.lem_link` (file `CountingPolytopes/Statements.lean`):
-
-```lean
-theorem CountingPolytopes.lem_link {k n : ℕ} [NeZero n] (hk : 1 ≤ k) (hn : 55 ≤ n) (ho : Odd n) :
-  (∀ (c : PT4.Dim.Ce k n),
-      0 < (Short.Link.cap c).2 ∧
-        0 < 2 * (Short.Link.cap c).1.2 + (Short.Link.cap c).2 ∧
-          (∀ (t : PT4.Dim.Ce k n),
-              (PT4.Dim.TO (t, false)) (Short.Link.cap c) =
-                  ∑ m : Fin k, PT4.Dim.DLk.V n (t m - c m).valMinAbs - PT4.Dim.DLk.V n 2 ∧
-                (PT4.Dim.TO (t, true)) (Short.Link.cap c) =
-                  ∑ m : Fin k, PT4.Dim.DLk.V n (t m - c m).valMinAbs - PT4.Dim.DLk.V n 1) ∧
-            (∀ (s : Bool), (PT4.Dim.TO (c, s)) (Short.Link.cap c) < 0) ∧
-              (∀ (t : PT4.Dim.Ce k n) (s : Bool),
-                  (PT4.Dim.TO (t, s)) (Short.Link.cap c) ≤ 0 → ∀ (m : Fin k), |(t m - c m).valMinAbs| ≤ 2) ∧
-                (LinearIndependent ℝ fun (p : Fin k × Bool) ↦
-                    PT4.Dim.TT (PT4.Dim.DLk.cu c p.1 (if p.2 = true then 2 else -2))) ∧
-                  (LinearIndependent ℝ fun (p : Fin k × Bool) ↦
-                      PT4.Dim.TT (PT4.Dim.DLk.cu c p.1 (if p.2 = true then 1 else -1))) ∧
-                    (∀ (m : Fin k) (b : Bool),
-                        (PT4.Dim.TO (PT4.Dim.DLk.cu c m (if b = true then 2 else -2), false)) (Short.Link.cap c) = 0 ∧
-                          (PT4.Dim.TO (PT4.Dim.DLk.cu c m (if b = true then 1 else -1), true)) (Short.Link.cap c) =
-                            0) ∧
-                      LinearIndependent ℝ fun (p : Option (Fin k × Bool)) ↦
-                        p.elim (PT4.Dim.TO (PT4.Dim.DLk.cu c ⟨0, hk⟩ 1, true)) fun (p : Fin k × Bool) ↦
-                          PT4.Dim.TO (PT4.Dim.DLk.cu c p.1 (if p.2 = true then 2 else -2), false)) ∧
-    ∀ (c c' : PT4.Dim.Ce k n),
-      c ≠ c' → ∀ (r s : ℝ), r • (Short.Link.cap c).1.1 = s • (Short.Link.cap c').1.1 → r = 0 ∧ s = 0
-```
-
-```text
-'CountingPolytopes.lem_link' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `NeZero n` (instance)
-  - `1 ≤ k` (named `hk`)
-  - `55 ≤ n` (named `hn`)
-  - `Odd n` (named `ho`)
-
-**Definitions of the project:** [`PT4.Dim.Ce`](VERIFY.md#def-pt4-dim-ce), [`PT4.Dim.Sp`](VERIFY.md#def-pt4-dim-sp), [`Short.Link.cap`](#def-short-link-cap), [`PT4.Dim.TO`](VERIFY.md#def-pt4-dim-to), [`PT4.Dim.DLk.V`](#def-pt4-dim-dlk-v), [`PT4.Dim.TT`](VERIFY.md#def-pt4-dim-tt), [`PT4.Dim.DLk.cu`](#def-pt4-dim-dlk-cu).
-
-**Second proof** `Short.Link.link_caps_short` (file `CountingPolytopes/ShortProofs/LinkingCaps.lean`):
-
-```lean
-theorem Short.Link.link_caps_short {k n : ℕ} [NeZero n] (hk : 1 ≤ k) (hn : 64 ≤ n) (ho : Odd n) (q : ℕ) (hq : 1 ≤ q) :
-  ∃ (b : PT4.Dim.Ce k n → PT4.Dim.Sp k × ℝ),
-    (∀ (c : PT4.Dim.Ce k n),
-        PT4.Dim.InBxO q c (b c) ∧
-          (∀ (x : PT4.Dim.Sp k),
-              (∀ (t : PT4.Dim.Ce k n), (PT4.Dim.TO (t, false)) (b c) = 0 → (PT4.Dim.TT t) x = 0) →
-                ∃ (r : ℝ), x = r • (b c).1) ∧
-            ∀ (x : PT4.Dim.Sp k),
-              (∀ (t : PT4.Dim.Ce k n), (PT4.Dim.TO (t, true)) (b c) = 0 → (PT4.Dim.TT t) x = 0) →
-                ∃ (r : ℝ), x = r • ((b c).1 + (b c).2 • PT4.Dim.ctrS k)) ∧
-      ∀ (c c' : PT4.Dim.Ce k n), c ≠ c' → ∀ (r s : ℝ), r • (b c).1.1 = s • (b c').1.1 → r = 0 ∧ s = 0
-```
-
-```text
-'Short.Link.link_caps_short' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
-
-- "Rank `2k`" is written as the independence of the `2k` forms.
-- The proof is in `ShortProofs/LinkingCaps.lean`; it follows the printed proof. Second proof: `Short.Link.link_caps_short` in the same file. It is the form of the lemma that the count uses; the library has another proof of it.
-
-Reader verdicts:
-
-- `CountingPolytopes.lem_link`: STRONGER, Lemma 7.3: Every printed clause is there, in the coordinates z = h - u and v = 2u. Lean names the d independent forms that are 0 at b_c, where the paper says that they exist, and it allows k = 1 also. No printed clause is missing. A separate AI reader read the Lean statement and its definitions alone, without the printed text and the proof, and then compared them with the printed text.
-- `Short.Link.link_caps_short`: WEAKER, Lemma 7.3: For n >= 64 there are vectors, one for each centre, whose cells with a value at most 0 lie in a box, with the kernels that Definition 5.2 needs and with independent y. Missing: that the vectors are the printed b_c, the display (7.4), the bound 2, and the printed cells that give the ranks. `CountingPolytopes.lem_link` has this. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-
-### 7.4, lemma
-
-**Informal statement** (printed text):
-
-> Let $n$ be a prime number with $n>(d+1)!$, let $R$ and $c$ be as above, and let $\bar q=\lfloor\eta R\rfloor$. The $(2\bar q+1)^{kd}$ choices of the $d$ vectors $a_{m,\pm}$ (and $a'$ if $\delta=1$) in Lemma 7.1 or Lemma 7.2 give at least $(2\bar q+1)^{kd}/C_d$ different rays. The number $C_d$ depends only on $d$.
-
-**Status:** proved.
-
-**Lean theorem** `CountingPolytopes.lem_rays_even` (file `CountingPolytopes/Statements.lean`):
-
-```lean
-theorem CountingPolytopes.lem_rays_even {n k R : ℕ} [Fact (Nat.Prime n)] (hk : 1 ≤ k) (hn : (2 * k + 1).factorial < n)
-  (hR : 1 ≤ R) (hr : ↑R * PT4.Cap.th n ≤ 1 / (10 * ↑k)) (c : PT4.Dim.Ce k n) :
-  (Short.Rays.Ch k R).ncard = (2 * Short.Rays.qb k R + 1) ^ (k * (2 * k)) ∧
-    (∀ e ∈ Short.Rays.Ch k R,
-        ∃ (w : PT4.Dim.Sp k), Short.Box.capRay R c e = {x : PT4.Dim.Sp k | ∃ (r : ℝ), 0 < r ∧ x = r • w}) ∧
-      ↑(2 * Short.Rays.qb k R + 1) ^ (k * (2 * k)) / ↑(Short.Rays.Cd (2 * k)) ≤
-        ↑((fun (e : PT4.Dim.Of k) ↦ Short.Box.capRay R c e) '' Short.Rays.Ch k R).ncard
-```
-
-```text
-'CountingPolytopes.lem_rays_even' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `Fact (Nat.Prime n)` (instance)
-  - `1 ≤ k` (named `hk`)
-  - `(2 * k + 1).factorial < n` (named `hn`)
-  - `1 ≤ R` (named `hR`)
-  - `↑R * PT4.Cap.th n ≤ 1 / (10 * ↑k)` (named `hr`)
-
-**Lean theorem** `CountingPolytopes.lem_rays_odd` (file `CountingPolytopes/Statements.lean`):
-
-```lean
-theorem CountingPolytopes.lem_rays_odd {n k R : ℕ} [Fact (Nat.Prime n)] (hk : 1 ≤ k) (hn : (2 * k + 2).factorial < n)
-  (hR : 1 ≤ R) (hr : ↑R * PT4.Cap.th n ≤ 1 / (10 * ↑k)) (c : PT4.Dim.Ce k n) :
-  (Short.Rays.ChO k R).ncard = (2 * Short.Rays.qb k R + 1) ^ (k * (2 * k + 1)) ∧
-    (∀ e ∈ Short.Rays.ChO k R,
-        ∃ (w : PT4.Dim.Sp k × ℝ),
-          Short.Box.capRayO R c e.1 e.2 = {x : PT4.Dim.Sp k × ℝ | ∃ (r : ℝ), 0 < r ∧ x = r • w}) ∧
-      ↑(2 * Short.Rays.qb k R + 1) ^ (k * (2 * k + 1)) / ↑(Short.Rays.Cd (2 * k + 1)) ≤
-        ↑((fun (e : PT4.Dim.Of k × (Fin k → ℤ)) ↦ Short.Box.capRayO R c e.1 e.2) '' Short.Rays.ChO k R).ncard
-```
-
-```text
-'CountingPolytopes.lem_rays_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `Fact (Nat.Prime n)` (instance)
-  - `1 ≤ k` (named `hk`)
-  - `(2 * k + 2).factorial < n` (named `hn`)
-  - `1 ≤ R` (named `hR`)
-  - `↑R * PT4.Cap.th n ≤ 1 / (10 * ↑k)` (named `hr`)
-
-**Definitions of the project:** [`PT4.Cap.th`](VERIFY.md#def-pt4-cap-th), [`PT4.Dim.Ce`](VERIFY.md#def-pt4-dim-ce), [`PT4.Dim.Of`](#def-pt4-dim-of), [`Short.Rays.Ch`](#def-short-rays-ch), [`Short.Rays.qb`](#def-short-rays-qb), [`PT4.Dim.Sp`](VERIFY.md#def-pt4-dim-sp), [`Short.Box.capRay`](#def-short-box-capray), [`Short.Rays.Cd`](#def-short-rays-cd), [`Short.Rays.ChO`](#def-short-rays-cho), [`Short.Box.capRayO`](#def-short-box-caprayo).
-
-**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
-
-- The three parts of the conclusion: the number of the choices is `(2q̄+1)^(kd)`; each choice gives a ray; the number of the different rays of all choices is at least `(2q̄+1)^(kd) / C_d`, as an inequality
-  of real numbers.
-- `Ch k R` and `ChO k R` are the sets of the choices for even and for odd `d`, `qb k R` is `q̄ = ⌊ηR⌋`, and `capRay` and `capRayO` are the rays of Lemmas 7.1 and 7.2, as sets of vectors.
-- `C_d` is the explicit number `Cd d`, a function of `d` only. It is smaller than the number in the printed proof, because Lean counts the cells without their signs.
-- Lean allows `k = 1`.
-- The proof is in `ShortProofs/RaysInBox.lean`. It takes the step "few cells on one ray" from the library.
-
-Reader verdicts:
-
-- `CountingPolytopes.lem_rays_even`: SAME, Lemma 7.4, even d: The number of choices, each choice gives one ray, and the lower bound for the number of different rays with a constant that depends only on d. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-- `CountingPolytopes.lem_rays_odd`: SAME, Lemma 7.4, odd d: The same for odd d, with the additional vector a'. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-
-### 7.5, lemma
-
-**Informal statement** (printed text):
-
-> Let $R\theta\le1/(10k)$ and $M\le\lfloor L/(3R)\rfloor^k$. If $\delta=1$, let also $R\ge2$ and $M\ge2$. We take $M$ of these boxes. For $\delta=0$ we choose a vector as in Lemma 7.1 in each box. For $\delta=1$ we take the linking caps $b_c$ in the first two boxes $Q(c)$ and choose a vector as in Lemma 7.2 in each other box. These $M$ vectors are admissible.
-
-**Status:** proved.
-
-**Lean theorem** `CountingPolytopes.lem_families_even` (file `CountingPolytopes/Statements.lean`):
-
-```lean
-theorem CountingPolytopes.lem_families_even {n m : ℕ} [NeZero n] (hn : 200 ≤ n) {R : ℕ} (hR : 1 ≤ R)
-  (hr : ↑R * PT4.Cap.th n ≤ 1 / (10 * ↑(m + 1))) :
-  ∃ (c : Fin ((n / 16 / (3 * R)) ^ (m + 1)) → PT4.Dim.Ce (m + 1) n),
-    (∀ (i : Fin ((n / 16 / (3 * R)) ^ (m + 1))) (t : PT4.Dim.Ce (m + 1) n),
-        Short.Box.InBox R (c i) t → Short.Fam.Om0 t) ∧
-      (∀ (i j : Fin ((n / 16 / (3 * R)) ^ (m + 1))) (t : PT4.Dim.Ce (m + 1) n),
-          Short.Box.InBox R (c i) t → Short.Box.InBox R (c j) t → i = j) ∧
-        ∀ (M : ℕ) (σ : Fin M → Fin ((n / 16 / (3 * R)) ^ (m + 1))),
-          Function.Injective σ →
-            ∀ (w : Fin M → PT4.Dim.Sp (m + 1)),
-              (∀ (i : Fin M), ∃ e ∈ Short.Rays.Ch (m + 1) R, w i ∈ Short.Box.capRay R (c (σ i)) e) →
-                Short.Adm.AdmPE n w ∧ PT4.Dim.AdmE n w
-```
-
-```text
-'CountingPolytopes.lem_families_even' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `NeZero n` (instance)
-  - `200 ≤ n` (named `hn`)
-  - `1 ≤ R` (named `hR`)
-  - `↑R * PT4.Cap.th n ≤ 1 / (10 * ↑(m + 1))` (named `hr`)
-
-**Lean theorem** `CountingPolytopes.lem_families_odd` (file `CountingPolytopes/Statements.lean`):
-
-```lean
-theorem CountingPolytopes.lem_families_odd {n m : ℕ} [NeZero n] (hn : 200 ≤ n) (ho : Odd n) {R : ℕ} (hR : 2 ≤ R)
-  (hr : ↑R * PT4.Cap.th n ≤ 1 / (10 * ↑(m + 1))) :
-  ∃ (c : Fin ((n / 16 / (3 * R)) ^ (m + 1)) → PT4.Dim.Ce (m + 1) n),
-    (∀ (i : Fin ((n / 16 / (3 * R)) ^ (m + 1))) (t : PT4.Dim.Ce (m + 1) n),
-        Short.Box.InBox R (c i) t → Short.Fam.Om0 t) ∧
-      (∀ (i j : Fin ((n / 16 / (3 * R)) ^ (m + 1))) (t : PT4.Dim.Ce (m + 1) n),
-          Short.Box.InBox R (c i) t → Short.Box.InBox R (c j) t → i = j) ∧
-        ∀ (M : ℕ) (hM : 2 ≤ M) (σ : Fin M → Fin ((n / 16 / (3 * R)) ^ (m + 1))),
-          Function.Injective σ →
-            ∀ (w : Fin M → PT4.Dim.Sp (m + 1) × ℝ),
-              w ⟨0, Decidable.byContradiction fun (a : ¬0 < M) ↦ CountingPolytopes.lem_families_odd._proof_1 M hM a⟩ =
-                  Short.Link.cap
-                    (c
-                      (σ
-                        ⟨0,
-                          Decidable.byContradiction fun (a : ¬0 < M) ↦
-                            CountingPolytopes.lem_families_odd._proof_1 M hM a⟩)) →
-                w
-                      ⟨1,
-                        Decidable.byContradiction fun (a : ¬1 < M) ↦
-                          CountingPolytopes.lem_families_odd._proof_2 M hM a⟩ =
-                    Short.Link.cap
-                      (c
-                        (σ
-                          ⟨1,
-                            Decidable.byContradiction fun (a : ¬1 < M) ↦
-                              CountingPolytopes.lem_families_odd._proof_2 M hM a⟩)) →
-                  (∀ (i : Fin M),
-                      2 ≤ ↑i → ∃ e ∈ Short.Rays.ChO (m + 1) R, w i ∈ Short.Box.capRayO R (c (σ i)) e.1 e.2) →
-                    Short.Adm.AdmPO n w ∧ PT4.Dim.AdmO n w
-```
-
-```text
-'CountingPolytopes.lem_families_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `NeZero n` (instance)
-  - `200 ≤ n` (named `hn`)
-  - `Odd n` (named `ho`)
-  - `2 ≤ R` (named `hR`)
-  - `↑R * PT4.Cap.th n ≤ 1 / (10 * ↑(m + 1))` (named `hr`)
-
-**Definitions of the project:** [`PT4.Cap.th`](VERIFY.md#def-pt4-cap-th), [`PT4.Dim.Ce`](VERIFY.md#def-pt4-dim-ce), [`Short.Box.InBox`](#def-short-box-inbox), [`Short.Fam.Om0`](#def-short-fam-om0), [`PT4.Dim.Sp`](VERIFY.md#def-pt4-dim-sp), [`PT4.Dim.Of`](#def-pt4-dim-of), [`Short.Rays.Ch`](#def-short-rays-ch), [`Short.Box.capRay`](#def-short-box-capray), [`Short.Adm.AdmPE`](#def-short-adm-admpe), [`PT4.Dim.AdmE`](VERIFY.md#def-pt4-dim-adme), [`Short.Link.cap`](#def-short-link-cap), [`Short.Rays.ChO`](#def-short-rays-cho), [`Short.Box.capRayO`](#def-short-box-caprayo), [`Short.Adm.AdmPO`](#def-short-adm-admpo), [`PT4.Dim.AdmO`](VERIFY.md#def-pt4-dim-admo).
-
-**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
-
-- `n / 16` is `L`, and `Om0` is the printed set `Ω₀`. The paper fixes `⌊L/(3R)⌋^k` disjoint boxes in `Ω₀`. Lean says that such boxes exist, and it proves the lemma for each choice of `M` of them. The
-  choice is the injective map `σ`; it exists exactly if `M ≤ ⌊L/(3R)⌋^k`.
-- The vector is chosen separately in each box. For odd `d` the first two boxes have the numbers 0 and 1, and `Short.Link.cap c` is the linking cap `b_c`.
-- The conclusion is Definition 5.2 in the printed form (`AdmPE`, `AdmPO`) and in the kernel form (`AdmE`, `AdmO`).
-- The paper has `n` prime. Lean uses only `n ≥ 200`, and for odd `d` that `n` is odd. Lean allows `k = 1` for even and for odd `d`.
-- The proof is in `ShortProofs/BoxFamilies.lean`; it follows the printed proof.
-
-Reader verdicts:
-
-- `CountingPolytopes.lem_families_even`: SAME, Lemma 7.5, even d: The disjoint boxes are fixed first; then each choice of M of them and of a ray in each gives admissible vectors. It does not need that n is a prime number. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-- `CountingPolytopes.lem_families_odd`: SAME, Lemma 7.5, odd d: The same for odd d with R >= 2, M >= 2 and the linking caps in the first two boxes. It needs only that n is odd. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-
-### 7.6, proposition
-
-**Informal statement** (printed text):
-
-> (a) Each combinatorial type of $d$-polytopes with $N$ vertices has at least $N!/N^d$ labelled types.
->
-> (b) Let $d\ge4$ and $\varepsilon>0$. For all sufficiently large $N$ there are at least
-> \[
-> N^{(d(\lfloor d/2\rfloor-1)+1-\varepsilon)N}
-> \]
-> labelled types of projectively unique $d$-polytopes with $N$ vertices.
->
-> (c) Let $d\ge1$ and $\varepsilon>0$. For all sufficiently large $N$ there are at most $N^{(d^2-1+\varepsilon)N}$ combinatorial types of $d$-polytopes with $N$ vertices.
-
-**Status:** proved relative to a cited hypothesis.
-
-**Assumption of this entry** (from `CLAIMS.tsv`): (a) and (b): none; (c), types_upper: Alon 1986, The number of polytopes, configurations and real matroids, Theorem 5.1
-
-**Lean theorem** `CountingPolytopes.Labelled.labelled_of_type` (file `CountingPolytopes/Remarks/LabelledTypes.lean`):
-
-```lean
-theorem CountingPolytopes.Labelled.labelled_of_type {N d : ℕ} {v : Fin N → Fin d → ℝ} (hv : PU6.IsPolytope v) :
-  ↑N.factorial / ↑N ^ d ≤
-    ↑(Nat.card (CountingPolytopes.Labelled.LabelledTypes d N fun (w : Fin N → Fin d → ℝ) ↦ PU6.CombEquiv v w))
-```
-
-```text
-'CountingPolytopes.Labelled.labelled_of_type' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none** for this theorem. The assumption of this entry concerns another theorem of the entry.
-- Conditions of the statement itself:
-  - `PU6.IsPolytope v` (named `hv`)
-
-**Lean theorem** `CountingPolytopes.Labelled.labelled_lower` (file `CountingPolytopes/Remarks/LabelledTypes.lean`):
-
-```lean
-theorem CountingPolytopes.Labelled.labelled_lower (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) :
-  ∃ (N0 : ℕ),
-    ∀ (N : ℕ),
-      N0 ≤ N →
-        ↑N ^ ((↑d * (↑(d / 2) - 1) + 1 - ε) * ↑N) ≤
-          ↑(Nat.card (CountingPolytopes.Labelled.LabelledTypes d N PU6.ProjectivelyUnique))
-```
-
-```text
-'CountingPolytopes.Labelled.labelled_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none** for this theorem. The assumption of this entry concerns another theorem of the entry.
-- Conditions of the statement itself:
-  - `4 ≤ d` (named `hd`)
-  - `0 < ε` (named `hε`)
-
-**Lean theorem** `CountingPolytopes.Labelled.types_upper` (file `CountingPolytopes/Remarks/LabelledTypes.lean`):
-
-```lean
-theorem CountingPolytopes.Labelled.types_upper (d : ℕ)
-  (alon :
-    ∀ (ε : ℝ),
-      0 < ε →
-        ∃ (N0 : ℕ),
-          ∀ (N : ℕ),
-            N0 ≤ N →
-              ↑(Nat.card (CountingPolytopes.Labelled.LabelledTypes d N fun (x : Fin N → Fin d → ℝ) ↦ True)) ≤
-                ↑N ^ ((↑d ^ 2 + ε) * ↑N))
-  (ε : ℝ) (hε : 0 < ε) :
-  ∃ (N0 : ℕ),
-    ∀ (N : ℕ),
-      N0 ≤ N →
-        ↑(Nat.card (CountingPolytopes.Labelled.Types d N fun (x : Fin N → Fin d → ℝ) ↦ True)) ≤
-          ↑N ^ ((↑d ^ 2 - 1 + ε) * ↑N)
-```
-
-```text
-'CountingPolytopes.Labelled.types_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- **Published theorem, assumed and not proved here:** `alon : ∀ (ε : ℝ), 0 < ε → ∃ (N0 : ℕ), ∀ (N : ℕ), N0 ≤ N → ↑(Nat.card (CountingPolytopes.Labelled.LabelledTypes d N fun (x : Fin N → Fin d → ℝ) ↦ True)) ≤ ↑N ^ ((↑d ^ 2 + ε) * ↑N)`. Source: N. Alon, The number of polytopes, configurations and real matroids, Mathematika 33 (1986), Theorem 5.1, in the form in which the paper cites it: for each fixed `d` and each `ε > 0` there are at most `N^((d² + ε)N)` labelled types of `d`-polytopes with `N` vertices, for all large `N`.
-- Conditions of the statement itself:
-  - `0 < ε` (named `hε`)
-
-**Lean theorem** `CountingPolytopes.Labelled.card_aut_le` (file `CountingPolytopes/Remarks/LabelledTypes.lean`):
-
-```lean
-theorem CountingPolytopes.Labelled.card_aut_le {N d : ℕ} {v : Fin N → Fin d → ℝ} (hv : PU6.IsPolytope v) :
-  Nat.card { σ : Equiv.Perm (Fin N) // PU6.IsCombIso v v σ } ≤ N ^ d
-```
-
-```text
-'CountingPolytopes.Labelled.card_aut_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none** for this theorem. The assumption of this entry concerns another theorem of the entry.
-- Conditions of the statement itself:
-  - `PU6.IsPolytope v` (named `hv`)
-
-**Definitions of the project:** [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`CountingPolytopes.Labelled.LabelledTypes`](VERIFY.md#def-countingpolytopes-labelled-labelledtypes), [`PU6.CombEquiv`](VERIFY.md#def-pu6-combequiv), [`PU6.ProjectivelyUnique`](VERIFY.md#def-pu6-projectivelyunique), [`CountingPolytopes.Labelled.Types`](VERIFY.md#def-countingpolytopes-labelled-types), [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso).
-
-**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
-
-Printed display (1.1): "Let $u(d,N)$ be the number of types of projectively unique $d$-polytopes with $N$ vertices. For each $d\ge4$, each $\varepsilon>0$ and all large $N$ we have $N^{(d(\lfloor d/2\rfloor-1)-\varepsilon)N} \le u(d,N) \le N^{(d^2-1+\varepsilon)N}$, where the second inequality uses [Al, Theorem 5.1]."
-* LabelledTypes d N P : the sets of the vertex sets of the faces of the d-polytopes with the vertices v 0, ..., v (N-1) and the property P. So two polytopes have the same labelled type exactly if the identity of the labels is an isomorphism of the face lattices. Types d N P : the classes of these polytopes up to combinatorial equivalence. Both are finite, so `Nat.card` is the true number.
-* card_aut_le : a d-polytope with N vertices has at most N^d combinatorial automorphisms.
-* labelled_of_type : part (a). The labelled types of the type of v are those of the polytopes that are combinatorially equivalent to v.
-* labelled_lower : part (b), with no hypothesis.
-* types_upper : part (c). The hypothesis `alon` is N. Alon, The number of polytopes, configurations and real matroids (1986), Theorem 5.1, as the paper cites it: "the number of labelled types is at most $N^{(d^2+\varepsilon)N}$ for each $\varepsilon>0$ and all large $N$".
-* unique_types_upper : the same bound for u(d, N), with the same hypothesis. With Theorem 1.2 it is display (1.1) with d² - 1 in the place of d².
-Differences from the text: (1) The library counts a labelled type by its set of faces. (2) `alon` is assumed only for the given d. (3) In the proof the d vertices come from successive quotients by rays, not from a complete flag that is chosen first.
-
-Reader verdicts:
-
-- `CountingPolytopes.Labelled.labelled_of_type`: SAME, Proposition 7.6 (a): Every d-polytope with N vertices, no hypothesis; at least N!/N^d labelled face systems are realized by polytopes of its type. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.Labelled.labelled_lower`: SAME, Proposition 7.6 (b): The same exponent, labelled projectively unique types, the bound on N after epsilon; d >= 4 is the printed range. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.Labelled.types_upper`: SAME, Proposition 7.6 (c): The same exponent, all unlabelled types; conditional on the hypothesis `alon`, which is word for word the bound of Alon (Theorem 5.1) as the paper cites it. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.Labelled.card_aut_le`: SAME, the step |Aut| <= N^d in the proof of Proposition 7.6 (a): For all N and d, at most N^d permutations of the labels keep the faces. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-
-### 7.7, theorem
-
-**Informal statement** (printed text):
-
-> Let $d\ge4$ and $\varepsilon>0$. There is a number $c>0$ with the following property. For all sufficiently large $N$ there is a prime number $n\ge cN$ such that at least $N^{(d(\lfloor d/2\rfloor-1)-\varepsilon)N}$ combinatorial types of projectively unique $d$-polytopes with exactly $N$ vertices satisfy:
->
-> (a) the least field of the type is $\mathbb Q\bigl(\cos\frac{2\pi}n\bigr)$, and this field has degree $\frac{n-1}2$ over $\mathbb Q$;
->
-> (b) no polytope of the type has all its vertices on a sphere.
-
-**Status:** proved.
-
-**Lean theorem** `CountingPolytopes.OneLeast.count_one_field` (file `CountingPolytopes/Remarks/OneLeastField.lean`):
-
-```lean
-theorem CountingPolytopes.OneLeast.count_one_field (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) :
-  ∃ (c : ℝ),
-    0 < c ∧
-      ∃ (N0 : ℕ),
-        ∀ (N : ℕ),
-          N0 ≤ N →
-            ∃ (n : ℕ),
-              Nat.Prime n ∧
-                c * ↑N ≤ ↑n ∧
-                  2 * Module.finrank ℚ ↥ℚ⟮Real.cos (2 * Real.pi / ↑n)⟯ + 1 = n ∧
-                    ∃ (K : ℕ) (v : Fin K → Fin N → Fin d → ℝ),
-                      ↑N ^ ((↑d * (↑(d / 2) - 1) - ε) * ↑N) ≤ ↑K ∧
-                        (∀ (t : Fin K), PU6.IsPolytope (v t) ∧ PU6.ProjectivelyUnique (v t)) ∧
-                          (∀ (t t' : Fin K), t ≠ t' → ¬PU6.CombEquiv (v t) (v t')) ∧
-                            ∀ (t : Fin K),
-                              CountingPolytopes.HubField.IsLeastField (v t) ℚ⟮Real.cos (2 * Real.pi / ↑n)⟯ ∧
-                                ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ),
-                                  PU6.IsPolytope w →
-                                    PU6.CombEquiv (v t) w →
-                                      ∀ (z : Fin d → ℝ) (R : ℝ), ¬∀ (i : κ), ∑ j : Fin d, (w i j - z j) ^ 2 = R
-```
-
-```text
-'CountingPolytopes.OneLeast.count_one_field' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `4 ≤ d` (named `hd`)
-  - `0 < ε` (named `hε`)
-
-**Lean theorem** `CountingPolytopes.CountLaws.count_large_fields` (file `CountingPolytopes/Remarks/CountLaws.lean`):
-
-```lean
-theorem CountingPolytopes.CountLaws.count_large_fields (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) :
-  ∃ (c : ℝ),
-    0 < c ∧
-      ∃ (N0 : ℕ),
-        ∀ (N : ℕ),
-          N0 ≤ N →
-            ∃ (K : ℕ) (v : Fin K → Fin N → Fin d → ℝ),
-              ↑N ^ ((↑d * (↑(d / 2) - 1) - ε) * ↑N) ≤ ↑K ∧
-                (∀ (t : Fin K), PU6.IsPolytope (v t) ∧ PU6.ProjectivelyUnique (v t)) ∧
-                  (∀ (t t' : Fin K), t ≠ t' → ¬PU6.CombEquiv (v t) (v t')) ∧
-                    ∀ (t : Fin K) (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ),
-                      PU6.IsPolytope w →
-                        PU6.CombEquiv (v t) w →
-                          (∀ (z : Fin d → ℝ) (R : ℝ), ¬∀ (i : κ), ∑ j : Fin d, (w i j - z j) ^ 2 = R) ∧
-                            ∀ (L : IntermediateField ℚ ℝ) [FiniteDimensional ℚ ↥L],
-                              (∀ (i : κ) (j : Fin d), w i j ∈ L) → c * ↑N ≤ ↑(Module.finrank ℚ ↥L)
-```
-
-```text
-'CountingPolytopes.CountLaws.count_large_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `4 ≤ d` (named `hd`)
-  - `0 < ε` (named `hε`)
-
-**Definitions of the project:** [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.ProjectivelyUnique`](VERIFY.md#def-pu6-projectivelyunique), [`PU6.CombEquiv`](VERIFY.md#def-pu6-combequiv), [`CountingPolytopes.HubField.IsLeastField`](VERIFY.md#def-countingpolytopes-hubfield-isleastfield).
-
-**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
-
-* count_one_field : the theorem. The types are given as a list of `K` polytopes, no two of them combinatorially equivalent, with `K` at least the printed number. The degree `f` is stated as `2 f + 1 = n`. `IsLeastField v K` is the definition of Section 4.6: for each subfield `L` of `ℝ`, some polytope of the type has all vertex coordinates in `L` if and only if `K ⊆ L`. No published result is assumed.
-* For the vectors in boxes the Lean proof applies an `L`-linear projection of `ℝ` onto `L` to the coordinates. The print takes each vertex as the common kernel of the valid forms (Lemma 5.4), whose coefficients are in `L`. For odd `d` Lean divides by another positive form of the same kind.
-* count_large_fields : an earlier form of (a): each number field `L ⊂ ℝ` that contains all vertex coordinates of a polytope of one of the types has degree at least `cN` over `ℚ`. It follows from the printed (a), with another `c`. The entry on the slack ideals uses this form.
-
-Reader verdicts:
-
-- `CountingPolytopes.OneLeast.count_one_field`: SAME, Theorem 7.7: c depends on d and epsilon, as printed; both (a) and (b) are there. The Lean statement was read without its proof and compared with the printed text.
-- `CountingPolytopes.CountLaws.count_large_fields`: SAME, Theorem 7.7: c is chosen after d and epsilon and before N; the count, the degree >= cN and "not on a sphere" hold for every equivalent polytope. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-
-The verdict on `count_large_fields` is older: it compares with an earlier printed text, in which (a) was the lower bound for the degree. No reader repeated it.
-
-### Section 7.7, text of the section: rational coordinates and slack ideals of the types of Theorem 7.7
-
-**Informal statement** (printed text):
-
-> More generally, each number field $L\subset\RR$ that contains all vertex coordinates of a polytope of these types has degree at least $\frac{n-1}2$, so at least $\frac c3N$. The slack ideals of these types are not toric, by [GMTW, Corollary 5.1].
-
-**Status:** proved.
-
-**Lean theorem** `CountingPolytopes.ToricRational.not_toric_of_degree` (file `CountingPolytopes/Remarks/ToricRational.lean`):
-
-```lean
-theorem CountingPolytopes.ToricRational.not_toric_of_degree {d N : ℕ} {v : Fin N → Fin d → ℝ} (hv : PU6.IsPolytope v)
-  (hu : PU6.ProjectivelyUnique v) {c : ℝ} (hc : 0 < c) (hN : 1 / c < ↑N)
-  (h :
-    ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ),
-      PU6.IsPolytope w →
-        PU6.CombEquiv v w →
-          ∀ (L : IntermediateField ℚ ℝ) [FiniteDimensional ℚ ↥L],
-            (∀ (i : κ) (j : Fin d), w i j ∈ L) → c * ↑N ≤ ↑(Module.finrank ℚ ↥L)) :
-  ¬PL.F2.IsToric (PL.F2.slackIdeal v)
-```
-
-```text
-'CountingPolytopes.ToricRational.not_toric_of_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `PU6.IsPolytope v` (named `hv`)
-  - `PU6.ProjectivelyUnique v` (named `hu`)
-  - `0 < c` (named `hc`)
-  - `1 / c < ↑N` (named `hN`)
-  - `∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ), PU6.IsPolytope w → PU6.CombEquiv v w → ∀ (L : IntermediateField ℚ ℝ) [FiniteDimensional ℚ ↥L], (∀ (i : κ) (j : Fin d), w i j ∈ L) → c * ↑N ≤ ↑(Module.finrank ℚ ↥L)` (named `h`)
-
-**Lean theorem** `CountingPolytopes.ToricRational.rational_of_toric` (file `CountingPolytopes/Remarks/ToricRational.lean`):
-
-```lean
-theorem CountingPolytopes.ToricRational.rational_of_toric {ι : Type} [Fintype ι] {d : ℕ} {v : ι → Fin d → ℝ}
-  (hv : PU6.IsPolytope v) (hu : PU6.ProjectivelyUnique v) (hT : PL.F2.IsToric (PL.F2.slackIdeal v)) :
-  ∃ (w : ι → Fin d → ℚ),
-    (PU6.IsPolytope fun (i : ι) (k : Fin d) ↦ ↑(w i k)) ∧
-      (PU6.CombEquiv v fun (i : ι) (k : Fin d) ↦ ↑(w i k)) ∧
-        PU6.IsProjIso v (fun (i : ι) (k : Fin d) ↦ ↑(w i k)) (Equiv.refl ι)
-```
-
-```text
-'CountingPolytopes.ToricRational.rational_of_toric' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `PU6.IsPolytope v` (named `hv`)
-  - `PU6.ProjectivelyUnique v` (named `hu`)
-  - `PL.F2.IsToric (PL.F2.slackIdeal v)` (named `hT`)
-
-**Lean theorem** `CountingPolytopes.SlackLargeFields.large_types_not_toric` (file `CountingPolytopes/Remarks/SlackLargeFields.lean`):
-
-```lean
-theorem CountingPolytopes.SlackLargeFields.large_types_not_toric (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) :
-  ∃ (c : ℝ),
-    0 < c ∧
-      ∃ (N0 : ℕ),
-        ∀ (N : ℕ),
-          N0 ≤ N →
-            ∃ (K : ℕ) (v : Fin K → Fin N → Fin d → ℝ),
-              ↑N ^ ((↑d * (↑(d / 2) - 1) - ε) * ↑N) ≤ ↑K ∧
-                (∀ (t : Fin K), PU6.IsPolytope (v t) ∧ PU6.ProjectivelyUnique (v t)) ∧
-                  (∀ (t t' : Fin K), t ≠ t' → ¬PU6.CombEquiv (v t) (v t')) ∧
-                    (1 / c < ↑N →
-                      ∀ (t : Fin K),
-                        (∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℚ),
-                            (PU6.IsPolytope fun (i : κ) (k : Fin d) ↦ ↑(w i k)) →
-                              ¬PU6.CombEquiv (v t) fun (i : κ) (k : Fin d) ↦ ↑(w i k)) ∧
-                          ¬PL.F2.IsToric (PL.F2.slackIdeal (v t)))
-```
-
-```text
-'CountingPolytopes.SlackLargeFields.large_types_not_toric' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `4 ≤ d` (named `hd`)
-  - `0 < ε` (named `hε`)
-
-**Lean theorem** `CountingPolytopes.LargeFieldTypes.large_field_types` (file `CountingPolytopes/Remarks/LargeFieldTypes.lean`):
-
-```lean
-theorem CountingPolytopes.LargeFieldTypes.large_field_types (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) :
-  ∃ (c : ℝ),
-    0 < c ∧
-      ∃ (N0 : ℕ),
-        ∀ (N : ℕ),
-          N0 ≤ N →
-            ∃ (K : ℕ) (v : Fin K → Fin N → Fin d → ℝ),
-              ↑N ^ ((↑d * (↑(d / 2) - 1) - ε) * ↑N) ≤ ↑K ∧
-                (∀ (t : Fin K), PU6.IsPolytope (v t) ∧ PU6.ProjectivelyUnique (v t)) ∧
-                  (∀ (t t' : Fin K), t ≠ t' → ¬PU6.CombEquiv (v t) (v t')) ∧
-                    ∀ (t : Fin K) (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ),
-                      PU6.IsPolytope w →
-                        PU6.CombEquiv (v t) w →
-                          (∀ (L : IntermediateField ℚ ℝ) [FiniteDimensional ℚ ↥L],
-                              (∀ (i : κ) (j : Fin d), w i j ∈ L) → c * ↑N ≤ ↑(Module.finrank ℚ ↥L)) ∧
-                            (∀ (z : Fin d → ℝ) (R : ℝ), ¬∀ (i : κ), ∑ j : Fin d, (w i j - z j) ^ 2 = R) ∧
-                              (1 / c < ↑N →
-                                (¬∀ (i : κ) (j : Fin d), ∃ (q : ℚ), w i j = ↑q) ∧ ¬PL.F2.IsToric (PL.F2.slackIdeal w))
-```
-
-```text
-'CountingPolytopes.LargeFieldTypes.large_field_types' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `4 ≤ d` (named `hd`)
-  - `0 < ε` (named `hε`)
-
-**Definitions of the project:** [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.ProjectivelyUnique`](VERIFY.md#def-pu6-projectivelyunique), [`PU6.CombEquiv`](VERIFY.md#def-pu6-combequiv), [`PL.F2.IsToric`](#def-pl-f2-istoric), [`PL.F2.NI`](#def-pl-f2-ni), [`PL.F2.slackIdeal`](#def-pl-f2-slackideal), [`PU6.IsProjIso`](VERIFY.md#def-pu6-isprojiso).
-
-**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
-
-`not_toric_of_degree`: if each combinatorially equivalent polytope with coordinates in a number field `L` has `c N ≤ [L:ℚ]`, which is the earlier form of part (a) of Theorem 7.7 (see the entry on this theorem), and `N > 1/c`, then the slack ideal is not toric. `rational_of_toric` is the step for which the paper cites [GMTW]; it is proved for projectively unique polytopes and is not a hypothesis. `large_types_not_toric` gives, for large `N`, a family of the size of Theorem 7.7 without rational coordinates and without toric slack ideals.
-
-`large_field_types` (file `Remarks/LargeFieldTypes.lean`) has the earlier form of Theorem 7.7 and both sentences for one family of types and one number `c`. In this form (a) is only the lower bound `c N ≤ [L:ℚ]`; the prime number `n`, the least field and its degree are in `CountingPolytopes.OneLeast.count_one_field`. The theorem has, for each polytope that is combinatorially equivalent to one of the family, this lower bound, part (b), and, if `N > 1/c`, "not all coordinates are rational" and "the slack ideal is not toric". The condition `N > 1/c` holds for all sufficiently large `N`. The corollary that the paper cites is not a hypothesis. The first printed sentence is `count_large_fields` of the entry on Theorem 7.7, with some constant in the place of `c/3`.
-
-Reader verdicts:
-
-- `CountingPolytopes.ToricRational.not_toric_of_degree`: SAME, after Theorem 7.7, the slack ideals are not toric: Its hypotheses are projective uniqueness, part (a) with the same c, and N > 1/c. The printed sentence on rational coordinates is not a conclusion. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.ToricRational.rational_of_toric`: WEAKER, Sections 4 and 7, the cited step from a toric slack ideal to rational coordinates: Missing: polytopes that are not projectively unique. It is enough for both uses in the paper. `CountingPolytopes.SlackIdealsNotToric.slack_not_toric` and `CountingPolytopes.LargeFieldTypes.large_field_types` are the two uses. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.SlackLargeFields.large_types_not_toric`: WEAKER, after Theorem 7.7: Missing: that its types are those of Theorem 7.7. It gives a family of the same size with both conclusions, but without part (a) and part (b), so its c is not tied to the printed one. `LargeFieldTypes.large_field_types` has all of this for one family. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.LargeFieldTypes.large_field_types`: SAME, Theorem 7.7 and the two sentences after its proof: c depends on d and epsilon only and comes before N; the count, exactly N vertices, uniqueness, inequivalence, (a), (b), and for N > 1/c no rational coordinates and a slack ideal that is not toric. "Toric" is the definition of the cited paper. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-
-The verdicts on `not_toric_of_degree`, `large_types_not_toric` and `large_field_types` are older: they compare with an earlier printed text, in which part (a) of Theorem 7.7 was the lower bound for the degree. No reader repeated them.
-
-### 7.9, addition after the theorem: one least field
-
-**Informal statement** (printed text):
-
-> [...] there is a constant $c'>0$ that depends only on $d$ such that for all sufficiently large $N$ there is a prime number $n\ge N/(c'\log N)$ with the following property. The bound of Theorem 7.9 holds for the number of the types of projectively unique $d$-polytopes with exactly $N$ vertices that have two further properties. They have the least field $\mathbb Q(\cos\frac{2\pi}n)$, of degree $\frac{n-1}2$ over $\mathbb Q$, and they have no realization with all vertices on a sphere.
-
-**Status:** proved.
-
-**Lean theorem** `CountingPolytopes.OneLeast.second_one_field` (file `CountingPolytopes/Remarks/OneLeastField.lean`):
-
-```lean
-theorem CountingPolytopes.OneLeast.second_one_field (d : ℕ) (hd : 4 ≤ d) :
-  ∃ (c : ℝ) (c' : ℝ),
-    0 < c' ∧
-      ∃ (N0 : ℕ),
-        ∀ (N : ℕ),
-          N0 ≤ N →
-            ∃ (n : ℕ),
-              Nat.Prime n ∧
-                ↑N / (c' * Real.log ↑N) ≤ ↑n ∧
-                  2 * Module.finrank ℚ ↥ℚ⟮Real.cos (2 * Real.pi / ↑n)⟯ + 1 = n ∧
-                    ∃ (K : ℕ) (v : Fin K → Fin N → Fin d → ℝ),
-                      Real.exp
-                            (↑d * (↑(d / 2) - 1) * ↑N * Real.log ↑N - ↑d * ↑(d / 2) * ↑N * Real.log (Real.log ↑N) -
-                              c * ↑N) ≤
-                          ↑K ∧
-                        (∀ (t : Fin K), PU6.IsPolytope (v t) ∧ PU6.ProjectivelyUnique (v t)) ∧
-                          (∀ (t t' : Fin K), t ≠ t' → ¬PU6.CombEquiv (v t) (v t')) ∧
-                            ∀ (t : Fin K),
-                              CountingPolytopes.HubField.IsLeastField (v t) ℚ⟮Real.cos (2 * Real.pi / ↑n)⟯ ∧
-                                ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ),
-                                  PU6.IsPolytope w →
-                                    PU6.CombEquiv (v t) w →
-                                      ∀ (z : Fin d → ℝ) (R : ℝ), ¬∀ (i : κ), ∑ j : Fin d, (w i j - z j) ^ 2 = R
-```
-
-```text
-'CountingPolytopes.OneLeast.second_one_field' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `4 ≤ d` (named `hd`)
-
-**Definitions of the project:** [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.ProjectivelyUnique`](VERIFY.md#def-pu6-projectivelyunique), [`PU6.CombEquiv`](VERIFY.md#def-pu6-combequiv), [`CountingPolytopes.HubField.IsLeastField`](VERIFY.md#def-countingpolytopes-hubfield-isleastfield).
-
-**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
-
-* The constant `c` of the bound is a new constant for this family; Lean does not say that it is the `c` of Theorem 7.9. Both constants depend only on `d`. No published result is assumed.
-
-Reader verdicts:
-
-- `CountingPolytopes.OneLeast.second_one_field`: SAME, the text after Theorem 7.9. The Lean statement was read without its proof and compared with the printed text.
-
-### Section 7.10, text of the section: the largest order of the number of facets
-
-**Informal statement** (printed text):
-
-> By the Upper Bound Theorem a $d$-polytope with $N$ vertices has at most a constant times $N^{\lfloor d/2\rfloor}$ facets, where the constant depends only on $d$. The next proposition shows that very many projectively unique polytopes reach this order.
-
-**Status:** proved.
-
-**Lean theorem** `CountingPolytopes.FacetBound.facets_order` (file `CountingPolytopes/Remarks/FacetBound.lean`):
-
-```lean
-theorem CountingPolytopes.FacetBound.facets_order (d : ℕ) :
-  ∃ (c : ℕ),
-    ∀ (N : ℕ) (v : Fin N → Fin d → ℝ),
-      PU6.IsPolytope v → Nat.card { Z : Set (Fin N) // PT4Fin.IsFacet v Z } ≤ c * N ^ (d / 2)
-```
-
-```text
-'CountingPolytopes.FacetBound.facets_order' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions in front of the statement: none. Lean lists none.
-
-**Lean theorem** `CountingPolytopes.FacetBound.facets_le` (file `CountingPolytopes/Remarks/FacetBound.lean`):
-
-```lean
-theorem CountingPolytopes.FacetBound.facets_le {ι : Type} [Fintype ι] {d : ℕ} {v : ι → Fin d → ℝ} (hv : PU6.IsPolytope v) :
-  Nat.card { Z : Set ι // PT4Fin.IsFacet v Z } ≤ 2 * ∑ j ∈ Finset.range (d / 2 + 1), (Fintype.card ι).choose j
-```
-
-```text
-'CountingPolytopes.FacetBound.facets_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `PU6.IsPolytope v` (named `hv`)
-
-**Definitions of the project:** [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PT4Fin.IsFacet`](#def-pt4fin-isfacet).
-
-**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
-
-`facets_order`: the first sentence, with the constant `2^(⌊d/2⌋+1)`. `facets_le`: at most `2 ∑_(j ≤ ⌊d/2⌋) C(N, j)` facets. Both have a proof of their own; the Upper Bound Theorem, which gives the exact maximum, is not stated and not used. The second sentence is Proposition 7.10.
-
-Reader verdicts:
-
-- `CountingPolytopes.FacetBound.facets_order`: SAME, Section 7.10, the first sentence: The constant depends only on d. That the order is reached is not stated. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.FacetBound.facets_le`: STRONGER, Section 7.10, the first sentence: An explicit bound, 2 times the sum of C(N,j) for j <= floor(d/2). The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-
-### Section 7.10, text of the section: the dual, and Theorems 1.1 and 1.2 for facets
-
-**Informal statement** (printed text):
-
-> The dual of a projectively unique polytope is projectively unique [McMullen, Theorem 3.3]. So Theorems 1.1 and 1.2 are also true with the number of facets in the place of the number of vertices.
-
-**Status:** proved.
-
-**Lean theorem** `CountingPolytopes.Duals.dual_unique` (file `CountingPolytopes/Remarks/Duals.lean`):
-
-```lean
-theorem CountingPolytopes.Duals.dual_unique {ι κ : Type} [Fintype ι] [Fintype κ] {d : ℕ} {v : ι → Fin d → ℝ}
-  {w : κ → Fin d → ℝ} (hv : PU6.IsPolytope v) (hu : PU6.ProjectivelyUnique v) (hw : PU6.IsPolytope w)
-  (h : CountingPolytopes.Duals.IsDual v w) : PU6.ProjectivelyUnique w
-```
-
-```text
-'CountingPolytopes.Duals.dual_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `PU6.IsPolytope v` (named `hv`)
-  - `PU6.ProjectivelyUnique v` (named `hu`)
-  - `PU6.IsPolytope w` (named `hw`)
-  - `CountingPolytopes.Duals.IsDual v w` (named `h`)
-
-**Lean theorem** `CountingPolytopes.Duals.exists_dual` (file `CountingPolytopes/Remarks/Duals.lean`):
-
-```lean
-theorem CountingPolytopes.Duals.exists_dual {ι : Type} [Fintype ι] {d : ℕ} (v : ι → Fin d → ℝ) (hv : PU6.IsPolytope v) :
-  ∃ (w : Fin (CountingPolytopes.Duals.facetNumber v) → Fin d → ℝ),
-    PU6.IsPolytope w ∧ CountingPolytopes.Duals.IsDual v w ∧ CountingPolytopes.Duals.facetNumber w = Nat.card ι
-```
-
-```text
-'CountingPolytopes.Duals.exists_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `PU6.IsPolytope v` (named `hv`)
-
-**Lean theorem** `CountingPolytopes.Duals.theorem_1_1_facets` (file `CountingPolytopes/Remarks/Duals.lean`):
-
-```lean
-theorem CountingPolytopes.Duals.theorem_1_1_facets (d : ℕ) (hd : 4 ≤ d) (N : ℕ) (hN : d + 17 ≤ N) :
-  ∃ (n : ℕ) (w : Fin n → Fin d → ℝ),
-    PU6.IsPolytope w ∧ PU6.ProjectivelyUnique w ∧ CountingPolytopes.Duals.facetNumber w = N
-```
-
-```text
-'CountingPolytopes.Duals.theorem_1_1_facets' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `4 ≤ d` (named `hd`)
-  - `d + 17 ≤ N` (named `hN`)
-
-**Lean theorem** `CountingPolytopes.Duals.theorem_1_2_facets` (file `CountingPolytopes/Remarks/Duals.lean`):
-
-```lean
-theorem CountingPolytopes.Duals.theorem_1_2_facets (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) :
-  ∃ (N0 : ℕ),
-    ∀ (N : ℕ),
-      N0 ≤ N →
-        ∃ (K : ℕ) (n : Fin K → ℕ) (w : (t : Fin K) → Fin (n t) → Fin d → ℝ),
-          ↑N ^ ((↑d * (↑(d / 2) - 1) - ε) * ↑N) ≤ ↑K ∧
-            (∀ (t : Fin K),
-                PU6.IsPolytope (w t) ∧ PU6.ProjectivelyUnique (w t) ∧ CountingPolytopes.Duals.facetNumber (w t) = N) ∧
-              ∀ (s t : Fin K), s ≠ t → ¬PU6.CombEquiv (w s) (w t)
-```
-
-```text
-'CountingPolytopes.Duals.theorem_1_2_facets' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `4 ≤ d` (named `hd`)
-  - `0 < ε` (named `hε`)
-
-**Definitions of the project:** [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.ProjectivelyUnique`](VERIFY.md#def-pu6-projectivelyunique), [`CountingPolytopes.Duals.IsDual`](#def-countingpolytopes-duals-isdual), [`CountingPolytopes.Duals.facetNumber`](#def-countingpolytopes-duals-facetnumber), [`PU6.CombEquiv`](VERIFY.md#def-pu6-combequiv).
-
-**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
-
-`Faces v` is the face lattice, and `IsDual v w` says that there is an order-reversing bijection of the face lattices. `facetNumber v` counts the maximal proper faces. The theorem that the paper cites is proved here and is not a hypothesis.
-
-Reader verdicts:
-
-- `CountingPolytopes.Duals.dual_unique`: SAME, Section 7.10, the first sentence of the last paragraph: Every combinatorial dual of a projectively unique d-polytope is projectively unique. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.Duals.exists_dual`: WEAKER, Section 7.10, the first sentence of the last paragraph: Missing: the projective uniqueness of the dual, which `dual_unique` gives. Given: each d-polytope has a dual, with the numbers of vertices and facets exchanged. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.Duals.theorem_1_1_facets`: SAME, Section 7.10, Theorem 1.1 for facets: d >= 4 and each N >= d+17, exactly N facets. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.Duals.theorem_1_2_facets`: SAME, Section 7.10, Theorem 1.2 for facets: The same d, exponent and large N, exactly N facets, pairwise not equivalent. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-
-### Section 9, text of the section: the display on the lower and the upper limit
-
-**Informal statement** (printed text):
-
-> Let $\alpha_d=\liminf_{N\to\infty}\frac{\log u(d,N)}{N\log N},\qquad\beta_d=\limsup_{N\to\infty}\frac{\log u(d,N)}{N\log N}.$ By (1.1), $d(\lfloor d/2\rfloor-1)\le\alpha_d\le\beta_d\le d^2-1\qquad(d\ge4)$.
-
-**Status:** proved relative to a cited hypothesis.
-
-**Assumption of this entry** (from `CLAIMS.tsv`): alpha_lower: none; limits: Alon 1986, The number of polytopes, configurations and real matroids, Theorem 5.1
-
-**Lean theorem** `CountingPolytopes.Limits.alpha_lower` (file `CountingPolytopes/Remarks/Limits.lean`):
-
-```lean
-theorem CountingPolytopes.Limits.alpha_lower (d : ℕ) (hd : 4 ≤ d) : ↑(↑d * (↑(d / 2) - 1)) ≤ CountingPolytopes.Limits.alpha d
-```
-
-```text
-'CountingPolytopes.Limits.alpha_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none** for this theorem. The assumption of this entry concerns another theorem of the entry.
-- Conditions of the statement itself:
-  - `4 ≤ d` (named `hd`)
-
-**Lean theorem** `CountingPolytopes.Limits.limits` (file `CountingPolytopes/Remarks/Limits.lean`):
-
-```lean
-theorem CountingPolytopes.Limits.limits (d : ℕ) (hd : 4 ≤ d) (alon : CountingPolytopes.Limits.Alon_Theorem_5_1 d) :
-  ↑(↑d * (↑(d / 2) - 1)) ≤ CountingPolytopes.Limits.alpha d ∧
-    CountingPolytopes.Limits.alpha d ≤ CountingPolytopes.Limits.beta d ∧
-      CountingPolytopes.Limits.beta d ≤ ↑(↑d ^ 2 - 1)
-```
-
-```text
-'CountingPolytopes.Limits.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- **Published theorem, assumed and not proved here:** `alon : CountingPolytopes.Limits.Alon_Theorem_5_1 d`. Source: N. Alon, The number of polytopes, configurations and real matroids, Mathematika 33 (1986), Theorem 5.1, in the form in which the paper cites it: for each fixed `d` and each `ε > 0` there are at most `N^((d² + ε)N)` labelled types of `d`-polytopes with `N` vertices, for all large `N`.
-- Conditions of the statement itself:
-  - `4 ≤ d` (named `hd`)
-
-**Definitions of the project:** [`CountingPolytopes.Limits.alpha`](#def-countingpolytopes-limits-alpha), [`CountingPolytopes.Limits.Alon_Theorem_5_1`](#def-countingpolytopes-limits-alon-theorem-5-1), [`CountingPolytopes.Limits.beta`](#def-countingpolytopes-limits-beta).
-
-**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
-
-`typeCount d N` is `u(d,N)`, and both limits are taken on the extended real line. HYPOTHESIS of `limits`: `Alon_Theorem_5_1 d` (Alon 1986, The number of polytopes, configurations and real matroids, Theorem 5.1), the theorem from which the paper has the upper bound in (1.1). `alpha_lower` has no hypothesis.
-
-Reader verdicts:
-
-- `CountingPolytopes.Limits.alpha_lower`: SAME, Section 9, the first inequality: d >= 4, no hypothesis. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.Limits.limits`: SAME, Section 9, the whole display: All three inequalities for d >= 4, relative to the theorem of Alon as the paper quotes it; only the last inequality needs it. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-
-### 8.1, lemma
+### 9.12, lemma
 
 **Informal statement** (printed text):
 
@@ -6825,9 +6967,9 @@ Reader verdicts:
 - `CountingPolytopes.Slide.same_faces`: STRONGER, the first claim: for any finite family of vectors in a finite-dimensional real space. The Lean statement was read without its proof and compared with the printed text.
 - `CountingPolytopes.Slide.not_unique`: STRONGER, the second claim: the hypothesis on the general position is weaker. The Lean statement was read without its proof and compared with the printed text.
 - `CountingPolytopes.Slide.frame_of_general_position`: STRONGER, the step from general position to the hypothesis `frame` of `not_unique`, which the print does not state. The Lean statement was read without its proof and compared with the printed text.
-- `CountingPolytopes.Slide.not_unique_printed`: SAME, the second claim of Lemma 8.1. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `CountingPolytopes.Slide.not_unique_printed`: SAME, the second claim of Lemma 9.12. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
 
-### 8.2, proposition
+### 9.13, proposition
 
 **Informal statement** (printed text):
 
@@ -6882,123 +7024,63 @@ Reader verdicts:
 - `CountingPolytopes.Slide.xu_not_unique`: SAME, the polytope of Xu. The Lean statement was read without its proof and compared with the printed text. The reader did not have the preprint and did not compare the coordinates with it.
 - `CountingPolytopes.Slide.folkerts_not_unique`: SAME, the polytopes of Folkerts. The Lean statement was read without its proof and compared with the printed text. The reader did not have the preprint and did not compare the coordinates with it.
 
-### 8.4, theorem
+### Section 10, text of the section: the display on the lower and the upper limit
 
 **Informal statement** (printed text):
 
-> Let $d\ge4$, and let
-> \[
-> e=d(\lfloor d/2\rfloor-1).
-> \]
-> Let $F\subset\RR$ be a number field, and let $\varepsilon>0$. For all sufficiently large $N$ there are at least $N^{(e-\varepsilon)N}$ combinatorial types of projectively unique $d$-polytopes with exactly $N$ vertices and with the least field $F$. For $F=\mathbb Q$ each of these types has a realization with rational coordinates.
+> Let $\alpha_d=\liminf_{N\to\infty}\frac{\log u(d,N)}{N\log N},\qquad\beta_d=\limsup_{N\to\infty}\frac{\log u(d,N)}{N\log N}.$ By (1.2), $d(\lfloor d/2\rfloor-1)\le\alpha_d\le\beta_d\le d^2-1\qquad(d\ge4)$.
 
-**Status:** proved.
+**Status:** proved relative to a cited hypothesis.
 
-**Lean theorem** `UniquePolytopes.Seg.every_dimension` (file `CountingPolytopes/Remarks/GivenField/OddFieldCount.lean`):
+**Assumption of this entry** (from `CLAIMS.tsv`): alpha_lower: none; limits: Alon 1986, The number of polytopes, configurations and real matroids, Theorem 5.1
+
+**Lean theorem** `CountingPolytopes.Limits.alpha_lower` (file `CountingPolytopes/Remarks/Limits.lean`):
 
 ```lean
-theorem UniquePolytopes.Seg.every_dimension (d : ℕ) (hd : 4 ≤ d) (F : Subfield ℝ) (hF : FiniteDimensional ℚ ↥F) (ε : ℝ)
-  (hε : 0 < ε) :
-  ∃ (N0 : ℕ),
-    ∀ (N : ℕ),
-      N0 ≤ N →
-        ∃ (k : ℕ) (v : Fin k → Fin N → Fin d → ℝ),
-          ↑N ^ ((↑d * (↑(d / 2) - 1) - ε) * ↑N) ≤ ↑k ∧
-            (∀ (t : Fin k),
-                UniquePolytopes.Challenge.IsPolytope (v t) ∧
-                  UniquePolytopes.Challenge.ProjectivelyUnique (v t) ∧
-                    ∀ (L : Subfield ℝ), UniquePolytopes.Challenge.HasRealizationOver (v t) L ↔ F ≤ L) ∧
-              ∀ (t t' : Fin k), t ≠ t' → ¬UniquePolytopes.Challenge.CombEquiv (v t) (v t')
+theorem CountingPolytopes.Limits.alpha_lower (d : ℕ) (hd : 4 ≤ d) : ↑(↑d * (↑(d / 2) - 1)) ≤ CountingPolytopes.Limits.alpha d
 ```
 
 ```text
-'UniquePolytopes.Seg.every_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountingPolytopes.Limits.alpha_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Cited theorems taken as hypotheses: **none** for this theorem. The assumption of this entry concerns another theorem of the entry.
 - Conditions of the statement itself:
   - `4 ≤ d` (named `hd`)
-  - `FiniteDimensional ℚ ↥F` (named `hF`)
-  - `0 < ε` (named `hε`)
 
-**Lean theorem** `UniquePolytopes.Product.even_dimensions` (file `CountingPolytopes/Remarks/GivenField/GivenFieldCount.lean`):
+**Lean theorem** `CountingPolytopes.Limits.limits` (file `CountingPolytopes/Remarks/Limits.lean`):
 
 ```lean
-theorem UniquePolytopes.Product.even_dimensions (d : ℕ) (hd : 4 ≤ d) (h2 : Even d) (F : Subfield ℝ)
-  (hF : FiniteDimensional ℚ ↥F) (ε : ℝ) (hε : 0 < ε) :
-  ∃ (N0 : ℕ),
-    ∀ (N : ℕ),
-      N0 ≤ N →
-        ∃ (k : ℕ) (v : Fin k → Fin N → Fin d → ℝ),
-          ↑N ^ ((↑d * (↑(d / 2) - 1) - ε) * ↑N) ≤ ↑k ∧
-            (∀ (t : Fin k),
-                UniquePolytopes.Challenge.IsPolytope (v t) ∧
-                  UniquePolytopes.Challenge.ProjectivelyUnique (v t) ∧
-                    ∀ (L : Subfield ℝ), UniquePolytopes.Challenge.HasRealizationOver (v t) L ↔ F ≤ L) ∧
-              ∀ (t t' : Fin k), t ≠ t' → ¬UniquePolytopes.Challenge.CombEquiv (v t) (v t')
+theorem CountingPolytopes.Limits.limits (d : ℕ) (hd : 4 ≤ d) (alon : CountingPolytopes.Limits.Alon_Theorem_5_1 d) :
+  ↑(↑d * (↑(d / 2) - 1)) ≤ CountingPolytopes.Limits.alpha d ∧
+    CountingPolytopes.Limits.alpha d ≤ CountingPolytopes.Limits.beta d ∧
+      CountingPolytopes.Limits.beta d ≤ ↑(↑d ^ 2 - 1)
 ```
 
 ```text
-'UniquePolytopes.Product.even_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountingPolytopes.Limits.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- **Published theorem, assumed and not proved here:** `alon : CountingPolytopes.Limits.Alon_Theorem_5_1 d`. Source: N. Alon, The number of polytopes, configurations and real matroids, Mathematika 33 (1986), Theorem 5.1, in the form in which the paper cites it: for each fixed `d` and each `ε > 0` there are at most `N^((d² + ε)N)` labelled types of `d`-polytopes with `N` vertices, for all large `N`.
 - Conditions of the statement itself:
   - `4 ≤ d` (named `hd`)
-  - `Even d` (named `h2`)
-  - `FiniteDimensional ℚ ↥F` (named `hF`)
-  - `0 < ε` (named `hε`)
 
-**Lean theorem** `UniquePolytopes.Seg.odd_dimensions` (file `CountingPolytopes/Remarks/GivenField/OddFieldCount.lean`):
-
-```lean
-theorem UniquePolytopes.Seg.odd_dimensions (d : ℕ) (hd : 5 ≤ d) (h2 : Odd d) (F : Subfield ℝ) (hF : FiniteDimensional ℚ ↥F)
-  (ε : ℝ) (hε : 0 < ε) :
-  ∃ (N0 : ℕ),
-    ∀ (N : ℕ),
-      N0 ≤ N →
-        ∃ (k : ℕ) (v : Fin k → Fin N → Fin d → ℝ),
-          ↑N ^ ((↑d * (↑(d / 2) - 1) - ε) * ↑N) ≤ ↑k ∧
-            (∀ (t : Fin k),
-                UniquePolytopes.Challenge.IsPolytope (v t) ∧
-                  UniquePolytopes.Challenge.ProjectivelyUnique (v t) ∧
-                    ∀ (L : Subfield ℝ), UniquePolytopes.Challenge.HasRealizationOver (v t) L ↔ F ≤ L) ∧
-              ∀ (t t' : Fin k), t ≠ t' → ¬UniquePolytopes.Challenge.CombEquiv (v t) (v t')
-```
-
-```text
-'UniquePolytopes.Seg.odd_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `5 ≤ d` (named `hd`)
-  - `Odd d` (named `h2`)
-  - `FiniteDimensional ℚ ↥F` (named `hF`)
-  - `0 < ε` (named `hε`)
-
-**Definitions of the project:** [`UniquePolytopes.Challenge.IsPolytope`](VERIFY.md#def-uniquepolytopes-challenge-ispolytope), [`UniquePolytopes.Challenge.ProjectivelyUnique`](VERIFY.md#def-uniquepolytopes-challenge-projectivelyunique), [`UniquePolytopes.Challenge.HasRealizationOver`](VERIFY.md#def-uniquepolytopes-challenge-hasrealizationover), [`UniquePolytopes.Challenge.CombEquiv`](VERIFY.md#def-uniquepolytopes-challenge-combequiv).
+**Definitions of the project:** [`CountingPolytopes.Limits.alpha`](#def-countingpolytopes-limits-alpha), [`CountingPolytopes.Limits.Alon_Theorem_5_1`](#def-countingpolytopes-limits-alon-theorem-5-1), [`CountingPolytopes.Limits.beta`](#def-countingpolytopes-limits-beta).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-* `every_dimension` is the whole theorem. Its proof has two cases: `even_dimensions` (file `Remarks/GivenField/GivenFieldCount.lean`) is the same statement for even `d`, and `odd_dimensions` (file `Remarks/GivenField/OddFieldCount.lean`) is the same statement for odd `d ≥ 5`.
-* The types are given as a list of `k` polytopes, no two of them combinatorially equivalent, with `k` at least the printed number. The least field is written out as in Section 4.6; `Challenge` is the namespace `UniquePolytopes.Challenge`. `d / 2` between natural numbers is `⌊d/2⌋`.
-* The sentence on `F = ℚ` has no theorem of its own. It is the case `F = L = ℚ` of the last property: the type has a polytope with all coordinates in the smallest subfield of `ℝ`.
-* The hand proof is in the comments of the 24 modules of `Remarks/GivenField/`. The printed proof takes the same way; nobody has compared the two line by line.
-* For `d = 4` the theorem uses Proposition 8.3. No published result is a hypothesis.
-* `UniquePolytopes.Product.odd_dimensions` in `GivenFieldCount.lean` is a weaker bound for odd `d`, with the exponent `(d-1)(⌊d/2⌋-1)`. The paper does not state it.
+`typeCount d N` is `u(d,N)`, and both limits are taken on the extended real line. HYPOTHESIS of `limits`: `Alon_Theorem_5_1 d` (Alon 1986, The number of polytopes, configurations and real matroids, Theorem 5.1), the theorem from which the paper has the upper bound in (1.2). `alpha_lower` has no hypothesis.
 
 Reader verdicts:
 
-- `UniquePolytopes.Seg.every_dimension`: SAME, Theorem 8.4, for all `d ≥ 4`, with the sentence on `F = ℚ`. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `UniquePolytopes.Product.even_dimensions`: SAME, the statement for even `d`, with the sentence on `F = ℚ`. The Lean statement was read without its proof and compared with a text for all `d ≥ 4` that has the exponent `2⌊d/2⌋(⌊d/2⌋-1)`, which is `d(⌊d/2⌋-1)` for even `d`.
-- `UniquePolytopes.Seg.odd_dimensions`: WEAKER, Theorem 8.4: only odd `d`. For odd `d` it is the same statement, and `every_dimension` has all `d`. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.Limits.alpha_lower`: SAME, Section 10, the first inequality: d >= 4, no hypothesis. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.Limits.limits`: SAME, Section 10, the whole display: All three inequalities for d >= 4, relative to the theorem of Alon as the paper quotes it; only the last inequality needs it. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 
-### Section 9, text of the section: positivity selects the eigenvector of the path
+### Section 10, text of the section: positivity selects the eigenvector of the path
 
 **Informal statement** (printed text):
 
-> In the proof of Lemma 6.4 the numbers $h(1),\dots,h(n-1)$ are a positive eigenvector of the adjacency matrix of a path with $n-1$ vertices. The incidences give the recursion, and positivity selects this eigenvector.
+> In the proof of Lemma 4.4 the numbers $h(1),\dots,h(n-1)$ are a positive eigenvector of the adjacency matrix of a path with $n-1$ vertices. The incidences give the recursion, and positivity selects this eigenvector.
 
 **Status:** proved.
 
@@ -7046,22 +7128,22 @@ theorem CountingPolytopes.PathVector.positive_eigenvector_iff (m : ℕ) (hm : 1 
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-`path_eigenvector` is the theorem of the entry on Section 6.3.
+`path_eigenvector` is the theorem of the entry on Section 4.3.
 
-`positive_eigenvector_iff`: `x` is a positive eigenvector with the eigenvalue `κ` if and only if `κ = 2cos(π/n)` and `x` is a positive multiple of `(h(1), …, h(n-1))`. The words on the incidences refer to the proof of Lemma 6.4 and are not stated here.
+`positive_eigenvector_iff`: `x` is a positive eigenvector with the eigenvalue `κ` if and only if `κ = 2cos(π/n)` and `x` is a positive multiple of `(h(1), …, h(n-1))`. The words on the incidences refer to the proof of Lemma 4.4 and are not stated here.
 
 Reader verdicts:
 
-- `CountingPolytopes.SmallRemarks.path_eigenvector`: WEAKER, Section 9, "positivity selects this eigenvector": Missing: a positive eigenvector is a multiple of h. The theorem fixes only the eigenvalue. `CountingPolytopes.PathVector.positive_eigenvector_iff` has this. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.PathVector.positive_eigenvector_iff`: SAME, Section 9, "positivity selects this eigenvector": The positive eigenvectors are exactly the positive multiples of h, with the eigenvalue 2cos(pi/n). The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.SmallRemarks.path_eigenvector`: WEAKER, Section 10, "positivity selects this eigenvector": Missing: a positive eigenvector is a multiple of h. The theorem fixes only the eigenvalue. `CountingPolytopes.PathVector.positive_eigenvector_iff` has this. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.PathVector.positive_eigenvector_iff`: SAME, Section 10, "positivity selects this eigenvector": The positive eigenvectors are exactly the positive multiples of h, with the eigenvalue 2cos(pi/n). The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 
 ### Appendix A, text of the section: the triangular patterns, the printed vectors and forms, the lists (A1) to (A4)
 
 **Informal statement** (printed text):
 
-Printed (Appendix A): "The following triangular patterns, in the notation of Section 2, are listed by the place where Section 3.2 or Section 3.3 uses them. In the first two patterns z is any chain vertex [...] So all patterns hold for all n>=6."
+Printed (Appendix A): "The following triangular patterns, in the notation of Section 7, are listed by the place where Section 8.2 or Section 8.3 uses them. In the first two patterns z is any chain vertex [...] So all patterns hold for all n>=6."
 * patterns : the 42 patterns without z, with the same text as in the source of the paper. patterns_hold : they are triangular patterns in H_n for each n. patterns_chain : the two patterns with z, for each vertex A_k and Z_k.
-Printed (Appendix A): the vectors k2, y4, ..., y8, y10 and the forms A', G1, G2, G3, E1, E2, P; display (3.13): e1, e2, e3.
+Printed (Appendix A): the vectors k2, y4, ..., y8, y10 and the forms A', G1, G2, G3, E1, E2, P; display (8.13): e1, e2, e3.
 * printed_points, printed_forms, printed_equations : these are the vectors, forms and polynomials of the library, with the same text as in the source of the paper.
 
 Printed text (Appendix A): "We write y_{i,α}, y_{i,0}, y_{i,1} and y'_{i,0}, y'_{i,1} for the coordinates α, p_0, p_1 and q_0, q_1 of y_i, and P_0, P_1, P'_0, P'_1 for the last four coordinates of P. Let
@@ -7608,14 +7690,14 @@ Reader verdicts:
 
 **Informal statement** (printed text):
 
-Printed (proof of Lemma 4.3): "Table B.1 in Appendix B gives an order of the 36 remaining objects. In each line the new object satisfies four independent linear conditions; the triangular pattern in the last column shows the independence. Two of these conditions can come from objects that are not yet known. Then the third column gives three known objects. By Section 2 the new object is in their span, and the other two conditions are known. Thus the new object is determined up to a factor."
+Printed (proof of Lemma 9.3): "Table B.1 in Appendix B gives an order of the 36 remaining objects. In each line the new object satisfies four independent linear conditions; the triangular pattern in the last column shows the independence. Two of these conditions can come from objects that are not yet known. Then the third column gives three known objects. By Section 7 the new object is in their span, and the other two conditions are known. Thus the new object is determined up to a factor."
 Printed (Appendix B): "In the third column there are three known objects whose span contains the new object, with a triangular pattern. The last column gives four independent conditions for the new object, with a triangular pattern. If the third column is not empty, then two of these four conditions are incidences that the new object has in common with the three objects. In lines 26 and 34 the new object is in the intersection of two spans, and each span gives two of the conditions."
 * steps : the 36 lines of Table B.1, with the same text as in the source of the paper.
-* table_checked : each line has the printed properties, for the objects that are known at that line; the 10 objects of Lemma 4.2 and the 36 new objects are all 46 objects, without repetition.
+* table_checked : each line has the printed properties, for the objects that are known at that line; the 10 objects of Lemma 9.2 and the 36 new objects are all 46 objects, without repetition.
 * two_spans : lines 26 and 34 are the two lines with two triples.
 * table_B1 : if two realizations of T_21 agree up to factors different from 0 at the vertices 1, 7, 14, 3, 0, 15, 16 and at the rows F7, F10, F5, then they agree up to such factors at all 21 vertices and all 25 rows. The proof goes through the lines in the printed order.
 Remark: the paper says that two of the conditions can come from objects that are not yet known. The check has "at most two". In some lines with a third column (for example line 20) all four conditions are known, and in others (for example line 6) one of them is not known; a check with "exactly two for each triple" fails.
-Difference: the printed Lemma 4.3 says this with the six numbers x, q, a, u, k, C in place of the ten objects; by Lemma 4.2 the ten objects are determined by these numbers. The formulas of the lemma are not part of this module.
+Difference: the printed Lemma 9.3 says this with the six numbers x, q, a, u, k, C in place of the ten objects; by Lemma 9.2 the ten objects are determined by these numbers. The formulas of the lemma are not part of this module.
 
 **Status:** proved.
 
@@ -7692,7 +7774,7 @@ Reader verdicts:
 
 Printed (Appendix B): the four polynomials $R_0$, $R_1$, $R_2$, $R_3$ in $x,u,P,Y$, with 45, 121, 141 and 146 terms.
 * r0, r1, r2, r3 : for all real `x`, `u`, `P`, `Y` the polynomials that the library uses, `Cc.Z0`, `Cc.Z3`, `Cc.Z2`, `Cc.Z1`, have the values of `R0`, `R1`, `R2`, `R3`. These are the printed polynomials, in the printed order, in parts of at most 40 terms.
-The link of the polynomials to the five values of display (4.1) is not in these theorems; it is `CountingPolytopes.SixPrinted.five` in the entry on Section 4.2.
+The link of the polynomials to the five values of display (9.1) is not in these theorems; it is `CountingPolytopes.SixPrinted.five` in the entry on Section 9.2.
 
 **Status:** proved.
 
@@ -7758,10 +7840,10 @@ theorem CountingPolytopes.SixPrinted.r3 (x u P Y : ℝ) :
 
 Reader verdicts:
 
-- `CountingPolytopes.SixPrinted.r0`: SAME, Appendix B, the polynomial R_0: For all real x, u, P, Y the library polynomial equals `R0`, and `R0` is the printed polynomial, all 45 terms; no hypothesis. That it comes from the values in (4.1) is `CountingPolytopes.SixPrinted.five`. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.SixPrinted.r1`: SAME, Appendix B, the polynomial R_1: For all real x, u, P, Y the library polynomial equals `R1`, and `R1` is the printed polynomial, all 121 terms; no hypothesis. That it comes from the values in (4.1) is `CountingPolytopes.SixPrinted.five`. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.SixPrinted.r2`: SAME, Appendix B, the polynomial R_2: For all real x, u, P, Y the library polynomial equals `R2`, and `R2` is the printed polynomial, all 141 terms; no hypothesis. That it comes from the values in (4.1) is `CountingPolytopes.SixPrinted.five`. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.SixPrinted.r3`: SAME, Appendix B, the polynomial R_3: For all real x, u, P, Y the library polynomial equals `R3`, and `R3` is the printed polynomial, all 146 terms; no hypothesis. That it comes from the values in (4.1) is `CountingPolytopes.SixPrinted.five`. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.SixPrinted.r0`: SAME, Appendix B, the polynomial R_0: For all real x, u, P, Y the library polynomial equals `R0`, and `R0` is the printed polynomial, all 45 terms; no hypothesis. That it comes from the values in (9.1) is `CountingPolytopes.SixPrinted.five`. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.SixPrinted.r1`: SAME, Appendix B, the polynomial R_1: For all real x, u, P, Y the library polynomial equals `R1`, and `R1` is the printed polynomial, all 121 terms; no hypothesis. That it comes from the values in (9.1) is `CountingPolytopes.SixPrinted.five`. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.SixPrinted.r2`: SAME, Appendix B, the polynomial R_2: For all real x, u, P, Y the library polynomial equals `R2`, and `R2` is the printed polynomial, all 141 terms; no hypothesis. That it comes from the values in (9.1) is `CountingPolytopes.SixPrinted.five`. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.SixPrinted.r3`: SAME, Appendix B, the polynomial R_3: For all real x, u, P, Y the library polynomial equals `R3`, and `R3` is the printed polynomial, all 146 terms; no hypothesis. That it comes from the values in (9.1) is `CountingPolytopes.SixPrinted.five`. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 
 ## The further definitions
 
@@ -7996,7 +8078,7 @@ fun {n m δ M : ℕ} (w : Fin M → CountingPolytopes.GeneralCaps.Space (m + 1) 
 Uses: [`CountingPolytopes.GeneralCaps.Cell`](#def-countingpolytopes-generalcaps-cell), [`CountingPolytopes.GeneralCaps.place`](#def-countingpolytopes-generalcaps-place), [`CountingPolytopes.GeneralCaps.Space`](#def-countingpolytopes-generalcaps-space), [`CountingPolytopes.GeneralCaps.hole`](#def-countingpolytopes-generalcaps-hole), [`CountingPolytopes.GeneralCaps.rowCap`](#def-countingpolytopes-generalcaps-rowcap).
 
 <a id="def-countingpolytopes-generalcaps-admissible"></a>
-**`CountingPolytopes.GeneralCaps.Admissible`** (line 103). **Definition 5.2**, admissible vectors `w_1, …, w_M`, with `k = m + 1`, `δ` in `{0, 1}` and `d = 2k + δ`.
+**`CountingPolytopes.GeneralCaps.Admissible`** (line 103). **Definition 3.2**, admissible vectors `w_1, …, w_M`, with `k = m + 1`, `δ` in `{0, 1}` and `d = 2k + δ`.
 
 ```lean
 structure CountingPolytopes.GeneralCaps.Admissible (n : ℕ) {m δ M : ℕ}
@@ -8071,7 +8153,7 @@ Uses: [`CountingPolytopes.GeneralCaps.cellForm`](#def-countingpolytopes-generalc
 ### File `CountingPolytopes/Remarks/DimsFourToSeven.lean`
 
 <a id="def-countingpolytopes-dimsfourtoseven-openpairs"></a>
-**`CountingPolytopes.DimsFourToSeven.openPairs`** (line 32). The list (2.2): the pairs `(d, N)` that the constructions do not reach.
+**`CountingPolytopes.DimsFourToSeven.openPairs`** (line 32). The list (7.2): the pairs `(d, N)` that the constructions do not reach.
 
 ```lean
 def CountingPolytopes.DimsFourToSeven.openPairs : Finset (ℕ × ℕ) :=
@@ -8310,7 +8392,7 @@ fun (H D : ℝ) ↦
 ```
 
 <a id="def-countingpolytopes-hubprinted-th"></a>
-**`CountingPolytopes.HubPrinted.Th`** (line 48). The number `Θ` of (3.10), with `T = H + D`.
+**`CountingPolytopes.HubPrinted.Th`** (line 48). The number `Θ` of (8.7), with `T = H + D`.
 
 ```lean
 def CountingPolytopes.HubPrinted.Th : ℝ → ℝ → ℝ :=
@@ -8335,7 +8417,7 @@ fun (N : List (List ℤ)) (x : ℕ) (x_1 : List ℚ) ↦
 ```
 
 <a id="def-countingpolytopes-hubprinted-gt"></a>
-**`CountingPolytopes.HubPrinted.gT`** (line 103). The number `g` of Table 3.2.
+**`CountingPolytopes.HubPrinted.gT`** (line 103). The number `g` of Table 8.2.
 
 ```lean
 def CountingPolytopes.HubPrinted.gT : ℝ → ℝ → ℝ → ℝ :=
@@ -8343,7 +8425,7 @@ fun (H D s : ℝ) ↦ H * (1 + s) + D * s
 ```
 
 <a id="def-countingpolytopes-hubprinted-kap"></a>
-**`CountingPolytopes.HubPrinted.kap`** (line 105). The number `κ₁` of (3.11).
+**`CountingPolytopes.HubPrinted.kap`** (line 105). The number `κ₁` of (8.8).
 
 ```lean
 def CountingPolytopes.HubPrinted.kap : ℝ → ℝ → ℝ → ℝ :=
@@ -9358,7 +9440,7 @@ fun (v f w f' : ℕ) (x u P Y : ℝ) ↦
 Uses: [`CountingPolytopes.SixPrinted.val`](#def-countingpolytopes-sixprinted-val).
 
 <a id="def-countingpolytopes-sixprinted-lines"></a>
-**`CountingPolytopes.SixPrinted.lines`** (line 89). The twelve lines `v, F, w, F'` of Table 4.2.
+**`CountingPolytopes.SixPrinted.lines`** (line 89). The twelve lines `v, F, w, F'` of Table 9.2.
 
 ```lean
 def CountingPolytopes.SixPrinted.lines : List (ℕ × ℕ × ℕ × ℕ) :=
@@ -9594,7 +9676,7 @@ Uses: [`CountingPolytopes.SimplexSum.Inner`](#def-countingpolytopes-simplexsum-i
 ### File `CountingPolytopes/Remarks/SixNumbersPrinted.lean`
 
 <a id="def-countingpolytopes-sixnumbersprinted-eqs"></a>
-**`CountingPolytopes.SixNumbersPrinted.Eqs`** (line 72). The four equations of Lemma 4.6.
+**`CountingPolytopes.SixNumbersPrinted.Eqs`** (line 72). The four equations of Lemma 9.6.
 
 ```lean
 structure CountingPolytopes.SixNumbersPrinted.Eqs (x u P Y : ℝ) : Prop
@@ -9782,7 +9864,7 @@ fun (x : List ℕ) (x_1 : List CountingPolytopes.StepOrder.Line) ↦
 Uses: [`CountingPolytopes.StepOrder.Line`](#def-countingpolytopes-steporder-line).
 
 <a id="def-countingpolytopes-steporder-start"></a>
-**`CountingPolytopes.StepOrder.start`** (line 110). The objects of Lemma 4.2: the vertices 1, 7, 14, 3, 0, 15, the rows `F₇`, `F₁₀`, the vertex 16 and the row `F₅`.
+**`CountingPolytopes.StepOrder.start`** (line 110). The objects of Lemma 9.2: the vertices 1, 7, 14, 3, 0, 15, the rows `F₇`, `F₁₀`, the vertex 16 and the row `F₅`.
 
 ```lean
 def CountingPolytopes.StepOrder.start : List ℕ :=
@@ -9922,7 +10004,7 @@ fun (x u : ℝ) ↦ x * u - x - u
 ```
 
 <a id="def-countingpolytopes-sixprinted-ll"></a>
-**`CountingPolytopes.SixPrinted.LL`** (line 89). The number `L` of the proof of Lemma 4.5.
+**`CountingPolytopes.SixPrinted.LL`** (line 89). The number `L` of the proof of Lemma 9.5.
 
 ```lean
 def CountingPolytopes.SixPrinted.LL : ℝ → ℝ → ℝ → ℝ → ℝ :=
@@ -9930,7 +10012,7 @@ fun (x u P Y : ℝ) ↦ x ^ 2 - x ^ 2 * u + x * u ^ 2 - x * P - u ^ 2 + P * Y + 
 ```
 
 <a id="def-countingpolytopes-sixprinted-ss"></a>
-**`CountingPolytopes.SixPrinted.SS`** (line 91). The number `S₁` of the proof of Lemma 4.5, a product of three polynomials.
+**`CountingPolytopes.SixPrinted.SS`** (line 91). The number `S₁` of the proof of Lemma 9.5, a product of three polynomials.
 
 ```lean
 def CountingPolytopes.SixPrinted.SS : ℝ → ℝ → ℝ → ℝ → ℝ :=
@@ -9952,7 +10034,7 @@ def CountingPolytopes.SixPrinted.others : List (ℕ × ℕ) :=
 ### File `CountingPolytopes/Remarks/TypeBounds.lean`
 
 <a id="def-countingpolytopes-typebounds-constant"></a>
-**`CountingPolytopes.TypeBounds.constant`** (line 61). The constant `d (⌊d/2⌋ - 1)` of Theorem 1.2.
+**`CountingPolytopes.TypeBounds.constant`** (line 58). The constant `d (⌊d/2⌋ - 1)` of Theorem 1.1.
 
 ```lean
 def CountingPolytopes.TypeBounds.constant : ℕ → ℝ :=
@@ -9988,7 +10070,7 @@ constructor:
 ### File `CountingPolytopes/ShortProofs/Admissible.lean`
 
 <a id="def-short-adm-admpe"></a>
-**`Short.Adm.AdmPE`** (line 84). **Definition 5.2 as it is printed, even `d = 2k`, `k = m + 1`.** `Vl w t` says that the cell `t` is valid.
+**`Short.Adm.AdmPE`** (line 84). **Definition 3.2 as it is printed, even `d = 2k`, `k = m + 1`.** `Vl w t` says that the cell `t` is valid.
 
 ```lean
 structure Short.Adm.AdmPE (n : ℕ) {m : ℕ} {κ : Type} (w : κ → PT4.Dim.Sp (m + 1)) : Prop
@@ -10034,7 +10116,7 @@ fun (n : ℕ) {m : ℕ} {κ : Type} (w : κ → PT4.Dim.Sp (m + 1) × ℝ) (a : 
 Uses: [`PT4.Dim.Vlo`](VERIFY.md#def-pt4-dim-vlo), [`PT4.Dim.TO`](VERIFY.md#def-pt4-dim-to), [`PT4.Dim.Sp`](VERIFY.md#def-pt4-dim-sp), [`PT4.Dim.Ce`](VERIFY.md#def-pt4-dim-ce), [`PT4.Dim.TT`](VERIFY.md#def-pt4-dim-tt).
 
 <a id="def-short-adm-admpo"></a>
-**`Short.Adm.AdmPO`** (line 96). **Definition 5.2 as it is printed, odd `d = 2k + 1`.**.
+**`Short.Adm.AdmPO`** (line 96). **Definition 3.2 as it is printed, odd `d = 2k + 1`.**.
 
 ```lean
 structure Short.Adm.AdmPO (n : ℕ) {m : ℕ} {κ : Type} (w : κ → PT4.Dim.Sp (m + 1) × ℝ) : Prop
@@ -10122,7 +10204,7 @@ fun {n k : ℕ} (R : ℕ) (c : PT4.Dim.Ce k n) (e : PT4.Dim.Of k) (e' : Fin k �
 Uses: [`PT4.Dim.Ce`](VERIFY.md#def-pt4-dim-ce), [`Short.Box.pt`](#def-short-box-pt), [`PT4.Dim.Of`](#def-pt4-dim-of).
 
 <a id="def-short-box-capray"></a>
-**`Short.Box.capRay`** (line 53). The ray of Lemma 7.1: `T_p(w) = 0` at the `2k` points and `T_c(w) < 0`.
+**`Short.Box.capRay`** (line 53). The ray of Lemma 5.1: `T_p(w) = 0` at the `2k` points and `T_c(w) < 0`.
 
 ```lean
 def Short.Box.capRay : {n k : ℕ} → ℕ → PT4.Dim.Ce k n → PT4.Dim.Of k → Set (PT4.Dim.Sp k) :=
@@ -10133,7 +10215,7 @@ fun {n k : ℕ} (R : ℕ) (c : PT4.Dim.Ce k n) (e : PT4.Dim.Of k) ↦
 Uses: [`PT4.Dim.Sp`](VERIFY.md#def-pt4-dim-sp), [`PT4.Dim.Ce`](VERIFY.md#def-pt4-dim-ce), [`PT4.Dim.TT`](VERIFY.md#def-pt4-dim-tt), [`Short.Box.pt`](#def-short-box-pt), [`PT4.Dim.Of`](#def-pt4-dim-of).
 
 <a id="def-short-box-caprayo"></a>
-**`Short.Box.capRayO`** (line 56). The ray of Lemma 7.2: the `d` forms are 0 at `w`, and `T_(c,+)(w) < 0`.
+**`Short.Box.capRayO`** (line 56). The ray of Lemma 5.2: the `d` forms are 0 at `w`, and `T_(c,+)(w) < 0`.
 
 ```lean
 def Short.Box.capRayO : {n k : ℕ} → ℕ → PT4.Dim.Ce k n → PT4.Dim.Of k → (Fin k → ℤ) → Set (PT4.Dim.Sp k × ℝ) :=

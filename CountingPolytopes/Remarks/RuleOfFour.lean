@@ -6,17 +6,17 @@ import CountingPolytopes.Remarks.RuleOfFourA
 import CountingPolytopes.Remarks.RuleOfFourB
 
 /-!
-# Section 4.3: Table 4.2 and its conclusions
+# Section 9.3: Table 9.2 and its conclusions
 
 === HAND PROOF
-Each line of Table 4.2: the product of the four values is A times the number of the conclusion (or its negative), and A > 0 by the lines above it.
+Each line of Table 9.2: the product of the four values is A times the number of the conclusion (or its negative), and A > 0 by the lines above it.
 
 === FIDELITY
-Printed text (Section 4.3): Table 4.2 with its twelve lines. Lean: `table42` (the 48 printed values, in the printed order), `lines` (the twelve lines v, F, w, F'), `table42_conclusions` (all conclusions, from the
+Printed text (Section 9.3): Table 9.2 with its twelve lines. Lean: `table92` (the 48 printed values, in the printed order), `lines` (the twelve lines v, F, w, F'), `table92_conclusions` (all conclusions, from the
 twelve products alone). That the products are positive in a realization is `rule_of_four` in the module ObjectsTwentyOne.
 Reader verdicts:
-- `CountingPolytopes.SixPrinted.table42`: SAME, Section 4.3, Table 4.2, the 48 values: All 48 printed values, line by line.
-- `CountingPolytopes.SixPrinted.table42_conclusions`: SAME, Section 4.3, Table 4.2, the conclusions: The 12 printed quadruples and all 12 conclusions; the lines are used together, not one by one.
+- `CountingPolytopes.SixPrinted.table92`: SAME, Section 9.3, Table 9.2, the 48 values: All 48 printed values, line by line.
+- `CountingPolytopes.SixPrinted.table92_conclusions`: SAME, Section 9.3, Table 9.2, the conclusions: The 12 printed quadruples and all 12 conclusions; the lines are used together, not one by one.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
 -/
 
@@ -28,8 +28,8 @@ set_option maxRecDepth 100000
 set_option maxHeartbeats 4000000
 set_option linter.unusedSimpArgs false
 
-/-- **Table 4.2**, the 48 printed values, in the order `F(v), F(w), F'(w), F'(v)` of the lines. -/
-theorem table42 (x u P Y : ℝ) :
+/-- **Table 9.2**, the 48 printed values, in the order `F(v), F(w), F'(w), F'(v)` of the lines. -/
+theorem table92 (x u P Y : ℝ) :
     val 4 1 x u P Y = 1 ∧
     val 4 7 x u P Y = -1 ∧
     val 7 7 x u P Y = -x ∧
@@ -86,15 +86,15 @@ theorem pos_right {a b c : ℝ} (h : 0 < c) (ha : 0 < a) (e : c = a * b) : 0 < b
 /-- the product of the rule of four -/
 noncomputable def prod4 (v f w f' : Nat) (x u P Y : ℝ) : ℝ := val f v x u P Y * val f w x u P Y * val f' w x u P Y * val f' v x u P Y
 
-/-- the twelve lines `v, F, w, F'` of Table 4.2 -/
+/-- the twelve lines `v, F, w, F'` of Table 9.2 -/
 def lines : List (Nat × Nat × Nat × Nat) :=
   [(1, 4, 7, 7), (1, 2, 7, 7), (0, 3, 14, 14), (0, 11, 3, 14), (1, 4, 10, 14), (0, 7, 1, 13), (1, 5, 14, 14), (3, 10, 10, 14), (3, 10, 8, 17), (14, 0, 16, 3), (0, 3, 16, 10), (0, 10, 3, 20)]
 
-/-- **Table 4.2**, the conclusions: they follow from the twelve products alone. -/
-theorem table42_conclusions {x u P Y : ℝ} (h : ∀ l ∈ lines, 0 < prod4 l.1 l.2.1 l.2.2.1 l.2.2.2 x u P Y) :
+/-- **Table 9.2**, the conclusions: they follow from the twelve products alone. -/
+theorem table92_conclusions {x u P Y : ℝ} (h : ∀ l ∈ lines, 0 < prod4 l.1 l.2.1 l.2.2.1 l.2.2.2 x u P Y) :
     0 < x ∧ mm x u < 0 ∧ mm x u + P < 0 ∧ 0 < x + u ∧ 1 < x ∧ 1 < u ∧ x < u ∧ 0 < P ∧ P < x ∧ 0 < Y ∧ 0 < LL x u P Y ∧ u - 1 < Y := by
   obtain ⟨a1, a2, a3, a4, b1, b2, b3, b4, c1, c2, c3, c4, d1, d2, d3, d4, e1, e2, e3, e4, f1, f2, f3, f4, g1, g2, g3, g4, h1, h2, h3, h4, i1, i2, i3, i4, j1, j2, j3, j4,
-    k1, k2, k3, k4, l1, l2, l3, l4⟩ := table42 x u P Y
+    k1, k2, k3, k4, l1, l2, l3, l4⟩ := table92 x u P Y
   have q1 : 0 < prod4 1 4 7 7 x u P Y := h (1, 4, 7, 7) (by simp [lines])
   have q2 : 0 < prod4 1 2 7 7 x u P Y := h (1, 2, 7, 7) (by simp [lines])
   have q3 : 0 < prod4 0 3 14 14 x u P Y := h (0, 3, 14, 14) (by simp [lines])
@@ -140,5 +140,5 @@ theorem table42_conclusions {x u P Y : ℝ} (h : ∀ l ∈ lines, 0 < prod4 l.1 
 
 end CountingPolytopes.SixPrinted
 
-#print axioms CountingPolytopes.SixPrinted.table42
-#print axioms CountingPolytopes.SixPrinted.table42_conclusions
+#print axioms CountingPolytopes.SixPrinted.table92
+#print axioms CountingPolytopes.SixPrinted.table92_conclusions

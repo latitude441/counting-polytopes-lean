@@ -18,7 +18,7 @@ each other vector in the kernel is in the span. Rule 4 is the same for forms and
 Sign. If `y = c x` and a form is positive at `x` and at `y`, then `c > 0`.
 
 === FIDELITY
-Printed text (Section 2, "Triangular patterns"): "Let v_1,...,v_m be vertices and f_1,...,f_m rows such that v_i is off f_i and v_j is on f_i for all j>i. Then x_{v_1},...,x_{v_m} are
+Printed text (Section 7, "Triangular patterns"): "Let v_1,...,v_m be vertices and f_1,...,f_m rows such that v_i is off f_i and v_j is on f_i for all j>i. Then x_{v_1},...,x_{v_m} are
 independent, and h_{f_1},...,h_{f_m} are independent. [...] If only the independence of f_1,...,f_m is needed, then the last vertex v_m can be any vertex off f_m. If a vertex v is on d rows with
 independent forms, then these forms determine x_v up to a factor. If d independent vertices are on a row, then they determine the form of the row up to a factor. If two rows with independent forms
 contain v and d-1 independent vertices, then x_v is in the span of these d-1 vertices, because both spaces have dimension d-1. The same statement holds with vertices and rows exchanged. In each
@@ -27,13 +27,13 @@ Lean: `E` is a real vector space of dimension `d + 1`, `x` the vectors, `h` the 
 the Lean hypothesis is weaker). `pattern` is the first statement, `pattern_forms` the same for the pattern `f_i / v_i` (the printed "in the other direction"). `vertex_of_rows`, `row_of_vertices`,
 `span_of_vertices`, `span_of_rows` are the three rules and the exchanged rule, and `factor_pos` is the sign. In `span_of_vertices` the number `d - 1` is `m` with `d = m + 1`.
 Reader verdicts:
-- `CountingPolytopes.PatternRules.pattern`: STRONGER, Section 2, triangular pattern v/f: Any real vector space and any vectors and forms with this zero pattern; both independence claims.
-- `CountingPolytopes.PatternRules.factor_pos`: SAME, Section 2, sign of the factor: A positive value at both vectors gives a positive factor.
-- `CountingPolytopes.PatternRules.span_of_rows`: SAME, Section 2, rule 3 with vertices and rows exchanged: Two independent vertices on d-1 independent rows and on one more row put that row in their span.
-- `CountingPolytopes.PatternRules.pattern_forms`: STRONGER, Section 2, triangular pattern f/v: Any real vector space; both independence claims.
-- `CountingPolytopes.PatternRules.span_of_vertices`: SAME, Section 2, rule 3: Two independent forms, d-1 independent vertices, dimension d+1: the printed rule.
-- `CountingPolytopes.PatternRules.row_of_vertices`: SAME, Section 2, rule 2: d independent vertices on a row fix its form up to a factor.
-- `CountingPolytopes.PatternRules.vertex_of_rows`: SAME, Section 2, rule 1: d independent forms fix the vertex vector up to a factor.
+- `CountingPolytopes.PatternRules.pattern`: STRONGER, Section 7, triangular pattern v/f: Any real vector space and any vectors and forms with this zero pattern; both independence claims.
+- `CountingPolytopes.PatternRules.factor_pos`: SAME, Section 7, sign of the factor: A positive value at both vectors gives a positive factor.
+- `CountingPolytopes.PatternRules.span_of_rows`: SAME, Section 7, rule 3 with vertices and rows exchanged: Two independent vertices on d-1 independent rows and on one more row put that row in their span.
+- `CountingPolytopes.PatternRules.pattern_forms`: STRONGER, Section 7, triangular pattern f/v: Any real vector space; both independence claims.
+- `CountingPolytopes.PatternRules.span_of_vertices`: SAME, Section 7, rule 3: Two independent forms, d-1 independent vertices, dimension d+1: the printed rule.
+- `CountingPolytopes.PatternRules.row_of_vertices`: SAME, Section 7, rule 2: d independent vertices on a row fix its form up to a factor.
+- `CountingPolytopes.PatternRules.vertex_of_rows`: SAME, Section 7, rule 1: d independent forms fix the vertex vector up to a factor.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
 -/
 

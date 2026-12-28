@@ -6,7 +6,7 @@ import CountingPolytopes.Remarks.LeastField
 import Library.CompanionPaper.SlackMatrix
 
 /-!
-# Section 4 of "Projective uniqueness and the number of convex polytopes": the slack ideals of the types T₂₁ and T₂₂ are not toric
+# Section 9 of "Projective uniqueness and the number of convex polytopes": the slack ideals of the types T₂₁ and T₂₂ are not toric
 
 === HAND PROOF
 Let `v` be a polytope of the table `T`, and suppose that its slack ideal is toric, that is, the kernel of a map that sends each variable to a monomial. If all variables of the monomials are 1, then each `X_(F,i)` goes to 1. So the point with all
@@ -14,15 +14,15 @@ coordinates 1 is a zero of the ideal. The minors of size `d+2` of the symbolic s
 `y_i ∈ ℚ^(d+1)` and linear forms `a_F` with rational coefficients such that `a_F(y_i) = M_(F,i)`. For a row `f` of the table let `h_f` be the sum of the `a_F` of all facets `F` that contain all vertices of the row. The vertices of a row are
 the vertices of a face, and for each vertex `i` off a face there is a facet that contains the face and not `i`. So `h_f(y_i) = 0` if `i` is on the row and `h_f(y_i) ≥ 1` if not. Let the table have rows `f₀, …, f_d` and vertices `i₀, …, i_d`
 with `i_k` off `f_k` and `i_l` on `f_k` for `k < l`. Then the matrix `h_(f_k)(y_(i_l))` is triangular without a 0 on the diagonal, so the `y_i` span the space. So the rational vectors `y_i` are a realization of the table `T`.
-Each realization of `T₂₁` or `T₂₂` whose vectors have coordinates in a field `L` gives that `u ∈ L` (Proposition 4.9), and `u` has the degree 10 over `ℚ`. So there is no rational realization, and the slack ideal is not toric.
+Each realization of `T₂₁` or `T₂₂` whose vectors have coordinates in a field `L` gives that `u ∈ L` (Proposition 9.9), and `u` has the degree 10 over `ℚ`. So there is no rational realization, and the slack ideal is not toric.
 
 === FIDELITY
-Printed text (Section 4, after Proposition 4.9): "In particular, neither of the two types has a realization with rational coordinates. Thus the slack ideals of these two types are not toric, by [GMTW, Corollary 5.1]."
+Printed text (Section 9, after Proposition 9.9): "In particular, neither of the two types has a realization with rational coordinates. Thus the slack ideals of these two types are not toric, by [GMTW, Corollary 5.1]."
 Lean: `slack_not_toric`: for each polytope `v` of the table `T₂₁`, and for each polytope of the table `T₂₂`, the slack ideal is not toric. `slackIdeal v` is the saturation of the ideal of the `(d+2)`-minors of the symbolic slack matrix, over `ℂ`, and `IsToric I` says
 that `I` is the kernel of a map that sends each variable to a Laurent monomial; these are the definitions of the paper "Projectively unique polytopes in every dimension at least four: their number and their fields of realization". The cited corollary is not a hypothesis. `rational_realization` is the part of it
 that is necessary here: a toric slack ideal gives a realization of the table with rational coordinates, for each dimension.
 Reader verdicts:
-- `CountingPolytopes.SlackIdealsNotToric.slack_not_toric`: SAME, Section 4, after Proposition 4.9: For every polytope that realizes one of the two tables. That such polytopes exist is not in the theorem.
+- `CountingPolytopes.SlackIdealsNotToric.slack_not_toric`: SAME, Section 9, after Proposition 9.9: For every polytope that realizes one of the two tables. That such polytopes exist is not in the theorem.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 

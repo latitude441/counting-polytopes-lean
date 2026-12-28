@@ -9,7 +9,7 @@ import Library.PaperForms.ProjectiveImages
 # Hand proof and fidelity statement
 
 === HAND PROOF
-Definitions for the statements on slack ideals in the paper (Section 4 and Section 7.7), and two lemmas on them.
+Definitions for the statements on slack ideals in the paper (Section 9 and Section 5.7), and two lemmas on them.
 
 Objects. Let v be a family of points of R^d with labels i. A facet F is a face whose vectors (1, v_i), i in F, span a space of dimension d. For each pair (F, i) with i not in F there is a variable x_(F,i). The symbolic slack matrix has the rows F, the columns i, the entry x_(F,i) if i is not in F and 0 if i is in F. The slack ideal consists of the complex polynomials f such that p^k f is in the ideal of the (d+2)-minors for some k, where p is the product of all variables. The graph ideal T is the kernel of the map x_(F,i) -> c_i r_F into the polynomial ring in the variables c_i, r_F.
 

@@ -8,32 +8,32 @@ import CountingPolytopes.Remarks.RuleOfFour
 import CountingPolytopes.Remarks.LastTwoForms
 
 /-!
-# Section 4: the 46 objects of a realization, the rule of four, and the signs
+# Section 9: the 46 objects of a realization, the rule of four, and the signs
 
 === HAND PROOF
-The 46 vectors. Let a realization of `𝒯₂₁` have the coordinates of Lemma 4.2. The library proves that 44 of the objects are multiples of explicit polynomial vectors; these are equal to the
+The 46 vectors. Let a realization of `𝒯₂₁` have the coordinates of Lemma 9.2. The library proves that 44 of the objects are multiples of explicit polynomial vectors; these are equal to the
 printed vectors up to the sign (compared coordinate by coordinate). The other two are `F₂₁` and `F₂₂`. The vertices `4, 6, 18, 20` are independent by the pattern `4/F₂₄, 6/F₂₂, 18/F₁₈, 20/F₁₄`, and
 `4, 10, 18, 20` by the pattern `4/F₂₃, 10/F₂₄, 18/F₁₆, 20/F₀`. The printed form is `0` at them (expansion), and it is not `0`, because its value at the vertex `8`, or at the vertex `11`, is a product of
 factors that are not `0`. So the form of the row is a multiple of the printed form.
 Incidences. Expansion of each of the `160` values: `155` are the polynomial `0`, and the other five are the printed products.
 Rule of four. If `x_v = s_v V_v` and `h_f = t_f F_f` with factors that are not `0`, then the product of the four positive values `h(v) h(w) h'(w) h'(v)` is `(s_v s_w t t')²` times
-`F(v) F(w) F'(w) F'(v)`. So the last product is positive. Each line of Table 4.2 is then: the product of the four values is `A` times the number of the conclusion (or its negative), and `A > 0` by
+`F(v) F(w) F'(w) F'(v)`. So the last product is positive. Each line of Table 9.2 is then: the product of the four values is `A` times the number of the conclusion (or its negative), and `A > 0` by
 the lines above it.
 
 === FIDELITY
-(1) Printed text (Section 4.2): "all 46 vectors and forms are polynomial vectors in the four numbers x,u,P,Y. We take the coordinates without common factor. For example, F_5=(-x, x^2-xu+x+u, x(u-x), 0, 0),
+(1) Printed text (Section 9.2): "all 46 vectors and forms are polynomial vectors in the four numbers x,u,P,Y. We take the coordinates without common factor. For example, F_5=(-x, x^2-xu+x+u, x(u-x), 0, 0),
 F_14=(xu, 0, xu-x-u+P, -xu-P, x+u-xu), v_8=-(xu+P, xu+P, 0, xu, 0), v_10=(2xu-x-u, xu-x, xu-x-u, xu-x-u, xu-x-u). The file table21.txt gives all of them." Lean: `W` is the table of that file, `examples` the
-four printed vectors, `objects46` the statement for each realization, in the coordinates and with the numbers of Lemma 4.2, `P = xu(q-1)`, `Y = (u-1)/(1-a)`. "Without common factor" is not stated.
-(2) Printed text: "Table 4.1 has 160 incidences. The value F_j(v) is 0 as a polynomial for 155 of them. The other five values are products of polynomials that divide values off the table, times one of
-four polynomials R_0,R_1,R_2,R_3 [...] F_19(v_2) and F_23(v_2) give R_0=0, F_19(v_5) gives R_1=0, F_19(v_4) gives R_2=0, F_17(v_20) gives R_3=0. (4.1)" Lean, in Incidences and FiveValues: `incidences` (the count, and the value 0 for all
+four printed vectors, `objects46` the statement for each realization, in the coordinates and with the numbers of Lemma 9.2, `P = xu(q-1)`, `Y = (u-1)/(1-a)`. "Without common factor" is not stated.
+(2) Printed text: "Table 9.1 has 160 incidences. The value F_j(v) is 0 as a polynomial for 155 of them. The other five values are products of polynomials that divide values off the table, times one of
+four polynomials R_0,R_1,R_2,R_3 [...] F_19(v_2) and F_23(v_2) give R_0=0, F_19(v_5) gives R_1=0, F_19(v_4) gives R_2=0, F_17(v_20) gives R_3=0. (9.1)" Lean, in Incidences and FiveValues: `incidences` (the count, and the value 0 for all
 real `x, u, P, Y`, which is the same as the polynomial 0), `five` (the products in factored form, for the printed `R0` to `R3` of Appendix B), `five_zero` (in each realization the factors are not 0 and `R0 = R1 = R2 = R3 = 0`).
-(3) Printed text (Section 4.3): "For vertices v,w and rows F,F' with v and w off both rows, the product F(v)F(w)F'(w)F'(v) does not depend on the signs of the factors. So it is positive by (2.1)." and
-Table 4.2 with its twelve lines. Lean, here and in RuleOfFour: `rule_of_four`, `table42` (the 48 printed values), `table42_conclusions` (all conclusions, from the twelve products alone), `signs21` (in each realization).
+(3) Printed text (Section 9.3): "For vertices v,w and rows F,F' with v and w off both rows, the product F(v)F(w)F'(w)F'(v) does not depend on the signs of the factors. So it is positive by (7.1)." and
+Table 9.2 with its twelve lines. Lean, here and in RuleOfFour: `rule_of_four`, `table92` (the 48 printed values), `table92_conclusions` (all conclusions, from the twelve products alone), `signs21` (in each realization).
 Reader verdicts:
-- `CountingPolytopes.SixPrinted.objects46`: WEAKER, Section 4.2, the 46 objects: Missing: "We take the coordinates without common factor". The part "all 46 are polynomial vectors in x,u,P,Y", up to factors, is complete, and the 46 vectors are those of the file with the data of the paper. `CountingPolytopes.NoCommonFactor.no_common_factor` has this for the same 46 vectors.
-- `CountingPolytopes.SixPrinted.five_zero`: SAME, Section 4.2, display (4.1): R_0 = R_1 = R_2 = R_3 = 0 at (x,u,P,Y) in each realization, in the coordinates and with the numbers of Lemma 4.2.
-- `CountingPolytopes.SixPrinted.rule_of_four`: SAME, Section 4.3, the rule of four: For any representatives with nonzero factors of either sign.
-- `CountingPolytopes.SixPrinted.signs21`: SAME, Section 4.3, Table 4.2 and Lemma 4.5, the signs in each realization: All inequalities of Lemma 4.5 and of the last column of Table 4.2 in each realization, in the coordinates and with the numbers of Lemma 4.2.
+- `CountingPolytopes.SixPrinted.objects46`: WEAKER, Section 9.2, the 46 objects: Missing: "We take the coordinates without common factor". The part "all 46 are polynomial vectors in x,u,P,Y", up to factors, is complete, and the 46 vectors are those of the file with the data of the paper. `CountingPolytopes.NoCommonFactor.no_common_factor` has this for the same 46 vectors.
+- `CountingPolytopes.SixPrinted.five_zero`: SAME, Section 9.2, display (9.1): R_0 = R_1 = R_2 = R_3 = 0 at (x,u,P,Y) in each realization, in the coordinates and with the numbers of Lemma 9.2.
+- `CountingPolytopes.SixPrinted.rule_of_four`: SAME, Section 9.3, the rule of four: For any representatives with nonzero factors of either sign.
+- `CountingPolytopes.SixPrinted.signs21`: SAME, Section 9.3, Table 9.2 and Lemma 9.5, the signs in each realization: All inequalities of Lemma 9.5 and of the last column of Table 9.2 in each realization, in the coordinates and with the numbers of Lemma 9.2.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
 -/
 
@@ -83,7 +83,7 @@ theorem known {X : ℕ → E5} {x u P Y : ℝ} (I : Inv Cc.KN Cc.NZ X (at4 x u P
     rw [e, ev_eqV k, ev_sclV, smul_smul]
     simp only [ev]; push_cast; rw [mul_neg_one]; rfl
 
-/-- the numbers of a realization, in the coordinates of Lemma 4.2: the open cell, `R0 = R1 = R2 = R3 = 0`, and `L ≠ 0` -/
+/-- the numbers of a realization, in the coordinates of Lemma 9.2: the open cell, `R0 = R1 = R2 = R3 = 0`, and `L ≠ 0` -/
 theorem data (R : Realization T21 4 x h) (hg : Frame g x) (hs : Shape g x h p) : ∃ (g0 : E5 ≃ₗ[ℝ] E5) (c P Y : ℝ), c ≠ 0 ∧ (∀ y, g y = c • g0 y) ∧ P = p.x * p.u * (p.q - 1) ∧
     Y = (p.u - 1) / (1 - p.a) ∧ p.C = p.u ∧ Cell p.x P Y p.u ∧ Inv Cc.KN Cc.NZ (pl g0 (all x h)) (at4 p.x p.u P Y) 44 22 ∧ Geo (pl g0 (all x h)) ∧ LL p.x p.u P Y ≠ 0 := by
   obtain ⟨g0, c, hc, e, r⟩ := to_start R hg hs
@@ -117,7 +117,7 @@ theorem extra (R : Realization T21 4 x h) {g0 : E5 ≃ₗ[ℝ] E5} {X U P Y : �
   · rw [dotProduct_comm]; exact z t1.2.2.1
   · rw [dotProduct_comm]; exact z t1.2.2.2
 
-/-- **The 46 vectors.** In the coordinates of Lemma 4.2, with `P = xu(q-1)` and `Y = (u-1)/(1-a)`, each vector and each form of a realization of `𝒯₂₁` is a multiple, with a factor that is not 0, of
+/-- **The 46 vectors.** In the coordinates of Lemma 9.2, with `P = xu(q-1)` and `Y = (u-1)/(1-a)`, each vector and each form of a realization of `𝒯₂₁` is a multiple, with a factor that is not 0, of
 the printed polynomial vector. -/
 theorem objects46 (R : Realization T21 4 x h) (hg : Frame g x) (hs : Shape g x h p) :
     (∀ v : Fin 21, ∃ s : ℝ, s ≠ 0 ∧ x v = s • g (pv v p.x p.u (p.x * p.u * (p.q - 1)) ((p.u - 1) / (1 - p.a)))) ∧
@@ -164,7 +164,7 @@ theorem objects46 (R : Realization T21 4 x h) (hg : Frame g x) (hs : Shape g x h
     refine ⟨c * s, mul_ne_zero hc h0, fun y => ?_⟩
     rw [e, map_smul, ← pl_f g0 x h, k, smul_dotProduct, smul_eq_mul, smul_eq_mul, mul_assoc]
 
-/-- **(4.5) in a realization**: the products are at incidences, so they are 0; the cofactors are not 0; so `R0 = R1 = R2 = R3 = 0`. -/
+/-- **(9.1) in a realization**: the products are at incidences, so they are 0; the cofactors are not 0; so `R0 = R1 = R2 = R3 = 0`. -/
 theorem five_zero (R : Realization T21 4 x h) (hg : Frame g x) (hs : Shape g x h p) : R0 p.x p.u (p.x * p.u * (p.q - 1)) ((p.u - 1) / (1 - p.a)) = 0 ∧
     R1 p.x p.u (p.x * p.u * (p.q - 1)) ((p.u - 1) / (1 - p.a)) = 0 ∧ R2 p.x p.u (p.x * p.u * (p.q - 1)) ((p.u - 1) / (1 - p.a)) = 0 ∧
     R3 p.x p.u (p.x * p.u * (p.q - 1)) ((p.u - 1) / (1 - p.a)) = 0 := by
@@ -172,7 +172,7 @@ theorem five_zero (R : Realization T21 4 x h) (hg : Frame g x) (hs : Shape g x h
   rw [← hP, ← hY, ← r0, ← r1, ← r2, ← r3]
   exact ⟨zer_sound G I Cc.z0, zer_sound G I Cc.z3, zer_sound G I Cc.z2, zer_sound G I Cc.z1⟩
 
-/-- **Lemma 4.5 with all conclusions of Table 4.2**, by the rule of four. -/
+/-- **Lemma 9.5 with all conclusions of Table 9.2**, by the rule of four. -/
 theorem signs21 (R : Realization T21 4 x h) (hg : Frame g x) (hs : Shape g x h p) {P Y : ℝ} (hP : P = p.x * p.u * (p.q - 1)) (hY : Y = (p.u - 1) / (1 - p.a)) :
     0 < p.x ∧ mm p.x p.u < 0 ∧ mm p.x p.u + P < 0 ∧ 0 < p.x + p.u ∧ 1 < p.x ∧ 1 < p.u ∧ p.x < p.u ∧ 0 < P ∧ P < p.x ∧ 0 < Y ∧ 0 < LL p.x p.u P Y ∧ p.u - 1 < Y := by
   obtain ⟨hv, hf⟩ := objects46 R hg hs
@@ -185,7 +185,7 @@ theorem signs21 (R : Realization T21 4 x h) (hg : Frame g x) (hs : Shape g x h p
       refine ⟨t, h0, LinearMap.ext fun y => ?_⟩
       have := k (g.symm y)
       simpa using this
-  refine table42_conclusions fun l hl => ?_
+  refine table92_conclusions fun l hl => ?_
   simp only [lines, List.mem_cons, List.not_mem_nil, or_false] at hl
   rcases hl with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
   · exact four (v := 1) (f := 4) (w := 7) (f' := 7) (by decide)

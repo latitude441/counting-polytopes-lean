@@ -7,7 +7,7 @@ import CountingPolytopes.Remarks.SmallRemarks
 /-!
 # Hand proof and fidelity statement
 
-"Projective uniqueness and the number of convex polytopes", Section 9, "Other forced configurations": positivity selects the eigenvector of the path.
+"Projective uniqueness and the number of convex polytopes", Section 10, "Other forced configurations": positivity selects the eigenvector of the path.
 
 === HAND PROOF
 Let the path have the vertices 0, …, m-1, let A be its matrix, λ = 2cos(π/(m+1)), and h the vector (h(1), …, h(m)) with Ah = λh and h > 0.
@@ -17,13 +17,13 @@ Let the path have the vertices 0, …, m-1, let A be its matrix, λ = 2cos(π/(m
 
 === STATEMENTS AND FIDELITY
 Reader verdicts:
-- `CountingPolytopes.PathVector.positive_eigenvector_iff`: SAME, Section 9, "positivity selects this eigenvector": The positive eigenvectors are exactly the positive multiples of h, with the eigenvalue 2cos(pi/n).
-- `CountingPolytopes.PathVector.positive_eigenvector_iff`: WEAKER, Section 6.3, the proof of Lemma 6.4: Missing: 2cos(pi/n) is the largest eigenvalue. `CountingPolytopes.SmallRemarks.path_eigenvector` has it.
+- `CountingPolytopes.PathVector.positive_eigenvector_iff`: SAME, Section 10, "positivity selects this eigenvector": The positive eigenvectors are exactly the positive multiples of h, with the eigenvalue 2cos(pi/n).
+- `CountingPolytopes.PathVector.positive_eigenvector_iff`: WEAKER, Section 4.3, the proof of Lemma 4.4: Missing: 2cos(pi/n) is the largest eigenvalue. `CountingPolytopes.SmallRemarks.path_eigenvector` has it.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-Printed: "In the proof of Lemma 6.4 the numbers h(1),…,h(n-1) are a positive eigenvector of the adjacency matrix of a path with n-1 vertices. The incidences give the recursion, and positivity selects this eigenvector."
+Printed: "In the proof of Lemma 4.4 the numbers h(1),…,h(n-1) are a positive eigenvector of the adjacency matrix of a path with n-1 vertices. The incidences give the recursion, and positivity selects this eigenvector."
 * positive_eigenvector_iff : for the path with m = n - 1 ≥ 1 vertices, a vector x and a number κ: x is a positive eigenvector with the eigenvalue κ if and only if κ = 2cos(π/n) and x is a positive multiple of h. So the positive eigenvector is unique up to a positive factor.
 * `SmallRemarks.heights m` is (h(1), …, h(n-1)) with h(j) = sin(jπ/n)/sin(π/n), and `SmallRemarks.pathMatrix m` is the adjacency matrix of the path.
-Difference: the sentence "the incidences give the recursion" is about the proof of Lemma 6.4 and is not stated here.
+Difference: the sentence "the incidences give the recursion" is about the proof of Lemma 4.4 and is not stated here.
 -/
 
 namespace CountingPolytopes.PathVector

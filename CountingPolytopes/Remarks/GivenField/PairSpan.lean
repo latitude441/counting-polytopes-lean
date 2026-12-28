@@ -14,7 +14,7 @@ import Library.GridLayout.Completion
 The span is built along the cells: one cell gives dimension at most 4, a neighbour cell adds at most one dimension, and then all vertices are in the space (`planes4`, `next4`); five vertices are independent by their signs (`ind4`). In the space of dimension 5 the proof of the completion theorem, Theorem 11.4 of the companion paper, applies without a change (`pair_first`, `pair_close`, `pair_five`).
 
 === FIDELITY
-A step of the proof of `even_dimensions` in `GivenFieldCount.lean`, which is Theorem 8.4 of the paper for even `d`. The printed proof takes the same way; nobody has compared this module with it line by line. No published result is assumed. The proofs of `pair_first` and `pair_close` repeat the proofs of `PT4.Cls.first` and `PT4.Cls.finish` for vectors of a space `E` in the place of vectors `(1, w)`.
+A step of the proof of `even_dimensions` in `GivenFieldCount.lean`, which is Theorem 6.2 of the paper for even `d`. The printed proof takes the same way; nobody has compared this module with it line by line. No published result is assumed. The proofs of `pair_first` and `pair_close` repeat the proofs of `PT4.Cls.first` and `PT4.Cls.finish` for vectors of a space `E` in the place of vectors `(1, w)`.
 -/
 
 open Module

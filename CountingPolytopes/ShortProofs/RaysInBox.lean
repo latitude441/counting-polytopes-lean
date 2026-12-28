@@ -8,25 +8,25 @@ import Library.CapsAllDims.ManyOdd
 /-!
 # Hand proof and fidelity statement
 
-Lemma 7.4 of "Projective uniqueness and the number of convex polytopes": the number of rays in one box
+Lemma 5.4 of "Projective uniqueness and the number of convex polytopes": the number of rays in one box
 
 === HAND PROOF
-Printed: Lemma 7.4. Let n be a prime number with n > (d+1)!, let R and c be as above, and let q̄ = ⌊ηR⌋. The (2q̄+1)^(kd) choices of the d vectors a_(m,±) (and a' if δ = 1) in Lemma 7.1 or Lemma 7.2 give at least (2q̄+1)^(kd) / C_d different rays. The number C_d depends only on d.
+Printed: Lemma 5.4. Let n be a prime number with n > (d+1)!, let R and c be as above, and let q̄ = ⌊ηR⌋. The (2q̄+1)^(kd) choices of the d vectors a_(m,±) (and a' if δ = 1) in Lemma 5.1 or Lemma 5.2 give at least (2q̄+1)^(kd) / C_d different rays. The number C_d depends only on d.
 Here R ≥ 1 is an integer with Rθ ≤ 1/(10k), and η = 1/(100k).
 
 1. The choices. An integer has absolute value at most ηR if and only if it has absolute value at most q̄. There are 2q̄ + 1 such integers. A choice consists of d vectors with k entries, so there are (2q̄+1)^(kd) choices.
 
 2. Different choices give different d-tuples of cells. The bound Rθ ≤ 1/(10k) gives 2q̄ < n. So two different entries of absolute value at most q̄ are different modulo n.
 
-3. Few cells on one ray. Let w be a vector of a ray, from the cells s_1, ..., s_d. There is a set D of residues such that all t_m are in D for each cell (t, σ) with t in Q(c) and T_(t,σ)(w) = 0, and |D| ≤ (5((d+1)!)²)^k. The proof is the printed one. For such a cell s the square matrix of the rows (1, σ, ξ^(t_1), ξ^(-t_1), ..., ξ^(t_k), ξ^(-t_k)) of s_1, ..., s_d, s kills a vector that is not 0, so its determinant is 0. Its terms are ± powers of the root of unity ξ. There are (d+1)! < n terms and n is prime, so the terms with equal exponent have the sum 0. Start with D_0 = {0}, and let D_(i+1) be D_i together with all numbers ±(±x + E'(π') - E'(π)) with x in D_i. Let Λ_i be the set of the places m with t_m in D_i. For some i ≤ k we have Λ_i = Λ_(i+1). Then the terms for which the last row meets a column of a place outside Λ_i do not mix with the other terms. So their sum is 0, and it is a multiple, not 0, of the sum of a_(t_m) · y_m over the places m outside Λ_i. Each of these numbers is positive by Lemma 7.1 (b) and Lemma 7.2. So there is no place outside Λ_i.
+3. Few cells on one ray. Let w be a vector of a ray, from the cells s_1, ..., s_d. There is a set D of residues such that all t_m are in D for each cell (t, σ) with t in Q(c) and T_(t,σ)(w) = 0, and |D| ≤ (5((d+1)!)²)^k. The proof is the printed one. For such a cell s the square matrix of the rows (1, σ, ξ^(t_1), ξ^(-t_1), ..., ξ^(t_k), ξ^(-t_k)) of s_1, ..., s_d, s kills a vector that is not 0, so its determinant is 0. Its terms are ± powers of the root of unity ξ. There are (d+1)! < n terms and n is prime, so the terms with equal exponent have the sum 0. Start with D_0 = {0}, and let D_(i+1) be D_i together with all numbers ±(±x + E'(π') - E'(π)) with x in D_i. Let Λ_i be the set of the places m with t_m in D_i. For some i ≤ k we have Λ_i = Λ_(i+1). Then the terms for which the last row meets a column of a place outside Λ_i do not mix with the other terms. So their sum is 0, and it is a multiple, not 0, of the sum of a_(t_m) · y_m over the places m outside Λ_i. Each of these numbers is positive by Lemma 5.1 (b) and Lemma 5.2. So there is no place outside Λ_i.
 
 4. The count. If a choice gives the ray of w, then its d cells are in the box, because R + ηR < 3R/2, and T is 0 at w for them. By step 3 all their coordinates are in D. By step 2 the cells determine the choice. So at most (|D|^k)^d ≤ C_d choices give the ray of w, with C_d = (((5((d+1)!)²)^k)^k)^d. This number depends only on d, because k = ⌊d/2⌋. So there are at least (2q̄+1)^(kd) / C_d different rays.
 
 === STATEMENTS
-* rays_even_paper : Lemma 7.4 for d = 2k. * rays_odd_paper : Lemma 7.4 for d = 2k + 1.
+* rays_even_paper : Lemma 5.4 for d = 2k. * rays_odd_paper : Lemma 5.4 for d = 2k + 1.
 Each statement has three parts. (i) The number of the choices is (2q̄+1)^(kd). (ii) Each choice gives a ray {r w : r > 0}. (iii) The number of the different rays of all choices is at least (2q̄+1)^(kd) / C_d. This is an inequality of real numbers.
 * Ch k R, ChO k R : the sets of the choices. The entries are integers of absolute value at most ηR. * qb k R : the number q̄ = ⌊ηR⌋. * Cd d : the number C_d. It is a function of d only.
-* capRay R c e, capRayO R c e e' : the ray of the choice, that is, the set of all vectors with the conditions of Lemma 7.1 or Lemma 7.2.
+* capRay R c e, capRayO R c e e' : the ray of the choice, that is, the set of all vectors with the conditions of Lemma 5.1 or Lemma 5.2.
 Differences from the paper.
 1. The number C_d is explicit in Lean. The printed proof has C_d = B_d^d with B_d = 2 (5((d+1)!)²)^(k²). Lean counts cells without the factor 2, because the sign of each of the d cells is given. So the number in Lean is smaller.
 2. For odd d Lean writes a vector (y; u; h) in the coordinates ((y; h - u), 2u).
@@ -117,7 +117,7 @@ theorem card_Ch (k R : ℕ) : (Ch k R).ncard = (2 * qb k R + 1) ^ (k * (2 * k)) 
 theorem card_ChO (k R : ℕ) : (ChO k R).ncard = (2 * qb k R + 1) ^ (k * (2 * k + 1)) := by
   rw [coe_ChO, Set.ncard_coe_finset, Finset.card_product, card_offs, card_off1, ← pow_add]; congr 1; ring
 
-/-- **Lemma 7.4, even `d = 2k`, for each integer `R ≥ 1`.** -/
+/-- **Lemma 5.4, even `d = 2k`, for each integer `R ≥ 1`.** -/
 theorem rays_even_paper [Fact n.Prime] (hk : 1 ≤ k) (hn : (2 * k + 1).factorial < n) (hR : 1 ≤ R) (hr : (R : ℝ) * th n ≤ 1 / (10 * k)) (c : Ce k n) :
     (Ch k R).ncard = (2 * qb k R + 1) ^ (k * (2 * k)) ∧
     (∀ e ∈ Ch k R, ∃ w, capRay R c e = {x | ∃ r : ℝ, 0 < r ∧ x = r • w}) ∧
@@ -148,7 +148,7 @@ theorem rays_even_paper [Fact n.Prime] (hk : 1 ≤ k) (hn : (2 * k + 1).factoria
         rw [mul_comm k 2]
     _ ≤ Cr 1 k (2 * k) := Nat.pow_le_pow_left (Nat.pow_le_pow_left hD k) _
 
-/-- **Lemma 7.4, odd `d = 2k + 1`, for each integer `R ≥ 1`.** -/
+/-- **Lemma 5.4, odd `d = 2k + 1`, for each integer `R ≥ 1`.** -/
 theorem rays_odd_paper [Fact n.Prime] (hk : 1 ≤ k) (hn : (2 * k + 2).factorial < n) (hR : 1 ≤ R) (hr : (R : ℝ) * th n ≤ 1 / (10 * k)) (c : Ce k n) :
     (ChO k R).ncard = (2 * qb k R + 1) ^ (k * (2 * k + 1)) ∧
     (∀ e ∈ ChO k R, ∃ w, capRayO R c e.1 e.2 = {x | ∃ r : ℝ, 0 < r ∧ x = r • w}) ∧

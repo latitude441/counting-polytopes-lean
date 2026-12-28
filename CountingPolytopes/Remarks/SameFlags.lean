@@ -15,7 +15,7 @@ Flag vectors of polytopes with N vertices
 3. By the pigeonhole principle, of K polytopes at least K divided by this number have the same flag vector (`same_flags`).
 
 === STATEMENTS AND FIDELITY
-An auxiliary module: the statements are steps of the proof of Proposition 7.8. The reader of Proposition 7.8 read the definition `flagVector`.
+An auxiliary module: the statements are steps of the proof of Proposition 5.8. The reader of Proposition 5.8 read the definition `flagVector`.
 * flagVector v S : for a set S of dimensions in {0, ..., d-1}, the number of chains of faces with exactly the dimensions of S. A face is a set Z of vertices with `PU6.IsFace v Z`, and its dimension is the rank of the vectors (1, v i), i in Z, minus one.
 * faces_le : at most (N + 1)^(d+1) faces.
 * same_flags : of K > 0 families of N points in ℝ^d there are K' with one and the same flag vector and K ≤ (((N+1)^(d+1))^d + 1)^(2^d) K'.

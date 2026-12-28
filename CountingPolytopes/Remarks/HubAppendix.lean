@@ -10,7 +10,7 @@ import Library.Hub.Forms
 
 === HAND PROOF
 Forms. The library vectors have the printed coordinates; the only changes are `D + D = 2D` and the order of factors.
-Lists. The library lists are the printed lists. The identities of display (3.14) are identities of polynomials, checked by expansion.
+Lists. The library lists are the printed lists. The identities of display (8.14) are identities of polynomials, checked by expansion.
 Property (S). By the block theorems of `UniqueState` each list `l` of row values has this property: a row value `≤ 0` forces every later one to be `< 0`. If the first value is positive, let `m ≥ 1` be the number
 of the values before the first one that is `≤ 0`: the first `m` values are positive and all later ones are nonpositive. If the first value of the list (A4) is `≤ 0`, then all later ones are negative, and so
 the polynomial is negative for each `ω > 0`.
@@ -24,9 +24,9 @@ Lean: `printed_other_forms`. The library names are `fm2 = Z`, `fm3 = Z'`, `fm8 =
 `pt7 = y₅`, `pt10 = y₈`, `pt13 = y₁₁`, `chi = χ_J`, `z3 = Z₃`, `z4 = Z₄`; the coordinates `0, …, 4` are `α, p₀, p₁, q₀, q₁`. That these vectors are the rows of a realization is `HubSteps.normal_form` (another module).
 (2) Printed text (Appendix A): the lists (A1) "The polynomial Φ(ω,D)", (A2) "The polynomial Ψ(ω,D)", (A3) "The polynomial Φ(ω,c(2ω+1))", (A4) "The polynomial -Ψ(ω,c(2ω+1))". Lean: `list_A1` to `list_A4` (copied by a
 script from the source of the paper), and `rays`. The function `evL l t` is `∑ l_i t^i`, and `evZ` is the same for integers.
-(3) Printed text (proof of Lemma 3.3): "write e_i = a_i s - b_i for i = 1, 2. Then a_1 = D⁴(T²+H+1) > 0. Expansion of (3.13) gives, with Φ, Ψ of lists (A1) and (A2), a_2 b_1 - a_1 b_2 = D² Φ(ω,D),
+(3) Printed text (proof of Lemma 8.3): "write e_i = a_i s - b_i for i = 1, 2. Then a_1 = D⁴(T²+H+1) > 0. Expansion of (8.13) gives, with Φ, Ψ of lists (A1) and (A2), a_2 b_1 - a_1 b_2 = D² Φ(ω,D),
 c_2 b_1² - c_1 a_1 b_1 - c_0 a_1² = D³ Θ Ψ(ω,D)." Lean: `expansion`, with `ω = H - 1`, `T = H + D`.
-(4) Printed text (proof of Lemma 3.3): "Say p(t) has property (S) if its coefficients in ascending order are first positive (m ≥ 1 terms) and then nonpositive." and "Hence a nonpositive row forces every
+(4) Printed text (proof of Lemma 8.3): "Say p(t) has property (S) if its coefficients in ascending order are first positive (m ≥ 1 terms) and then nonpositive." and "Hence a nonpositive row forces every
 subsequent row to be negative. This gives (S) in all four lists except when the first coefficient of -Ψ on a ray is nonpositive, in which case -Ψ < 0 throughout that ray." Lean: `PropS`, `property_S`.
 Reader verdicts:
 - `CountingPolytopes.HubAppendix.printed_other_forms`: SAME, Appendix A, Z, Z', f_5 to f_7, X, O, E_3, Q: Z, Z', f_5, f_6, f_7, X, O, E_3, Q and chi_J as printed; tau, delta, mu, lambda as printed; the objects y_5, y_8, G_1, E_2, P that they use equal the printed data.
@@ -35,8 +35,8 @@ Reader verdicts:
 - `CountingPolytopes.HubAppendix.list_A3`: SAME, Appendix A, list (A3): 11 rows, equal entry by entry. It is true by definition; the meaning of the list is in `rays`.
 - `CountingPolytopes.HubAppendix.list_A4`: SAME, Appendix A, list (A4): 16 rows, equal entry by entry. It is true by definition; the meaning of the list is in `rays`.
 - `CountingPolytopes.HubAppendix.rays`: SAME, Appendix A, what the lists (A1) to (A4) are: What the rows of (A1) to (A4) are, with the substitution D = c(2 omega + 1) and the minus sign of (A4).
-- `CountingPolytopes.HubAppendix.expansion`: SAME, Section 3.4, proof of Lemma 3.3, the two expansions: Both expansions, a_1 and the shape of e_3; e_1, e_2, c_0, c_1, c_2 equal the printed polynomials. "a_1 > 0" is not stated; `OneSolutionText.equivalent_system` states it.
-- `CountingPolytopes.HubAppendix.property_S`: SAME, Section 3.4, proof of Lemma 3.3, property (S): Property (S) for the four lists for all omega > 0 and c > 0, with the printed exception (first coefficient of -Psi nonpositive, then -Psi < 0 on the ray). The table of separators is not in it.
+- `CountingPolytopes.HubAppendix.expansion`: SAME, Section 8.4, proof of Lemma 8.3, the two expansions: Both expansions, a_1 and the shape of e_3; e_1, e_2, c_0, c_1, c_2 equal the printed polynomials. "a_1 > 0" is not stated; `OneSolutionText.equivalent_system` states it.
+- `CountingPolytopes.HubAppendix.property_S`: SAME, Section 8.4, proof of Lemma 8.3, property (S): Property (S) for the four lists for all omega > 0 and c > 0, with the printed exception (first coefficient of -Psi nonpositive, then -Psi < 0 on the ray). The table of separators is not in it.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
 -/
 
@@ -141,7 +141,7 @@ theorem rays (w D c : ℝ) : F5 w D = evL (N5.map fun r => evZ r w) D ∧ F6 w D
     F5 w (c * (2 * w + 1)) = evL (M5.map fun r => evZ r c) w ∧ -F6 w (c * (2 * w + 1)) = evL (M6.map fun r => evZ r c) w :=
   ⟨rfl, rfl, phi_ray w c, psi_ray w c⟩
 
-/-- **The two expansions of the proof of Lemma 3.3.** -/
+/-- **The two expansions of the proof of Lemma 8.3.** -/
 theorem expansion (H D T a1 b1 a2 b2 : ℝ) (hT : T = H + D) (h1 : ∀ s, E1 H D s = a1 * s - b1) (h2 : ∀ s, E2 H D s = a2 * s - b2) :
     a1 = D ^ 4 * (T ^ 2 + H + 1) ∧ a2 * b1 - a1 * b2 = D ^ 2 * F5 (H - 1) D ∧ (∀ s, E3 H D s = c2 H D * s ^ 2 - c1 H D * s - c0 H D) ∧
       c2 H D * b1 ^ 2 - c1 H D * a1 * b1 - c0 H D * a1 ^ 2 = D ^ 3 * (H * T ^ 2 - 2 * H * D - D ^ 2) * F6 (H - 1) D := by

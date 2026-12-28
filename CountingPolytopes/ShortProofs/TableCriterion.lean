@@ -9,10 +9,10 @@ import Library.OneField.Main
 /-!
 # Hand proof and fidelity statement
 
-Definition 2.1 and Lemma 2.2 of "Projective uniqueness and the number of convex polytopes": incidence tables, and the polytope of a separating and rigid table
+Definition 7.1 and Lemma 7.2 of "Projective uniqueness and the number of convex polytopes": incidence tables, and the polytope of a separating and rigid table
 
 === HAND PROOF
-Printed: Lemma 2.2. Let 𝒯 be separating and rigid, and let it have a realization in ℝ^(d+1), where d ≥ 1. Then there is a projectively unique d-polytope with exactly as many vertices as 𝒯.
+Printed: Lemma 7.2. Let 𝒯 be separating and rigid, and let it have a realization in ℝ^(d+1), where d ≥ 1. Then there is a projectively unique d-polytope with exactly as many vertices as 𝒯.
 
 1. The polytope. Let (x, h) be a realization, and let H be the sum of all forms h_f. The vectors x_v span a space of dimension d + 1 ≥ 2, so there are at least two vertices. Since the table is separating, each vertex is off some row. So H > 0 at each x_v. We scale the x_v so that H(x_v) = 1. Then they are points of the affine space {H = 1} of dimension d, and they span it. Let P be their convex hull. For a vertex v, the sum of the forms h_f over the rows f that v is on is 0 at x_v. It is positive at x_w for each w ≠ v, because the table is separating. So the points x_v are different, and they are the vertices of P.
 
@@ -21,11 +21,11 @@ Printed: Lemma 2.2. Let 𝒯 be separating and rigid, and let it have a realizat
 3. In Lean, a linear bijection Θ from ℝ × ℝ^d to ℝ^(d+1) with H(Θ(t, u)) = t is the chart of the space {H = 1} (`chart`), and x_v = H(x_v) Θ(1, p_v) for the points p_v of P. Step 1 is `off_row`, `hpoly` and a library lemma. Step 2 is in `criterion_named`.
 
 === STATEMENTS
-* IncidenceTable, Realization, Separating, Rigid : the printed Definition 2.1. V is the set of the vertices, F is the index set of the rows, and T f is the set of the vertices on the row f. A realization is a family x of vectors of ℝ^(d+1) and a family h of linear forms such that the x_v span the space, h_f(x_v) = 0 if v is on f, and h_f(x_v) > 0 if v is off f.
-* lem_criterion : the printed Lemma 2.2. The polytope is a list of points of ℝ^d with the index set {0, ..., N - 1}, where N is the number of the vertices of T.
-  Reader verdict: the same as the printed Lemma 2.2. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+* IncidenceTable, Realization, Separating, Rigid : the printed Definition 7.1. V is the set of the vertices, F is the index set of the rows, and T f is the set of the vertices on the row f. A realization is a family x of vectors of ℝ^(d+1) and a family h of linear forms such that the x_v span the space, h_f(x_v) = 0 if v is on f, and h_f(x_v) > 0 if v is off f.
+* lem_criterion : the printed Lemma 7.2. The polytope is a list of points of ℝ^d with the index set {0, ..., N - 1}, where N is the number of the vertices of T.
+  Reader verdict: the same as the printed Lemma 7.2. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 * criterion_named : the same with more information. The vertices of the polytope have the vertices of the table as names, and the polytope is an affine chart of the given realization: x_v = a_v Θ(1, p_v) with a_v > 0.
-  Reader verdict: stronger than the printed Lemma 2.2: the given realization itself gives the polytope.
+  Reader verdict: stronger than the printed Lemma 7.2: the given realization itself gives the polytope.
 Differences between the statement and the paper: (1) The finite list of rows is a family with a finite index set. Two rows can be equal, as in a list. (2) "A projectively unique d-polytope with N vertices" is written with the two definitions that all statements of this folder use: `PU6.IsPolytope v` says that the points span ℝ^d affinely and are in convex position, so they are different and they are the vertices of their convex hull; `PU6.ProjectivelyUnique v` says that each isomorphism from the face lattice to that of another polytope in ℝ^d comes from a linear bijection of ℝ × ℝ^d with positive factors.
 -/
 
@@ -118,7 +118,7 @@ def form {d : ℕ} (b : ℝ) (a : Fin d → ℝ) : Dual ℝ (ℝ × (Fin d → �
 
 theorem form_apply {d : ℕ} (b : ℝ) (a u : Fin d → ℝ) : form b a (1, u) = b + ∑ k, a k * u k := by simp [form]
 
-/-- **Lemma 2.2, with the vertices of the table as names.** A separating and rigid table with a realization in `ℝ^(d+1)`, `d ≥ 1`, gives a projectively unique `d`-polytope whose
+/-- **Lemma 7.2, with the vertices of the table as names.** A separating and rigid table with a realization in `ℝ^(d+1)`, `d ≥ 1`, gives a projectively unique `d`-polytope whose
 vertices have the vertices of the table as names. The polytope is an affine chart of the given realization. -/
 theorem criterion_named [Finite V] [Finite F] (T : IncidenceTable V F) {d : ℕ} (hd : 1 ≤ d) (hs : Separating T) (hr : Rigid T d)
     {x : V → Fin (d + 1) → ℝ} {h : F → Dual ℝ (Fin (d + 1) → ℝ)} (R : Realization T d x h) :
@@ -221,7 +221,7 @@ theorem rename {ι κ : Type} (e : κ ≃ ι) {d : ℕ} {v : ι → Fin d → �
   obtain ⟨g, k, hg⟩ := hu μ w hw _ h1
   exact ⟨g, k ∘ e, fun i => by simpa using hg (e i)⟩
 
-/-- **Lemma 2.2.** Let the table `T` be separating and rigid, and let it have a realization in `ℝ^(d+1)`, where `d ≥ 1`. Then there is a projectively unique `d`-polytope with exactly
+/-- **Lemma 7.2.** Let the table `T` be separating and rigid, and let it have a realization in `ℝ^(d+1)`, where `d ≥ 1`. Then there is a projectively unique `d`-polytope with exactly
 as many vertices as `T`. -/
 theorem lem_criterion [Finite V] [Finite F] (T : IncidenceTable V F) {d : ℕ} (hd : 1 ≤ d) (hs : Separating T) (hr : Rigid T d)
     (hx : ∃ x h, Realization T d x h) : ∃ v : Fin (Nat.card V) → Fin d → ℝ, PU6.IsPolytope v ∧ PU6.ProjectivelyUnique v := by

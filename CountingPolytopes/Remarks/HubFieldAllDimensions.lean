@@ -17,16 +17,16 @@ The least fields for all dimensions `d ≥ 4` and all numbers of vertices `N ≥
 3. Conversely let y be a (d+1)-polytope over L of the type of the pyramid (`base_over`). There is a linear bijection g of ℝ × ℝ^(d+1) that maps the vectors of the pyramid to positive multiples of the vectors (1, y_i). Let W be
    the image of the hyperplane of the base. It has dimension d + 1 and contains a vector with the first coordinate 1. So some unit vector e_j of ℝ^(d+1) is not in W; otherwise W is the whole space. So the projection that
    omits the coordinate j is injective on W. It maps the vectors (1, y_i) of the base to vectors (1, z_i) with z_i ∈ L^d. The composition is a linear bijection of ℝ × ℝ^d, so z is projectively equivalent to v. So K ⊆ L.
-4. Take d - 4 pyramids over the 4-polytopes with N - (d - 4) ≥ 21 vertices: with 21 and 22 vertices from Proposition 4.9, with at least 23 vertices from `least_field_hub` (`good_dim`, `good_all`).
+4. Take d - 4 pyramids over the 4-polytopes with N - (d - 4) ≥ 21 vertices: with 21 and 22 vertices from Proposition 9.9, with at least 23 vertices from `least_field_hub` (`good_dim`, `good_all`).
 
 === STATEMENTS AND FIDELITY
 Reader verdicts. `least_fields`: STRONGER than part (c): it adds N = d + 17 and d + 18. The existence of the number u is `existsUnique_u` in the module LeastField.
-The statements and their definitions were read alone and then compared with the text of the proposition. The paper prints this text as Proposition 4.11.
-Source: Proposition 4.11, the least field of the polytopes `ℋ_n` of Section 3, part (c).
-Printed text of part (c): "For each d ≥ 4 and each N ≥ d + 19 there is a projectively unique d-polytope with exactly N vertices whose least field is ℚ(ω)." Section 4.6 defines the least field, and `IsLeastField` writes this definition out.
+The statements and their definitions were read alone and then compared with the text of the proposition. The paper prints this text as Proposition 9.11.
+Source: Proposition 9.11, the least field of the polytopes `ℋ_n` of Section 8, part (c).
+Printed text of part (c): "For each d ≥ 4 and each N ≥ d + 19 there is a projectively unique d-polytope with exactly N vertices whose least field is ℚ(ω)." Section 2 defines the least field, and `IsLeastField` writes this definition out.
 * IsLeastField v K : for each subfield L of ℝ, some polytope of the same dimension that is combinatorially equivalent to v has all vertex coordinates in L if and only if K ⊆ L.
 * least_fields : ℚ(u) has degree 10 and ℚ(ω) has degree 55. For each d ≥ 4: for N = d + 17 and N = d + 18 there is a projectively unique d-polytope with exactly N vertices and the least field ℚ(u); for each N ≥ d + 19 there
-  is one with the least field ℚ(ω). The case N ≥ d + 19 is part (c); the case of ℚ(u) is Proposition 4.9 for d = 4 and is new for d > 4.
+  is one with the least field ℚ(ω). The case N ≥ d + 19 is part (c); the case of ℚ(u) is Proposition 9.9 for d = 4 and is new for d > 4.
   Each number u with `IsU u` and w with `IsOmega w` is allowed; there is exactly one of each (`existsUnique_u`, `existsUnique_omega`).
 -/
 
@@ -201,7 +201,7 @@ theorem good_all {K : IntermediateField ℚ ℝ} {V : Type} {v : V → Fin 4 →
 /-! ## 2. All dimensions from four on -/
 
 open IntermediateField in
-/-- **The least fields for all `d ≥ 4` and all `N ≥ d + 17`.** Let `u` be the zero of the polynomial (4.5) in `(1, 5/4)` and `ω` the positive zero of `R55`. The fields `ℚ(u)` and `ℚ(ω)` have the degrees 10
+/-- **The least fields for all `d ≥ 4` and all `N ≥ d + 17`.** Let `u` be the zero of the polynomial (9.5) in `(1, 5/4)` and `ω` the positive zero of `R55`. The fields `ℚ(u)` and `ℚ(ω)` have the degrees 10
 and 55. For `N = d + 17` and `N = d + 18` there is a projectively unique `d`-polytope with exactly `N` vertices and with the least field `ℚ(u)`. For each `N ≥ d + 19` there is one with the least field `ℚ(ω)`. -/
 theorem least_fields {u w : ℝ} (hu : IsU u) (hw : IsOmega w) : finrank ℚ ℚ⟮u⟯ = 10 ∧ finrank ℚ ℚ⟮w⟯ = 55 ∧ ∀ d, 4 ≤ d →
     (∀ N, N = d + 17 ∨ N = d + 18 → ∃ v : Fin N → Fin d → ℝ, PU6.IsPolytope v ∧ PU6.ProjectivelyUnique v ∧ IsLeastField v ℚ⟮u⟯) ∧

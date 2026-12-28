@@ -13,7 +13,7 @@ Let `γ, γ'` be linear maps with `γ'(x) = r_x γ(x)` for the `3k` vectors `v^l
 the same vector. So all `r_x` are equal, and the vectors span the space. These are the library theorems `frame_even` and `frame_odd`.
 
 === FIDELITY
-Printed text (Introduction): "It holds because an equivalence between two of the polytopes is induced by a linear map, by the first fact, and the images of at most 3k+2 vertices determine this map." (Section 6): "We claim that γ is
+Printed text (Introduction): "It holds because, by the first fact, an equivalence between two of the polytopes is induced by a linear map, and the images of at most 3k+2 vertices determine this map up to a positive factor." (Section 4): "We claim that γ is
 determined, up to a positive factor, by the images of the 3k+2δ rays of v^l_0, v^l_1, v^l_2 (1 ≤ l ≤ k), a_+, a_- (if δ=1)."
 Lean: `determined_even` (d = 2k, 3k vertices) and `determined_odd` (d = 2k+1, 3k+2 vertices), with the count. `pv l j` is the vector of the vertex `v^l_j`, `ap k b` the two apexes, `Sp k` is `R^{2k+1}`. The hypothesis is that the rays of the
 images are equal (positive factors); the conclusion is one positive factor for the whole space. `n ≥ 7` is weaker than the condition of the paper.

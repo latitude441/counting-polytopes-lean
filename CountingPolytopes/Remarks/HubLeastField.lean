@@ -16,7 +16,7 @@ The least field of the polytopes with the table `ℋ_n`
 Let ω be the positive zero of R55, let n ≥ 6, let v be a polytope of the table ℋ_n, and let L be a subfield of ℝ.
 1. The table is rigid, so v is projectively unique.
 2. From L to ω (`transfer`, `params_mem`, `omega_mem`). Let y be a polytope with coordinates in L of the type of v. As v is projectively unique, the vectors (1, y_i) belong to a realization of ℋ_n. By the normal
-   form of Section 3.3 there are a linear bijection g and H, D, s with (3.9) and e₁ = e₂ = e₃ = 0 such that each vector is a positive multiple of the image of the normal vector. The normal vectors of the chain are, with T = H + D,
+   form of Section 8.3 there are a linear bijection g and H, D, s with (8.9) and e₁ = e₂ = e₃ = 0 such that each vector is a positive multiple of the image of the normal vector. The normal vectors of the chain are, with T = H + D,
    A₀ = (1,0,0,0,0), A₁ = (1,1,0,1,0), A₂ = (1,1,1,1,1), Z₀ = (1,1,0,0,0), Z₁ = (1,1,1,1,0), Z₂ = (1,1-D,1+T,1,1), A₃ = (1,1-D,1+T,1-D,1+T). The first five are independent, and
    Z₂ = D A₀ - T A₁ + A₂ - D Z₀ + T Z₁,   A₃ = D A₀ - (D+T) A₁ + (1+T) A₂.
    Let a₀, a₁, a₂, a₃, z₀, z₁, z₂ > 0 be the factors of the vectors over L. By the rule of Cramer the coordinates of the vectors of Z₂ and A₃ in the basis of the other five are in L. So L contains
@@ -28,12 +28,12 @@ Let ω be the positive zero of R55, let n ≥ 6, let v be a polytope of the tabl
 
 === STATEMENTS AND FIDELITY
 Reader verdicts. `hub_field`: STRONGER than part (a): each triple with the named properties is allowed. `least_field_hub`: STRONGER than part (b): it adds that the polytope exists and is projectively unique.
-The statements and their definitions were read alone and then compared with the text of the proposition. The paper prints this text as Proposition 4.11.
-Source: Proposition 4.11, the least field of the polytopes `ℋ_n` of Section 3, parts (a) and (b). The text finds H from the forms f₁ and h₁; the proof here uses seven chain vertices and no form.
-Printed text of part (b): "Let n ≥ 6, and let P be a 4-polytope that Lemma 2.2 gives for a realization of ℋ_n. Then ℚ(ω) is the least field of P." The least field is defined in Section 4.6: K is the least field of P if for each subfield L
+The statements and their definitions were read alone and then compared with the text of the proposition. The paper prints this text as Proposition 9.11.
+Source: Proposition 9.11, the least field of the polytopes `ℋ_n` of Section 8, parts (a) and (b). The text finds H from the forms f₁ and h₁; the proof here uses seven chain vertices and no form.
+Printed text of part (b): "Let n ≥ 6, and let P be a 4-polytope that Lemma 7.2 gives for a realization of ℋ_n. Then ℚ(ω) is the least field of P." The least field is defined in Section 2: K is the least field of P if for each subfield L
 of ℝ there is a polytope that is combinatorially equivalent to P and has all its vertex coordinates in L if and only if K ⊆ L. Lean writes this out.
-* hub_field : for H > 1, D > 0, Θ > 0 and e₁ = e₂ = e₃ = 0 the number H - 1 is the positive zero of R55, ℚ(H - 1) has degree 55, and D, s are in ℚ(H - 1). (Lemma 3.3 says that there is exactly one such triple.)
-* least_field_hub : for each n ≥ 6 the table ℋ_n has a polytope (`IsPolytopeOf`, the polytope of Lemma 2.2), each polytope of the table is projectively unique, and for each subfield L of ℝ some 4-polytope with all vertex
+* hub_field : for H > 1, D > 0, Θ > 0 and e₁ = e₂ = e₃ = 0 the number H - 1 is the positive zero of R55, ℚ(H - 1) has degree 55, and D, s are in ℚ(H - 1). (Lemma 8.3 says that there is exactly one such triple.)
+* least_field_hub : for each n ≥ 6 the table ℋ_n has a polytope (`IsPolytopeOf`, the polytope of Lemma 7.2), each polytope of the table is projectively unique, and for each subfield L of ℝ some 4-polytope with all vertex
   coordinates in L is combinatorially equivalent to it exactly if ℚ(ω) ⊆ L.
 `Pt_mem` is in the module OneField.
 -/

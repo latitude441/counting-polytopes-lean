@@ -8,13 +8,13 @@ import CountingPolytopes.Remarks.GivenField.SegSetup
 # The count in odd dimensions
 
 === STATEMENTS
-`odd_field_count`: the bound of Theorem 1.2 for `d = 2m + 3 ≥ 5` for the types with a given least field.
+`odd_field_count`: the bound of Theorem 1.1 for `d = 2m + 3 ≥ 5` for the types with a given least field.
 
 === HAND PROOF
 Let `ℓ = ⌊log_2 N⌋`, `2^κ` between `ℓ` and `2ℓ`, `R = ⌊N/ℓ⌋ + 1`, `q = ⌊N/ℓ³⌋` and `h = O(ℓ)`. There are `A = O(N/ℓ)` fixed vertices and more than `N` boxes. Use `M = N - A` boxes with `S` caps each, `log S ≥ e (log N - 3 log ℓ) - O(1)`, where `e = m(2m+3) = d(⌊d/2⌋-1)`. Then `M log S - O(log N) ≥ (e - ε) N log N` for large `N`, because `(N/ℓ) log N = O(N)` and `N log ℓ = o(N log N)`.
 
 === FIDELITY
-A step of the proof of `odd_dimensions` in `OddFieldCount.lean`, which is Theorem 8.4 of the paper for odd `d`. The printed proof takes the same way; nobody has compared this module with it line by line. No published result is assumed.
+A step of the proof of `odd_dimensions` in `OddFieldCount.lean`, which is Theorem 6.2 of the paper for odd `d`. The printed proof takes the same way; nobody has compared this module with it line by line. No published result is assumed.
 -/
 
 open Module

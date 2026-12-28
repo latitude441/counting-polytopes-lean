@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Library.FinitelyManyFacets.Main
 
 /-!
-# Section 7 of "Projective uniqueness and the number of convex polytopes": the number of facets of a polytope has at most the order N^⌊d/2⌋
+# Section 5 of "Projective uniqueness and the number of convex polytopes": the number of facets of a polytope has at most the order N^⌊d/2⌋
 
 === HAND PROOF
 Let `x_i = (1, v_i)` be the vertex vectors of a `d`-polytope with `N` vertices, and let `o` be their sum. Each facet `F` has exactly one form `f_F` that is `≥ 0` at all `x_i`, is `0` exactly at the `x_i` with `i` in `F`, and is `1` at
@@ -16,13 +16,13 @@ most `⌊d/2⌋` elements. Let `g` be the form of a facet that contains `B⁺`. 
 at most `2 ∑_{j ≤ ⌊d/2⌋} C(N, j) ≤ 2 (N+1)^⌊d/2⌋ ≤ 2^(⌊d/2⌋+1) N^⌊d/2⌋`.
 
 === FIDELITY
-Printed text (Section 7, "The number of facets"): "By the Upper Bound Theorem a d-polytope with N vertices has at most a constant times N^⌊d/2⌋ facets, where the constant depends only on d." (Introduction): "By the Upper Bound Theorem this
+Printed text (Section 5, "The number of facets"): "By the Upper Bound Theorem a d-polytope with N vertices has at most a constant times N^⌊d/2⌋ facets, where the constant depends only on d." (Introduction): "By the Upper Bound Theorem this
 is the largest possible order for the number of facets".
 Lean: `facets_order` is this sentence, for each `d`, with no hypothesis: the constant is `2^(⌊d/2⌋+1)`. `facets_le` has the sharper number `2 ∑_{j ≤ ⌊d/2⌋} C(N, j)`. `IsFacet v Z`: `Z` is the vertex set of a maximal proper face.
 The Upper Bound Theorem of McMullen itself (the exact maximum) is not stated and not used.
 Reader verdicts:
-- `CountingPolytopes.FacetBound.facets_order`: SAME, Section 7.10, the first sentence: The constant depends only on d. That the order is reached is not stated.
-- `CountingPolytopes.FacetBound.facets_le`: STRONGER, Section 7.10, the first sentence: An explicit bound, 2 times the sum of C(N,j) for j <= floor(d/2).
+- `CountingPolytopes.FacetBound.facets_order`: SAME, Section 5.10, the first sentence: The constant depends only on d. That the order is reached is not stated.
+- `CountingPolytopes.FacetBound.facets_le`: STRONGER, Section 5.10, the first sentence: An explicit bound, 2 times the sum of C(N,j) for j <= floor(d/2).
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 

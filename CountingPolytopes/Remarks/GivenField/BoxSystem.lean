@@ -14,7 +14,7 @@ import CountingPolytopes.Remarks.GivenField.BoxCaps
 By `near` and `region` a cap is not positive only at distance less than `2ρ` from the centre in each column and less than 2 in the row. Different boxes differ by `4ρ` in a column or by 4 in the row. The caps of the pairs are positive there: the rows are free, and the forced caps of the pairs have their holes at columns `> N1` or rows `> M1`. A form that is zero at the designated cells and at the centre is zero (`near` with `v = 0`), so a cap is known from its zero cells, and it is the only solution of a linear system over `L`.
 
 === FIDELITY
-A step of the proof of `even_dimensions` in `GivenFieldCount.lean`, which is Theorem 8.4 of the paper for even `d`. The printed proof takes the same way; nobody has compared this module with it line by line. No published result is assumed.
+A step of the proof of `even_dimensions` in `GivenFieldCount.lean`, which is Theorem 6.2 of the paper for even `d`. The printed proof takes the same way; nobody has compared this module with it line by line. No published result is assumed.
 -/
 
 open Module

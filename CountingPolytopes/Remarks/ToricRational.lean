@@ -7,7 +7,7 @@ import Library.CompanionPaper.SlackMatrix
 import Library.ComplexSolutions.NotToric
 
 /-!
-# Section 7 of "Projective uniqueness and the number of convex polytopes": a projectively unique polytope with a toric slack ideal has rational coordinates
+# Section 5 of "Projective uniqueness and the number of convex polytopes": a projectively unique polytope with a toric slack ideal has rational coordinates
 
 === HAND PROOF
 Let `v` be a projectively unique `d`-polytope with a toric slack ideal. By the library theorem `graph_of_toric` the slack ideal contains the kernel of the map `X_(F,i) ↦ c_i r_F`. Let `s_(F,i) > 0` be the values of the facet forms at the
@@ -19,14 +19,14 @@ of their values at the basis has a determinant that is not `0`. By this matrix, 
 (3) In these coordinates take a rational form that is positive at all `x_i`; it is near to the first coordinate. The affine chart of this form gives a polytope with rational coordinates that is a projective image of `v`.
 
 === FIDELITY
-Printed text (after Theorem 7.7): "If N>1/c, then no polytope of these types has rational coordinates, by (a) for L=ℚ. So the slack ideals of these types are not toric, by [GMTW, Corollary 5.1]."
-(Section 4): "neither of the two types has a realization with rational coordinates. So the slack ideals of these two types are not toric, by [GMTW, Corollary 5.1]."
+Printed text (after Theorem 5.7): "If N>1/c, then no polytope of these types has rational coordinates, by (a) for L=ℚ. So the slack ideals of these types are not toric, by [GMTW, Corollary 5.1]."
+(Section 9): "neither of the two types has a realization with rational coordinates. So the slack ideals of these two types are not toric, by [GMTW, Corollary 5.1]."
 Lean: `rational_of_toric` is the implication that both sentences use, for each projectively unique polytope and each dimension: if the slack ideal is toric, then there is a combinatorially equivalent polytope with rational coordinates. `not_toric_of_degree` is the
-printed deduction: if each combinatorially equivalent polytope with coordinates in a number field `L` has `c N ≤ [L:ℚ]`, which is part (a) of Theorem 7.7 in its Lean form `count_large_fields`, and `N > 1/c`, then the slack ideal is not toric.
+printed deduction: if each combinatorially equivalent polytope with coordinates in a number field `L` has `c N ≤ [L:ℚ]`, which is part (a) of Theorem 5.7 in its Lean form `count_large_fields`, and `N > 1/c`, then the slack ideal is not toric.
 The cited corollary is not a hypothesis. We did not compare the text of [GMTW].
 Reader verdicts:
-- `CountingPolytopes.ToricRational.not_toric_of_degree`: SAME, after Theorem 7.7, the slack ideals are not toric: Its hypotheses are projective uniqueness, part (a) with the same c, and N > 1/c. The printed sentence on rational coordinates is not a conclusion.
-- `CountingPolytopes.ToricRational.rational_of_toric`: WEAKER, Sections 4 and 7, the cited step from a toric slack ideal to rational coordinates: Missing: polytopes that are not projectively unique. It is enough for both uses in the paper. `CountingPolytopes.SlackIdealsNotToric.slack_not_toric` and `CountingPolytopes.LargeFieldTypes.large_field_types` are the two uses.
+- `CountingPolytopes.ToricRational.not_toric_of_degree`: SAME, after Theorem 5.7, the slack ideals are not toric: Its hypotheses are projective uniqueness, part (a) with the same c, and N > 1/c. The printed sentence on rational coordinates is not a conclusion.
+- `CountingPolytopes.ToricRational.rational_of_toric`: WEAKER, Sections 9 and 5, the cited step from a toric slack ideal to rational coordinates: Missing: polytopes that are not projectively unique. It is enough for both uses in the paper. `CountingPolytopes.SlackIdealsNotToric.slack_not_toric` and `CountingPolytopes.LargeFieldTypes.large_field_types` are the two uses.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 
@@ -338,7 +338,7 @@ theorem rational_of_toric (hv : IsPolytope v) (hu : ProjectivelyUnique v) (hT : 
   obtain ⟨w, hw⟩ := chart hv T h
   exact ⟨w, PT4.Face.proj_polytope hv hw, ⟨Equiv.refl _, PL.U3.proj_combIso hw⟩, hw⟩
 
-/-- **The deduction after Theorem 7.7**: large number fields give that the slack ideal is not toric. -/
+/-- **The deduction after Theorem 5.7**: large number fields give that the slack ideal is not toric. -/
 theorem not_toric_of_degree {N : ℕ} {v : Fin N → Fin d → ℝ} (hv : IsPolytope v) (hu : ProjectivelyUnique v) {c : ℝ} (hc : 0 < c) (hN : 1 / c < N)
     (h : ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ), IsPolytope w → CombEquiv v w → ∀ (L : IntermediateField ℚ ℝ) [FiniteDimensional ℚ L], (∀ i j, w i j ∈ L) → c * N ≤ finrank ℚ L) :
     ¬ IsToric (slackIdeal v) := by

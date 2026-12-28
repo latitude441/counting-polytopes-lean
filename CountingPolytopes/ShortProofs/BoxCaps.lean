@@ -7,10 +7,10 @@ import Library.CapsAllDims.Box
 /-!
 # Hand proof and fidelity statement
 
-Lemma 7.1 of "Projective uniqueness and the number of convex polytopes": caps in a box
+Lemma 5.1 of "Projective uniqueness and the number of convex polytopes": caps in a box
 
 === HAND PROOF
-Printed: Lemma 7.1. Let R ≥ 1 be an integer with ρ = R θ ≤ 1/(10k), let η = 1/(100k), and let c be a cell. Let Q(c) be the set of the c + a with all |a_m| < 3R/2. Let p_(m,±) = c ± R e_m + a_(m,±) with offsets of absolute value at most ηR. There is exactly one ray of vectors w = (y; h) with T_p(w) = 0 at these 2k points and T_c(w) < 0. The 2k forms T_p are independent. For the vector w of the ray with T_c(w) = -1: (a) T_t(w) > 0 for t outside Q(c); (b) a_(t_m) · y_m > 0 for t in Q(c) and each m; (c) T_t(w) < 0 for t = c + a with all |a_m| ≤ ηR; (d) h > 0.
+Printed: Lemma 5.1. Let R ≥ 1 be an integer with ρ = R θ ≤ 1/(10k), let η = 1/(100k), and let c be a cell. Let Q(c) be the set of the c + a with all |a_m| < 3R/2. Let p_(m,±) = c ± R e_m + a_(m,±) with offsets of absolute value at most ηR. There is exactly one ray of vectors w = (y; h) with T_p(w) = 0 at these 2k points and T_c(w) < 0. The 2k forms T_p are independent. For the vector w of the ray with T_c(w) = -1: (a) T_t(w) > 0 for t outside Q(c); (b) a_(t_m) · y_m > 0 for t in Q(c) and each m; (c) T_t(w) < 0 for t = c + a with all |a_m| ≤ ηR; (d) h > 0.
 
 1. Coordinates. For a cell t put X_m = (t_m - c_m) / R with |ρ X_m| ≤ π. Let C(x) = 4 sin²(ρx/2) / ρ² and S(x) = sin(ρx) / ρ. In each plane rotate the frame to the direction a_(c_m). The coordinates λ = -T_c(w), α and β of w satisfy
   a_(t_m) · y_m = (2 α_m / ρ²) cos(ρ X_m) - β_m S(X_m),      (1)
@@ -30,7 +30,7 @@ Taylor bounds for the coordinate m, and |S(x)| ≤ √C(x) ≤ |x| for the other
 The numbers in parts 4 and 5 are chosen so that they hold for each k ≥ 1. The paper has k ≥ 2, and there the bounds (1 + D) / 40, 0.075 and 1.96 hold too.
 
 === STATEMENTS
-* box_lemma_paper : the printed Lemma 7.1, for each k ≥ 1 and each n ≥ 1. The hypotheses are R ≥ 1, R θ ≤ 1/(10k), and offsets of absolute value at most R/(100k). The conclusion has all parts: the 2k forms at the points p_(m,±) are independent; there is w with T_c(w) = -1 at which they are zero; each common zero is a multiple of w; each common zero with T_c < 0 is a positive multiple of w; parts (a), (b), (c), (d). `pt R c e l b` is the point p_(l,±), `InBox R c t` says that t is in Q(c), and `dt` is the scalar product with a_(t_m).
+* box_lemma_paper : the printed Lemma 5.1, for each k ≥ 1 and each n ≥ 1. The hypotheses are R ≥ 1, R θ ≤ 1/(10k), and offsets of absolute value at most R/(100k). The conclusion has all parts: the 2k forms at the points p_(m,±) are independent; there is w with T_c(w) = -1 at which they are zero; each common zero is a multiple of w; each common zero with T_c < 0 is a positive multiple of w; parts (a), (b), (c), (d). `pt R c e l b` is the point p_(l,±), `InBox R c t` says that t is in Q(c), and `dt` is the scalar product with a_(t_m).
 * box_even_short : the form of the lemma that the count of the polytopes uses, with R = 100 k q and offsets at most q, for n ≥ 6300 k² q. The `example` compares it with the library theorem `PT4.Dim.box_even`: the statements are the same. It follows from box_lemma_paper.
 Difference: the printed lemma speaks of residues modulo n; Lean writes a cell as a residue and an offset as an integer vector. There is no other difference.
 -/
@@ -460,7 +460,7 @@ lemma inside_projection [NeZero n] (h : Bounds n k R δ) (c : Ce k n)
   rw [projection h]
   linarith [(abs_le.mp err).2]
 
-/-- **Lemma 7.1, for each integer `R ≥ 1`.** -/
+/-- **Lemma 5.1, for each integer `R ≥ 1`.** -/
 theorem box_lemma_paper [NeZero n] (hk : 1 ≤ k) (hR : 1 ≤ R) (hr : (R : ℝ) * th n ≤ 1 / (10 * k)) (c : Ce k n) (e : Of k)
     (he : ∀ l b i, |(e l b i : ℝ)| ≤ 1 / (100 * k) * R) :
     LinearIndependent ℝ (fun p : Fin k × Bool => TT (pt R c e p.1 p.2)) ∧
@@ -524,7 +524,7 @@ theorem box_lemma_paper [NeZero n] (hk : 1 ≤ k) (hR : 1 ≤ R) (hr : (R : ℝ)
     rw [TT_apply] at hc
     linarith
 
-/-- **Lemma 7.1 in the form that the count uses.** -/
+/-- **Lemma 5.1 in the form that the count uses.** -/
 theorem box_even_short {k n : ℕ} [NeZero n] (hk : 1 ≤ k) (q : ℕ) (hq : 1 ≤ q) (hqn : 6300 * k ^ 2 * q ≤ n) (c : Ce k n) (e : Of k) (he : Small q e) :
     ∃ w : Sp k, InBx q c w ∧ (∀ l b, TT (pc q c e l b) w = 0) ∧ (∀ x : Sp k, (∀ l b, TT (pc q c e l b) x = 0) → ∃ r : ℝ, x = r • w) ∧
       (∀ t : Ce k n, Bx q c t → ∀ i, 0 < dt (t i) (w.1 i)) ∧ ∀ a : Fin k → ℤ, (∀ i, |a i| ≤ q) → TT (fun i => c i + (a i : ZMod n)) w < 0 := by

@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import CountingPolytopes.ShortProofs.SixNumbers
 
 /-!
-# Section 4.2: the table of the 46 printed vectors and forms (data only)
+# Section 9.2: the table of the 46 printed vectors and forms (data only)
 
 === HAND PROOF
 There is no claim here except `value` and `fv`: the value of a form at a vector is the value of the polynomial that is their product, because evaluation is a ring homomorphism.
@@ -86,9 +86,9 @@ noncomputable def pf (f : Nat) (x u P Y : ℝ) : E5 := evV (at4 x u P Y) (frm f)
 noncomputable def val (f v : Nat) (x u P Y : ℝ) : ℝ := pf f x u P Y ⬝ᵥ pv v x u P Y
 /-- the number `m = xu - x - u` -/
 def mm (x u : ℝ) : ℝ := x * u - x - u
-/-- the number `L` of the proof of Lemma 4.5 -/
+/-- the number `L` of the proof of Lemma 9.5 -/
 def LL (x u P Y : ℝ) : ℝ := x ^ 2 - x ^ 2 * u + x * u ^ 2 - x * P - u ^ 2 + P * Y + P
-/-- the number `S₁` of the proof of Lemma 4.5, a product of three polynomials -/
+/-- the number `S₁` of the proof of Lemma 9.5, a product of three polynomials -/
 def SS (x u P Y : ℝ) : ℝ := mm x u * -LL x u P Y * (x ^ 2 * u - x ^ 2 + x * P + x * Y - x * u ^ 2 - x * u + x - P * Y - P + u ^ 2)
 
 /-- the five incidences that are not identities: pairs of a row and a vertex -/

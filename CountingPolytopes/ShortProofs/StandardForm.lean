@@ -9,21 +9,21 @@ import CountingPolytopes.ShortProofs.LevelFunctions
 /-!
 # Hand proof and fidelity statement
 
-Lemma 6.5 of "Projective uniqueness and the number of convex polytopes": the standard form of a pair
+Lemma 4.5 of "Projective uniqueness and the number of convex polytopes": the standard form of a pair
 
 === HAND PROOF
-Printed: Lemma 6.5. There is a linear bijection g from ℝ⁵ = ℝ² × ℝ² × ℝ to 𝒱 + 𝒰 with g(o) = o* and F_(t,r)(g(y, z, h)) = h - a_t · y - a_r · z for all rim pairs. It takes the standard vectors of the two polygons and of all caps to positive multiples of V_i, U_j and W_w. (The forms are scaled so that F_(t,r)(o*) = 1.)
+Printed: Lemma 4.5. There is a linear bijection g from ℝ⁵ = ℝ² × ℝ² × ℝ to 𝒱 + 𝒰 with g(o) = o* and F_(t,r)(g(y, z, h)) = h - a_t · y - a_r · z for all rim pairs. It takes the standard vectors of the two polygons and of all caps to positive multiples of V_i, U_j and W_w. (The forms are scaled so that F_(t,r)(o*) = 1.)
 
-1. Two evaluation maps. Let T take a vector of ℝ⁵ to the list of the numbers T_(t,r) at this vector, for all rim pairs (t, r). Let F take a vector of 𝒱 + 𝒰 to the list of the numbers F_(t,r). If all T_(t,r) are zero at a vector, then by Lemma 5.1 the vector is a multiple of D(0, 0) and of D(5, 0), so it is zero. So T is injective.
+1. Two evaluation maps. Let T take a vector of ℝ⁵ to the list of the numbers T_(t,r) at this vector, for all rim pairs (t, r). Let F take a vector of 𝒱 + 𝒰 to the list of the numbers F_(t,r). If all T_(t,r) are zero at a vector, then by Lemma 3.1 the vector is a multiple of D(0, 0) and of D(5, 0), so it is zero. So T is injective.
 
-2. The images. By the scaling and by Lemma 6.4, T at o and at the standard vectors of the two polygons gives the same lists as F at o*, at V_i / ς_i and at U_j / ς'_j. The directions of a polygon span its plane, so o and these standard vectors span ℝ⁵. So the image of T is contained in the image of F. By Lemma 6.3 the space 𝒱 + 𝒰 has dimension 5, and the image of T has dimension 5. So the images are equal and F is injective. Put g = F⁻¹ T. This is a linear bijection, and it has the two properties in the first sentence.
+2. The images. By the scaling and by Lemma 4.4, T at o and at the standard vectors of the two polygons gives the same lists as F at o*, at V_i / ς_i and at U_j / ς'_j. The directions of a polygon span its plane, so o and these standard vectors span ℝ⁵. So the image of T is contained in the image of F. By Lemma 4.3 the space 𝒱 + 𝒰 has dimension 5, and the image of T has dimension 5. So the images are equal and F is injective. Put g = F⁻¹ T. This is a linear bijection, and it has the two properties in the first sentence.
 
-3. The caps. Let w be a cap. All forms of its rim are zero at W_w, so all T_(t,r) of the rim are zero at g⁻¹(W_w). By Lemma 5.1, g⁻¹(W_w) is a multiple of w. A rim pair that is not in the rim of w has positive values at w and at W_w. So the factor is positive.
+3. The caps. Let w be a cap. All forms of its rim are zero at W_w, so all T_(t,r) of the rim are zero at g⁻¹(W_w). By Lemma 3.1, g⁻¹(W_w) is a multiple of w. A rim pair that is not in the rim of w has positive values at w and at W_w. So the factor is positive.
 
 === STATEMENTS
-* standard_short : the printed Lemma 6.5 for the vectors of one pair in a real vector space of finite dimension. g is an injective linear map from ℝ⁵, and its image is the span of the vectors, which is 𝒱 + 𝒰. g(ctr) = o, where `ctr` is the vector (0, 0, 1). For each rim pair s the number F s o is positive and F s (g y) = F s o · T s y. Each vector x a is a positive multiple of g of the standard vector `g4 n a`; the names a run through both polygons and all 8n caps.
+* standard_short : the printed Lemma 4.5 for the vectors of one pair in a real vector space of finite dimension. g is an injective linear map from ℝ⁵, and its image is the span of the vectors, which is 𝒱 + 𝒰. g(ctr) = o, where `ctr` is the vector (0, 0, 1). For each rim pair s the number F s o is positive and F s (g y) = F s o · T s y. Each vector x a is a positive multiple of g of the standard vector `g4 n a`; the names a run through both polygons and all 8n caps.
 * standard5 : the same in a space of dimension 5, where g is a bijection.
-Differences between the statement and the paper: (1) the forms are not scaled, so the factor F s o stands in the formula; with F s o = 1 this is the printed formula. (2) The hypotheses on the forms F and on the spaces Z are those of Lemma 6.3. (3) The vector o* is given by the conclusion ("there are o and g"), not as data. (4) The library has no theorem with this complete statement. The last `example` shows that standard5 gives the library theorem `PT4.Dim.pair_unique` (g exists and takes the standard vectors to positive multiples of the given ones).
+Differences between the statement and the paper: (1) the forms are not scaled, so the factor F s o stands in the formula; with F s o = 1 this is the printed formula. (2) The hypotheses on the forms F and on the spaces Z are those of Lemma 4.3. (3) The vector o* is given by the conclusion ("there are o and g"), not as data. (4) The library has no theorem with this complete statement. The last `example` shows that standard5 gives the library theorem `PT4.Dim.pair_unique` (g exists and takes the standard vectors to positive multiples of the given ones).
 -/
 
 open Module
@@ -89,13 +89,13 @@ theorem T_inj (hn : 55 ≤ n) (y : E5) (h : ∀ s : Cl n, FB s → T s y = 0) : 
     exact (mul_eq_zero.1 q2).resolve_right (mul_pos hp (sub_pos.2 hlt)).ne'
   rw [e, hr0, zero_smul]
 
-/-- **Lemma 6.5 in a space of dimension five.** -/
+/-- **Lemma 4.5 in a space of dimension five.** -/
 theorem standard5 (hn : 55 ≤ n) (h3 : IsUnit (3 : ZMod n)) {E : Type} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E] (hd : finrank ℝ E = 5) (x : V4 n → E)
     (F : Cl n → Dual ℝ E) (H : ∀ s, FB s → ∀ a, 0 ≤ F s (x a) ∧ (F s (x a) = 0 ↔ I4 s a)) :
     ∃ (o : E) (g : E5 ≃ₗ[ℝ] E), g ctr = o ∧ (∀ s, FB s → 0 < F s o ∧ ∀ y, F s (g y) = F s o * T s y) ∧ ∀ a, ∃ c : ℝ, 0 < c ∧ x a = c • g (g4 n a) := by
   have h7 : 7 ≤ n := by omega
   have h10 : 10 ≤ n := by omega
-  -- Lemma 6.3 with `Z(t,r)` the kernel of the form
+  -- Lemma 4.3 with `Z(t,r)` the kernel of the form
   have hF : ∀ s, FB s → finrank ℝ (LinearMap.ker (F s)) ≤ 4 := by
     intro s hs
     have hne : F s ≠ 0 := by
@@ -124,7 +124,7 @@ theorem standard5 (hn : 55 ≤ n) (h3 : IsUnit (3 : ZMod n)) {E : Type} [AddComm
     obtain ⟨a, b, c, e⟩ := Submodule.mem_span_triple.1 ((bV i).2.ge (mV k)); exact ⟨a, b, c, e.symm⟩
   have pU : ∀ i k : ZMod n, ∃ a b c : ℝ, x (.inl (.inr k)) = a • x (.inl (.inr (i - 1))) + b • x (.inl (.inr i)) + c • x (.inl (.inr (i + 1))) := fun i k => by
     obtain ⟨a, b, c, e⟩ := Submodule.mem_span_triple.1 ((bU i).2.ge (mU k)); exact ⟨a, b, c, e.symm⟩
-  -- Lemma 6.4
+  -- Lemma 4.4
   have lV := levels_short h10 hd S1 S2 pU pV o (eV ▸ ho.1) (eU ▸ ho.2) (fun t r h => sgn _ h) (fun v => by rw [eV, eU]; exact dec v)
   have lU := levels_short h10 hd S2 S1 pV pU o (eU ▸ ho.2) (eV ▸ ho.1) (fun r t h => sgn _ h) (fun v => by
     rw [eV, eU]; obtain ⟨y, hy, w, hw, e⟩ := dec v; exact ⟨w, hw, y, hy, by rw [e, add_comm]⟩)
@@ -189,7 +189,7 @@ theorem standard5 (hn : 55 ≤ n) (h3 : IsUnit (3 : ZMod n)) {E : Type} [AddComm
     exact ⟨c, hc, Finj (by rw [e, map_smul, hg]; rfl)⟩
   · obtain ⟨c, hc, e⟩ := eu j
     exact ⟨c, hc, Finj (by rw [e, map_smul, hg]; rfl)⟩
-  · -- a cap: rim vanishing and Lemma 5.1, then one rim pair outside its rim
+  · -- a cap: rim vanishing and Lemma 3.1, then one rim pair outside its rim
     have hk : (fam a.1).1 ≠ .O := (by decide : ∀ i : Fin 8, (fam i).1 ≠ .O) a.1
     obtain ⟨hs, hker⟩ := holes_short h7 (fam a.1).1 hk (fce a)
     have q : ∀ s, FB s → F s (x (.inr a)) = F s o * T s (g.symm (x (.inr a))) := fun s hs => by rw [← hg' s hs, g.apply_symm_apply]
@@ -217,7 +217,7 @@ theorem standard5 (hn : 55 ≤ n) (h3 : IsUnit (3 : ZMod n)) {E : Type} [AddComm
     · rw [← h0, mul_zero] at p3; exact absurd p3 (lt_irrefl _)
     · exact (mul_pos_iff_of_pos_right h0).1 p3
 
-/-- **Lemma 6.5: the standard form of a pair.** -/
+/-- **Lemma 4.5: the standard form of a pair.** -/
 theorem standard_short (hn : 55 ≤ n) (h3 : IsUnit (3 : ZMod n)) {E : Type} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E] (x : V4 n → E)
     (F : Cl n → Dual ℝ E) (Z : Cl n → Submodule ℝ E)
     (H : ∀ s, FB s → ∀ a, 0 ≤ F s (x a) ∧ (F s (x a) = 0 ↔ I4 s a)) (hZ : ∀ s, FB s → finrank ℝ (Z s) ≤ 4) (hx : ∀ s, FB s → ∀ a, I4 s a → x a ∈ Z s) :

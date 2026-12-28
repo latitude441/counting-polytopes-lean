@@ -7,10 +7,10 @@ import Library.Caps.Kernel
 /-!
 # Hand proof and fidelity statement
 
-Lemma 5.1 of "Projective uniqueness and the number of convex polytopes": holes and rims of the caps
+Lemma 3.1 of "Projective uniqueness and the number of convex polytopes": holes and rims of the caps
 
 === HAND PROOF
-Printed: Lemma 5.1. Let w be one of the caps D, D', X, X' with the centre (i, j). The form T of a cell is negative at w exactly for the cells of the hole, zero exactly for the cells of the rim, and positive at all other cells, as in the printed table. The common kernel of the forms of the rim is the line of w.
+Printed: Lemma 3.1. Let w be one of the caps D, D', X, X' with the centre (i, j). The form T of a cell is negative at w exactly for the cells of the hole, zero exactly for the cells of the rim, and positive at all other cells, as in the printed table. The common kernel of the forms of the rim is the line of w.
 
 1. Signs. By a rotation the centre is (0, 0). The caps D' and X' come from D and X by the interchange of the two factors. Put B(s) = 1 - cos(s θ). The function A increases strictly with the distance of s from 1/2, and its first two values are 0 and ϱ. The function B increases strictly with the distance of s from 0, and its first three values are 0, p and p + q. With these functions
   T_(a,b)(D) = p A(a) + ϱ (B(b) - p),   T_(a,b)(X) = p B(a) + q B(b) - p (p + q).
@@ -19,7 +19,7 @@ For b = 0 the value for D is zero when A(a) = ϱ, and the value for X is zero wh
 2. Kernel. Let a vector (y, z, h) be zero at all forms of the rim. The rim contains the four corners of a rectangle over b = 1 and b = -1. The differences of the four equations along the two directions of the rectangle show that y is parallel to the first component of the cap and z to the second. One equation at a corner and one equation at b = 0 are left. They have the same coefficient at h and different coefficients at the length of z. So the solutions are the multiples of the cap.
 
 === STATEMENTS
-* holes_short : the printed Lemma 5.1 for n ≥ 7: the three signs, and "all forms of the rim are zero at x if and only if x is a multiple of the cap". `InHole` and `InBd` are the two columns of the printed table, and `cap k c` is the cap of the kind k with the centre c, as a vector (y, z, h) in ℝ⁵.
+* holes_short : the printed Lemma 3.1 for n ≥ 7: the three signs, and "all forms of the rim are zero at x if and only if x is a multiple of the cap". `InHole` and `InBd` are the two columns of the printed table, and `cap k c` is the cap of the kind k with the centre c, as a vector (y, z, h) in ℝ⁵.
 Differences: the library has a fifth kind `O` of caps, which the lemma does not concern; the hypothesis `k ≠ .O` excludes it. The paper has n ≥ 55 and n prime to 3; here n ≥ 7 is enough.
 -/
 
@@ -246,7 +246,7 @@ theorem rim_kernel (hn : 7 ≤ n) (k : Kind) (hk : k ≠ .O) (c : Cl n) (x : E5)
     have a3' : (Real.cos (ang c.2) * x 2 + Real.sin (ang c.2) * x 3) * q n = (Real.cos (ang c.1) * x 0 + Real.sin (ang c.1) * x 1) * p n := a3
     rw [this, a4]; first | exact last4 hpn a3' | exact (last4 hpn a3').trans (by ring)
 
-/-- **Lemma 5.1: holes and rims of the caps.** -/
+/-- **Lemma 3.1: holes and rims of the caps.** -/
 theorem holes_short (hn : 7 ≤ n) (k : Kind) (hk : k ≠ .O) (c : Cl n) :
     (∀ s : Cl n, (InHole k c s → T s (cap k c) < 0) ∧ (InBd k c s → T s (cap k c) = 0) ∧ (¬ InHole k c s → ¬ InBd k c s → 0 < T s (cap k c))) ∧
     ∀ x : E5, (∀ s : Cl n, InBd k c s → T s x = 0) ↔ ∃ r : ℝ, x = r • cap k c := by

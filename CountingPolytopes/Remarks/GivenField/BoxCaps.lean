@@ -15,7 +15,7 @@ import CountingPolytopes.Remarks.GivenField.GenericColumns
 Let `M` be the sum of the absolute values of the coefficients and `v` the value at the centre. The two equations for one axis give `|a + v|, |b| ≤ 3 δ M`, so `M ≤ 2 (m+1) |v|`, and the claim follows. For `region`: each term `A x² + B x` is at least `-κ`, and at least `3` for `|x| ≥ 2`.
 
 === FIDELITY
-A step of the proof of `even_dimensions` in `GivenFieldCount.lean`, which is Theorem 8.4 of the paper for even `d`. The printed proof takes the same way; nobody has compared this module with it line by line. No published result is assumed.
+A step of the proof of `even_dimensions` in `GivenFieldCount.lean`, which is Theorem 6.2 of the paper for even `d`. The printed proof takes the same way; nobody has compared this module with it line by line. No published result is assumed.
 -/
 
 open Module

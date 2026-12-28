@@ -11,10 +11,10 @@ import CountingPolytopes.Remarks.ForcedVectors
 The finite count of simplicial polytopes in both parities
 
 === HAND PROOF
-Apply the abstract count. For d = 2k the fixed vectors are the vertices of k regular n-gons, the forms are those of the cells, and the vectors ζ are the caps of Section 7 in disjoint boxes. For d = 2k + 1 there are two more fixed vectors, the ends of the segment, and the forms are those of the cells with a sign. The forms on the polygons are in SimplicialPolygons; in odd dimension a form that is nonnegative and not 0 is not 0 at both ends of the segment and at the centre. The condition hP, that a fixed vertex stays exposed by a form that is positive at the caps, holds because the polygon vertices, the pair caps and the caps together are the vertices of a polytope (Proposition 5.5); in odd dimension two linking caps are added for this step only.
+Apply the abstract count. For d = 2k the fixed vectors are the vertices of k regular n-gons, the forms are those of the cells, and the vectors ζ are the caps of Section 5 in disjoint boxes. For d = 2k + 1 there are two more fixed vectors, the ends of the segment, and the forms are those of the cells with a sign. The forms on the polygons are in SimplicialPolygons; in odd dimension a form that is nonnegative and not 0 is not 0 at both ends of the segment and at the centre. The condition hP, that a fixed vertex stays exposed by a form that is positive at the caps, holds because the polygon vertices, the pair caps and the caps together are the vertices of a polytope (Proposition 3.5); in odd dimension two linking caps are added for this step only.
 
 === STATEMENTS AND FIDELITY
-An auxiliary module: the statements are steps of the proof of Theorem 7.11. They were not read by an independent reader.
+An auxiliary module: the statements are steps of the proof of Theorem 5.11. They were not read by an independent reader.
 * CoreS, core_s : auxiliary. The finite form has k n + a vertices of the free sum and M further vertices.
 -/
 

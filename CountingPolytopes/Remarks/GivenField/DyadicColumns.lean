@@ -14,7 +14,7 @@ import Library.CompanionPaper.ManyTypesPerField
 Let `s` be in `[0,1)` and `2s = v + b` with `b = 0` or `b = 1` and `0 ≤ v < 1`. If the column `4 + v + 3` is fixed, then six chord caps fix the columns `4 + s`, `4 + s + 1`, `4 + s + 3`: the equal sums of these chords give the value `a(4+s)` as the middle of two fixed columns (`Dy.step`). After `h` steps the column is an integer (`Dy.chain`). All chains together use `h |P|` steps (`Dy.many`). The caps are put in different groups of rows by `placementE`. The new columns are rational, so the field does not change. If the system is made with one free row, its caps are positive from the row `M1 - n` on.
 
 === FIDELITY
-A step of the proof of `even_dimensions` in `GivenFieldCount.lean`, which is Theorem 8.4 of the paper for even `d`. The printed proof takes the same way; nobody has compared this module with it line by line. No published result is assumed.
+A step of the proof of `even_dimensions` in `GivenFieldCount.lean`, which is Theorem 6.2 of the paper for even `d`. The printed proof takes the same way; nobody has compared this module with it line by line. No published result is assumed.
 -/
 
 namespace UniquePolytopes.Strength

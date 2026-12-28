@@ -7,7 +7,7 @@ import CountingPolytopes.ShortProofs.SixNumbers
 /-!
 # Hand proof and fidelity statement
 
-"Projective uniqueness and the number of convex polytopes", Appendix B, Table B.1 (the order of the 36 objects), used in Lemma 4.3.
+"Projective uniqueness and the number of convex polytopes", Appendix B, Table B.1 (the order of the 36 objects), used in Lemma 9.3.
 
 === HAND PROOF
 The vertex v has the number v, and the row F_j has the number 50 + j. Table B.1 is one concrete list of 36 lines. A line has a new object t, a list of triples of known objects, and four conditions g_1/d_1, ..., g_4/d_4.
@@ -19,14 +19,14 @@ The vertex v has the number v, and the row F_j has the number 50 + j. Table B.1 
 3. `table_B1`. Induction on the lines. At the end K contains all 46 objects.
 
 === STATEMENTS
-Printed (proof of Lemma 4.3): "Table B.1 in Appendix B gives an order of the 36 remaining objects. In each line the new object satisfies four independent linear conditions; the triangular pattern in the last column shows the independence. Two of these conditions can come from objects that are not yet known. Then the third column gives three known objects. By Section 2 the new object is in their span, and the other two conditions are known. So the new object is determined up to a factor."
+Printed (proof of Lemma 9.3): "Table B.1 in Appendix B gives an order of the 36 remaining objects. In each line the new object satisfies four independent linear conditions; the triangular pattern in the last column shows the independence. Two of these conditions can come from objects that are not yet known. Then the third column gives three known objects. By Section 7 the new object is in their span, and the other two conditions are known. So the new object is determined up to a factor."
 Printed (Appendix B): "In the third column there are three known objects whose span contains the new object, with a triangular pattern. The last column gives four independent conditions for the new object, with a triangular pattern. If the third column is not empty, then two of these four conditions are incidences that the new object has in common with the three objects. In lines 26 and 34 the new object is in the intersection of two spans, and each span gives two of the conditions."
 * steps : the 36 lines of Table B.1, with the same text as in the source of the paper.
-* table_checked : each line has the printed properties, for the objects that are known at that line; the 10 objects of Lemma 4.2 and the 36 new objects are all 46 objects, without repetition.
+* table_checked : each line has the printed properties, for the objects that are known at that line; the 10 objects of Lemma 9.2 and the 36 new objects are all 46 objects, without repetition.
 * two_spans : lines 26 and 34 are the two lines with two triples.
 * table_B1 : if two realizations of T_21 agree up to factors different from 0 at the vertices 1, 7, 14, 3, 0, 15, 16 and at the rows F7, F10, F5, then they agree up to such factors at all 21 vertices and all 25 rows. The proof goes through the lines in the printed order.
 Remark: the paper says that two of the conditions can come from objects that are not yet known. The check has "at most two". In some lines with a third column (for example line 20) all four conditions are known, and in others (for example line 6) one of them is not known; a check with "exactly two for each triple" fails.
-Difference: the printed Lemma 4.3 says this with the six numbers x, q, a, u, k, C in place of the ten objects; by Lemma 4.2 the ten objects are determined by these numbers. The formulas of the lemma are not part of this module.
+Difference: the printed Lemma 9.3 says this with the six numbers x, q, a, u, k, C in place of the ten objects; by Lemma 9.2 the ten objects are determined by these numbers. The formulas of the lemma are not part of this module.
 Reader verdicts:
 - `CountingPolytopes.StepOrder.table_checked`: SAME, Appendix B, Table B.1, the 36 lines: All 36 printed lines in the printed order; patterns, spans of three known objects and the four incidences are tested.
 - `CountingPolytopes.StepOrder.table_B1`: SAME, Appendix B, Table B.1, conclusion: The ten start objects determine all 21 vectors and 25 forms up to nonzero factors; the six numbers x,q,a,u,k,C are exactly the coordinates of these ten.
@@ -107,7 +107,7 @@ def linesOk : List ℕ → List Line → Bool
   | _, [] => true
   | K, l :: L => lineOk K l && linesOk (l.1 :: K) L
 
-/-- The objects of Lemma 4.2: the vertices 1, 7, 14, 3, 0, 15, the rows `F₇`, `F₁₀`, the vertex 16 and the row `F₅`. -/
+/-- The objects of Lemma 9.2: the vertices 1, 7, 14, 3, 0, 15, the rows `F₇`, `F₁₀`, the vertex 16 and the row `F₅`. -/
 def start : List ℕ := [1, 7, 14, 3, 0, 15, 57, 60, 16, 55]
 
 /-- All 36 lines have the printed properties, and the ten first objects and the 36 new objects are the 46 objects, each one once. -/
@@ -242,7 +242,7 @@ theorem nonzero {X : ℕ → E5} (G : Gm X) (a : ℕ) (ha : a < 21 ∨ 50 ≤ a 
   obtain ⟨b, _, hb⟩ := List.any_eq_true.1 (List.all_eq_true.1 has_off a hm)
   exact Z.ne_of_dot' (G.p _ _ hb)
 
-/-- **Table B.1.** Two realizations that agree up to factors at the ten objects of Lemma 4.2 agree up to factors at all 46 objects. -/
+/-- **Table B.1.** Two realizations that agree up to factors at the ten objects of Lemma 9.2 agree up to factors at all 46 objects. -/
 theorem table_B1 {x x' : Fin 21 → E5} {h h' : Fin 25 → Dual ℝ E5} (R : Realization T21 4 x h) (R' : Realization T21 4 x' h')
     (hv : ∀ v ∈ ([1, 7, 14, 3, 0, 15, 16] : List (Fin 21)), ∃ s : ℝ, s ≠ 0 ∧ x' v = s • x v) (hf : ∀ f ∈ ([7, 10, 5] : List (Fin 25)), ∃ s : ℝ, s ≠ 0 ∧ h' f = s • h f) :
     (∀ v, ∃ s : ℝ, s ≠ 0 ∧ x' v = s • x v) ∧ ∀ f, ∃ s : ℝ, s ≠ 0 ∧ h' f = s • h f := by

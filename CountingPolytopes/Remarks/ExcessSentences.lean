@@ -7,7 +7,7 @@ import CountingPolytopes.AllVertexNumbers
 import Library.Caps.CountCore
 
 /-!
-# Section 2 of "Projective uniqueness and the number of convex polytopes", "The excess": vertex sums and pyramids
+# Section 7 of "Projective uniqueness and the number of convex polytopes", "The excess": vertex sums and pyramids
 
 SOURCE. The printed sentences "Vertex sums of at most seven of these polytopes and pyramids give each excess from 0 to 83 in each dimension d≥49." and "The polytopes in [Adiprasito and Ziegler, Theorem II] for the dimension 69 have the excesses 83,95,107,….
 Their vertex sums with a polytope of excess at most 11 and dimension at most 7 have each excess from 83 on in a dimension at most 76."
@@ -20,9 +20,9 @@ unique (`VertexSum.vertex_sum`); a pyramid keeps the excess. For the first sente
 `excess_0_to_83_by_vertex_sums` is the first sentence, `family_exists` and `excess_from_83` are the other two. The comment before each theorem lists the differences. The main ones: the words that name the 69-dimensional polytopes as those of Adiprasito and Ziegler are
 a citation, and Lean does not state them: `family_exists` gives polytopes with these excesses, and `excess_from_83` holds for each family of projectively unique 69-polytopes with these excesses. No published theorem is assumed.
 Reader verdicts:
-- `CountingPolytopes.ExcessSentences.excess_0_to_83_by_vertex_sums`: SAME, Section 2, at most seven of these polytopes, vertex sums and pyramids: Each excess 0 to 83 in each dimension d >= 49, with the printed pairs and with the number of the summands.
-- `CountingPolytopes.ExcessSentences.family_exists`: SAME, Section 2, the 69-dimensional polytopes, read as existence: For each j a projectively unique 69-polytope with the excess 83+12j. It does not identify them as the polytopes of the cited theorem.
-- `CountingPolytopes.ExcessSentences.excess_from_83`: SAME, Section 2, the vertex sums of these polytopes: Each excess from 83 on in a dimension at most 76, for every choice of the two vertices and every vertex sum; the 69-dimensional family is a premise, and `family_exists` gives one.
+- `CountingPolytopes.ExcessSentences.excess_0_to_83_by_vertex_sums`: SAME, Section 7, at most seven of these polytopes, vertex sums and pyramids: Each excess 0 to 83 in each dimension d >= 49, with the printed pairs and with the number of the summands.
+- `CountingPolytopes.ExcessSentences.family_exists`: SAME, Section 7, the 69-dimensional polytopes, read as existence: For each j a projectively unique 69-polytope with the excess 83+12j. It does not identify them as the polytopes of the cited theorem.
+- `CountingPolytopes.ExcessSentences.excess_from_83`: SAME, Section 7, the vertex sums of these polytopes: Each excess from 83 on in a dimension at most 76, for every choice of the two vertices and every vertex sum; the 69-dimensional family is a premise, and `family_exists` gives one.
 A separate reader read the Lean statements and their definitions alone, without the proofs, and then compared them with the printed text.
 The other theorems of this file are steps of these proofs.
 -/
@@ -152,7 +152,7 @@ theorem pyramids_exist {I : Type} [Fintype I] {d : ℕ} {v : I → Fin d → ℝ
     exact ⟨Option J, inferInstance, _, .step pw h, h1, h2, by rw [Fintype.card_option, cJ]; omega⟩
 
 /--
-PRINTED (Section 2, the excess): "Vertex sums of at most seven of these polytopes and pyramids give each excess from 0 to 83 in each
+PRINTED (Section 7, the excess): "Vertex sums of at most seven of these polytopes and pyramids give each excess from 0 to 83 in each
 dimension d≥49."
 
 HAND PROOF. The listed polytopes have each excess 1 to 12 in a dimension at most 7. A vertex sum adds the dimensions and the excesses
@@ -177,7 +177,7 @@ theorem excess_0_to_83_by_vertex_sums (e : ℕ) (he : e ≤ 83) (d : ℕ) (hd : 
   exact ⟨m, hm, d0, by omega, I, inferInstance, v, sv, J, inferInstance, w, pw, hw, uw, by omega⟩
 
 /--
-PRINTED (Section 2, the excess): "The polytopes in [Adiprasito and Ziegler, Theorem II] for the dimension 69 have the excesses 83, 95, 107, ....
+PRINTED (Section 7, the excess): "The polytopes in [Adiprasito and Ziegler, Theorem II] for the dimension 69 have the excesses 83, 95, 107, ....
 Their vertex sums with a polytope of excess at most 11 and dimension at most 7 have each excess from 83 on in a dimension at most 76".
 
 HAND PROOF. Let `e ≥ 83` and write `e = 83 + 12 j + f` with `f ≤ 11`. Take for `w` the point if `f = 0`, and otherwise a listed polytope of

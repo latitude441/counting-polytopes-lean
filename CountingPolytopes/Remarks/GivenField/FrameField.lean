@@ -14,7 +14,7 @@ import CountingPolytopes.Remarks.GivenField.ProductUnique
 Four consecutive side vectors `s0, .., s3` of a parabola satisfy `s3 = s0 - 3 s1 + 3 s2`, and three of them are a basis. So the factors are equal, or their quotients are in `L`. All planes have the constant function, so the factors of different polygons agree. Then one multiple of the map has a matrix with entries in `L`, and the inverse carries vectors over `L` to vectors over `L`; Lean uses an `L`-linear projection of `ℝ` on `L` in the place of the inverse matrix.
 
 === FIDELITY
-A step of the proof of `even_dimensions` in `GivenFieldCount.lean`, which is Theorem 8.4 of the paper for even `d`. The printed proof takes the same way; nobody has compared this module with it line by line. No published result is assumed.
+A step of the proof of `even_dimensions` in `GivenFieldCount.lean`, which is Theorem 6.2 of the paper for even `d`. The printed proof takes the same way; nobody has compared this module with it line by line. No published result is assumed.
 -/
 
 open Module

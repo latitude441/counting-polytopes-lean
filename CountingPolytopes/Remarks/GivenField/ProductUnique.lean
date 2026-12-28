@@ -14,7 +14,7 @@ import CountingPolytopes.Remarks.GivenField.ProductMain
 `hpoly`: the sum of the forms of the valid cells is positive at all vertices; the sum of the forms that are zero at a vertex is positive at all others (`known`); the vectors span by `cell_form`. `hpu`: let `x'` be the vectors of a polytope with the same faces. For each pair `l` and each valid cell, the vertices of the pair on this cell are in the common kernel of `2(m-1)+1` independent forms of the other places (`ker_dim`), so in a space of dimension 4. So `pair_any` gives an injective map `g_l` for each pair. The maps agree on the functions of the row up to a factor (`scale`), so they give one map `G` of `Sp m`. The form of each valid cell is, after `G`, a positive multiple of `Phi`, so `G` is injective (`sep`). Each further cap goes to a positive multiple of its image by the condition `ker`.
 
 === FIDELITY
-A step of the proof of `even_dimensions` in `GivenFieldCount.lean`, which is Theorem 8.4 of the paper for even `d`. The printed proof takes the same way; nobody has compared this module with it line by line. No published result is assumed.
+A step of the proof of `even_dimensions` in `GivenFieldCount.lean`, which is Theorem 6.2 of the paper for even `d`. The printed proof takes the same way; nobody has compared this module with it line by line. No published result is assumed.
 -/
 
 open Module

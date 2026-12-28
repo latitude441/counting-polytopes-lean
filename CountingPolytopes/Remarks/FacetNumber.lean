@@ -8,10 +8,10 @@ import Library.FinitelyManyFacets.Main
 /-!
 # Hand proof and fidelity statement
 
-"Projective uniqueness and the number of convex polytopes", first paragraph of Section 5: the number of facets of the direct sum of k polygons.
+"Projective uniqueness and the number of convex polytopes", first paragraph of Section 3: the number of facets of the direct sum of k polygons.
 
 === HAND PROOF
-Let θ = 2π/n. The l-th polygon has the vertices a_{j+1/2} = (cos((j+1/2)θ), sin((j+1/2)θ)), j in ℤ/n, in the l-th plane of (ℝ²)^k. The linear bijection Θ(t, y) = (y, t cos(θ/2)) carries (1, a) to the vertex vector v^l_j of Section 5.1.
+Let θ = 2π/n. The l-th polygon has the vertices a_{j+1/2} = (cos((j+1/2)θ), sin((j+1/2)θ)), j in ℤ/n, in the l-th plane of (ℝ²)^k. The linear bijection Θ(t, y) = (y, t cos(θ/2)) carries (1, a) to the vertex vector v^l_j of Section 3.1.
 1. Each cell t in (ℤ/n)^k has the form T_t, which is ≥ 0 at all vertices and is 0 exactly at v^l_j with j = t_l, t_l - 1. A form that is 0 at these vertices is a multiple of T_t (`form_eq`). So the zeros of T_t are the vertices of a facet (`facet_of`).
 2. Different cells have different zeros (`cell_inj`).
 3. Let H be the form of a facet Z. Then H ≠ 0, because a facet does not contain all vertices. The zeros of H are zeros of T_t for some cell t (`cover`). Both sets of vectors span a space of dimension d, so the spans are equal, and Z is the facet of t.
@@ -20,7 +20,7 @@ So the facets correspond to the n^k cells.
 
 === STATEMENTS AND FIDELITY
 Reader verdicts:
-- `CountingPolytopes.FacetNumber.sum_facets`: WEAKER, Section 5, the first paragraph: Missing: polygons that are not regular, and n < 7. `direct_sum` gives the whole sentence.
+- `CountingPolytopes.FacetNumber.sum_facets`: WEAKER, Section 3, the first paragraph: Missing: polygons that are not regular, and n < 7. `direct_sum` gives the whole sentence.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 Printed: "A direct sum of k polygons with n vertices each has kn vertices and n^k facets."
 * point k n (l, j) : the point a_{j+1/2} in the l-th plane of ℝ^(2k); the coordinate (l, c) has the index `finProdFinEquiv (l, c)`. So `point k n` lists the vertices of the direct sum of k regular n-gons with the common centre 0.
@@ -41,7 +41,7 @@ noncomputable def point (k n : ℕ) (i : Fin k × ZMod n) : Fin (k * 2) → ℝ 
     ![Real.cos ((i.2.val + 1 / 2) * (2 * Real.pi / n)), Real.sin ((i.2.val + 1 / 2) * (2 * Real.pi / n))] (finProdFinEquiv.symm x).2
   else 0
 
-/-- the linear bijection to the space of Section 5.1 -/
+/-- the linear bijection to the space of Section 3.1 -/
 noncomputable def Th (k : ℕ) (c : ℝ) (hc : c ≠ 0) : (ℝ × (Fin (k * 2) → ℝ)) ≃ₗ[ℝ] Sp k where
   toFun p := (fun l i => p.2 (finProdFinEquiv (l, i)), c * p.1)
   invFun q := (c⁻¹ * q.2, fun x => q.1 (finProdFinEquiv.symm x).1 (finProdFinEquiv.symm x).2)
@@ -158,7 +158,7 @@ theorem polytope [NeZero n] (hk : 1 ≤ k) (hn : 7 ≤ n) : PU6.IsPolytope (poin
       · exact nz 4 (by norm_num) (by omega) (by push_cast; linear_combination b - a)
       · exact nz 3 (by norm_num) (by omega) (by push_cast; linear_combination b - a)
 
-/-- **Section 5, first paragraph.** The direct sum of `k` regular polygons with `n` vertices each is a polytope of dimension `2k` with `kn` vertices and exactly `n^k` facets. -/
+/-- **Section 3, first paragraph.** The direct sum of `k` regular polygons with `n` vertices each is a polytope of dimension `2k` with `kn` vertices and exactly `n^k` facets. -/
 theorem sum_facets [NeZero n] (hk : 1 ≤ k) (hn : 7 ≤ n) :
     PU6.IsPolytope (point k n) ∧ Nat.card (Fin k × ZMod n) = k * n ∧ ManyFacets.facets (point k n) = n ^ k := by
   refine ⟨polytope hk hn, by rw [Nat.card_prod, Nat.card_fin, Nat.card_zmod], ?_⟩

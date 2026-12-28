@@ -14,7 +14,7 @@ import CountingPolytopes.Remarks.GivenField.ProductBase
 `part_any`: the proof of `pair_any` uses the valid cells only through the properties of `Part`, so it applies with `Q` in place of the set of valid cells. A factor is positive because the form of one cell of `Q` is positive at the vertex. `part_of`: add `w` to the caps of the pair as a cap that is not a vertex. The host caps stay as they are. The layout theorem of the host (`PT4.Acn.layout`) permits further caps that are not rigid, and it gives all properties of `Part` for the family with `w`. The caps in these properties have a zero cell, so none of them is `w`.
 
 === FIDELITY
-A step of the proof of `odd_dimensions` in `OddFieldCount.lean`, which is Theorem 8.4 of the paper for odd `d`. The printed proof takes the same way; nobody has compared this module with it line by line. No published result is assumed.
+A step of the proof of `odd_dimensions` in `OddFieldCount.lean`, which is Theorem 6.2 of the paper for odd `d`. The printed proof takes the same way; nobody has compared this module with it line by line. No published result is assumed.
 -/
 
 open Module

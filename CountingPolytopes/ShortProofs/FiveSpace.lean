@@ -8,31 +8,31 @@ import Library.CapsAllDims.Glue
 /-!
 # Hand proof and fidelity statement
 
-Lemma 6.3 of "Projective uniqueness and the number of convex polytopes": spaces of dimension five
+Lemma 4.3 of "Projective uniqueness and the number of convex polytopes": spaces of dimension five
 
 === HAND PROOF
-Printed: Lemma 6.3. In a realization fix one pair of blocks. Let V_i and U_j be the vectors of the two polygons and W_w the vectors of the caps. For each rim pair (t, r) let F_(t,r) be the form of the realization. It is not negative at all these vectors, and it is zero exactly at V_(t-1), V_t, U_(r-1), U_r and at the W_w with (t, r) in the rim of w. Let Z(t, r) be the kernel of the forms of the cross of (t, r). It contains these vectors, and its dimension is at most four (Lemma 6.2). Then the span of all V_i, U_j, W_w has dimension 5. There are spaces 𝒱 and 𝒰 of dimension 3 that contain all V_i and all U_j. Their intersection is a line, spanned by o*. Three consecutive V_i are a basis of 𝒱, and three consecutive U_j are a basis of 𝒰. For a suitable sign of o* all F_(t,r)(o*) are positive.
+Printed: Lemma 4.3. In a realization fix one pair of blocks. Let V_i and U_j be the vectors of the two polygons and W_w the vectors of the caps. For each rim pair (t, r) let F_(t,r) be the form of the realization. It is not negative at all these vectors, and it is zero exactly at V_(t-1), V_t, U_(r-1), U_r and at the W_w with (t, r) in the rim of w. Let Z(t, r) be the kernel of the forms of the cross of (t, r). It contains these vectors, and its dimension is at most four (Lemma 4.2). Then the span of all V_i, U_j, W_w has dimension 5. There are spaces 𝒱 and 𝒰 of dimension 3 that contain all V_i and all U_j. Their intersection is a line, spanned by o*. Three consecutive V_i are a basis of 𝒱, and three consecutive U_j are a basis of 𝒰. For a suitable sign of o* all F_(t,r)(o*) are positive.
 
 (a) Put E_t = span(V_(t-1), V_t) and G_r = span(U_(r-1), U_r). On V_(t-1), V_t, V_(t+1) a form with the first index t is positive only at the last vector, and a form with the first index t + 1 is positive only at the first vector. So three consecutive V_i are independent, and likewise three consecutive U_j. No V_i is in G_r: use a form F_(t,r) with t different from i and i + 1. In the same way no U_j is in E_t. Each row and each column has 30 rim pairs, so all these forms exist.
 
-(b) Let w = D(i, j) be one of the caps, and let r = j + 1 or r = j - 1. Then (i, r) and (i + 1, r) are in the rim of w (Lemma 5.1). So W_w is in Z(i, r) and in the kernel of F_(i+1,r). This space is span(V_i) + G_r: it contains these three independent vectors, and its dimension is at most three, because V_(i-1) is in Z(i, r) and F_(i+1,r) is positive at V_(i-1).
+(b) Let w = D(i, j) be one of the caps, and let r = j + 1 or r = j - 1. Then (i, r) and (i + 1, r) are in the rim of w (Lemma 3.1). So W_w is in Z(i, r) and in the kernel of F_(i+1,r). This space is span(V_i) + G_r: it contains these three independent vectors, and its dimension is at most three, because V_(i-1) is in Z(i, r) and F_(i+1,r) is positive at V_(i-1).
 
 (c) Fix j and take the three caps D(i, j) with i - 3j in {0, 5, 10}. The numbers F_(i,j-1)(V_i') for these three i and i' form a matrix with zero diagonal and positive other entries, because no two of the indices are adjacent. Its determinant is the sum of two positive products. The forms are zero on G_(j-1). So the three V_i are independent modulo G_(j-1).
   Suppose that G_(j-1) and G_(j+1) meet only in 0. By (b), W_w has one representation with G_(j-1) and one with G_(j+1). For each of the three i the coefficients of V_i in the two representations are different. Otherwise W_w is a multiple of V_i; but F_(i-1,j) is zero at W_w and positive at V_i. The difference of the two representations puts V_i into G_(j-1) + G_(j+1). This space has dimension only two modulo G_(j-1), but it contains three independent vectors. This is a contradiction. With (a) we get dim(G_(j-1) + G_(j+1)) = 3.
 
 (d) So all triples of consecutive U_j span the same space 𝒰. For the V_i take for each i the three caps D'(i, j) with 3j in i - {18, 23, 28}. The second indices are not adjacent, because 3 is invertible and the differences of the values 3j are 5 or 10 up to sign. Parts (b) and (c) hold with the two factors interchanged. So all triples of consecutive V_i span the same space 𝒱.
 
-(e) By (c), a basis of 𝒱 is independent modulo G_r for each r. So 𝒱 and G_r meet only in 0, and dim(𝒱 ∩ 𝒰) ≤ 1. By Lemma 6.2, Z(t, r) is the direct sum of E_t and G_r for each rim pair. Suppose that 𝒱 ∩ 𝒰 = 0. Then the components of W_w in 𝒱 and 𝒰 are determined. By (b) and the rim pair (i - 1, j) of w = D(i, j), the first component is in span(V_i) ∩ E_(i-1) = 0, and the second is in G_(j-1) ∩ G_j ∩ G_(j+1) = 0. So W_w = 0, a contradiction. So the intersection is a line span(o*), and the sum has dimension 5.
+(e) By (c), a basis of 𝒱 is independent modulo G_r for each r. So 𝒱 and G_r meet only in 0, and dim(𝒱 ∩ 𝒰) ≤ 1. By Lemma 4.2, Z(t, r) is the direct sum of E_t and G_r for each rim pair. Suppose that 𝒱 ∩ 𝒰 = 0. Then the components of W_w in 𝒱 and 𝒰 are determined. By (b) and the rim pair (i - 1, j) of w = D(i, j), the first component is in span(V_i) ∩ E_(i-1) = 0, and the second is in G_(j-1) ∩ G_j ∩ G_(j+1) = 0. So W_w = 0, a contradiction. So the intersection is a line span(o*), and the sum has dimension 5.
 
 (f) For fixed t the restrictions of the F_(t,r) to 𝒱 have the kernel E_t and are positive at V_(t+1). So they are positive multiples of each other. The same holds for fixed r on 𝒰. The values at o* are not zero by (e). For each t choose r with 3r = t - 2. Then (t, r) and (t + 1, r) have the classes 2 and 3, and both are rim pairs. So all signs at o* are equal, and we choose the sign of o* that makes them positive.
 
 (g) Each cap w has a rim pair (t, r). So W_w is in Z(t, r), and this space is in 𝒱 + 𝒰 by (e).
 
 === STATEMENTS
-* five_short : the printed Lemma 6.3. The family x on the names `V4 n` is the family of all V_i, U_j, W_w. `FB s` says that s is a rim pair, and `I4 s a` says that the form of s is zero at the listed vector a. The hypothesis on F is the property of the forms above. The conclusion has all parts of the lemma: dimension 5; 𝒱 and 𝒰 of dimension 3; three consecutive vectors are independent and span 𝒱 or 𝒰; 𝒱 ∩ 𝒰 = span(o) with o ≠ 0; 𝒱 + 𝒰 is the span of all vectors; all F s o are positive.
+* five_short : the printed Lemma 4.3. The family x on the names `V4 n` is the family of all V_i, U_j, W_w. `FB s` says that s is a rim pair, and `I4 s a` says that the form of s is zero at the listed vector a. The hypothesis on F is the property of the forms above. The conclusion has all parts of the lemma: dimension 5; 𝒱 and 𝒰 of dimension 3; three consecutive vectors are independent and span 𝒱 or 𝒰; 𝒱 ∩ 𝒰 = span(o) with o ≠ 0; 𝒱 + 𝒰 is the span of all vectors; all F s o are positive.
 * five_core : parts (c) to (g) for the abstract data of (a) and (b).
-Differences between the statement and the paper: (1) the spaces Z(t, r) are given as a hypothesis: spaces of dimension at most four that contain the vectors at which the form of (t, r) is zero. This is Lemma 6.2 of the paper, which stands before this lemma; the proof of Theorem 6.1 supplies it. (2) The lemma holds in any real vector space of finite dimension, so the paper's space is one case. (3) The library proves this lemma in several parts and has no single theorem with this complete statement. The last `example` shows that five_short gives the library theorem `PT4.Dim.pair_span` (the dimension of the span).
-The setup (`Side`, `Sp4`, and the theorems that fill them for the caps) is Lemma 5.1, Lemma 6.2 and the choice of the caps. It comes from the library.
+Differences between the statement and the paper: (1) the spaces Z(t, r) are given as a hypothesis: spaces of dimension at most four that contain the vectors at which the form of (t, r) is zero. This is Lemma 4.2 of the paper, which stands before this lemma; the proof of Theorem 4.1 supplies it. (2) The lemma holds in any real vector space of finite dimension, so the paper's space is one case. (3) The library proves this lemma in several parts and has no single theorem with this complete statement. The last `example` shows that five_short gives the library theorem `PT4.Dim.pair_span` (the dimension of the span).
+The setup (`Side`, `Sp4`, and the theorems that fill them for the caps) is Lemma 3.1, Lemma 4.2 and the choice of the caps. It comes from the library.
 -/
 
 open Module
@@ -240,7 +240,7 @@ theorem VG [NeZero n] [FiniteDimensional ℝ E] (hn : 10 ≤ n) (h : Side V U F 
   obtain ⟨p0, q0, s0⟩ := ind _ _ _ _ _ e
   rw [← e, p0, q0, s0]; module
 
-/-- **Lemma 6.3, abstract form.** Dimensions, bases, the common line, the signs at `o*`, and the caps. -/
+/-- **Lemma 4.3, abstract form.** Dimensions, bases, the common line, the signs at `o*`, and the caps. -/
 theorem five_core [NeZero n] [FiniteDimensional ℝ E] (hn : 10 ≤ n) (h : Side V U F ok) (h' : Side U V (fun r t => F t r) (fun r t => ok t r)) (z : Sp4 V U F ok Z)
     (z' : Sp4 U V (fun r t => F t r) (fun r t => ok t r) (fun r t => Z t r)) (adj : ∀ t, ∃ r, ok t r ∧ ok (t + 1) r) :
     ((∀ i, LinearIndependent ℝ ![V (i - 1), V i, V (i + 1)] ∧ Submodule.span ℝ {V (i - 1), V i, V (i + 1)} = Submodule.span ℝ (Set.range V)) ∧
@@ -389,7 +389,7 @@ theorem five_core [NeZero n] [FiniteDimensional ℝ E] (hn : 10 ≤ n) (h : Side
     exact Submodule.add_mem_sup (𝒱.add_mem (𝒱.smul_mem _ (mV _)) (𝒱.smul_mem _ (mV _))) (𝒰.add_mem (𝒰.smul_mem _ (mU _)) (𝒰.smul_mem _ (mU _)))
 end
 
-/-- **Lemma 6.3: spaces of dimension five.** -/
+/-- **Lemma 4.3: spaces of dimension five.** -/
 theorem five_short {n : ℕ} [NeZero n] {E : Type} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E] (hn : 55 ≤ n) (h3 : IsUnit (3 : ZMod n)) (x : V4 n → E)
     (F : Cl n → Dual ℝ E) (Z : Cl n → Submodule ℝ E)
     (H : ∀ s, FB s → ∀ a, 0 ≤ F s (x a) ∧ (F s (x a) = 0 ↔ I4 s a)) (hZ : ∀ s, FB s → finrank ℝ (Z s) ≤ 4) (hx : ∀ s, FB s → ∀ a, I4 s a → x a ∈ Z s) :

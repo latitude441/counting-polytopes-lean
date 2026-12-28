@@ -8,10 +8,10 @@ import Library.Caps.Centre
 /-!
 # Hand proof and fidelity statement
 
-Lemma 6.4 of "Projective uniqueness and the number of convex polytopes": level functions
+Lemma 4.4 of "Projective uniqueness and the number of convex polytopes": level functions
 
 === HAND PROOF
-Printed: Lemma 6.4. Scale the forms so that F_(t,r)(o*) = 1. Then F_(t,r)(Y + Z) = ℓ_t(Y) + m_r(Z) for Y in 𝒱 and Z in 𝒰. There are numbers ς_i > 0 with ℓ_t(V_i) = ς_i A(t - i) for all t and i. In the same way m_r(U_j) = ς'_j A(r - j) with ς'_j > 0.
+Printed: Lemma 4.4. Scale the forms so that F_(t,r)(o*) = 1. Then F_(t,r)(Y + Z) = ℓ_t(Y) + m_r(Z) for Y in 𝒱 and Z in 𝒰. There are numbers ς_i > 0 with ℓ_t(V_i) = ς_i A(t - i) for all t and i. In the same way m_r(U_j) = ς'_j A(r - j) with ς'_j > 0.
 
 1. The space of level functions. Let 𝒮 be the set of the functions t ↦ ℓ_t(Y) with Y in 𝒱. It contains the constant 1 and the functions L_i(t) = ℓ_t(V_i). Each L_i is not negative and is zero exactly at t = i and t = i + 1. For each i the functions 1, L_(i-1), L_i span 𝒮. So a function in 𝒮 with equal values at i and i + 1 is a combination of 1 and L_i. Write e_i for the difference ℓ_(i+1) - ℓ_i.
 
@@ -24,7 +24,7 @@ Printed: Lemma 6.4. Scale the forms so that F_(t,r)(o*) = 1. Then F_(t,r)(Y + Z)
 5. For the forms m_r interchange the two factors and use the caps D' and X'.
 
 === STATEMENTS
-* levels_short : the first formula of Lemma 6.4. The `example` compares it with the library theorem `PT4.Cap.levels`: the statements are the same. The forms are not scaled, so the formula has the factor F t r o. The second formula is the same theorem with the two factors interchanged; the module on Lemma 6.5 uses it in this way.
+* levels_short : the first formula of Lemma 4.4. The `example` compares it with the library theorem `PT4.Cap.levels`: the statements are the same. The forms are not scaled, so the formula has the factor F t r o. The second formula is the same theorem with the two factors interchanged; the module on Lemma 4.5 uses it in this way.
 * P_rec : the recursion of P_j in part 3. span_dim : 𝒱 has dimension three.
 Difference: the statement has the hypothesis that the space has dimension five, as in the library. The proof does not need it.
 -/
@@ -117,7 +117,7 @@ theorem span_dim (hn : 10 ≤ n) (h : Side V U F ok) (pV : ∀ i k : ZMod n, ∃
   rw [eq, finrank_span_eq_card li]
   rfl
 
-/-- **Lemma 6.4: level functions.** -/
+/-- **Lemma 4.4: level functions.** -/
 theorem levels_short [NeZero n] [FiniteDimensional ℝ E] (hn : 10 ≤ n) (hd : finrank ℝ E = 5) (h : Side V U F ok) (h' : Side U V (fun r t => F t r) (fun r t => ok t r))
     (pU : ∀ j k : ZMod n, ∃ a b c : ℝ, U k = a • U (j - 1) + b • U j + c • U (j + 1))
     (pV : ∀ i k : ZMod n, ∃ a b c : ℝ, V k = a • V (i - 1) + b • V i + c • V (i + 1))

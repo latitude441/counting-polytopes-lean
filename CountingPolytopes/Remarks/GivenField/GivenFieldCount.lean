@@ -6,16 +6,16 @@ import CountingPolytopes.Remarks.GivenField.EvenCount
 import CountingPolytopes.Remarks.GivenLeastField
 
 /-!
-# Theorem 8.4 for even dimensions, and a weaker bound for odd dimensions
+# Theorem 6.2 for even dimensions, and a weaker bound for odd dimensions
 
 === STATEMENTS
-`even_dimensions`: all even `d ≥ 4`, with the exponent of Theorem 1.2. This is Theorem 8.4 for even `d`. `odd_dimensions`: odd `d ≥ 5`, with the exponent `(d-1)(⌊d/2⌋-1)`, which is smaller than the exponent of Theorem 8.4. Theorem 8.4 for all `d` is `UniquePolytopes.Seg.every_dimension` in `OddFieldCount.lean`.
+`even_dimensions`: all even `d ≥ 4`, with the exponent of Theorem 1.1. This is Theorem 6.2 for even `d`. `odd_dimensions`: odd `d ≥ 5`, with the exponent `(d-1)(⌊d/2⌋-1)`, which is smaller than the exponent of Theorem 6.2. Theorem 6.2 for all `d` is `UniquePolytopes.Seg.every_dimension` in `OddFieldCount.lean`.
 
 === HAND PROOF
 It is in the comments of the two theorems. The steps are in the other modules of this folder.
 
 === FIDELITY
-Printed text (Theorem 8.4): "Let d ≥ 4, and let e = d(⌊d/2⌋-1). Let F ⊂ ℝ be a number field, and let ε > 0. For all sufficiently large N there are at least N^((e-ε)N) combinatorial types of projectively unique d-polytopes with exactly N vertices and with the least field F. For F = ℚ each of these types has a realization with rational coordinates."
+Printed text (Theorem 6.2): "Let d ≥ 4, and let e = d(⌊d/2⌋-1). Let F ⊂ ℝ be a number field, and let ε > 0. For all sufficiently large N there are at least N^((e-ε)N) combinatorial types of projectively unique d-polytopes with exactly N vertices and with the least field F. For F = ℚ each of these types has a realization with rational coordinates."
 * `even_dimensions` : the theorem for even `d`. The differences are in the comment of the theorem.
 * `odd_dimensions` : WEAKER than the theorem for odd `d`, because the exponent is `(d-1)(⌊d/2⌋-1)` and not `d(⌊d/2⌋-1)`. It has a short proof by pyramids. The paper does not state it, and nothing here uses it.
 * The last sentence of the theorem, on `F = ℚ`, is the case `L = F` of the last property.
@@ -37,8 +37,8 @@ HAND PROOF. For `d = 4` this is Proposition 11.6 of the companion paper (`types_
 3. The fixed vertices and one cap for each box give a projectively unique polytope (`hpoly`, `hpu`). It has a realization over `L` if and only if `F ⊆ L` (`cols_in`, `chart_L`).
 4. With `q = N/log³ N` there are `O(N/log N)` fixed vertices and more than `N` boxes, and one type comes from at most `N^O(1)` choices (`box_count`). This gives the bound (`even_core`).
 
-FIDELITY. The printed text is in the first comment of the file. The exponent has the natural number `⌊d/2⌋`, as in the paper. So this is the bound of Theorem 1.2 for even `d` with one more property. A number field in `ℝ` is a subfield `F` of `ℝ` of finite degree over `ℚ`. The types are a list of `k` polytopes with the vertex set `Fin N`, no two of them combinatorially equivalent. The least field is written out as in
-Section 4.6: for each subfield `L` of `ℝ`, some polytope of the type has all coordinates in `L` if and only if `F ⊆ L`. `N0` depends on `d`, `F` and `ε`. For `F = ℚ` the types have rational coordinates. No published result is a hypothesis. Odd `d` is in `OddFieldCount.lean`. -/
+FIDELITY. The printed text is in the first comment of the file. The exponent has the natural number `⌊d/2⌋`, as in the paper. So this is the bound of Theorem 1.1 for even `d` with one more property. A number field in `ℝ` is a subfield `F` of `ℝ` of finite degree over `ℚ`. The types are a list of `k` polytopes with the vertex set `Fin N`, no two of them combinatorially equivalent. The least field is written out as in
+Section 2: for each subfield `L` of `ℝ`, some polytope of the type has all coordinates in `L` if and only if `F ⊆ L`. `N0` depends on `d`, `F` and `ε`. For `F = ℚ` the types have rational coordinates. No published result is a hypothesis. Odd `d` is in `OddFieldCount.lean`. -/
 theorem even_dimensions (d : ℕ) (hd : 4 ≤ d) (h2 : Even d) (F : Subfield ℝ) (hF : FiniteDimensional ℚ F) (ε : ℝ) (hε : 0 < ε) : ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N →
     ∃ (k : ℕ) (v : Fin k → Fin N → Fin d → ℝ), (N : ℝ) ^ (((d : ℝ) * (((d / 2 : ℕ) : ℝ) - 1) - ε) * N) ≤ k ∧
       (∀ t, Challenge.IsPolytope (v t) ∧ Challenge.ProjectivelyUnique (v t) ∧ ∀ L : Subfield ℝ, Challenge.HasRealizationOver (v t) L ↔ F ≤ L) ∧
@@ -95,7 +95,7 @@ and with the least field `F`.
 HAND PROOF. Take the pyramids over the polytopes of `even_dimensions` in dimension `d - 1` with `N - 1` vertices. They are projectively unique, they have the same least field, and pyramids over inequivalent polytopes are inequivalent (`family_step`). The change from `N - 1` to `N` costs an arbitrarily small part of the
 exponent (`one_more`).
 
-FIDELITY. As `even_dimensions`. The exponent is `(d-1)(⌊d/2⌋-1)`, not the exponent `d(⌊d/2⌋-1)` of Theorem 1.2. So this is weaker than Theorem 8.4 for odd `d`, which is `UniquePolytopes.Seg.odd_dimensions` in `OddFieldCount.lean`. For `d = 5` the exponent is the 4 of Proposition 8.3. -/
+FIDELITY. As `even_dimensions`. The exponent is `(d-1)(⌊d/2⌋-1)`, not the exponent `d(⌊d/2⌋-1)` of Theorem 1.1. So this is weaker than Theorem 6.2 for odd `d`, which is `UniquePolytopes.Seg.odd_dimensions` in `OddFieldCount.lean`. For `d = 5` the exponent is the 4 of Proposition 6.1. -/
 theorem odd_dimensions (d : ℕ) (hd : 5 ≤ d) (h2 : Odd d) (F : Subfield ℝ) (hF : FiniteDimensional ℚ F) (ε : ℝ) (hε : 0 < ε) : ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N →
     ∃ (k : ℕ) (v : Fin k → Fin N → Fin d → ℝ), (N : ℝ) ^ ((((d : ℝ) - 1) * (((d / 2 : ℕ) : ℝ) - 1) - ε) * N) ≤ k ∧
       (∀ t, Challenge.IsPolytope (v t) ∧ Challenge.ProjectivelyUnique (v t) ∧ ∀ L : Subfield ℝ, Challenge.HasRealizationOver (v t) L ↔ F ≤ L) ∧

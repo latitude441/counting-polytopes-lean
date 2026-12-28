@@ -7,7 +7,7 @@ import Mathlib.Data.Real.Basic
 import Mathlib.Tactic
 
 /-!
-# Section 3 of "Projective uniqueness and the number of convex polytopes": property (S) in general
+# Section 8 of "Projective uniqueness and the number of convex polytopes": property (S) in general
 
 === HAND PROOF
 Let `p(t) = ∑ a_i t^i` with `a_i > 0` for `i < m`, `m ≥ 1`, and `a_i ≤ 0` for `i ≥ m`. Let `0 < a < b`. For `i < m` we have `b^i a^m = (ab)^i a^(m-i) < (ab)^i b^(m-i) = a^i b^m`. For `i ≥ m` we have
@@ -15,13 +15,13 @@ Let `p(t) = ∑ a_i t^i` with `a_i > 0` for `i < m`, `m ≥ 1`, and `a_i ≤ 0` 
 inequality for the pairs `t < z` and `z < t` gives `p(t) > 0` for `0 < t < z` and `p(t) < 0` for `t > z`.
 
 === FIDELITY
-Printed text (proof of Lemma 3.3): "Say p(t) has property (S) if its coefficients in ascending order are first positive (m≥1 terms) and then nonpositive. Then p(t)/t^m decreases strictly on t>0. [...] Thus any positive zero separates positive
+Printed text (proof of Lemma 8.3): "Say p(t) has property (S) if its coefficients in ascending order are first positive (m≥1 terms) and then nonpositive. Then p(t)/t^m decreases strictly on t>0. [...] Thus any positive zero separates positive
 from negative values."
 Lean: `HasS p m` is the printed property, with the number `m` of the positive terms. The coefficients after them are only `≤ 0`, so there can be more than one coefficient 0 between them. `strictAnti` is the second sentence with this same `m`, and
 `separates` is the last sentence.
 Reader verdicts:
-- `CountingPolytopes.PropertySign.strictAnti`: SAME, Section 3.4, proof of Lemma 3.3: Property (S) as printed, and p(t)/t^m decreases strictly on t > 0.
-- `CountingPolytopes.PropertySign.separates`: SAME, Section 3.4, proof of Lemma 3.3, "any positive zero separates positive from negative values": Positive before the zero and negative after it.
+- `CountingPolytopes.PropertySign.strictAnti`: SAME, Section 8.4, proof of Lemma 8.3: Property (S) as printed, and p(t)/t^m decreases strictly on t > 0.
+- `CountingPolytopes.PropertySign.separates`: SAME, Section 8.4, proof of Lemma 8.3, "any positive zero separates positive from negative values": Positive before the zero and negative after it.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 

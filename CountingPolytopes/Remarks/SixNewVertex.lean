@@ -5,18 +5,18 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import CountingPolytopes.ShortProofs.SixNumbers
 
 /-!
-# Section 4.5: the new vertex
+# Section 9.5: the new vertex
 
 === HAND PROOF
-The new vertex. For the realization of `𝒯₂₂` of the library the signs and the decimals are signs of polynomials at the zero `u*` of (4.5), which is known to 40 decimals.
+The new vertex. For the realization of `𝒯₂₂` of the library the signs and the decimals are signs of polynomials at the zero `u*` of (9.5), which is known to 40 decimals.
 
 === FIDELITY
-Printed text (Section 4.5): "In the polytope, we put a new vertex beyond the simplex facet F_21, on the hyperplanes of its four neighbours." and "z=(1, 0.548171..., -1.278531..., 3.239091..., 5.296396...).
+Printed text (Section 9.5): "In the polytope, we put a new vertex beyond the simplex facet F_21, on the hyperplanes of its four neighbours." and "z=(1, 0.548171..., -1.278531..., 3.239091..., 5.296396...).
 Interval arithmetic shows that, for the correct sign of z, the form of F_21 is negative at z and the forms of the other 20 rows are positive at z." Lean: `new_vertex`, for one realization of `𝒯₂₁` in the
-coordinates of Lemma 4.2 (the realization is unique up to the coordinates by the rigidity).
+coordinates of Lemma 9.2 (the realization is unique up to the coordinates by the rigidity).
 
 Reader verdict:
-- `CountingPolytopes.SixNewVertex.new_vertex`: SAME, Section 4.5, the new vertex: One realization in the printed frame, z with the four printed decimals, zero on the four rows, negative on F21, positive on the other 20.
+- `CountingPolytopes.SixNewVertex.new_vertex`: SAME, Section 9.5, the new vertex: One realization in the printed frame, z with the four printed decimals, zero on the four rows, negative on F21, positive on the other 20.
 The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 
@@ -47,7 +47,7 @@ def zlow (i : Nat) (n : Int) : H := H.add (H.smul 1000000 (zc i)) (H.smul (-n) (
 theorem zsound {i : Nat} {n : Int} {u : ℝ} (e : 0 < ev (fun _ => u) (zlow i n)) : 0 < 1000000 * ev (fun _ => u) (zc i) - n * ev (fun _ => u) (Md.pt 21).1 := by
   rw [zlow, ev_add, ev_smul, ev_smul] at e; push_cast at e; linarith
 
-/-- **The new vertex.** There is a realization of `𝒯₂₁` in the coordinates of Lemma 4.2 (`v₁, v₇, v₁₄, v₃, v₀` are the standard basis and `v₁₅ = (1,1,1,1,1)` up to factors) and a vector
+/-- **The new vertex.** There is a realization of `𝒯₂₁` in the coordinates of Lemma 9.2 (`v₁, v₇, v₁₄, v₃, v₀` are the standard basis and `v₁₅ = (1,1,1,1,1)` up to factors) and a vector
 `z = (1, 0.548171…, -1.278531…, 3.239091…, 5.296396…)` such that a positive multiple of `z` is 0 on the forms of `F₁₄, F₁₈, F₂₂, F₂₄`, the form of `F₂₁` is negative at it, and the forms of the other
 `20` rows are positive at it. -/
 theorem new_vertex : ∃ (x : Fin 21 → E5) (h : Fin 25 → Dual ℝ E5) (z : E5), Realization T21 4 x h ∧ Frame (LinearEquiv.refl ℝ E5) x ∧

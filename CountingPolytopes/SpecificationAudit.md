@@ -15,13 +15,13 @@ Lean proofs of the companion paper *Projectively unique polytopes in every dimen
 | 5a | projectively unique, with labels | `ProjectivelyUnique` | Adiprasito and Ziegler, Definition 2.0.1 and Section 5.1; Section 2 of the paper | SAME WITH A CONVENTION (labels) |
 | 5b | the same Lean definition | `ProjectivelyUnique` | the form without labels, for example Gouveia, Macchia, Thomas and Wiebe, Section 4 | DIFFERS: the Lean form is stronger |
 
-This reading found no hidden hypothesis that makes Theorem 1.1 or Theorem 1.2 weaker than its words. Section 5 needs care.
+This reading found no hidden hypothesis that makes Theorem 1.2 or Theorem 1.1 weaker than its words. Section 5 needs care.
 
 ## 2. How to read the Lean text
 
 - `v : ι → Fin d → ℝ` is a list of points of `ℝ^d`. The set `ι` holds the labels, and `v i k` is coordinate `k` of point `i`.
 - `σ : ι ≃ κ` is a bijection between two sets of labels. `Fintype` says that a set is finite. `Prop` means "a statement".
-- In Theorem 1.2 the exponent `d (⌊d/2⌋ - 1) - ε` is a real number, and `d / 2` with `ℕ` is the division without remainder. The power is the real power.
+- In Theorem 1.1 the exponent `d (⌊d/2⌋ - 1) - ε` is a real number, and `d / 2` with `ℕ` is the division without remainder. The power is the real power.
 
 The definitions are quoted from `Challenge.lean`, which imports Mathlib only. `Library/` has its own copies, and `Solution.lean` proves the theorems for the definitions of
 `Challenge.lean`.
@@ -135,9 +135,9 @@ def ProjectivelyUnique {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :
 states this or the converse, and nothing here uses them.
 
 **Effect on the paper.**
-- Theorem 1.1 is proved in the stronger form. So it is true in both forms.
-- The number of types in Theorem 1.2 is a lower bound. So it also holds in both forms.
-- Lemma 2.3 has "projectively unique" as a hypothesis. There the Lean form covers the definition with labels only, and this is the definition of the paper.
+- Theorem 1.2 is proved in the stronger form. So it is true in both forms.
+- The number of types in Theorem 1.1 is a lower bound. So it also holds in both forms.
+- Lemma 2.1 has "projectively unique" as a hypothesis. There the Lean form covers the definition with labels only, and this is the definition of the paper.
 
 **Special values.**
 - `v` itself is not asked to be a polytope. Each theorem says `IsPolytope v ∧ ProjectivelyUnique v`, or it has both as hypotheses.
@@ -155,5 +155,5 @@ come from a projective map, and it does.
 G. M. Ziegler, *Many projectively unique polytopes*, arXiv 1212.5812: Definition 2.0.1 and Section 5.1. J. Gouveia, A. Macchia, R. R. Thomas and A. Wiebe, *Projectively unique polytopes
 and toric slack ideals*, arXiv 1808.01692: Section 4. "Textbook" means the standard definition from general knowledge.
 
-**Not covered.** The definitions of the tables, cells, caps and boxes of Sections 3 to 7 of the paper. They are in `Library/`, `ShortProofs/`, `PrintedTables.lean` and
+**Not covered.** The definitions of the tables, cells, caps and boxes of Sections 3 to 5 and 7 to 9 of the paper. They are in `Library/`, `ShortProofs/`, `PrintedTables.lean` and
 `AdmissibleCaps.lean`, and `CORRESPONDENCE.md` describes them.

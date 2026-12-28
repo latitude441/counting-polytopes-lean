@@ -8,10 +8,10 @@ import Library.Hub.State
 /-!
 # Hand proof and fidelity statement
 
-Lemma 3.3 of "Projective uniqueness and the number of convex polytopes": one solution of the hub equations
+Lemma 8.3 of "Projective uniqueness and the number of convex polytopes": one solution of the hub equations
 
 === HAND PROOF
-Printed: Lemma 3.3. There is at most one triple (H, D, s) with H > 1, D > 0, Θ > 0 and e₁ = e₂ = e₃ = 0. Here T = H + D and Θ = H T² - 2 H D - D².
+Printed: Lemma 8.3. There is at most one triple (H, D, s) with H > 1, D > 0, Θ > 0 and e₁ = e₂ = e₃ = 0. Here T = H + D and Θ = H T² - 2 H D - D².
 
 1. Elimination. Put ω = H - 1 > 0. The equations e₁ and e₂ are linear in s: eᵢ = aᵢ s - bᵢ, and a₁ = D⁴ (T² + H + 1) > 0. The equation e₃ is quadratic: e₃ = c₂ s² - c₁ s - c₀. Expansion gives two identities with two polynomials Φ and Ψ in ω and D:
   a₂ b₁ - a₁ b₂ = D² Φ(ω, D),   c₂ b₁² - c₁ a₁ b₁ - c₀ a₁² = D³ Θ Ψ(ω, D).
@@ -29,15 +29,15 @@ At each separator the two adjacent rows have the signs + and -. So the zeros of 
 4. Conclusion. Let (ω₁, D₁) be a common zero of Φ and Ψ. Take the ray with c = D₁ / (2ω₁ + 1). By (S) on this ray, Φ < 0 < Ψ for each ω > ω₁. Now let (ω, D₂) be a second common zero with ω > ω₁. For this ω, property (S) in D says that Φ and Ψ both are positive for D < D₂ and both are negative for D > D₂. So they never have opposite signs. This is a contradiction, and ω is unique. For this ω, property (S) of Φ in D gives D, and e₁ = 0 gives s = b₁ / a₁.
 
 === STATEMENTS
-* state_short : the printed Lemma 3.3. Two triples (H, D, s) and (H', D', s') with H > 1, D > 0, Θ > 0 and E1 = E2 = E3 = 0 are equal. E1, E2, E3 are the polynomials e₁, e₂, e₃ of the paper, written out in H, D, s, and Θ is written out. The last `example` makes Lean compare the statement with that of the library theorem `PT4.HubN.one_state`: they are the same.
+* state_short : the printed Lemma 8.3. Two triples (H, D, s) and (H', D', s') with H > 1, D > 0, Θ > 0 and E1 = E2 = E3 = 0 are equal. E1, E2, E3 are the polynomials e₁, e₂, e₃ of the paper, written out in H, D, s, and Θ is written out. The last `example` makes Lean compare the statement with that of the library theorem `PT4.HubN.one_state`: they are the same.
 * phi_zero, psi_zero : the two identities of part 1, used at a zero of the system.
 * phi_ray, psi_ray : Φ and -Ψ on the ray D = c (2ω + 1), as polynomials in ω with the listed coefficients.
 * propS, propS.sep : part 2. fallsN5, fallsN6, fallsM5, fallsM6 : part 3, one theorem for each list. ray, agree : the two halves of part 4.
 Differences between the proof above and Lean: (1) Lean gets the zero of the first row and of the last row of a block between two more points (1/100 and 100, or 1 and 2 for the block with one row). The text uses the rule of Descartes for these zeros. (2) The definitions of the polynomials and of the coefficient lists come from the library file with the first proof. No theorem on them comes from that file.
 Reader verdicts:
-- `Short.Hub.ray`: SAME, Section 3.4, proof of Lemma 3.3: Phi < 0 < Psi on the ray D = c(2 omega + 1) with c = D_1/(2 omega_1 + 1), for every omega > omega_1.
-- `Short.Hub.agree`: WEAKER, Section 3.4, proof of Lemma 3.3: It excludes only the signs Phi < 0 < Psi. Missing: equal signs for every D > 0; `CountingPolytopes.HubZeros.identical_signs` gives this.
-- `Short.Hub.Block.zeros`: WEAKER, Section 3.4, proof of Lemma 3.3: In a general list of rows with the change - to + the zeros increase strictly. Missing: the decreasing block with the change + to -, the place of the zeros between the separators, and the printed lists; `CountingPolytopes.HubZeros.printed_zeros` gives these.
+- `Short.Hub.ray`: SAME, Section 8.4, proof of Lemma 8.3: Phi < 0 < Psi on the ray D = c(2 omega + 1) with c = D_1/(2 omega_1 + 1), for every omega > omega_1.
+- `Short.Hub.agree`: WEAKER, Section 8.4, proof of Lemma 8.3: It excludes only the signs Phi < 0 < Psi. Missing: equal signs for every D > 0; `CountingPolytopes.HubZeros.identical_signs` gives this.
+- `Short.Hub.Block.zeros`: WEAKER, Section 8.4, proof of Lemma 8.3: In a general list of rows with the change - to + the zeros increase strictly. Missing: the decreasing block with the change + to -, the place of the zeros between the separators, and the printed lists; `CountingPolytopes.HubZeros.printed_zeros` gives these.
 A separate AI reader read the Lean statements and their definitions alone, without the printed text and the proofs, and then compared them with the printed text.
 -/
 
@@ -399,7 +399,7 @@ theorem agree {w D2 : ℝ} (hw : 0 < w) (hD2 : 0 < D2) (a2 : F5 w D2 = 0) (b2 : 
   · rw [h, a2] at h1; exact lt_irrefl _ h1
   · exact lt_asymm h2 (s6.2 h)
 
-/-- **Lemma 3.3: there is at most one triple.** -/
+/-- **Lemma 8.3: there is at most one triple.** -/
 theorem state_short {H D s H' D' s' : ℝ} (h1 : 1 < H) (h2 : 0 < D) (h3 : 0 < H * (H + D) ^ 2 - 2 * H * D - D ^ 2)
     (h1' : 1 < H') (h2' : 0 < D') (h3' : 0 < H' * (H' + D') ^ 2 - 2 * H' * D' - D' ^ 2)
     (e1 : E1 H D s = 0) (e2 : E2 H D s = 0) (e3 : E3 H D s = 0) (e1' : E1 H' D' s' = 0) (e2' : E2 H' D' s' = 0) (e3' : E3 H' D' s' = 0) :

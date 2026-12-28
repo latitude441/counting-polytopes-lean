@@ -7,24 +7,24 @@ import CountingPolytopes.Remarks.LabelledTypes
 /-!
 # Hand proof and fidelity statement
 
-"Projective uniqueness and the number of convex polytopes", Section 9, "The number of types": the numbers α_d and β_d.
+"Projective uniqueness and the number of convex polytopes", Section 10, "The number of types": the numbers α_d and β_d.
 
 === HAND PROOF
 Let c = d(⌊d/2⌋-1) and let r(N) = log u(d,N)/(N log N).
-Lower half. Let z < c be real. By Theorem 1.2 with ε = c - z we have u(d,N) ≥ N^(zN) for all large N. So r(N) ≥ z for all large N, and the lower limit is at least z. This holds for each z < c, so the lower limit is at least c.
-Upper half. Let z > d²-1 be real. By the right half of (1.1) with ε = z - (d²-1) we have u(d,N) ≤ N^(zN) for all large N. So r(N) ≤ z for all large N, and the upper limit is at most z. This holds for each z > d²-1.
+Lower half. Let z < c be real. By Theorem 1.1 with ε = c - z we have u(d,N) ≥ N^(zN) for all large N. So r(N) ≥ z for all large N, and the lower limit is at least z. This holds for each z < c, so the lower limit is at least c.
+Upper half. Let z > d²-1 be real. By the right half of (1.2) with ε = z - (d²-1) we have u(d,N) ≤ N^(zN) for all large N. So r(N) ≤ z for all large N, and the upper limit is at most z. This holds for each z > d²-1.
 
 === STATEMENTS AND FIDELITY
 Reader verdicts:
-- `CountingPolytopes.Limits.alpha_lower`: SAME, Section 9, the first inequality: d >= 4, no hypothesis.
-- `CountingPolytopes.Limits.limits`: SAME, Section 9, the whole display: All three inequalities for d >= 4, relative to the theorem of Alon as the paper quotes it; only the last inequality needs it.
+- `CountingPolytopes.Limits.alpha_lower`: SAME, Section 10, the first inequality: d >= 4, no hypothesis.
+- `CountingPolytopes.Limits.limits`: SAME, Section 10, the whole display: All three inequalities for d >= 4, relative to the theorem of Alon as the paper quotes it; only the last inequality needs it.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-Printed: "Let α_d and β_d be the lower and the upper limit of log u(d,N)/(N log N) for N→∞. By (1.1), d(⌊d/2⌋-1) ≤ α_d ≤ β_d ≤ d²-1 (d≥4)."
+Printed: "Let α_d and β_d be the lower and the upper limit of log u(d,N)/(N log N) for N→∞. By (1.2), d(⌊d/2⌋-1) ≤ α_d ≤ β_d ≤ d²-1 (d≥4)."
 * typeCount d N : the number u(d,N) of the types without labels of the projectively unique d-polytopes with N vertices.
 * ratio d N : log u(d,N)/(N log N), as an element of the extended real line, so that both limits exist without a further condition.
 * alpha d, beta d : the lower and the upper limit.
 * alpha_lower : the first inequality, with no hypothesis.
-* limits : the three inequalities. The right one has the named hypothesis Alon_Theorem_5_1 d (N. Alon, The number of polytopes, configurations and real matroids, Mathematika 33 (1986), Theorem 5.1), as (1.1) has in the paper. It is the hypothesis of `Labelled.types_upper`, word for word. The source was not read again for this file.
+* limits : the three inequalities. The right one has the named hypothesis Alon_Theorem_5_1 d (N. Alon, The number of polytopes, configurations and real matroids, Mathematika 33 (1986), Theorem 5.1), as (1.2) has in the paper. It is the hypothesis of `Labelled.types_upper`, word for word. The source was not read again for this file.
 -/
 
 open Filter Topology
@@ -53,7 +53,7 @@ theorem denom_pos {N : ℕ} (h : 2 ≤ N) : 0 < (N : ℝ) * Real.log N := by
   have h1 : (1 : ℝ) < N := by exact_mod_cast h
   exact mul_pos (by linarith) (Real.log_pos h1)
 
-/-- the lower half of (1.1) for the number of types -/
+/-- the lower half of (1.2) for the number of types -/
 theorem count_lower (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) : ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (N : ℝ) ^ (((d : ℝ) * (((d / 2 : ℕ) : ℝ) - 1) - ε) * N) ≤ typeCount d N := by
   obtain ⟨N0, h⟩ := PT4.Dim.count_dim d hd ε hε
   refine ⟨N0, fun N hN => ?_⟩
@@ -102,7 +102,7 @@ theorem beta_upper (d : ℕ) (hd : 1 ≤ d) (alon : Alon_Theorem_5_1 d) : beta d
   have := Real.log_le_log (by exact_mod_cast Nat.pos_of_ne_zero h0) h3
   rw [Real.log_rpow (by linarith)] at this; linarith
 
-/-- **Section 9.** `d(⌊d/2⌋ - 1) ≤ α_d ≤ β_d ≤ d² - 1` for `d ≥ 4`. -/
+/-- **Section 10.** `d(⌊d/2⌋ - 1) ≤ α_d ≤ β_d ≤ d² - 1` for `d ≥ 4`. -/
 theorem limits (d : ℕ) (hd : 4 ≤ d) (alon : Alon_Theorem_5_1 d) :
     (((d : ℝ) * (((d / 2 : ℕ) : ℝ) - 1) : ℝ) : EReal) ≤ alpha d ∧ alpha d ≤ beta d ∧ beta d ≤ (((d : ℝ) ^ 2 - 1 : ℝ) : EReal) :=
   ⟨alpha_lower d hd, liminf_le_limsup, beta_upper d (by omega) alon⟩

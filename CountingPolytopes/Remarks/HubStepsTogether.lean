@@ -5,28 +5,28 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import CountingPolytopes.Remarks.HubSteps
 
 /-!
-# Section 3.3 of "Projective uniqueness and the number of convex polytopes": Steps 1 to 14 in one theorem, with the same numbers
+# Section 8.3 of "Projective uniqueness and the number of convex polytopes": Steps 1 to 14 in one theorem, with the same numbers
 
-SOURCE. Section 3.3, Steps 1 to 14.
+SOURCE. Section 8.3, Steps 1 to 14.
 
 === HAND PROOF
-All steps are for one realization in the coordinates of Section 3.2, and each step uses the numbers of the earlier steps.
+All steps are for one realization in the coordinates of Section 8.2, and each step uses the numbers of the earlier steps.
 Spans. If a vertex `v` and three independent vertices `a, b, c` are on two rows `f, g` that are independent, then `v` is in the span of `a, b, c`, because the common zero space of `f, g` has dimension 3. The independence of `a, b, c` is a triangular pattern of the table. The pairs of rows are: `f₁, J` for `y₃, y₇, y₈`;
 `Z', E₁` for `y₄`; `f₆, f₇` and `G₁, G₃` for `y₆`; `E₂, E₃` for `y₆` in Step 7; `E₁, E₂` for `y₉`; `P, Q` for `y₉` in Step 11; `A', P` and `A', O` for `y₁₁`; `f₅, f₆` and `f₆, X` for `y₁₂`.
 Steps 1 to 6 are the lemmas `step1` to `step6` of the library: a vertex on four independent rows is determined up to a factor, and one more row gives the sign. The form `Z` is 0 at `Z₀, Z₁, Z₂, h₂`.
-Step 7. `C` is 0 at `h₂, k₁, y₂` for each `c`, so at `y₇, y₈`; with the printed `c` it is 0 at `Z₃`, so at `y₆`. With (3.5) this gives (3.6) (`Real.cond2`). `A > 0` at `Z₁, Z₂, Z₃` gives `H > 0`, `HT - D > 0`, `Θ > 0`. If `t = K + D`, (3.5) is `D(K - H) = 0`, which is false. (3.5) times `-K` gives
-`(K(T-E)-D)(t-K-D) = -D(HK+DK-tK-D+t-K)`, and the left side is not 0. So `t = D² + T`. With `s = (E-H)/(T-E)` we have `(T-E)(1+s) = D`, and (3.5) becomes `D(K - H + D²s) = 0`. Then `K(T-E) - D = (T-E)Λ`, so `Λ > 0`.
-Steps 8 to 14. The forms and vertices are found in the printed order (`g13, step8, g15, g16, step9, g1, g19, step10, eq1, eq2, step11, step12, eq3, step13, g12, step14` of the library). The values are polynomial identities (`HubSteps.steps_8_to_10`, `steps_11_12`), and their factors are positive by (3.9).
+Step 7. `C` is 0 at `h₂, k₁, y₂` for each `c`, so at `y₇, y₈`; with the printed `c` it is 0 at `Z₃`, so at `y₆`. With (8.5) this gives (8.6) (`Real.cond2`). `A > 0` at `Z₁, Z₂, Z₃` gives `H > 0`, `HT - D > 0`, `Θ > 0`. If `t = K + D`, (8.5) is `D(K - H) = 0`, which is false. (8.5) times `-K` gives
+`(K(T-E)-D)(t-K-D) = -D(HK+DK-tK-D+t-K)`, and the left side is not 0. So `t = D² + T`. With `s = (E-H)/(T-E)` we have `(T-E)(1+s) = D`, and (8.5) becomes `D(K - H + D²s) = 0`. Then `K(T-E) - D = (T-E)Λ`, so `Λ > 0`.
+Steps 8 to 14. The forms and vertices are found in the printed order (`g13, step8, g15, g16, step9, g1, g19, step10, eq1, eq2, step11, step12, eq3, step13, g12, step14` of the library). The values are polynomial identities (`HubSteps.steps_8_to_10`, `steps_11_12`), and their factors are positive by (8.9).
 Step 11: `G₁ - α` is 0 at `A₀` because `G₁(A₀) = α(A₀)`, and at `y₇, y₁₀` because they are on `G₁` and `f₁ = α`. So it is 0 at `y₉`. Step 13: `P(k₂) = -κ₂P_{p₀} + P_{p₁} = 0`, and `P_{p₀} = P(Z₀) > 0`.
 
 === FIDELITY
-Printed text: the paragraphs "Step 1: y_2." to "Step 14: y_{10}." of Section 3.3 with the displays (3.4) to (3.12). The doc comment of each field of `Steps` says which step it is.
-Lean: `steps_1_to_14`: for each realization of `H_n`, `n ≥ 6`, in the coordinates of Section 3.2 (`Fr x`: `A₀, Z₀, A₁, Z₁, A₂` are positive multiples of the printed vectors, and the lines of `h₁, h₂` and of `k₁, k₂` have the printed place) there is ONE list of numbers `H, D, s, E, K, K', t, T, G, V, c, Λ, Θ` with the statements
+Printed text: the paragraphs "Step 1: y_2." to "Step 14: y_{10}." of Section 8.3 with the displays (8.4) to (8.12). The doc comment of each field of `Steps` says which step it is.
+Lean: `steps_1_to_14`: for each realization of `H_n`, `n ≥ 6`, in the coordinates of Section 8.2 (`Fr x`: `A₀, Z₀, A₁, Z₁, A₂` are positive multiples of the printed vectors, and the lines of `h₁, h₂` and of `k₁, k₂` have the printed place) there is ONE list of numbers `H, D, s, E, K, K', t, T, G, V, c, Λ, Θ` with the statements
 of all steps. In Lean `V` is `W`, `Λ` is `L` and `Θ` is `Th`. `Pm u P` means `u = r P` with `r > 0`; the vertices and the rows are given up to a positive factor, as in the paper. `In3 v a b c` means that `v` is in the span of `a, b, c`.
-`PA T D k`, `PZ T D k` are the chain vectors of Section 3.2, and `z2, z3` are `Z₂, Z₃`. `pt i`, `fm i` are the polynomial vectors of Appendix A (`HubSteps.printed_points`, `printed_forms`), and `E1, E2, E3` are the printed `e₁, e₂, e₃` (`HubSteps.printed_equations`). That a row contains a vertex is a part of the hypothesis
+`PA T D k`, `PZ T D k` are the chain vectors of Section 8.2, and `z2, z3` are `Z₂, Z₃`. `pt i`, `fm i` are the polynomial vectors of Appendix A (`HubSteps.printed_points`, `printed_forms`), and `E1, E2, E3` are the printed `e₁, e₂, e₃` (`HubSteps.printed_equations`). That a row contains a vertex is a part of the hypothesis
 `HubS.Real n x h` (the table). The row `J` is `Om` in Lean. The form of Step 3 is written as `(0; T-E, K(T-E); -D, -DE)`; Step 7 has the same form with the first coordinate `c`.
 Reader verdicts:
-- `CountingPolytopes.HubStepsTogether.steps_1_to_14`: SAME, Section 3.3, Steps 1 to 14 with the same numbers: All displayed vectors, forms, identities, signs and e_1 = e_2 = e_3 = 0 of the fourteen steps, with one list of numbers. The coordinates of Section 3.2 are a hypothesis, as in the text. The sentence after Step 14 ("in each realization ... there are a basis ... and numbers ...") is not covered by this theorem alone; `HubSteps.normal_form` states it.
+- `CountingPolytopes.HubStepsTogether.steps_1_to_14`: SAME, Section 8.3, Steps 1 to 14 with the same numbers: All displayed vectors, forms, identities, signs and e_1 = e_2 = e_3 = 0 of the fourteen steps, with one list of numbers. The coordinates of Section 8.2 are a hypothesis, as in the text. The sentence after Step 14 ("in each realization ... there are a basis ... and numbers ...") is not covered by this theorem alone; `HubSteps.normal_form` states it.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 
@@ -63,7 +63,7 @@ structure Steps (x : V → E5) (h : F → E5) (H D s E K K' t T G W c L Th : ℝ
   step1 : Pm (x (.s 0)) ![0, 0, 0, -H, 1] ∧ Pm (x (.s 4)) ![0, -D, 0, -T, 1] ∧ Pm (h (.f 0)) ![0, 1, H, -1, -H] ∧ T = H + D ∧ 0 < D
   /-- Step 2: `y₃` -/
   step2 : Pm (x (.s 5)) ![0, -t, 1, -t, 1]
-  /-- Step 3: `h₂`, `k₁`, `E > H > K`, the form `Z`, (3.4), the spans and the form that is 0 on them, (3.5) -/
+  /-- Step 3: `h₂`, `k₁`, `E > H > K`, the form `Z`, (8.4), the spans and the form that is 0 on them, (8.5) -/
   step3 : (Pm (x (.s 1)) ![0, 0, 0, -E, 1] ∧ Pm (x (.s 2)) ![0, -K, 1, 0, 0] ∧ H < E ∧ K < H) ∧
     (Pm (h (.f 2)) ![T - E, E - T, -D, D, D * E] ∧ 0 < T - E ∧ 0 < K * (T - E) - D) ∧
     (In3 (x (.s 5)) (x (.s 1)) (x (.s 2)) (x (.s 4)) ∧ In3 (x (.s 9)) (x (.s 1)) (x (.s 2)) (x (.s 4)) ∧ In3 (x (.s 10)) (x (.s 1)) (x (.s 2)) (x (.s 4))) ∧
@@ -82,7 +82,7 @@ structure Steps (x : V → E5) (h : F → E5) (H D s E K K' t T G W c L Th : ℝ
     ∃ r : E5, r = ((H - K) * D ^ 2 * (D ^ 2 + G + H * D ^ 2)) • ![1, 1, 1, 1, 0] - W • ![(H - 1) * (T ^ 2 - D), -G, 0, -(G + H * D ^ 2), D ^ 2]
         + (W + D ^ 2 * (H - K)) • ![(H - 1) * (T ^ 2 - D) - D ^ 2 * (H - K), -(G + H * D ^ 2), D ^ 2, -(G + H * D ^ 2), D ^ 2] ∧
       Pm (x (.s 8)) r ∧ r 4 = D ^ 4 * (H - K) ∧ 0 < r 4
-  /-- Step 7: the span, the form `C`, (3.6), (3.7), the other factors of (3.6), `t = D² + T`, `s`, `E`, (3.8) and (3.9) -/
+  /-- Step 7: the span, the form `C`, (8.6), (8.7), the other factors of (8.6), `t = D² + T`, `s`, `E`, (8.8) and (8.9) -/
   step7 : In3 (x (.s 8)) (x (.Z 3)) (x (.s 9)) (x (.s 10)) ∧
     (∀ v ∈ [V.Z 3, .s 9, .s 10, .s 8], ![c, T - E, K * (T - E), -D, -(D * E)] ⬝ᵥ x v = 0) ∧
     D * (D ^ 2 + T - t) * (H - K) * (H * K + D * K - t * K - D + t - K) * (T ^ 2 - D) = 0 ∧
@@ -124,7 +124,7 @@ structure Steps (x : V → E5) (h : F → E5) (H D s E K K' t T G W c L Th : ℝ
 
 variable {n : ℕ} {x : V → E5} {h : F → E5}
 
-/-- **Steps 1 to 14 of Section 3.3, with the same numbers.** In each realization of `H_n`, `n ≥ 6`, in the coordinates of Section 3.2 there are numbers for which all statements of the fourteen steps hold. -/
+/-- **Steps 1 to 14 of Section 8.3, with the same numbers.** In each realization of `H_n`, `n ≥ 6`, in the coordinates of Section 8.2 there are numbers for which all statements of the fourteen steps hold. -/
 theorem steps_1_to_14 (R : HubS.Real n x h) (hn : 6 ≤ n) (B : Fr x) : ∃ H D s E K K' t T G W c L Th : ℝ, Steps x h H D s E K K' t T G W c L Th := by
   obtain ⟨T, D, C⟩ := R.chain hn B
   obtain ⟨H, k0⟩ := R.hubh hn B 0 (Or.inl rfl)

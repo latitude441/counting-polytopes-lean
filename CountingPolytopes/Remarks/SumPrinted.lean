@@ -6,10 +6,10 @@ import Library.CapsAllDims.Odd
 import Library.CapsAllDims.Pair
 
 /-!
-# Section 5: the cells as facets of the direct sum, and the printed classes (5.4)
+# Section 3: the cells as facets of the direct sum, and the printed classes (3.4)
 
 === HAND PROOF
-Facets. By (5.2) the form of the cell `t` has the value `A(t_l - j)` at `v^l_j`. The number `A(s)` is `0` for `s = 0, 1` and positive for the other residues. So the form is at least `0` at all
+Facets. By (3.2) the form of the cell `t` has the value `A(t_l - j)` at `v^l_j`. The number `A(s)` is `0` for `s = 0, 1` and positive for the other residues. So the form is at least `0` at all
 vertices, and it is `0` exactly at `v^l_{t_l}` and `v^l_{t_l - 1}`, and for odd `d` at `a_σ`. These `2k` vectors are independent: let a combination be `0`. In the plane `l` it is
 `c a_{t+1/2} + c' a_{t-1/2} = 0`, and the two vectors have the angle `θ` between them with `0 < θ < π`, so `c = c' = 0`. For odd `d` the vectors `v^l_j` have `u = 0` and `a_σ` has `u ≠ 0`. So the
 vertices on the hyperplane of the cell span a space of dimension `d` in the space of dimension `d + 1`. All vertices are on one side. So the cell gives a facet.
@@ -19,23 +19,23 @@ numbers from `-3` to `51` are different modulo `n ≥ 55`. For fixed `t` the map
 each column has exactly `30` rim pairs.
 
 === FIDELITY
-Printed text (Section 5.1): "So T_{t,sigma} is 0 exactly at the vertices v^l_{t_l-1}, v^l_{t_l} of the k polygons and at a_sigma. These d vectors are independent. So each cell gives a facet of the direct sum of
+Printed text (Section 3.1): "So T_{t,sigma} is 0 exactly at the vertices v^l_{t_l-1}, v^l_{t_l} of the k polygons and at a_sigma. These d vectors are independent. So each cell gives a facet of the direct sum of
 the k polygons and, for delta=1, of the segment with the ends a_+-." Lean: `facet_even` and `facet_odd`. The statement is on the vectors: the form of the cell is at least 0 at all vertex vectors of the direct
 sum, it is 0 exactly at the printed ones, and these are independent; their number is `d` and the space has dimension `d + 1` (`2k + 1` and `2k + 2`). The word "facet" is read as this. For odd `d` the
 library uses the coordinates `((y; h - u), 2u)`; `ap false` and `ap true` are `a_+` and a positive multiple of `a_-`, and the sign `+` is `false`.
-Printed text (Section 5.2): "the cells in the holes of these 8n caps have the classes H={0,1,5,6,10,11,15,18,20,23,25,28,32,34,35,36,38,42,44,45,46,48}, and those in the rims have the classes
+Printed text (Section 3.2): "the cells in the holes of these 8n caps have the classes H={0,1,5,6,10,11,15,18,20,23,25,28,32,34,35,36,38,42,44,45,46,48}, and those in the rims have the classes
 B={-3,-2,-1,2,3,4,7,8,9,12,13,14,16,17,19,21,22,24,26,27,29,31,33,37,39,41,43,47,49,51}. [...] The number of the pairs of a cap family and a cell of its hole is 22=|H|. [...] So the holes of different caps are
-disjoint. The sets H and B are disjoint, and |B|=30. [...] each row and each column of (Z/n)^2 contains exactly 30 rim pairs. (5.4)" Lean: `holeClasses`, `rimClasses` are the printed lists; `class_sets` has their
+disjoint. The sets H and B are disjoint, and |B|=30. [...] each row and each column of (Z/n)^2 contains exactly 30 rim pairs. (3.4)" Lean: `holeClasses`, `rimClasses` are the printed lists; `class_sets` has their
 lengths and that they are disjoint, also modulo `n`; `hole_iff` and `rim_iff` say that a pair is in a hole (a rim) of one of the caps exactly if its class is in the list; `holes_disjoint` says that the holes of
-different caps are disjoint; `thirty` is (5.4), for `n ≥ 55` and `3` a unit modulo `n`.
+different caps are disjoint; `thirty` is (3.4), for `n ≥ 55` and `3` a unit modulo `n`.
 Reader verdicts:
-- `CountingPolytopes.SumPrinted.facet_even`: SAME, Section 5.1, cells are facets, even d: Form >= 0 at the polygon vertices, zero at exactly the printed 2k ones, these independent, dimension 2k+1; also for n>=7. The word "facet" itself is not in the Lean text.
-- `CountingPolytopes.SumPrinted.facet_odd`: SAME, Section 5.1, cells are facets, odd d: As `SumPrinted.facet_even` with the two apexes: the form is zero at a_sigma, positive at the other apex, and the d zero vectors are independent; coordinates (h-u, 2u).
-- `CountingPolytopes.SumPrinted.thirty`: SAME, (5.4): Exactly 30 rim pairs in each row and in each column, n>=55 prime to 3.
-- `CountingPolytopes.SumPrinted.class_sets`: SAME, Section 5.2, the class sets H and B: Sizes 22 and 30, disjoint and distinct mod n, hole cells add to 22; the two lists equal the printed ones.
-- `CountingPolytopes.SumPrinted.holes_disjoint`: SAME, Section 5.2, holes of different caps are disjoint: All 8n caps; holes are the lists of Lemma 5.1.
-- `CountingPolytopes.SumPrinted.hole_iff`: SAME, Section 5.2, classes of the holes: Hole cells are exactly the cells with class in H; holes are the lists of Lemma 5.1.
-- `CountingPolytopes.SumPrinted.rim_iff`: SAME, Section 5.2, classes of the rims: Rim cells are exactly the cells with class in B; rims are the lists of Lemma 5.1.
+- `CountingPolytopes.SumPrinted.facet_even`: SAME, Section 3.1, cells are facets, even d: Form >= 0 at the polygon vertices, zero at exactly the printed 2k ones, these independent, dimension 2k+1; also for n>=7. The word "facet" itself is not in the Lean text.
+- `CountingPolytopes.SumPrinted.facet_odd`: SAME, Section 3.1, cells are facets, odd d: As `SumPrinted.facet_even` with the two apexes: the form is zero at a_sigma, positive at the other apex, and the d zero vectors are independent; coordinates (h-u, 2u).
+- `CountingPolytopes.SumPrinted.thirty`: SAME, (3.4): Exactly 30 rim pairs in each row and in each column, n>=55 prime to 3.
+- `CountingPolytopes.SumPrinted.class_sets`: SAME, Section 3.2, the class sets H and B: Sizes 22 and 30, disjoint and distinct mod n, hole cells add to 22; the two lists equal the printed ones.
+- `CountingPolytopes.SumPrinted.holes_disjoint`: SAME, Section 3.2, holes of different caps are disjoint: All 8n caps; holes are the lists of Lemma 3.1.
+- `CountingPolytopes.SumPrinted.hole_iff`: SAME, Section 3.2, classes of the holes: Hole cells are exactly the cells with class in H; holes are the lists of Lemma 3.1.
+- `CountingPolytopes.SumPrinted.rim_iff`: SAME, Section 3.2, classes of the rims: Rim cells are exactly the cells with class in B; rims are the lists of Lemma 3.1.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
 -/
 
@@ -93,13 +93,13 @@ theorem edge_independent {k : ℕ} (hn : 7 ≤ n) (t : Ce k n) : LinearIndepende
   · exact (key l).1
   · exact (key l).2
 
-/-- **Section 5.1, even `d = 2k`**: each cell gives a facet of the direct sum of the `k` polygons. -/
+/-- **Section 3.1, even `d = 2k`**: each cell gives a facet of the direct sum of the `k` polygons. -/
 theorem facet_even {k : ℕ} (hn : 7 ≤ n) (t : Ce k n) : finrank ℝ (Sp k) = 2 * k + 1 ∧ (∀ l j, 0 ≤ TT t (pv l j) ∧ (TT t (pv l j) = 0 ↔ j = t l ∨ j = t l - 1)) ∧
     LinearIndependent ℝ (fun a : Fin k × Bool => (pv a.1 (edge t a) : Sp k)) ∧ Fintype.card (Fin k × Bool) = 2 * k := by
   refine ⟨finrank_Sp k, TT_edge hn t, edge_independent hn t, ?_⟩
   rw [Fintype.card_prod, Fintype.card_fin, Fintype.card_bool, mul_comm]
 
-/-- **Section 5.1, odd `d = 2k + 1`**: each cell with a sign gives a facet of the direct sum of the `k` polygons and the segment. The vertex vectors are `(pv l j, 0)` and the two ends `ap b`. -/
+/-- **Section 3.1, odd `d = 2k + 1`**: each cell with a sign gives a facet of the direct sum of the `k` polygons and the segment. The vertex vectors are `(pv l j, 0)` and the two ends `ap b`. -/
 theorem facet_odd {m : ℕ} (hn : 7 ≤ n) (t : Ce (m + 1) n) (b : Bool) : finrank ℝ (Sp (m + 1) × ℝ) = 2 * (m + 1) + 1 + 1 ∧
     (∀ l j, 0 ≤ TO (t, b) (pv l j, 0) ∧ (TO (t, b) (pv l j, 0) = 0 ↔ j = t l ∨ j = t l - 1)) ∧ (∀ b', 0 ≤ TO (t, b) (ap (m + 1) b') ∧ (TO (t, b) (ap (m + 1) b') = 0 ↔ b' = b)) ∧
     LinearIndependent ℝ (fun a : Option (Fin (m + 1) × Bool) => (a.elim (ap (m + 1) b) fun a => (pv a.1 (edge t a), 0) : Sp (m + 1) × ℝ)) ∧
@@ -217,7 +217,7 @@ theorem holes_disjoint (hn : 55 ≤ n) {a a' : Fin 8 × ZMod n} {s : Cl n} (h : 
   exact Prod.ext rfl (add_right_cancel k2)
 
 omit [NeZero n] in
-/-- **(5.4)**: each row and each column of `(ℤ/n)²` contains exactly `30` rim pairs. -/
+/-- **(3.4)**: each row and each column of `(ℤ/n)²` contains exactly `30` rim pairs. -/
 theorem thirty (hn : 55 ≤ n) (h3 : IsUnit (3 : ZMod n)) : (∀ t : ZMod n, {r : ZMod n | FB (t, r)}.ncard = 30) ∧ ∀ r : ZMod n, {t : ZMod n | FB (t, r)}.ncard = 30 := by
   obtain ⟨-, -, hl, -, -, -, -, hd⟩ := class_sets (n := n) hn
   have card : {c : ZMod n | ∃ c' ∈ rimClasses, c = ((c' : ℤ) : ZMod n)}.ncard = 30 := by

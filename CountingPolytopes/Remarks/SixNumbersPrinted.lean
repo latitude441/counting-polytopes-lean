@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import CountingPolytopes.ShortProofs.SixNumbers
 
 /-!
-# Lemma 4.7: the four numbers, the bound, and the decimals
+# Lemma 9.7: the four numbers, the bound, and the decimals
 
 === HAND PROOF
 The bound. Let `u ≥ 5/4` and `u = 5/4 + t`. The coefficients in `t` of `3u⁵-2u⁴-5u³+6u-2` and of `u⁶-u⁴-2u³+3u-1` are positive. So `q₁(u)(u-x) > 0` and `q₁(u)(x-1) < 0`, which is false for `1 < x < u`.
@@ -13,18 +13,18 @@ Decimals. The library has a zero `u*` of the polynomial with `40` known decimals
 `[1.22, 1.25]`. So `u = u*`. With `q₁ x`, `q₁ P` and `q₁ (q₁ x) u Y` as polynomials in `u`, and `q₁(u) < 0`, each bound for `x`, `P`, `Y` is the sign of one polynomial at `u*`.
 
 === FIDELITY
-Printed text (Lemma 4.7): "The numbers x,u,P,Y are the same in all realizations of T_21, and 1<u<5/4." and after it "The values are u=1.206892..., x=1.073790..., P=0.790858... and Y=0.333618...".
-Lean: `lem_end21`: there are four numbers with these decimals (and `1 < u < 5/4`, and the four equations of Lemma 4.6) such that in each realization, in all coordinates of Lemma 4.2, the numbers are these.
-`u_lt` is the printed argument for the bound: it uses only `1 < x < u` and the third equation of Lemma 4.6.
+Printed text (Lemma 9.7): "The numbers x,u,P,Y are the same in all realizations of T_21, and 1<u<5/4." and after it "The values are u=1.206892..., x=1.073790..., P=0.790858... and Y=0.333618...".
+Lean: `lem_end21`: there are four numbers with these decimals (and `1 < u < 5/4`, and the four equations of Lemma 9.6) such that in each realization, in all coordinates of Lemma 9.2, the numbers are these.
+`u_lt` is the printed argument for the bound: it uses only `1 < x < u` and the third equation of Lemma 9.6.
 Reader verdicts:
-- `CountingPolytopes.SixNumbersPrinted.lem_chain21`: SAME, Lemma 4.6, in the coordinates of Lemma 4.2: All four equations (4.2)-(4.5) with the printed P and Y; that such coordinates exist is a hypothesis here and comes from `CountingPolytopes.lem_chain21`.
-- `CountingPolytopes.SixNumbersPrinted.u_lt`: SAME, Lemma 4.7, the bound u<5/4: This bound only, from 1<x<u and (4.4), as in the printed proof; the bound u>1 is immediate from the hypotheses.
-- `CountingPolytopes.lem_chain21`: WEAKER, Lemma 4.5: All six inequalities, but only for one choice of coordinates. Missing: every choice; `SixNumbersPrinted.lem_end21` supplies it.
-- `CountingPolytopes.lem_chain21`: WEAKER, Lemma 4.6: All four equations, but only for one choice of coordinates. Missing: every choice; `SixNumbersPrinted.lem_chain21` supplies it.
-- `CountingPolytopes.lem_chain21`: WEAKER, Lemma 4.7: Gives 1<u<5/4 for one choice of coordinates. Missing: x, u, P, Y are the same in all realizations; `SixNumbersPrinted.lem_end21` supplies it.
-- `CountingPolytopes.SixNumbersPrinted.decimals`: SAME, Section 4.4, decimals of u, x, P, Y: All four printed values, from 1<x<u and (4.2)-(4.5).
-- `CountingPolytopes.lem_end21`: WEAKER, Lemma 4.7: Two realizations have coordinates with common x, u, P, Y. Missing: 1<u<5/4, and every choice of coordinates; `SixNumbersPrinted.lem_end21` supplies both.
-- `CountingPolytopes.SixNumbersPrinted.lem_end21`: STRONGER, Lemma 4.7 with the decimals after it: One set of values for every realization and every choice of coordinates, 1<u<5/4, the decimals, and also C=u of Lemma 4.4; that coordinates exist comes from `CountingPolytopes.lem_chain21`.
+- `CountingPolytopes.SixNumbersPrinted.lem_chain21`: SAME, Lemma 9.6, in the coordinates of Lemma 9.2: All four equations (9.2)-(9.5) with the printed P and Y; that such coordinates exist is a hypothesis here and comes from `CountingPolytopes.lem_chain21`.
+- `CountingPolytopes.SixNumbersPrinted.u_lt`: SAME, Lemma 9.7, the bound u<5/4: This bound only, from 1<x<u and (9.4), as in the printed proof; the bound u>1 is immediate from the hypotheses.
+- `CountingPolytopes.lem_chain21`: WEAKER, Lemma 9.5: All six inequalities, but only for one choice of coordinates. Missing: every choice; `SixNumbersPrinted.lem_end21` supplies it.
+- `CountingPolytopes.lem_chain21`: WEAKER, Lemma 9.6: All four equations, but only for one choice of coordinates. Missing: every choice; `SixNumbersPrinted.lem_chain21` supplies it.
+- `CountingPolytopes.lem_chain21`: WEAKER, Lemma 9.7: Gives 1<u<5/4 for one choice of coordinates. Missing: x, u, P, Y are the same in all realizations; `SixNumbersPrinted.lem_end21` supplies it.
+- `CountingPolytopes.SixNumbersPrinted.decimals`: SAME, Section 9.4, decimals of u, x, P, Y: All four printed values, from 1<x<u and (9.2)-(9.5).
+- `CountingPolytopes.lem_end21`: WEAKER, Lemma 9.7: Two realizations have coordinates with common x, u, P, Y. Missing: 1<u<5/4, and every choice of coordinates; `SixNumbersPrinted.lem_end21` supplies both.
+- `CountingPolytopes.SixNumbersPrinted.lem_end21`: STRONGER, Lemma 9.7 with the decimals after it: One set of values for every realization and every choice of coordinates, 1<u<5/4, the decimals, and also C=u of Lemma 9.4; that coordinates exist comes from `CountingPolytopes.lem_chain21`.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
 -/
 
@@ -38,11 +38,11 @@ set_option linter.unusedSimpArgs false
 
 /-- the values of the variables -/
 noncomputable abbrev at4 (x u P Y : ℝ) : ℕ → ℝ := rr x P Y u 0 0
-/-- the number `L` of the proof of Lemma 4.5 -/
+/-- the number `L` of the proof of Lemma 9.5 -/
 def LL (x u P Y : ℝ) : ℝ := x ^ 2 - x ^ 2 * u + x * u ^ 2 - x * P - u ^ 2 + P * Y + P
 variable {x : Fin 21 → E5} {h : Fin 25 → Dual ℝ E5} {g : E5 ≃ₗ[ℝ] E5} {p : Numbers}
 
-/-- the numbers of a realization, in the coordinates of Lemma 4.2: the open cell, `R0 = R1 = R2 = R3 = 0`, and `L ≠ 0` -/
+/-- the numbers of a realization, in the coordinates of Lemma 9.2: the open cell, `R0 = R1 = R2 = R3 = 0`, and `L ≠ 0` -/
 theorem data (R : Realization T21 4 x h) (hg : Frame g x) (hs : Shape g x h p) : ∃ (g0 : E5 ≃ₗ[ℝ] E5) (c P Y : ℝ), c ≠ 0 ∧ (∀ y, g y = c • g0 y) ∧ P = p.x * p.u * (p.q - 1) ∧
     Y = (p.u - 1) / (1 - p.a) ∧ p.C = p.u ∧ Cell p.x P Y p.u ∧ Inv Cc.KN Cc.NZ (pl g0 (all x h)) (at4 p.x p.u P Y) 44 22 ∧ Geo (pl g0 (all x h)) ∧ LL p.x p.u P Y ≠ 0 := by
   obtain ⟨g0, c, hc, e, r⟩ := to_start R hg hs
@@ -55,7 +55,7 @@ theorem data (R : Realization T21 4 x h) (hg : Frame g x) (hs : Shape g x h p) :
   intro z; apply this; rw [LL] at z; linear_combination -z
 
 
-/-- **Lemma 4.7, the bound**, by the printed argument: `1 < x < u` and the third equation of Lemma 4.6 give `u < 5/4`. -/
+/-- **Lemma 9.7, the bound**, by the printed argument: `1 < x < u` and the third equation of Lemma 9.6 give `u < 5/4`. -/
 theorem u_lt {x u : ℝ} (h1 : 1 < x) (h2 : x < u) (e : (2 * u ^ 5 - 4 * u ^ 3 - 2 * u ^ 2 + 4 * u - 1) * x = -u ^ 6 + 2 * u ^ 5 + u ^ 4 - 2 * u ^ 3 - 2 * u ^ 2 + u) : u < 5 / 4 := by
   by_contra hu
   obtain ⟨t, ht, rfl⟩ : ∃ t : ℝ, 0 ≤ t ∧ u = 5 / 4 + t := ⟨u - 5 / 4, by linarith, by ring⟩
@@ -69,7 +69,7 @@ theorem u_lt {x u : ℝ} (h1 : 1 < x) (h2 : x < u) (e : (2 * u ^ 5 - 4 * u ^ 3 -
   have := mul_pos q (by linarith : 0 < x - 1)
   linarith
 
-/-- the four equations of Lemma 4.6 -/
+/-- the four equations of Lemma 9.6 -/
 structure Eqs (x u P Y : ℝ) : Prop where
   eP : P = x * u ^ 2 - u ^ 3 - x * u + x + u
   eY : x * u * Y = x * u * P - x ^ 2 + x * P - u * P + u ^ 2 - P
@@ -141,14 +141,14 @@ theorem decimals {x u P Y : ℝ} (h1 : 1 < x) (h2 : x < u) (q : Eqs x u P Y) : (
     linarith [(pos_iff_pos_of_mul_pos this).1 hN]
   exact ⟨c1, ⟨xl.le, xh⟩, ⟨Pl.le, Ph⟩, Yl.le, Yh⟩
 
-/-- the equations of Lemma 4.6 in the coordinates of Lemma 4.2 -/
+/-- the equations of Lemma 9.6 in the coordinates of Lemma 9.2 -/
 theorem lem_chain21 (R : Realization T21 4 x h) (hg : Frame g x) (hs : Shape g x h p) : Eqs p.x p.u (p.x * p.u * (p.q - 1)) ((p.u - 1) / (1 - p.a)) := by
   obtain ⟨g0, c, P, Y, hc, e, hP, hY, -, cl, I, G, hL⟩ := data R hg hs
   rw [← hP, ← hY]
   obtain ⟨a1, a2, a3, a4⟩ := El.rels cl (zer_sound G I Cc.z0) (zer_sound G I Cc.z1) (zer_sound G I Cc.z2) (zer_sound G I Cc.z3)
   exact ⟨a1, by linarith, a3, by linarith⟩
 
-/-- **Lemma 4.7** and the values after it. There are numbers `x₀, u₀, P₀, Y₀` with `1 < u₀ < 5/4` and the printed decimals such that each realization of `𝒯₂₁`, in all coordinates of Lemma 4.2, has
+/-- **Lemma 9.7** and the values after it. There are numbers `x₀, u₀, P₀, Y₀` with `1 < u₀ < 5/4` and the printed decimals such that each realization of `𝒯₂₁`, in all coordinates of Lemma 9.2, has
 `x = x₀`, `u = u₀` (and `C = u₀`), `P = xu(q-1) = P₀` and `Y = (u-1)/(1-a) = Y₀`. -/
 theorem lem_end21 : ∃ x₀ u₀ P₀ Y₀ : ℝ, (1 < u₀ ∧ u₀ < 5 / 4) ∧ Eqs x₀ u₀ P₀ Y₀ ∧ ((1.206892 ≤ u₀ ∧ u₀ < 1.206893) ∧ (1.073790 ≤ x₀ ∧ x₀ < 1.073791) ∧ (0.790858 ≤ P₀ ∧ P₀ < 0.790859) ∧
     (0.333618 ≤ Y₀ ∧ Y₀ < 0.333619)) ∧ ∀ (x : Fin 21 → E5) (h : Fin 25 → Dual ℝ E5) (g : E5 ≃ₗ[ℝ] E5) (p : Numbers), Realization T21 4 x h → Frame g x → Shape g x h p →

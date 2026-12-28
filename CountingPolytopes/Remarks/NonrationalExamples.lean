@@ -9,7 +9,7 @@ import CountingPolytopes.Remarks.HubFieldAllDimensions
 /-!
 # Two small nonrational 4-polytopes are not projectively unique
 
-Lemma 8.1 and Proposition 8.2: the 4-polytopes of Folkerts with 15 vertices and of Xu with 13 vertices, which have no realization with rational coordinates, are not projectively unique.
+Lemma 9.12 and Proposition 9.13: the 4-polytopes of Folkerts with 15 vertices and of Xu with 13 vertices, which have no realization with rational coordinates, are not projectively unique.
 
 === HAND PROOF
 A form is a linear form on `ℝ × ℝ^d`, and its value at a point `p` is its value at `(1, p)`. The faces of a polytope are the zero sets of the forms that are nonnegative at the vertices.
@@ -29,8 +29,8 @@ A form is a linear form on `ℝ × ℝ^d`, and its value at a point `p` is its v
 3. The two examples: `xu_not_unique` and `folkerts_not_unique`. Condition (F) follows from a few linear relations between the vertices.
 
 === STATEMENTS AND FIDELITY
-Printed text (Lemma 8.1; `w`, `z` of this file are `p`, `q` there): "Let p and q be two different vertices of a polytope P ⊂ ℝ^d. Suppose that for each face of P that contains p but not q, the point p is not in the affine hull of the other vertices of the face. Then there is a number r ∈ (0,1) such that P stays in its combinatorial type if p moves to (1-r)p+rq and the other vertices stay.
-If also d+2 of the vertices other than p are in general position, that is, each d+1 of them are affinely independent, then P is not projectively unique." and (Proposition 8.2) "The 4-polytopes of Folkerts with 15 vertices and the 4-polytope of Xu with 13 vertices, given by the exact model in Table 3 of his preprint, are not projectively unique."
+Printed text (Lemma 9.12; `w`, `z` of this file are `p`, `q` there): "Let p and q be two different vertices of a polytope P ⊂ ℝ^d. Suppose that for each face of P that contains p but not q, the point p is not in the affine hull of the other vertices of the face. Then there is a number r ∈ (0,1) such that P stays in its combinatorial type if p moves to (1-r)p+rq and the other vertices stay.
+If also d+2 of the vertices other than p are in general position, that is, each d+1 of them are affinely independent, then P is not projectively unique." and (Proposition 9.13) "The 4-polytopes of Folkerts with 15 vertices and the 4-polytope of Xu with 13 vertices, given by the exact model in Table 3 of his preprint, are not projectively unique."
 * not_unique_printed : the second claim of the first text, with the printed hypotheses.
 * same_faces, not_unique : the first text with other hypotheses. (F) writes "w is not in the affine hull of the other vertices of the face" with the form `k`. The frame is written as the property that is used: a linear map that maps each `(1, v i)`, `i ≠ w`, to a multiple of
   itself is a multiple of the identity. The points in general position have this property (`frame_of_general_position`).
@@ -473,7 +473,7 @@ theorem hat_independent {κ : Type} {v : κ → Fin d → ℝ} (h : AffineIndepe
 multiple of the identity.
 HAND PROOF. Write `x i = (1, v i)`, and let `g (x i) = k i x i`. Take `a ∈ T`. The other `d + 1` vectors are linearly independent (`hat_independent`), so they are a basis of `ℝ × ℝ^d`. Write `x a = ∑ β i x i` in this basis. If `β j = 0`, then `x a` is in the span
 of the `x i` with `i ≠ a, j`; but the `d + 1` vectors `x i`, `i ≠ j`, are linearly independent too, a contradiction. So each `β i` is different from `0`. The map `g` gives `k a β i = k i β i` for each `i`, so `k i = k a`. Thus `g` is `k a` times the identity on the basis.
-FIDELITY. General position is the condition of Lemma 8.1: each `d + 1` of the `d + 2` points are affinely independent. The conclusion is the hypothesis `frame` of `not_unique`; the paper says that a projective transformation that fixes these points is the identity. -/
+FIDELITY. General position is the condition of Lemma 9.12: each `d + 1` of the `d + 2` points are affinely independent. The conclusion is the hypothesis `frame` of `not_unique`; the paper says that a projective transformation that fixes these points is the identity. -/
 theorem frame_of_general_position {κ : Type} {v : κ → Fin d → ℝ} {T : Finset κ} (card : T.card = d + 2)
     (general : ∀ S ⊆ T, S.card = d + 1 → AffineIndependent ℝ fun i : S => v i) (g : (ℝ × (Fin d → ℝ)) →ₗ[ℝ] ℝ × (Fin d → ℝ))
     (hg : ∀ i ∈ T, ∃ k : ℝ, g (1, v i) = k • ((1, v i) : ℝ × (Fin d → ℝ))) : ∃ r : ℝ, ∀ y, g y = r • y := by
@@ -542,7 +542,7 @@ theorem mem_hull {κ : Type} {v : κ → Fin d → ℝ} {s : Set κ} {x : Fin d 
 /-- The condition on the faces as the paper prints it gives the condition `Free`.
 HAND PROOF. Let `h ≥ 0` at the vertices with `h(w) = 0 < h(z)`. The zeros of `h` are the vertices of a face that contains `w` and not `z`. So `v w` is not in the affine hull of the other vertices of the face, and `(1, v w)` is not in the span of their vectors (`mem_hull`). So some
 linear form `f` is `0` at these vectors and different from `0` at `(1, v w)`. Take `k = f(1, v w) f`.
-FIDELITY. The hypothesis is the one of Lemma 8.1: for each face of the polytope that contains `w` but not `z`, the point `v w` is not in the affine hull of the other vertices of the face. -/
+FIDELITY. The hypothesis is the one of Lemma 9.12: for each face of the polytope that contains `w` but not `z`, the point `v w` is not in the affine hull of the other vertices of the face. -/
 theorem free_of_hull {v : ι → Fin d → ℝ} {w z : ι} (hull : ∀ Z : Set ι, PU6.IsFace v Z → w ∈ Z → z ∉ Z → v w ∉ affineSpan ℝ (v '' (Z \ {w}))) :
     Free (fun i => ((1, v i) : ℝ × (Fin d → ℝ))) Finset.univ w z := by
   classical
@@ -557,7 +557,7 @@ theorem free_of_hull {v : ι → Fin d → ℝ} {w z : ι} (hull : ∀ Z : Set �
     simp [this]
   · simpa using f0
 
-/-- **Lemma 8.1, second claim, with the printed hypotheses.** Let `w` and `z` be two different vertices of the polytope `v` in `ℝ^d`. Suppose that for each face that contains `w` but not `z`, the point `v w` is not in the affine hull of the other vertices of the face. Suppose
+/-- **Lemma 9.12, second claim, with the printed hypotheses.** Let `w` and `z` be two different vertices of the polytope `v` in `ℝ^d`. Suppose that for each face that contains `w` but not `z`, the point `v w` is not in the affine hull of the other vertices of the face. Suppose
 also that `d + 2` of the vertices other than `w` (the set `T`) are in general position: each `d + 1` of them are affinely independent. Then `v` is not projectively unique.
 HAND PROOF. The condition on the faces gives `Free` (`free_of_hull`). The points of `T` are a projective frame, so a linear map that maps the vectors `(1, v i)`, `i ≠ w`, to multiples of themselves is a multiple of the identity (`frame_of_general_position`). So `not_unique` applies.
 FIDELITY. The names `w`, `z` are `p`, `q` in the paper. The hypotheses and the conclusion are those of the second claim of the lemma, and there is no other hypothesis. A face is given by the set of its vertices. -/

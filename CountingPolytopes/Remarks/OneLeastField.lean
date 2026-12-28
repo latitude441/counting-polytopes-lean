@@ -12,9 +12,9 @@ import Library.NumberFields.Down
 # One least field for the types of the count
 
 === HAND PROOF
-Take the polytopes of the proof of Theorem 1.2, for one prime number `n`, and put `θ = 2π/n`, `γ = cos θ`. Let `L` be a subfield of `ℝ`.
+Take the polytopes of the proof of Theorem 1.1, for one prime number `n`, and put `θ = 2π/n`, `γ = cos θ`. Let `L` be a subfield of `ℝ`.
 
-1. If a polytope of the type of one of them has all vertex coordinates in `L`, then `γ ∈ L`. This is `Has.cos_mem` of the proof of Theorem 7.7: four consecutive vertices of a forced regular `n`-gon satisfy one linear relation up to a factor, and quotients of its coefficients give `1 + 2γ`.
+1. If a polytope of the type of one of them has all vertex coordinates in `L`, then `γ ∈ L`. This is `Has.cos_mem` of the proof of Theorem 5.7: four consecutive vertices of a forced regular `n`-gon satisfy one linear relation up to a factor, and quotients of its coefficients give `1 + 2γ`.
 2. Let `γ ∈ L`. In each plane divide the second coordinate by `sin θ`. This is a linear bijection of the space of the vertex vectors. In the new coordinates each vertex vector is over `L`:
    (a) `cos (tθ)` and `sin (tθ)/sin θ` are in `L` for each integer `t` (`full`). The number `n` is odd, `n = 2j + 1`, so `(t + 1/2) θ = (t + j + 1) θ - π`, and the same holds for the half steps (`half`). So the vertices of the `n`-gons and the pair caps are over `L` (`bs_over`).
    (b) The forms of the cells have coefficients in `L` in the new coordinates. A cap `w` in a box has the value `-1` at the centre cell, and it is determined up to a factor by the cells at which it is zero. Let `π : ℝ → L` be an `L`-linear projection. Apply `π` to
@@ -24,14 +24,14 @@ Take the polytopes of the proof of Theorem 1.2, for one prime number `n`, and pu
 3. So the least field of each type is `ℚ(γ)` (`Rl.least`).
 4. The number `ξ = e^(iθ)` has degree `n - 1` over `ℚ`, because `n` is prime. The field `ℚ(γ)` is contained in `ℚ(ξ)`, since `2γ = ξ + 1/ξ`, and it is a proper subfield, since `ξ` is not real. So its degree is a proper divisor of `n - 1`. It is at least `(n - 1)/2`,
    because `ξ` is a zero of `z² - 2γz + 1`. So it is `(n - 1)/2` (`degree_cos`).
-5. The number `n` satisfies `N < 2(A + B) n` with `B = 9(⌊d/2⌋ - 1) + 1`, where `A` is a constant for Theorem 7.7 and `A = ⌈log N⌉` for Theorem 7.9. The numbers of types are those of the proofs of Theorems 1.2 and 7.9. Sections 3 and 6 repeat these proofs. The one change is that the identification
+5. The number `n` satisfies `N < 2(A + B) n` with `B = 9(⌊d/2⌋ - 1) + 1`, where `A` is a constant for Theorem 5.7 and `A = ⌈log N⌉` for Theorem 5.9. The numbers of types are those of the proofs of Theorems 1.1 and 5.9. Sections 8 and 4 repeat these proofs. The one change is that the identification
    of all vertices with the vectors `x0` and the chosen caps is kept (`Named`); the older text kept it only for the forced vectors.
-6. No polytope of one of the types has its vertices on a sphere: this is `Has.not_inscribed` of the proof of Theorem 7.7.
+6. No polytope of one of the types has its vertices on a sphere: this is `Has.not_inscribed` of the proof of Theorem 5.7.
 
 === STATEMENTS AND FIDELITY
 `IsLeastField v K` is the definition of the text: for each subfield `L` of `ℝ`, some polytope of the combinatorial type of `v` has all vertex coordinates in `L` if and only if `K ⊆ L`.
-* count_one_field : Theorem 7.7.
-* second_one_field : the text after the proof of Theorem 7.9.
+* count_one_field : Theorem 5.7.
+* second_one_field : the text after the proof of Theorem 5.9.
 The differences from the printed text are in the comments of the two theorems. No published result is assumed.
 Reader. A separate AI reader compared each Lean statement, without its proof, with the printed text; SAME, STRONGER, WEAKER are the words of the result. `count_one_field`, `second_one_field`: SAME.
 -/
@@ -271,7 +271,7 @@ theorem over_of {ι E : Type} [AddCommGroup E] [Module ℝ E] {d : ℕ} {v : ι 
   show _ = (Φ (x r)).1 * ((Φ (x r)).2 j / (Φ (x r)).1)
   rw [mul_div_cancel₀ _ (h r).1.ne']
 
-/-! ## 3. The count of Theorem 1.2, with the identification of all vertices -/
+/-! ## 3. The count of Theorem 1.1, with the identification of all vertices -/
 
 /-- the vectors `x0` and one vector of each place are, up to positive factors, the vectors `(1, v r)` in another chart -/
 def Named {d N : ℕ} {E I : Type} [AddCommGroup E] [Module ℝ E] {M S : ℕ} (x0 : I → E) (ζ : Fin M → Fin S → E) (v : Fin N → Fin d → ℝ) : Prop :=
@@ -698,7 +698,7 @@ open IntermediateField in
 /-- **One least field.** Let `d ≥ 4` and `ε > 0`. There is a number `c > 0` with the following property. For all sufficiently large `N` there is a prime number `n ≥ c N` such that at least `N ^ ((d (⌊d/2⌋ - 1) - ε) N)`
 combinatorial types of projectively unique `d`-polytopes with exactly `N` vertices have the least field `ℚ(cos (2π/n))`, which has degree `(n - 1)/2` over `ℚ`, and no polytope of one of these types has all its vertices on a sphere.
 
-HAND PROOF. Take the polytopes of the proof of Theorem 1.2. For given `N` they have one prime number `n` with `N < P n`, where `P` depends only on `d` and `ε`. Each contains the forced vectors and has a projective image over each field with `cos (2π/n)`.
+HAND PROOF. Take the polytopes of the proof of Theorem 1.1. For given `N` they have one prime number `n` with `N < P n`, where `P` depends only on `d` and `ε`. Each contains the forced vectors and has a projective image over each field with `cos (2π/n)`.
 So `Rl.least` gives the least field, `degree_cos` the degree, and `Has.not_inscribed` the last claim. See the steps 1 to 6 at the beginning of this file.
 
 FIDELITY. Printed: "Let d ≥ 4 and ε > 0. There is a number c > 0 with the following property. For all sufficiently large N there is a prime number n ≥ cN such that at least N^((d(⌊d/2⌋-1)-ε)N) combinatorial types of projectively unique d-polytopes with exactly N vertices satisfy:
@@ -725,9 +725,9 @@ open IntermediateField in
 `exp (d (⌊d/2⌋ - 1) N log N - d ⌊d/2⌋ N log log N - c N)` combinatorial types of projectively unique `d`-polytopes with exactly `N` vertices have the least field `ℚ(cos (2π/n))`, which has degree `(n - 1)/2` over `ℚ`.
 No polytope of one of these types has all its vertices on a sphere.
 
-HAND PROOF. The proof of Theorem 7.9 with `A = ⌈log N⌉` gives a prime number `n` with `N < 2 (A + B) n` and `A + B ≤ (B + 2) log N`. So `c' = 2 (B + 2)` with `B = 9 (⌊d/2⌋ - 1) + 1`. The other claims follow as in `count_one_field`.
+HAND PROOF. The proof of Theorem 5.9 with `A = ⌈log N⌉` gives a prime number `n` with `N < 2 (A + B) n` and `A + B ≤ (B + 2) log N`. So `c' = 2 (B + 2)` with `B = 9 (⌊d/2⌋ - 1) + 1`. The other claims follow as in `count_one_field`.
 
-FIDELITY. Printed: "There is a constant c' > 0 that depends only on d such that for all sufficiently large N there is a prime number n ≥ N/(c' log N) with the following property. The bound of Theorem 7.9 holds for the number of the types of projectively unique d-polytopes with exactly N vertices that have the
+FIDELITY. Printed: "There is a constant c' > 0 that depends only on d such that for all sufficiently large N there is a prime number n ≥ N/(c' log N) with the following property. The bound of Theorem 5.9 holds for the number of the types of projectively unique d-polytopes with exactly N vertices that have the
 least field ℚ(cos(2π/n)), of degree (n-1)/2 over ℚ, and no realization with all vertices on a sphere." Lean gives the types as a list of `K` polytopes, no two of them combinatorially equivalent, with `K` at least the exponential of the bound.
 The constant `c` of the bound is a new one; it depends only on `d`. -/
 theorem second_one_field (d : ℕ) (hd : 4 ≤ d) : ∃ c c' : ℝ, 0 < c' ∧ ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N →

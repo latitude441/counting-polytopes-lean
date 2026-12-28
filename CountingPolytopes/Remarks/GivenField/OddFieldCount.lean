@@ -6,16 +6,16 @@ import CountingPolytopes.Remarks.GivenField.OddCount
 import CountingPolytopes.Remarks.GivenField.GivenFieldCount
 
 /-!
-# Theorem 8.4: many types with a given least field
+# Theorem 6.2: many types with a given least field
 
 === STATEMENTS
-`odd_dimensions`: all odd `d ≥ 5`, with the exponent of Theorem 1.2. `every_dimension`: all `d ≥ 4`, with the exponent of Theorem 1.2. This is Theorem 8.4.
+`odd_dimensions`: all odd `d ≥ 5`, with the exponent of Theorem 1.1. `every_dimension`: all `d ≥ 4`, with the exponent of Theorem 1.1. This is Theorem 6.2.
 
 === HAND PROOF
 It is in the comments of the two theorems. The steps are in the other modules of this folder and in the modules for even dimensions.
 
 === FIDELITY
-Printed text (Theorem 8.4): "Let d ≥ 4, and let e = d(⌊d/2⌋-1). Let F ⊂ ℝ be a number field, and let ε > 0. For all sufficiently large N there are at least N^((e-ε)N) combinatorial types of projectively unique d-polytopes with exactly N vertices and with the least field F. For F = ℚ each of these types has a realization with rational coordinates."
+Printed text (Theorem 6.2): "Let d ≥ 4, and let e = d(⌊d/2⌋-1). Let F ⊂ ℝ be a number field, and let ε > 0. For all sufficiently large N there are at least N^((e-ε)N) combinatorial types of projectively unique d-polytopes with exactly N vertices and with the least field F. For F = ℚ each of these types has a realization with rational coordinates."
 * `every_dimension` : the theorem, for all `d ≥ 4`.
 * `odd_dimensions` : the theorem for odd `d`. The least odd `d` with `d ≥ 4` is 5.
 * The last sentence of the theorem, on `F = ℚ`, is the case `L = F` of the last property.
@@ -33,7 +33,7 @@ HAND PROOF. Let `d = 2m + 3` with `m ≥ 1`.
 4. The fixed vertices, the linking caps and one cap for each box are the vertices of a projectively unique polytope. Each pair of a column polygon and the row polygon is rigid. For this only the cells outside the rows and columns of the boxes are used: the layout of the pair permits a function that marks the cells of the boxes and is not a vertex (`PairPart`). So the product is determined up to a projective map, and the two ends of the segment are determined up to one point `Z` of the space of the product. Each linking cap shows that `Z` is a combination of `1` and its function `H`, so `Z` is a constant. This fixes the segment (`SegUnique`).
 5. The polytope has a realization over `L` if and only if `F ⊆ L` (`SegLeast`). With `q = N/log³ N` there are `O(N/log N)` fixed vertices and more than `N` boxes, and one type comes from at most `N^O(1)` choices (`box_count`). This gives the bound (`odd_core`).
 
-FIDELITY. The printed text is in the first comment of the file. A number field in `ℝ` is a subfield `F` of `ℝ` of finite degree over `ℚ`. The types are a list of `k` polytopes with the vertex set `Fin N`, no two of them combinatorially equivalent. The least field is written out as in Section 4.6: for each subfield `L` of `ℝ`, some polytope of the type has all coordinates in `L` if and only if `F ⊆ L`. `N0` depends on `d`, `F` and `ε`. For `F = ℚ` the types have rational coordinates. No published result is a hypothesis. Even `d` is not in this statement. -/
+FIDELITY. The printed text is in the first comment of the file. A number field in `ℝ` is a subfield `F` of `ℝ` of finite degree over `ℚ`. The types are a list of `k` polytopes with the vertex set `Fin N`, no two of them combinatorially equivalent. The least field is written out as in Section 2: for each subfield `L` of `ℝ`, some polytope of the type has all coordinates in `L` if and only if `F ⊆ L`. `N0` depends on `d`, `F` and `ε`. For `F = ℚ` the types have rational coordinates. No published result is a hypothesis. Even `d` is not in this statement. -/
 theorem odd_dimensions (d : ℕ) (hd : 5 ≤ d) (h2 : Odd d) (F : Subfield ℝ) (hF : FiniteDimensional ℚ F) (ε : ℝ) (hε : 0 < ε) : ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N →
     ∃ (k : ℕ) (v : Fin k → Fin N → Fin d → ℝ), (N : ℝ) ^ (((d : ℝ) * (((d / 2 : ℕ) : ℝ) - 1) - ε) * N) ≤ k ∧
       (∀ t, Challenge.IsPolytope (v t) ∧ Challenge.ProjectivelyUnique (v t) ∧ ∀ L : Subfield ℝ, Challenge.HasRealizationOver (v t) L ↔ F ≤ L) ∧
@@ -51,7 +51,7 @@ theorem odd_dimensions (d : ℕ) (hd : 5 ≤ d) (h2 : Odd d) (F : Subfield ℝ) 
 
 HAND PROOF. For even `d` this is `even_dimensions`, for odd `d` it is `odd_dimensions`.
 
-FIDELITY. This is Theorem 8.4: the bound of Theorem 1.2 for all `d ≥ 4` with one more property, the prescribed least field. The other remarks are at `odd_dimensions`. -/
+FIDELITY. This is Theorem 6.2: the bound of Theorem 1.1 for all `d ≥ 4` with one more property, the prescribed least field. The other remarks are at `odd_dimensions`. -/
 theorem every_dimension (d : ℕ) (hd : 4 ≤ d) (F : Subfield ℝ) (hF : FiniteDimensional ℚ F) (ε : ℝ) (hε : 0 < ε) : ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N →
     ∃ (k : ℕ) (v : Fin k → Fin N → Fin d → ℝ), (N : ℝ) ^ (((d : ℝ) * (((d / 2 : ℕ) : ℝ) - 1) - ε) * N) ≤ k ∧
       (∀ t, Challenge.IsPolytope (v t) ∧ Challenge.ProjectivelyUnique (v t) ∧ ∀ L : Subfield ℝ, Challenge.HasRealizationOver (v t) L ↔ F ≤ L) ∧

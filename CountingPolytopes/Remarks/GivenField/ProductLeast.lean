@@ -15,7 +15,7 @@ import Library.Classes.Exist
 `cols_in`: by `field_all` a multiple of each side vector `(x x', -(x + x'), 1)` is over `L`, so the sum `x + x'` of two neighbours is in `L`; the first column is `0`. `chart_L`: take the sum of the forms of the valid cells as the height.
 
 === FIDELITY
-A step of the proof of `even_dimensions` in `GivenFieldCount.lean`, which is Theorem 8.4 of the paper for even `d`. The printed proof takes the same way; nobody has compared this module with it line by line. No published result is assumed.
+A step of the proof of `even_dimensions` in `GivenFieldCount.lean`, which is Theorem 6.2 of the paper for even `d`. The printed proof takes the same way; nobody has compared this module with it line by line. No published result is assumed.
 -/
 
 open Module

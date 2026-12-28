@@ -8,35 +8,35 @@ import Library.TwentyOne.Main
 /-!
 # Hand proof and fidelity statement
 
-Lemmas 4.2, 4.3 and 4.4 of "Projective uniqueness and the number of convex polytopes": the six numbers of a realization of the table 𝒯₂₁
+Lemmas 9.2, 9.3 and 9.4 of "Projective uniqueness and the number of convex polytopes": the six numbers of a realization of the table 𝒯₂₁
 
 === HAND PROOF
-Printed: Lemma 4.2. After a linear change of coordinates and positive or negative factors for the vectors, v₁ = e₁, v₇ = e₂, v₁₄ = e₃, v₃ = e₄, v₀ = e₅, v₁₅ = (1,1,1,1,1), where e₁, ..., e₅ is the standard basis. There are unique numbers x, q, a, u, k, C such that, up to factors, F₇ = (1, -x, 0, 0, x-1), F₁₀ = (0, 0, 0, -q, 1), v₁₆ = (a, a, 1, k, a), F₅ = (-x, x² - xu + x + C, x(u-x), 0, 0).
-Printed: Lemma 4.3. The numbers x, q, a, u, k, C determine all vectors v_i and all forms F_j up to factors.
-Printed: Lemma 4.4. We have C = u, and k is a rational function of x, q, a, u.
+Printed: Lemma 9.2. After a linear change of coordinates and positive or negative factors for the vectors, v₁ = e₁, v₇ = e₂, v₁₄ = e₃, v₃ = e₄, v₀ = e₅, v₁₅ = (1,1,1,1,1), where e₁, ..., e₅ is the standard basis. There are unique numbers x, q, a, u, k, C such that, up to factors, F₇ = (1, -x, 0, 0, x-1), F₁₀ = (0, 0, 0, -q, 1), v₁₆ = (a, a, 1, k, a), F₅ = (-x, x² - xu + x + C, x(u-x), 0, 0).
+Printed: Lemma 9.3. The numbers x, q, a, u, k, C determine all vectors v_i and all forms F_j up to factors.
+Printed: Lemma 9.4. We have C = u, and k is a rational function of x, q, a, u.
 
-Lemma 4.2.
+Lemma 9.2.
 1. Existence. The pattern 14/F₀, 7/F₁₆, 1/F₁, 3/F₂, 0/F₃ shows that the five vectors are a basis (the library uses the pattern 14/F₀, 0/F₃, 3/F₁₀, 7/F₆, 1/F₁). Let v₁₅ = c₁v₁ + c₇v₇ + c₁₄v₁₄ + c₃v₃ + c₀v₀. The forms F₀, F₃, F₁₀ give c₁₄ > 0, c₀ < 0, c₃ > 0. The forms F₄ and F₇ give c₁ ≠ 0 and c₇ ≠ 0. So we can scale the basis such that v₁₅ = (1,1,1,1,1). The zeros of F₇ at v₁₄, v₃, v₁₅ give its shape, with x ≠ 0, 1. The zeros of F₁₀ at v₁, v₇, v₁₄ give its shape. The vertex 16 is on F₄, which is a multiple of (1, -1, 0, 0, 0), and on F₇, and it is off F₀; this gives the shape of v₁₆. The form F₅ is 0 at v₃ and v₀ and not at v₁. We scale it so that the first coordinate is -x. Then the third coordinate defines u and the second one defines C. This is the library theorem `PT4.T21.raw`.
 2. The coordinates are unique up to one factor (`frame_unique`). Let g and g' be two such changes of coordinates. Then g'(e_i) = c_i g(e_i) for i = 1, ..., 5 and g'(1,1,1,1,1) = c g(1,1,1,1,1). So c_i = c for all i, and g' = c g. A common factor changes the vectors and the forms only by factors. So the shapes for g and for g' have the same numbers.
 3. The numbers are unique (`Shape.unique`). Two multiples of (1, -x, 0, 0, x-1) and (1, -x', 0, 0, x'-1) that are equal have the same factor by the first coordinate, so x = x'. In the same way F₁₀ gives q by its fifth coordinate, and v₁₆ gives a and k by its third coordinate. We have x ≠ 0, because 7 is off F₇. So the first coordinate of F₅ gives equal factors, the third one gives u, and then the second one gives C.
 
-Lemma 4.3. In each step a new object is found: it is 0 with four known objects that are independent by a triangular pattern, so it is determined up to a factor, and its coordinates are polynomials in the numbers. This gives 44 of the 46 objects: all vertices and all forms but F₂₁ and F₂₂. The library does this after the eliminations of Lemma 4.4, with the numbers x, u, P = xu(q-1), Y = (u-1)/(1-a), which are functions of the six numbers (`numbers`, `objects`). The form F₂₁ is 0 at v₄, v₆, v₁₈, v₂₀, and these are independent by the pattern 4/F₂₄, 6/F₂₃, 18/F₁₆, 20/F₀. The form F₂₂ is 0 at v₄, v₁₀, v₁₈, v₂₀, and these are independent by the pattern 4/F₂₃, 10/F₂₄, 18/F₁₆, 20/F₀. So these two forms are also determined up to factors (`same`). By step 2 above the choice of the coordinates changes nothing (`to_start`).
+Lemma 9.3. In each step a new object is found: it is 0 with four known objects that are independent by a triangular pattern, so it is determined up to a factor, and its coordinates are polynomials in the numbers. This gives 44 of the 46 objects: all vertices and all forms but F₂₁ and F₂₂. The library does this after the eliminations of Lemma 9.4, with the numbers x, u, P = xu(q-1), Y = (u-1)/(1-a), which are functions of the six numbers (`numbers`, `objects`). The form F₂₁ is 0 at v₄, v₆, v₁₈, v₂₀, and these are independent by the pattern 4/F₂₄, 6/F₂₃, 18/F₁₆, 20/F₀. The form F₂₂ is 0 at v₄, v₁₀, v₁₈, v₂₀, and these are independent by the pattern 4/F₂₃, 10/F₂₄, 18/F₁₆, 20/F₀. So these two forms are also determined up to factors (`same`). By step 2 above the choice of the coordinates changes nothing (`to_start`).
 
-Lemma 4.4. The equation F₂₀(v₉) = 0 is linear in k. With K = -Yk it is C(xu+P)K = x²u² - xu³ - xuYC + xu²C - x²u + xu² + xPC - PYC - 2xuC + u²C - PC (`PT4.T21.eqK`), and C(xu+P) ≠ 0. After the elimination of k the equation F₁₅(v₁₂) = 0 gives C = u (`PT4.T21.eqC`). We put C = u, divide by u, and insert P = xu(q-1) and Y(1-a) = u-1. This gives
+Lemma 9.4. The equation F₂₀(v₉) = 0 is linear in k. With K = -Yk it is C(xu+P)K = x²u² - xu³ - xuYC + xu²C - x²u + xu² + xPC - PYC - 2xuC + u²C - PC (`PT4.T21.eqK`), and C(xu+P) ≠ 0. After the elimination of k the equation F₁₅(v₁₂) = 0 gives C = u (`PT4.T21.eqC`). We put C = u, divide by u, and insert P = xu(q-1) and Y(1-a) = u-1. This gives
   xuq(u-1) k = xuq(u-1) - (1-a)(x²uq - xuq - x² + u²).
 The sign arguments of the library give 1 < x < u, q > 1 and a < 1. So the coefficient of k is not 0.
 
 === STATEMENTS
-* T21, Numbers, Frame, Shape : the table with the printed rows; six real numbers; the first and the second display of the printed Lemma 4.2. `Frame g x` says that x₁ = s g(e₁) with s ≠ 0, and so on, so g is the inverse of the printed change of coordinates. `Shape g x h p` says that h₇(g(y)) = s (1, -x, 0, 0, x-1)·y for all y with s ≠ 0, and so on.
-* lem_frame21 : the printed Lemma 4.2. For each realization a frame g exists. There are six numbers p such that for each frame g and for all six numbers p' the shapes hold for g and p' exactly if p' = p.
-  Reader verdict: stronger than the printed Lemma 4.2: the six numbers also do not depend on the coordinates. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-* lem_steps21 : the printed Lemma 4.3 for all 21 vectors and all 25 forms. If two realizations have frames g and g' with the same six numbers, then in these coordinates each vector and each form of the second one is a multiple of that of the first one, with a factor that is not 0.
-  Reader verdict: the same as the printed Lemma 4.3.
-* lem_two21 : the printed Lemma 4.4. In each realization C = u, and k is the quotient of two polynomials in x, q, a, u, which the statement writes out; the denominator x u q (u-1) is not 0.
-  Reader verdict: stronger than the printed Lemma 4.4: the formula for k is explicit, and its denominator is not 0.
-* T21_separating, T21_rigid, T21_realization : the three properties of the table that the proof of Proposition 4.1 uses, in the words of Definition 2.1. They show that the hypotheses of the three lemmas can be satisfied. The last `example` is Proposition 4.1, by Lemma 2.2.
-  Reader verdict: each of the three says the same as the property in the words of the printed Definition 2.1.
-Differences between the statements and the paper: (1) Lemma 4.2 also says that the six numbers do not depend on the choice of the coordinates. (2) Lemma 4.3 is written for two realizations with the same numbers: this is what "determine" means. Lean does not state formulas for the vectors and the forms here; `CountingPolytopes.lem_steps21` gives them for 44 of the 46 objects. (3) Lemma 4.4 gives the formula for k, and the paper does not print it. (4) The order of the steps in the proof of Lemma 4.3 is not the order of the printed table: the library makes the two eliminations of Lemma 4.4 first and then finds all objects.
+* T21, Numbers, Frame, Shape : the table with the printed rows; six real numbers; the first and the second display of the printed Lemma 9.2. `Frame g x` says that x₁ = s g(e₁) with s ≠ 0, and so on, so g is the inverse of the printed change of coordinates. `Shape g x h p` says that h₇(g(y)) = s (1, -x, 0, 0, x-1)·y for all y with s ≠ 0, and so on.
+* lem_frame21 : the printed Lemma 9.2. For each realization a frame g exists. There are six numbers p such that for each frame g and for all six numbers p' the shapes hold for g and p' exactly if p' = p.
+  Reader verdict: stronger than the printed Lemma 9.2: the six numbers also do not depend on the coordinates. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+* lem_steps21 : the printed Lemma 9.3 for all 21 vectors and all 25 forms. If two realizations have frames g and g' with the same six numbers, then in these coordinates each vector and each form of the second one is a multiple of that of the first one, with a factor that is not 0.
+  Reader verdict: the same as the printed Lemma 9.3.
+* lem_two21 : the printed Lemma 9.4. In each realization C = u, and k is the quotient of two polynomials in x, q, a, u, which the statement writes out; the denominator x u q (u-1) is not 0.
+  Reader verdict: stronger than the printed Lemma 9.4: the formula for k is explicit, and its denominator is not 0.
+* T21_separating, T21_rigid, T21_realization : the three properties of the table that the proof of Proposition 9.1 uses, in the words of Definition 7.1. They show that the hypotheses of the three lemmas can be satisfied. The last `example` is Proposition 9.1, by Lemma 7.2.
+  Reader verdict: each of the three says the same as the property in the words of the printed Definition 7.1.
+Differences between the statements and the paper: (1) Lemma 9.2 also says that the six numbers do not depend on the choice of the coordinates. (2) Lemma 9.3 is written for two realizations with the same numbers: this is what "determine" means. Lean does not state formulas for the vectors and the forms here; `CountingPolytopes.lem_steps21` gives them for 44 of the 46 objects. (3) Lemma 9.4 gives the formula for k, and the paper does not print it. (4) The order of the steps in the proof of Lemma 9.3 is not the order of the printed table: the library makes the two eliminations of Lemma 9.4 first and then finds all objects.
 -/
 
 open Module
@@ -244,7 +244,7 @@ theorem start (R : Realization T21 4 x h) : ∃ (g : E5 ≃ₗ[ℝ] E5) (p : Num
   obtain ⟨g, x, q, a, u, k, C, r⟩ := raw (geo R)
   exact ⟨g, ⟨x, q, a, u, k, C⟩, r⟩
 
-/-- **Lemma 4.2.** For each realization of `𝒯₂₁` there is a linear change of coordinates `g` after which, up to factors that are not 0, `v₁, v₇, v₁₄, v₃, v₀` are the standard basis and
+/-- **Lemma 9.2.** For each realization of `𝒯₂₁` there is a linear change of coordinates `g` after which, up to factors that are not 0, `v₁, v₇, v₁₄, v₃, v₀` are the standard basis and
 `v₁₅ = (1,1,1,1,1)`. There are unique numbers `x, q, a, u, k, C` such that `F₇`, `F₁₀`, `v₁₆` and `F₅` have the printed shape up to factors that are not 0. The numbers are the same for
 all such `g`. -/
 theorem lem_frame21 (R : Realization T21 4 x h) : (∃ g, Frame g x) ∧ ∃ p : Numbers, ∀ g, Frame g x → ∀ p' : Numbers, Shape g x h p' ↔ p' = p := by
@@ -365,8 +365,8 @@ theorem to_start (R : Realization T21 4 x h) (hg : Frame g x) (hs : Shape g x h 
   obtain rfl := Shape.unique R hg hs ((Raw.shape r).change hc e)
   exact ⟨g0, c, hc, e, r⟩
 
-/-- **Lemma 4.3.** The numbers `x, q, a, u, k, C` determine all vectors `v_i` and all forms `F_j` up to factors: if two realizations of `𝒯₂₁` have the same six numbers, then in the
-coordinates of Lemma 4.2 each vector and each form of the second one is a multiple, with a factor that is not 0, of the corresponding vector or form of the first one. -/
+/-- **Lemma 9.3.** The numbers `x, q, a, u, k, C` determine all vectors `v_i` and all forms `F_j` up to factors: if two realizations of `𝒯₂₁` have the same six numbers, then in the
+coordinates of Lemma 9.2 each vector and each form of the second one is a multiple, with a factor that is not 0, of the corresponding vector or form of the first one. -/
 theorem lem_steps21 (R : Realization T21 4 x h) (R' : Realization T21 4 x' h') (hg : Frame g x) (hg' : Frame g' x') (hs : Shape g x h p) (hs' : Shape g' x' h' p) :
     (∀ v, ∃ s : ℝ, s ≠ 0 ∧ g'.symm (x' v) = s • g.symm (x v)) ∧ ∀ f, ∃ s : ℝ, s ≠ 0 ∧ ∀ y, h' f (g' y) = s * h f (g y) := by
   obtain ⟨g0, c, hc, e, r⟩ := to_start R hg hs
@@ -389,7 +389,7 @@ theorem lem_steps21 (R : Realization T21 4 x h) (R' : Realization T21 4 x' h') (
     rw [e, e', map_smul, map_smul, smul_eq_mul, smul_eq_mul, e2]
     field_simp
 
-/-- **Lemma 4.4.** In each realization of `𝒯₂₁` we have `C = u`, and `k` is a rational function of `x, q, a, u`: the formula is explicit, and its denominator is not 0. -/
+/-- **Lemma 9.4.** In each realization of `𝒯₂₁` we have `C = u`, and `k` is a rational function of `x, q, a, u`: the formula is explicit, and its denominator is not 0. -/
 theorem lem_two21 (R : Realization T21 4 x h) (hg : Frame g x) (hs : Shape g x h p) :
     p.C = p.u ∧ p.x * p.u * p.q * (p.u - 1) ≠ 0 ∧
       p.k = (p.x * p.u * p.q * (p.u - 1) - (1 - p.a) * (p.x ^ 2 * p.u * p.q - p.x * p.u * p.q - p.x ^ 2 + p.u ^ 2)) / (p.x * p.u * p.q * (p.u - 1)) := by
@@ -414,7 +414,7 @@ theorem lem_two21 (R : Realization T21 4 x h) (hg : Frame g x) (hs : Shape g x h
   have h4 := mul_left_cancel₀ u0 (show u * (x * u * q * (y * k)) = u * (x * u * q * y - (x ^ 2 * u * q - x * u * q - x ^ 2 + u ^ 2)) by linear_combination -hK)
   linear_combination (1 - a) * h4 + (x * u * q - x * u * q * k) * hy
 
-/-! ## The table in the words of Definition 2.1 -/
+/-! ## The table in the words of Definition 7.1 -/
 
 theorem T21_separating : Separating T21 := by
   have key : ∀ v w : Fin 21, v ≠ w → ∃ f : Fin 25, (v : ℕ) ∈ rows.getD f [] ∧ (w : ℕ) ∉ rows.getD f [] := by decide +kernel
@@ -433,7 +433,7 @@ theorem T21_realization : ∃ x h, Realization T21 4 x h := by
   · rw [HubN.dl_apply]; exact R.z _ _ (hf f) v.2 ((e f v).2 hv)
   · rw [HubN.dl_apply]; exact R.p _ _ (hf f) v.2 (by rw [← Bool.not_eq_true]; exact fun h1 => hv ((e f v).1 h1))
 
-/-- Proposition 4.1 by Lemma 2.2 -/
+/-- Proposition 9.1 by Lemma 7.2 -/
 example : ∃ v : Fin 21 → Fin 4 → ℝ, PU6.IsPolytope v ∧ PU6.ProjectivelyUnique v := by
   have h := lem_criterion T21 (by norm_num) T21_separating T21_rigid T21_realization
   rwa [Nat.card_eq_fintype_card, Fintype.card_fin] at h

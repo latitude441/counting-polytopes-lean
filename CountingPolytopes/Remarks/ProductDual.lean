@@ -5,9 +5,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import CountingPolytopes.Remarks.SecondConstruction
 
 /-!
-# Section 2 of "Projective uniqueness and the number of convex polytopes": the product of two simplices is the dual of their direct sum
+# Section 7 of "Projective uniqueness and the number of convex polytopes": the product of two simplices is the dual of their direct sum
 
-SOURCE. Section 2, "The excess": "The product of simplices of dimensions a and b is the dual of their direct sum."
+SOURCE. Section 7, "The excess": "The product of simplices of dimensions a and b is the dual of their direct sum."
 
 === HAND PROOF
 Let `X_o` and `Y_p` be the coordinates of the space `ℝ^a × ℝ^b × ℝ` completed by `X_none = T - ∑X_i` and `Y_none = T - ∑Y_j`; these are the forms `D o` and `F p`. At the vertex `(e_o, e_p, 1)` of the product, `D o'` is 1 for `o' = o` and 0 otherwise, and `F p'` is 1 for `p' = p` and
@@ -27,7 +27,7 @@ is the set of the points at which all `f` are nonnegative. The direct sum of a s
 `T`, and `T` is a combination with positive coefficients of the vertex vectors of each simplex. The product has the vertex vectors `(e_o, e_p, 1)`, `SimplexExcess.product a b`. The last clause gives the excess `ab = N - (a + b) - 1`. The projective uniqueness is proved for the product itself, so no theorem
 of McMullen is used.
 Reader verdicts:
-- `CountingPolytopes.ProductDual.product_is_dual`: SAME, Section 2, the product of two simplices is the dual of their direct sum: Duality of the cones both ways, the product is projectively unique, dimension a+b, a+b+1+ab vertices (excess ab), for all a, b >= 1. This is all of the two printed sentences.
+- `CountingPolytopes.ProductDual.product_is_dual`: SAME, Section 7, the product of two simplices is the dual of their direct sum: Duality of the cones both ways, the product is projectively unique, dimension a+b, a+b+1+ab vertices (excess ab), for all a, b >= 1. This is all of the two printed sentences.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 

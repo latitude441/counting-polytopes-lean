@@ -15,10 +15,10 @@ Use the finite form of SimplicialCore with the numbers of SecondOrder, with k in
 
 === STATEMENTS AND FIDELITY
 Reader verdicts:
-- `CountingPolytopes.Simplicial.count_simplicial`: SAME, Theorem 7.11, the first bound: The same exponential bound, simplicial, inequivalent, exactly N vertices, c depends on d only.
-- `CountingPolytopes.Simplicial.count_simplicial_eps`: SAME, Theorem 7.11, "In particular": The same epsilon bound for simplicial types; with `count_simplicial` it covers the whole theorem.
+- `CountingPolytopes.Simplicial.count_simplicial`: SAME, Theorem 5.11, the first bound: The same exponential bound, simplicial, inequivalent, exactly N vertices, c depends on d only.
+- `CountingPolytopes.Simplicial.count_simplicial_eps`: SAME, Theorem 5.11, "In particular": The same epsilon bound for simplicial types; with `count_simplicial` it covers the whole theorem.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
-Printed text (Theorem 7.11): "Let $d\ge4$ and $k=\lfloor d/2\rfloor$. There is a constant $c$ that depends only on $d$ such that for all sufficiently large $N$ there are at least $\exp\bigl(d(k-1)\,N\log N-dk\,N\log\log N-c\,N\bigr)$ combinatorial types of simplicial $d$-polytopes with exactly $N$ vertices. In particular, for each $\varepsilon>0$ there are at least $N^{(d(k-1)-\varepsilon)N}$ types for all large $N$."
+Printed text (Theorem 5.11): "Let $d\ge4$ and $k=\lfloor d/2\rfloor$. There is a constant $c$ that depends only on $d$ such that for all sufficiently large $N$ there are at least $\exp\bigl(d(k-1)\,N\log N-dk\,N\log\log N-c\,N\bigr)$ combinatorial types of simplicial $d$-polytopes with exactly $N$ vertices. In particular, for each $\varepsilon>0$ there are at least $N^{(d(k-1)-\varepsilon)N}$ types for all large $N$."
 * count_simplicial : for d ≥ 4 there are a real c and an N0 so that for all N ≥ N0 there are K ≥ exp(d(⌊d/2⌋-1) N log N - d⌊d/2⌋ N log log N - c N) simplicial d-polytopes with exactly N vertices, pairwise not combinatorially equivalent.
 * count_simplicial_eps : for d ≥ 4 and ε > 0 there are for all large N at least N^((d(⌊d/2⌋-1)-ε)N) such polytopes.
 No hypothesis. Projective uniqueness is not claimed; for d ≥ 4 these polytopes are not projectively unique for large N, by `CountingPolytopes.MovingVertices.not_unique` (file `Remarks/MovingVertices.lean`). `IsSimplicial` is in SimplicialBase.

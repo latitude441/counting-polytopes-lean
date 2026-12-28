@@ -7,17 +7,17 @@ import CountingPolytopes.Remarks.RuleOfFour
 import CountingPolytopes.Remarks.LastTwoForms
 
 /-!
-# Section 4.2: the factors of the five values divide values off the table
+# Section 9.2: the factors of the five values divide values off the table
 
 === HAND PROOF
-The factors are `u, x, x-1, x-u, xu+P, m, m+P, x+u-P, Y-u+1, x-P, L`. By Table 4.2 and by the value of `F₂₂` at the vertex `11` they divide, in this order, `F₁₄(1), F₇(7), F₇(0), F₅(14), F₁₄(3), F₁₄(0), F₁₄(14), F₂₂(11), F₂₀(3), F₂₂(11), F₁₀(16)`,
+The factors are `u, x, x-1, x-u, xu+P, m, m+P, x+u-P, Y-u+1, x-P, L`. By Table 9.2 and by the value of `F₂₂` at the vertex `11` they divide, in this order, `F₁₄(1), F₇(7), F₇(0), F₅(14), F₁₄(3), F₁₄(0), F₁₄(14), F₂₂(11), F₂₀(3), F₂₂(11), F₁₀(16)`,
 and in each case the vertex is off the row.
 
 === FIDELITY
-Printed text (Section 4.2): "The other five values are products of polynomials that divide values off the table, times one of four polynomials R_0,R_1,R_2,R_3". Lean: `factors_divide`, for the eleven factors that occur in `five`. `IsP φ` says
+Printed text (Section 9.2): "The other five values are products of polynomials that divide values off the table, times one of four polynomials R_0,R_1,R_2,R_3". Lean: `factors_divide`, for the eleven factors that occur in `five`. `IsP φ` says
 that the function `φ` of `x, u, P, Y` is given by a polynomial with integer coefficients (a term of the type `H` of the library).
 Reader verdicts:
-- `CountingPolytopes.SixPrinted.factors_divide`: SAME, Section 4.2, the factors divide values off the table: All 11 factors that occur in `five` divide a value off the table, as polynomials with integer coefficients.
+- `CountingPolytopes.SixPrinted.factors_divide`: SAME, Section 9.2, the factors divide values off the table: All 11 factors that occur in `five` divide a value off the table, as polynomials with integer coefficients.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
 -/
 

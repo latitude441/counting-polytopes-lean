@@ -8,7 +8,7 @@ import Library.PaperForms.ProjectiveImages
 /-!
 # Hand proof and fidelity statement
 
-"Projective uniqueness and the number of convex polytopes", Section 2, "The excess": the products of two simplices, the second construction, and the excesses 1 to 12 and 0 to 83.
+"Projective uniqueness and the number of convex polytopes", Section 7, "The excess": the products of two simplices, the second construction, and the excesses 1 to 12 and 0 to 83.
 
 === HAND PROOF
 The excess of a d-polytope with N vertices is N - d - 1.
@@ -23,7 +23,7 @@ Let A'_i, B'_j, C'_ij be the vertex vectors of a polytope with the same face lat
 
 3. Small excesses (`excess_1_to_12`). The products with (a, b) = (1,1), (1,2), (1,3), (2,2), (2,3), (2,4), (3,3), (2,5), (3,4) have the excesses 1, 2, 3, 4, 6, 8, 9, 10, 12. The second construction with (2,3), (2,4), (3,4) gives 5, 7, 11. All dimensions a + b are at most 7.
 
-4. Pyramids (`pyramid_excess`). A pyramid has one more vertex and one more dimension, so it has the same excess, and Lemma 2.3 applies.
+4. Pyramids (`pyramid_excess`). A pyramid has one more vertex and one more dimension, so it has the same excess, and Lemma 2.1 applies.
 
 5. Excesses 0 to 83 (`excess_0_to_83`). For d ≥ 16 each number N ≥ d + 1 of vertices occurs (`all_vertex_numbers`). So for d ≥ 49 each excess occurs. This does not use vertex sums.
 
@@ -39,16 +39,16 @@ Printed: "For a,b≥2 consider the prisms over simplices of dimensions a-1 and b
 Printed: "With (a,b)=(1,1),(1,2),(1,3),(2,2),(2,3),(2,4),(3,3),(2,5),(3,4) for the products and (a,b)=(2,3),(2,4),(3,4) for the second construction we get each excess from 1 to 12 in a dimension at most 7."
 * excess_1_to_12 : for each e with 1 ≤ e ≤ 12 there is a dimension d ≤ 7 with HasExcess d e; the proof uses these twelve pairs.
 Printed: "Vertex sums of at most seven of these polytopes and pyramids give each excess from 0 to 83 in each dimension d≥49."
-* excess_0_to_83 : HasExcess d e for d ≥ 49 and e ≤ 83. The Lean proof uses Theorem 1.1 and prisms, not vertex sums.
+* excess_0_to_83 : HasExcess d e for d ≥ 49 and e ≤ 83. The Lean proof uses Theorem 1.2 and prisms, not vertex sums.
 Differences: (1) The words "is the dual of their direct sum" and "take the vertex sum of their duals … and take its dual" are not in this file. `ProductDual.product_is_dual` states the first ones, and `SecondConstruction.second_construction` the second ones. Here the second polytope is given by its vertex vectors. (2) The product is given by the vertex vectors (e_o, e_p, 1).
 Reader verdicts:
-- `CountingPolytopes.SimplexExcess.excess_1_to_12`: SAME, Section 2, excesses 1 to 12 in dimension at most 7: Each excess 1 to 12 in some dimension at most 7.
-- `CountingPolytopes.SimplexExcess.product_hpoly_hpu`: STRONGER, Section 2, product of simplices: Product of simplices, all a,b >= 0; uniqueness holds under a one-way face condition, which is weaker than the printed hypothesis.
-- `CountingPolytopes.SimplexExcess.second_excess`: STRONGER, Section 2, excess ab-1: Existence with a+b+ab vertices in dimension a+b, also for a=1 or b=1 (printed: a,b >= 2). It does not name the printed construction.
-- `CountingPolytopes.SimplexExcess.second_hpoly_hpu`: WEAKER, Section 2, second construction: The explicit points are the vertices of a projectively unique polytope; missing: that this polytope is the printed one (dual of a vertex sum of duals of prisms). `CountingPolytopes.SecondConstruction.second_construction` has this.
-- `CountingPolytopes.SimplexExcess.product_excess`: SAME, Section 2, excess ab: Dimension a+b and excess ab. The polytope is named as the product in `SimplexExcess.product_hpoly_hpu`, not here.
-- `CountingPolytopes.SimplexExcess.pyramid_excess`: WEAKER, Section 2, a pyramid keeps the excess: Excess e in dimension d gives excess e in dimension d+1; missing: that the new polytope is the pyramid over the given one. `CountingPolytopes.SecondConstruction.pyramid_excess_printed` has this.
-- `CountingPolytopes.SimplexExcess.excess_0_to_83`: SAME, Section 2, excesses 0 to 83 for d >= 49: Each excess 0 to 83 in each dimension d >= 49 (another proof than printed).
+- `CountingPolytopes.SimplexExcess.excess_1_to_12`: SAME, Section 7, excesses 1 to 12 in dimension at most 7: Each excess 1 to 12 in some dimension at most 7.
+- `CountingPolytopes.SimplexExcess.product_hpoly_hpu`: STRONGER, Section 7, product of simplices: Product of simplices, all a,b >= 0; uniqueness holds under a one-way face condition, which is weaker than the printed hypothesis.
+- `CountingPolytopes.SimplexExcess.second_excess`: STRONGER, Section 7, excess ab-1: Existence with a+b+ab vertices in dimension a+b, also for a=1 or b=1 (printed: a,b >= 2). It does not name the printed construction.
+- `CountingPolytopes.SimplexExcess.second_hpoly_hpu`: WEAKER, Section 7, second construction: The explicit points are the vertices of a projectively unique polytope; missing: that this polytope is the printed one (dual of a vertex sum of duals of prisms). `CountingPolytopes.SecondConstruction.second_construction` has this.
+- `CountingPolytopes.SimplexExcess.product_excess`: SAME, Section 7, excess ab: Dimension a+b and excess ab. The polytope is named as the product in `SimplexExcess.product_hpoly_hpu`, not here.
+- `CountingPolytopes.SimplexExcess.pyramid_excess`: WEAKER, Section 7, a pyramid keeps the excess: Excess e in dimension d gives excess e in dimension d+1; missing: that the new polytope is the pyramid over the given one. `CountingPolytopes.SecondConstruction.pyramid_excess_printed` has this.
+- `CountingPolytopes.SimplexExcess.excess_0_to_83`: SAME, Section 7, excesses 0 to 83 for d >= 49: Each excess 0 to 83 in each dimension d >= 49 (another proof than printed).
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
 -/
 

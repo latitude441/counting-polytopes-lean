@@ -16,7 +16,7 @@ Tools for the count of simplicial polytopes
 4. `near`: if finitely many forms are each positive at w, or 0 at w and positive at z, then they are all positive at w + εz for small ε > 0.
 
 === STATEMENTS AND FIDELITY
-An auxiliary module: the statements are steps of the proof of Theorem 7.11. The reader of Theorem 7.11 read the definition `IsSimplicial`.
+An auxiliary module: the statements are steps of the proof of Theorem 5.11. The reader of Theorem 5.11 read the definition `IsSimplicial`.
 * IsSimplicial v : for each proper face Z of the family v the points v i, i in Z, are affinely independent. For a d-polytope with the vertices v i this says that each proper face is a simplex. The statement of the other results on simplicial polytopes uses it.
 -/
 

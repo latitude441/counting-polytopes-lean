@@ -6,9 +6,9 @@ import CountingPolytopes.Remarks.SimplicialBase
 import CountingPolytopes.Remarks.SimplexExcess
 
 /-!
-# Section 2 of "Projective uniqueness and the number of convex polytopes": the vertex sum of two projectively unique polytopes is projectively unique
+# Section 7 of "Projective uniqueness and the number of convex polytopes": the vertex sum of two projectively unique polytopes is projectively unique
 
-SOURCE. Section 2, "The excess": the definition of the vertex sum and the sentence on it. The paper cites P. McMullen, Constructions for projectively unique polytopes, Discrete Math. 14 (1976), 347-358, Theorem 5.2. Here the theorem is proved; it is not a hypothesis.
+SOURCE. Section 7, "The excess": the definition of the vertex sum and the sentence on it. The paper cites P. McMullen, Constructions for projectively unique polytopes, Discrete Math. 14 (1976), 347-358, Theorem 5.2. Here the theorem is proved; it is not a hypothesis.
 
 === HAND PROOF
 A polytope in `ℝ^d` with the vertices `v_i` is given by the vectors `(1, v_i)`. A face is the set of the names at which a linear form that is nonnegative on all vectors is 0 (`Fc`).
@@ -37,9 +37,9 @@ lists the vertices of the two copies, the common one once; `IsVertexSum.hull` sa
 of the two vertices; (3) in each `ℝ^n` its dimension is `d + e`; (4) its excess is `e₁ + e₂`. `IsPolytope` and `ProjectivelyUnique` are the notions of the main theorems: each isomorphism of the face lattices onto a polytope in the same `ℝ^(d+e)` comes from a projective transformation. By 2 (c) above a polytope with
 the same face lattice always has the same dimension, so this is the printed notion. `excess_add` is the same statement for `SimplexExcess.HasExcess`. There is no hypothesis beyond the printed ones, and no theorem is cited.
 Reader verdicts:
-- `CountingPolytopes.VertexSum.vertex_sum`: SAME, Section 2, vertex sum: For every choice of the two vertices the vertex sum is projectively unique, has the dimension d+e and the excess e1+e2, and a vertex sum exists. This is all of the printed sentence.
-- `CountingPolytopes.VertexSum.IsVertexSum.hull`: SAME, Section 2, vertex sum: The vertex sum is the convex hull of the two copies, as in the printed definition. The clause that the affine spans meet in one point is in the definition `IsVertexSum`.
-- `CountingPolytopes.VertexSum.excess_add`: WEAKER, Section 2, vertex sum: There is a projectively unique polytope with the added dimension and the added excess. Missing: that it is the vertex sum of P and Q; `VertexSum.vertex_sum` gives this.
+- `CountingPolytopes.VertexSum.vertex_sum`: SAME, Section 7, vertex sum: For every choice of the two vertices the vertex sum is projectively unique, has the dimension d+e and the excess e1+e2, and a vertex sum exists. This is all of the printed sentence.
+- `CountingPolytopes.VertexSum.IsVertexSum.hull`: SAME, Section 7, vertex sum: The vertex sum is the convex hull of the two copies, as in the printed definition. The clause that the affine spans meet in one point is in the definition `IsVertexSum`.
+- `CountingPolytopes.VertexSum.excess_add`: WEAKER, Section 7, vertex sum: There is a projectively unique polytope with the added dimension and the added excess. Missing: that it is the vertex sum of P and Q; `VertexSum.vertex_sum` gives this.
 A separate AI reader read the Lean statements and their definitions alone, without the printed text and the proofs, and then compared them with the printed text.
 -/
 

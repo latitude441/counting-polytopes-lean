@@ -7,15 +7,15 @@ import Library.CapsAllDims.Main
 /-!
 # Hand proof and fidelity statement
 
-The count of Theorem 1.2, with the forced vectors of each polytope
+The count of Theorem 1.1, with the forced vectors of each polytope
 
 === HAND PROOF
-This is the proof of Theorem 1.2 in the library with one more conclusion: the polytopes of the count contain the forced vectors. In the finite form (`count_core'`) the points of each polytope are the images of the fixed vectors x0 and of one vector for each box under a linear isomorphism, up to positive factors. The fixed vectors include the vertices of the m + 1 regular n-gons and the pair caps. The arithmetic (`params'`, `many_of_core'`) is that of Section 7. It takes a prime n with n > N / P, where P depends only on d and ε.
+This is the proof of Theorem 1.1 in the library with one more conclusion: the polytopes of the count contain the forced vectors. In the finite form (`count_core'`) the points of each polytope are the images of the fixed vectors x0 and of one vector for each box under a linear isomorphism, up to positive factors. The fixed vectors include the vertices of the m + 1 regular n-gons and the pair caps. The arithmetic (`params'`, `many_of_core'`) is that of Section 5. It takes a prime n with n > N / P, where P depends only on d and ε.
 
 === STATEMENTS AND FIDELITY
-An auxiliary module: the statements are steps of the proof of Theorems 7.7 and 7.9 and Proposition 7.10. They were not read by an independent reader.
+An auxiliary module: the statements are steps of the proof of Theorems 5.7 and 5.9 and Proposition 5.10. They were not read by an independent reader.
 * Has m n v : there is an injective linear map Θ from (ℝ²)^(m+1) × ℝ to ℝ × ℝ^d, and for each forced vector b a point v (y b) and a factor s > 0 with Θ b = s (1, v (y b)). It is a definition. It does not say that the indices y b are different.
-* core_dim, count_dim' : auxiliary. count_dim' is Theorem 1.2 with a prime n ≥ 200 with N < P n and with Has (⌊d/2⌋ - 1) n for each polytope.
+* core_dim, count_dim' : auxiliary. count_dim' is Theorem 1.1 with a prime n ≥ 200 with N < P n and with Has (⌊d/2⌋ - 1) n for each polytope.
 -/
 
 open Module

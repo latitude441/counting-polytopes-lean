@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import CountingPolytopes.Remarks.CountLaws
 import CountingPolytopes.Remarks.DimsFourToSeven
 import CountingPolytopes.Remarks.DirectSum
-import CountingPolytopes.Remarks.Display11
+import CountingPolytopes.Remarks.Display12
 import CountingPolytopes.Remarks.Duals
 import CountingPolytopes.Remarks.ExcessSentences
 import CountingPolytopes.Remarks.FacetBound
@@ -96,7 +96,7 @@ import CountingPolytopes.Remarks.VertexSum
 /-!
 # The remarks: all modules of the folder `Remarks/`
 
-This file only imports. Each module has Lean theorems for claims in the text of the paper, for Propositions 2.4, 4.9, 4.10, 4.11, 7.6, 7.8, 7.10, 8.2 and 8.3, Lemma 8.1 and Theorems 7.7, 7.9, 7.11 and 8.4, or steps of their proofs. The first comment of a module names the printed text, gives a hand proof, and lists the differences.
+This file only imports. Each module has Lean theorems for claims in the text of the paper, for Propositions 7.3, 9.9, 9.10, 9.11, 5.6, 5.8, 5.10, 9.13 and 6.1, Lemma 9.12 and Theorems 5.7, 5.9, 5.11 and 6.2, or steps of their proofs. The first comment of a module names the printed text, gives a hand proof, and lists the differences.
 
 HAND PROOF. There is no argument in this file, because it has no declaration. The hand proof of each statement is in the comment of the module that proves it.
 

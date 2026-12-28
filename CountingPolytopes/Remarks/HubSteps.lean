@@ -10,7 +10,7 @@ import Library.Hub.State
 /-!
 # Hand proof and fidelity statement
 
-"Projective uniqueness and the number of convex polytopes", Section 3.3 (Steps 1 to 14) and Appendix A: the printed vectors, forms, equations, values and independent sets for the tables H_n.
+"Projective uniqueness and the number of convex polytopes", Section 8.3 (Steps 1 to 14) and Appendix A: the printed vectors, forms, equations, values and independent sets for the tables H_n.
 
 === HAND PROOF
 The definitions of the library give the points pt0, ..., pt14 (h1, h2, k1, k2, y2, ..., y12) and the forms fm0, ..., fm20 (A, A', Z, Z', f1, ..., f7, G1, G2, G3, X, E1, E2, E3, O, P, Q) as polynomial vectors in H, D, s.
@@ -18,39 +18,39 @@ The definitions of the library give the points pt0, ..., pt14 (h1, h2, k1, k2, y
 1. `patterns_hold`, `patterns_chain`. A pattern is a concrete list of pairs a/b. The check reads the incidences of the table. For the pairs of these lists they do not depend on n, so the check has the value "true" for a variable n. For a chain vertex z the row f1 contains no chain vertex, for each index.
 2. `printed_points`, `printed_forms`, `printed_equations`. The coordinates are compared as polynomials in H, D, s.
 3. `steps_4_to_6`. Both sides of the formula for y4 are expanded in t, H, D. The coordinate q1 is 0 at Z1 and D^2 at y4 and at y5, so the coordinate of the sum is D^2(-V + V + D^2(H-K)).
-4. `step_7`. The number c is given by C(Z3) = 0, and it is put into C(D^2 y6). The result is linear in E. The difference of the two sides of the claim is D^2(H-K)(T^2-D)(HK + D^2K + DK - D - tK + t - K) times the left side of (3.6), so it is 0. The second identity: the difference of the sides is -K times the left side of (3.6).
-   `step_7_end`. With E = H + sD/(1+s) one has T - E = D/(1+s), and the left side of (3.6) is D/(1+s) times K - (H - D^2 s). The factor is positive.
+4. `step_7`. The number c is given by C(Z3) = 0, and it is put into C(D^2 y6). The result is linear in E. The difference of the two sides of the claim is D^2(H-K)(T^2-D)(HK + D^2K + DK - D - tK + t - K) times the left side of (8.5), so it is 0. The second identity: the difference of the sides is -K times the left side of (8.5).
+   `step_7_end`. With E = H + sD/(1+s) one has T - E = D/(1+s), and the left side of (8.5) is D/(1+s) times K - (H - D^2 s). The factor is positive.
 5. `steps_8_to_10`, `steps_11_12`. Expansion of the scalar products. For the value at y9 the formula of y9 is linear in Z2, Z3, y8, and it gives three products; for y12 the value is linear in p2 and y11.
-6. `normal_form`. The library proves Steps 1 to 14 for each realization: a basis and numbers H, D, s with (3.8), e1 = e2 = e3 = 0 and the vertices as positive multiples (theorem normal). The three equations have only one solution with H > 1, D > 0, Theta > 0 (theorem one_state), and they have a solution in the box of Lemma 3.6 (theorem sol). So (H, D, s) is that solution, and the printed forms realize H_n with the printed vectors (theorem real). For each fixed row four vertices on it have a triangular pattern, so they are independent. The form of the row in the given realization and the printed form are both 0 at these four vertices, so they are proportional; both are positive at one vertex off the row, so the factor is positive.
+6. `normal_form`. The library proves Steps 1 to 14 for each realization: a basis and numbers H, D, s with (8.9), e1 = e2 = e3 = 0 and the vertices as positive multiples (theorem normal). The three equations have only one solution with H > 1, D > 0, Theta > 0 (theorem one_state), and they have a solution in the box of Lemma 8.4 (theorem sol). So (H, D, s) is that solution, and the printed forms realize H_n with the printed vectors (theorem real). For each fixed row four vertices on it have a triangular pattern, so they are independent. The form of the row in the given realization and the printed form are both 0 at these four vertices, so they are proportional; both are positive at one vertex off the row, so the factor is positive.
    For E3 the vertex Z4 is necessary in the pattern, because y6 is in the span of Z3, y7, y8 (Step 7). So this row has the condition n >= 8.
 
 === STATEMENTS
-Printed (Appendix A): "The following triangular patterns, in the notation of Section 2, are listed by the place where Section 3.2 or Section 3.3 uses them. In the first two patterns z is any chain vertex [...] So all patterns hold for all n>=6."
+Printed (Appendix A): "The following triangular patterns, in the notation of Section 7, are listed by the place where Section 8.2 or Section 8.3 uses them. In the first two patterns z is any chain vertex [...] So all patterns hold for all n>=6."
 * patterns : the 42 patterns without z, with the same text as in the source of the paper. patterns_hold : they are triangular patterns in H_n for each n. patterns_chain : the two patterns with z, for each vertex A_k and Z_k.
-Printed (Appendix A): the vectors k2, y4, ..., y8, y10 and the forms A', G1, G2, G3, E1, E2, P; display (3.13): e1, e2, e3.
+Printed (Appendix A): the vectors k2, y4, ..., y8, y10 and the forms A', G1, G2, G3, E1, E2, P; display (8.13): e1, e2, e3.
 * printed_points, printed_forms, printed_equations : these are the vectors, forms and polynomials of the library, with the same text as in the source of the paper.
 Printed (Step 4): "y4=(HT^2-2HD-D^2)Z2-(H^2+HD-D)Z3+(T^2-D)y3=((H-1)(T^2-D);-G,0;-(G+HD^2),D^2)." (Step 6): "The coordinate q1 of the right side is D^4(H-K)>0"
 * steps_4_to_6.
-Printed (Step 7): "We multiply C(y6) by t-K-D and eliminate E with (3.6). The result is D(D^2+T-t)(H-K)(HK+DK-tK-D+t-K)(T^2-D)=0." "This gives (K(T-E)-D)(t-K-D)=-D(HK+DK-tK-D+t-K)." "Then E=H+sD/(1+s), and (3.6) becomes K=H-D^2s. The second inequality of (3.5) becomes Lambda:=H-1-s(D^2+1)>0."
+Printed (Step 7): "We multiply χ(y6) by t-K-D and eliminate E with (8.5). The result is D(D^2+T-t)(H-K)(HK+DK-tK-D+t-K)(T^2-D)=0." "This gives (K(T-E)-D)(t-K-D)=-D(HK+DK-tK-D+t-K)." "Then E=H+sD/(1+s), and (8.5) becomes K=H-D^2s. The second inequality of (8.4) becomes Lambda:=H-1-s(D^2+1)>0."
 * step_7 : the value of C at the printed right side for D^2 y6, times t-K-D, is D^2 times the printed product; and the second identity. step_7_end : the last two sentences, for D > 0 and s > 0.
-Printed (Steps 8 to 10): the values G3(k1)=s Lambda (T^2-D)D^4, E1(Z1)=Lambda D^3, E2(Z1)=Lambda(T^2+H)D^3, G3(y8)=s Lambda (T^2-D)^2D^5, A'(k1)=(H+2D)s^2D^4, P(k1)=(T+1)(T^2-D)s^2D^4, the formula (3.10) for y9, and "A'(Z2)P(Z3)-A'(Z3)P(Z2)=-s(T^2-D)D^3 e1(H,D,s)".
+Printed (Steps 8 to 10): the values G3(k1)=s Lambda (T^2-D)D^4, E1(Z1)=Lambda D^3, E2(Z1)=Lambda(T^2+H)D^3, G3(y8)=s Lambda (T^2-D)^2D^5, A'(k1)=(H+2D)s^2D^4, P(k1)=(T+1)(T^2-D)s^2D^4, the formula (8.10) for y9, and "A'(Z2)P(Z3)-A'(Z3)P(Z2)=-s(T^2-D)D^3 e1(H,D,s)".
 * steps_8_to_10 : these eight formulas.
 Printed (Steps 11, 12): "Its value there is -s Lambda (T^2-D)^3D^5(Lambda e1+e2)."; "r=(T;T+D,0;T+D,0)=-DA0+(T+D)A1=(T+1)A2-A3"; the formulas for y11, p2 and y12; "f3(y11)=0, f3(p2)=D>0"; "G1(y12)=-Lambda(T^2-D)D^3 e3(H,D,s)".
 * steps_11_12 : these formulas.
-Printed (Section 3.3): "in each realization of H_n there are a basis of R^5 and numbers H,D,s with (3.8) and e1=e2=e3=0 such that each vertex is a positive multiple of a vector that depends only on (H,D,s)."
+Printed (Section 8.3): "in each realization of H_n there are a basis of R^5 and numbers H,D,s with (8.9) and e1=e2=e3=0 such that each vertex is a positive multiple of a vector that depends only on (H,D,s)."
 * normal_form : this sentence, for n >= 6, and also: each fixed row different from E3, and E3 if n >= 8, is a positive multiple of the form of Appendix A. The forms Z, Z', f5, f6, f7, X, O, E3, Q are the library forms fm2, fm3, fm8, fm9, fm10, fm14, fm18, fm17, fm20.
 Differences: (1) The labels of the displays can differ by one from those of the text. (2) The sentences of the steps that say why a vertex is determined are proof steps of the library theorem normal; here only their result is stated. (3) The printed text does not say that E3 is not determined by its own vertices for n = 6, 7; it does not claim the contrary.
 Reader verdicts:
-- `CountingPolytopes.HubSteps.step_7`: WEAKER, Section 3.3, Step 7, display (3.7): It gives the elimination behind the display of Step 7 and the identity for K(T-E)-D exactly. Missing: C(y6) = 0, hence "= 0", and the claim t = D^2+T; `normal_form` gives both results.
+- `CountingPolytopes.HubSteps.step_7`: WEAKER, Section 8.3, Step 7, display (8.6): It gives the elimination behind the display of Step 7 and the identity for K(T-E)-D exactly. Missing: C(y6) = 0, hence "= 0", and the claim t = D^2+T; `normal_form` gives both results.
 - `CountingPolytopes.HubSteps.printed_points`: SAME, Appendix A, 7 printed vectors: The 7 printed vectors k2, y4 to y8, y10 agree with the theorem and with the definitions.
 - `CountingPolytopes.HubSteps.patterns_chain`: SAME, Appendix A, independent sets, chain vertices: The two printed patterns with an arbitrary chain vertex z.
-- `CountingPolytopes.HubSteps.normal_form`: STRONGER, Section 3.3, conclusion: All seven inequalities of (3.9), e1=e2=e3=0 and all vertices as printed; also the fixed forms, and no span condition is assumed.
+- `CountingPolytopes.HubSteps.normal_form`: STRONGER, Section 8.3, conclusion: All seven inequalities of (8.9), e1=e2=e3=0 and all vertices as printed; also the fixed forms, and no span condition is assumed.
 - `CountingPolytopes.HubSteps.patterns_hold`: SAME, Appendix A, independent sets: The other 42 printed patterns, in the printed order of entries, for every n.
-- `CountingPolytopes.HubSteps.printed_equations`: SAME, Section 3.3, polynomials e1, e2, e3: e1, e2, e3 with c0, c1, c2 as printed.
-- `CountingPolytopes.HubSteps.steps_4_to_6`: WEAKER, Section 3.3, Steps 4 to 6: The y4 display and the q1 coordinate of D^2 y6; missing: that the vertices are these vectors, the displays for y5 and G2, and the formula for D^2 y6. `CountingPolytopes.HubStepsThreeToSix.steps_3_to_6` has these.
-- `CountingPolytopes.HubSteps.steps_8_to_10`: WEAKER, Section 3.3, Steps 8 to 10: All 8 printed values and formulas; missing: the zeros of the forms, the positions of y7, y8, y9, the signs, and e1=0. `HubSteps.normal_form` gives these.
-- `CountingPolytopes.HubSteps.steps_11_12`: WEAKER, Section 3.3, Steps 11 and 12: All printed values and formulas for y9, r, y11, p2, y12; missing: the positions of the vertices, G3(y11)>0, e2=0 and e3=0. `HubSteps.normal_form` gives these.
-- `CountingPolytopes.HubSteps.step_7_end`: SAME, Section 3.3, Step 7, last part: (3.5) is equivalent to K=H-D^2 s, and the second inequality of (3.4) becomes Lambda>0.
+- `CountingPolytopes.HubSteps.printed_equations`: SAME, Section 8.3, polynomials e1, e2, e3: e1, e2, e3 with c0, c1, c2 as printed.
+- `CountingPolytopes.HubSteps.steps_4_to_6`: WEAKER, Section 8.3, Steps 4 to 6: The y4 display and the q1 coordinate of D^2 y6; missing: that the vertices are these vectors, the displays for y5 and G2, and the formula for D^2 y6. `CountingPolytopes.HubStepsThreeToSix.steps_3_to_6` has these.
+- `CountingPolytopes.HubSteps.steps_8_to_10`: WEAKER, Section 8.3, Steps 8 to 10: All 8 printed values and formulas; missing: the zeros of the forms, the positions of y7, y8, y9, the signs, and e1=0. `HubSteps.normal_form` gives these.
+- `CountingPolytopes.HubSteps.steps_11_12`: WEAKER, Section 8.3, Steps 11 and 12: All printed values and formulas for y9, r, y11, p2, y12; missing: the positions of the vertices, G3(y11)>0, e2=0 and e3=0. `HubSteps.normal_form` gives these.
+- `CountingPolytopes.HubSteps.step_7_end`: SAME, Section 8.3, Step 7, last part: (8.5) is equivalent to K=H-D^2 s, and the second inequality of (8.4) becomes Lambda>0.
 - `CountingPolytopes.HubSteps.printed_forms`: SAME, Appendix A, 7 printed forms: The 7 printed forms A', G1, G2, G3, E1, E2, P agree with the theorem and with the definitions.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
 -/
@@ -173,7 +173,7 @@ theorem printed_forms (H D s : ℝ) :
   · rw [fm16]; first | done | exact v5 (by ring) (by ring) (by ring) (by ring) (by ring)
   · rw [fm19]; first | done | exact v5 (by ring) (by ring) (by ring) (by ring) (by ring)
 
-/-- The three equations as they are printed in display (3.13). -/
+/-- The three equations as they are printed in display (8.13). -/
 theorem printed_equations (H D s : ℝ) :
     E1 H D s = - H^5 - 4*H^4*D - 5*H^3*D^2 - 2*H^2*D^3 + 3*H^3*D + 7*H^2*D^2 + 3*H*D^3 - 2*H*D^2 - D^3 + (H^2*D^4 + 2*H*D^5 + D^6 + H*D^4 + D^4)*s ∧
     E2 H D s = - H^4*D^2 - 2*H^3*D^3 - H^2*D^4 + H^3*D^2 + 4*H^2*D^3 + 2*H*D^4 - 2*H*D^3 - D^4 + H^3 + 2*H^2*D + H*D^2 - H^2 - 3*H*D - D^2 + D + (H^3*D^4 + 2*H^2*D^5 + H*D^6 - 2*H*D^5 - D^6 + H^3*D^2 + 2*H^2*D^3 + H*D^4 - 2*H*D^3 - 2*D^4)*s ∧
@@ -195,7 +195,7 @@ theorem steps_4_to_6 (H D K t T G V : ℝ) (hT : T = H + D) (hG : G = T ^ 2 * (t
   refine ⟨fun i => ?_, by ring⟩
   fin_cases i <;> simp [z2, z3] <;> ring
 
-/-- Step 7, display (3.7): with (3.6), the value of `C` at `D²y₆` times `t - K - D` is `D²` times the printed product; and the last factor of the product is not 0. -/
+/-- Step 7, display (8.6): with (8.5), the value of `C` at `D²y₆` times `t - K - D` is `D²` times the printed product; and the last factor of the product is not 0. -/
 theorem step_7 (H D K E t T G V c : ℝ) (hT : T = H + D) (hG : G = T ^ 2 * (t - T) + T ^ 2 - D * (t - T) - D + D ^ 3)
     (hV : V = G + H * D ^ 2 + (H - 1) * (T ^ 2 - D) - D ^ 2 * (H - K)) (h3a : (T - E) * (K - t) + D * (t - E) = 0)
     (hc : (![c, T - E, K * (T - E), -D, -(D * E)] : E5) ⬝ᵥ z3 H D = 0) :
@@ -213,7 +213,7 @@ theorem step_7 (H D K E t T G V c : ℝ) (hT : T = H + D) (hG : G = T ^ 2 * (t -
     linear_combination (D ^ 2 * (H - K) * ((H + D) ^ 2 - D) * (H * K + D ^ 2 * K + D * K - D - t * K + t - K)) * h3a
   · linear_combination (-K) * h3a
 
-/-- The end of Step 7: with `t = D² + T` and `E = H + sD/(1+s)`, equation (3.6) is `K = H - D²s`, and then `K(T - E) - D = DΛ/(1+s)`. -/
+/-- The end of Step 7: with `t = D² + T` and `E = H + sD/(1+s)`, equation (8.5) is `K = H - D²s`, and then `K(T - E) - D = DΛ/(1+s)`. -/
 theorem step_7_end (H D K s : ℝ) (hD : 0 < D) (hs : 0 < s) :
     ((H + D - (H + s * D / (1 + s))) * (K - (D ^ 2 + (H + D))) + D * (D ^ 2 + (H + D) - (H + s * D / (1 + s))) = 0 ↔ K = H - D ^ 2 * s) ∧
     (H - D ^ 2 * s) * (H + D - (H + s * D / (1 + s))) - D = D * (H - 1 - s * (D ^ 2 + 1)) / (1 + s) := by
@@ -310,7 +310,7 @@ theorem rows_fixed (R : Real n x h) (hn : 6 ≤ n) (M : Real n (Pt H D s) (Fo H 
   · exact frm R M k (.s 3) (.s 9) (.s 10) (.s 11) (.s 0) (.f 16) (.f 1) (.f 13) (.f 0) (by ok) (by ok) rfl (by ok) (by ok) rfl
   · exact frm R M k (.s 7) (.s 9) (.s 11) (.A 0) (.s 0) (.f 19) (.f 1) (.f 0) (.f 2) (by ok) (by ok) rfl (by ok) (by ok) rfl
 
-/-- **The normal form of Section 3.3.** In each realization of `H_n`, `n ≥ 6`, there are a basis and the numbers `H`, `D`, `s` with (3.8) and `e₁ = e₂ = e₃ = 0` such that all vertices are positive multiples of the vectors
+/-- **The normal form of Section 8.3.** In each realization of `H_n`, `n ≥ 6`, there are a basis and the numbers `H`, `D`, `s` with (8.9) and `e₁ = e₂ = e₃ = 0` such that all vertices are positive multiples of the vectors
 that depend only on `(H, D, s)`, and all fixed rows are positive multiples of the printed forms (the row `E₃` for `n ≥ 8`). -/
 theorem normal_form (R : Real n x h) (hn : 6 ≤ n) : ∃ (g : E5 ≃ₗ[ℝ] E5) (H D s : ℝ),
     (0 < D ∧ 0 < s ∧ 1 < H ∧ 0 < H - 1 - s * (D ^ 2 + 1) ∧ 0 < (H + D) ^ 2 - D ∧ 0 < H * (H + D) - D ∧ 0 < H * (H + D) ^ 2 - 2 * H * D - D ^ 2) ∧

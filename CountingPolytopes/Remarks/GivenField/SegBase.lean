@@ -15,7 +15,7 @@ import CountingPolytopes.Remarks.GivenField.ProductUnique
 Let `Q` be a set of valid cells of the pair with the properties of `Part`, such that no further cap is `<= 0` at a cell of the product with one pair in `Q`. A cell of the product is valid if all its pairs are valid and one of them is in `Q`, for both signs. The two signs separate the segment coordinate. For the product the proof of the even case applies with cells of `Q` in place of the large columns: in each row `Q` has three columns, two of them neighbours. So two fixed vertices have different facets. An end of the segment is zero at all cells of one sign, and no other vertex is. A further cap is known from its zero cells by `ker`, and its hole cell shows that no other vertex has the same facets. The sum of the forms of the valid cells is positive at all vertices, and the sum of the forms that are zero at a vertex is positive at all others.
 
 === FIDELITY
-A step of the proof of `odd_dimensions` in `OddFieldCount.lean`, which is Theorem 8.4 of the paper for odd `d`. The printed proof takes the same way; nobody has compared this module with it line by line. No published result is assumed.
+A step of the proof of `odd_dimensions` in `OddFieldCount.lean`, which is Theorem 6.2 of the paper for odd `d`. The printed proof takes the same way; nobody has compared this module with it line by line. No published result is assumed.
 -/
 
 open Module

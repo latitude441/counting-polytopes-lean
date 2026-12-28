@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import CountingPolytopes.Remarks.TableObjects
 
 /-!
-# Section 4.2: the incidences of the rows 9, 10, 11, 12, 13, 14, 15 are identities (part of the theorem `incidences`)
+# Section 9.2: the incidences of the rows 9, 10, 11, 12, 13, 14, 15 are identities (part of the theorem `incidences`)
 
 === HAND PROOF
 Expansion of the values.

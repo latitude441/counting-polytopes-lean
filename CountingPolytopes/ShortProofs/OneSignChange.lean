@@ -13,7 +13,7 @@ A polynomial with one change of sign
 Let c₀, ..., c_{N-1} be real numbers and let m be an index such that cᵢ ≤ 0 for i < m, cᵢ ≥ 0 for i ≥ m, and at least one cᵢ with i < m is negative. Let p(t) = Σ cᵢ tⁱ. For 0 < s < t we compare p(s) / s^m with p(t) / t^m term by term. For i ≥ m the term cᵢ t^(i-m) does not decrease. For i < m the term cᵢ / t^(m-i) does not decrease, and it increases strictly if cᵢ < 0. So p(t) / t^m increases strictly, and p has at most one positive zero. This is the case of one change of sign in the rule of Descartes.
 
 === STATEMENTS
-* oneChange : the strict increase, multiplied out: p(s) t^m < p(t) s^m for 0 < s < t. It is a tool for Lemma 3.3 of "Projective uniqueness and the number of convex polytopes".
+* oneChange : the strict increase, multiplied out: p(s) t^m < p(t) s^m for 0 < s < t. It is a tool for Lemma 8.3 of "Projective uniqueness and the number of convex polytopes".
 -/
 
 /-! Descartes' rule for one sign change, in the form that the short proofs use: `p(t) / t ^ m` is strictly monotone. -/

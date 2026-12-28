@@ -15,7 +15,7 @@ import CountingPolytopes.Remarks.GivenField.BoxSystem
 Let `y + s e` be a cap of a box and let `y' = y + e` be the function of the cells with the sign `+`. The designated cells with this sign are the cells of the even case, so `y'` is a cap in the sense of the even case. The last designated cell shows that the value at the centre with the sign `-` is at most `1/8` in absolute value, because the coefficients of `y'` are at most `9/8` in absolute value. So `2 e ≤ -7/8`, and at a cell where the cap is not positive for some sign, `y'` is not positive. So the hole cells and zero cells of the cap are in the box, by the even case. A function that is zero at the designated cells and at the centre with the sign `+` is zero, also by the even case. So a cap is known from its zero cells. A linking cap is `H - 4` for the sign `+` and `H - 1` for the sign `-`, where `H` is the square of the distance to an integer point. The zero cells on the axes at distance 2 and at distance 1 give the two functions up to a factor. The boxes and the two linking caps are in different rows. The phantom is an ellipse with the centre in the middle of the free rows; its last coefficient avoids finitely many values.
 
 === FIDELITY
-A step of the proof of `odd_dimensions` in `OddFieldCount.lean`, which is Theorem 8.4 of the paper for odd `d`. The printed proof takes the same way; nobody has compared this module with it line by line. No published result is assumed.
+A step of the proof of `odd_dimensions` in `OddFieldCount.lean`, which is Theorem 6.2 of the paper for odd `d`. The printed proof takes the same way; nobody has compared this module with it line by line. No published result is assumed.
 -/
 
 open Module

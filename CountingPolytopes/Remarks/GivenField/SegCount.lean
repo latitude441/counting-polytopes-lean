@@ -12,10 +12,10 @@ import CountingPolytopes.Remarks.GivenField.BoxPoly
 `many_caps`: the columns can be chosen in given finite sets near the points of the clusters so that each box has `S` different caps, for each `S` with `S (2m+3)^(m(2m+3)) ≤ q^(m(2m+3))`. `cap_sft`: the same caps in other rows. `box_count`: `S` caps for each of `M` boxes and `A` fixed vertices, the two ends of the segment and the two linking caps among them, give `J` pairwise inequivalent projectively unique polytopes with `A + M` vertices, if `J (A + M S)^(4(m+1)+2) ≤ S^M`. Such a polytope has a realization over `L` if and only if `L` contains the columns.
 
 === HAND PROOF
-`many_caps`: use `generic_columns` with three functions `z`, `z ^ 2` and the sign at the places without a free column. The form at the centres of the clusters is the sphere plus `1/2 - s/2`, where `s` is the sign: it is `-1` at the centre with the sign `+` and `0` at the centre with the sign `-`. Then `few_choices` bounds the number of tuples with one cap. `box_count`: use `count_core'` of `Remarks/OneLeastField.lean`, the counting step of Theorem 1.2 that keeps the names of the vertices, with `hpoly`, `hpu` and `frame`. The form of the centre cell of a box is `-1` at the caps of the box and not negative at all other vertices. The field: `cols_in` and `chart_L`.
+`many_caps`: use `generic_columns` with three functions `z`, `z ^ 2` and the sign at the places without a free column. The form at the centres of the clusters is the sphere plus `1/2 - s/2`, where `s` is the sign: it is `-1` at the centre with the sign `+` and `0` at the centre with the sign `-`. Then `few_choices` bounds the number of tuples with one cap. `box_count`: use `count_core'` of `Remarks/OneLeastField.lean`, the counting step of Theorem 1.1 that keeps the names of the vertices, with `hpoly`, `hpu` and `frame`. The form of the centre cell of a box is `-1` at the caps of the box and not negative at all other vertices. The field: `cols_in` and `chart_L`.
 
 === FIDELITY
-A step of the proof of `odd_dimensions` in `OddFieldCount.lean`, which is Theorem 8.4 of the paper for odd `d`. The printed proof takes the same way; nobody has compared this module with it line by line. No published result is assumed.
+A step of the proof of `odd_dimensions` in `OddFieldCount.lean`, which is Theorem 6.2 of the paper for odd `d`. The printed proof takes the same way; nobody has compared this module with it line by line. No published result is assumed.
 -/
 
 open Module

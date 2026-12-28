@@ -15,7 +15,7 @@ import CountingPolytopes.Remarks.GivenField.ProductLeast
 `frame`: by the frame of the product the maps agree up to a factor `r` on the functions without the sign. The sum of the two ends is twice the constant function, and the images of the ends under the injective map are independent. So the factors at the ends are `r`. `cols_in`: restrict the map to the functions without the sign and use the statement for the product. `chart_L`: take the sum of the forms of the valid cells as the height.
 
 === FIDELITY
-A step of the proof of `odd_dimensions` in `OddFieldCount.lean`, which is Theorem 8.4 of the paper for odd `d`. The printed proof takes the same way; nobody has compared this module with it line by line. No published result is assumed.
+A step of the proof of `odd_dimensions` in `OddFieldCount.lean`, which is Theorem 6.2 of the paper for odd `d`. The printed proof takes the same way; nobody has compared this module with it line by line. No published result is assumed.
 -/
 
 open Module

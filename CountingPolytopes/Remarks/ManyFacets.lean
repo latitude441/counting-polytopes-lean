@@ -14,13 +14,13 @@ The count for polytopes with many facets
 1. The finite form of the count (`count_choice`) keeps the choice: each polytope has, up to a linear isomorphism and positive factors, the forced vectors, the linking caps for odd d, and one cap in each of M disjoint boxes of the free region.
 2. Let t be a cell of the free region in no box. Its form is nonnegative at all vertices: at the forced vectors, because t is in no hole of a pair cap; at the caps, because a cap has a value ≤ 0 only in its box. The form is determined up to a factor by its zeros at the polygon vertices (`form_eq`). So its zero set is a face, and the vectors of this face span a hyperplane: it is a facet (`facet_of`). Different cells give different facets (`cell_inj`).
 3. The free region has at least n (n - 56)^m cells, with m + 1 = ⌊d/2⌋ (`card_fr`). A box has at most (300(m+1)q)^(m+1) cells (`card_bx`), and M (300(m+1)q)^(m+1) ≤ (n/16)^(m+1). For n ≥ 200 at least (n/2)^(m+1) cells remain (`many_cells`).
-4. The arithmetic of Theorem 1.2 gives n > N/P with P that depends only on d and ε. So c = (1/(2P))^⌊d/2⌋.
+4. The arithmetic of Theorem 1.1 gives n > N/P with P that depends only on d and ε. So c = (1/(2P))^⌊d/2⌋.
 
 === STATEMENTS AND FIDELITY
 Reader verdicts:
-- `CountingPolytopes.ManyFacets.count_many_facets`: SAME, Proposition 7.10: The same count, each polytope has at least c N^floor(d/2) facets, c chosen before N.
+- `CountingPolytopes.ManyFacets.count_many_facets`: SAME, Proposition 5.10: The same count, each polytope has at least c N^floor(d/2) facets, c chosen before N.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
-Printed text (Proposition 7.10): "Let $d\ge4$ and $\varepsilon>0$. There is a number $c>0$ such that for all sufficiently large $N$ there are at least $N^{(d(\lfloor d/2\rfloor-1)-\varepsilon)N}$ projectively unique $d$-polytopes with exactly $N$ vertices and at least $c\,N^{\lfloor d/2\rfloor}$ facets, no two of them combinatorially equivalent."
+Printed text (Proposition 5.10): "Let $d\ge4$ and $\varepsilon>0$. There is a number $c>0$ such that for all sufficiently large $N$ there are at least $N^{(d(\lfloor d/2\rfloor-1)-\varepsilon)N}$ projectively unique $d$-polytopes with exactly $N$ vertices and at least $c\,N^{\lfloor d/2\rfloor}$ facets, no two of them combinatorially equivalent."
 * facets v : the number of the faces Z of v for which the vectors (1, v i), i in Z, have the rank d. For a d-polytope these are the faces of dimension d - 1.
 * count_many_facets : for d ≥ 4 and ε > 0 there are c > 0 and N0 so that for all N ≥ N0 there are K ≥ N^((d(⌊d/2⌋-1)-ε)N) projectively unique d-polytopes with exactly N vertices, pairwise not combinatorially equivalent, each with at least c N^⌊d/2⌋ facets. The constant c depends on d and ε. No hypothesis.
 -/

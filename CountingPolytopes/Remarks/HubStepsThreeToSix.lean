@@ -5,17 +5,17 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Library.HubSix.Closure
 
 /-!
-# Section 3.3 of "Projective uniqueness and the number of convex polytopes": Steps 3 to 6 in each realization
+# Section 8.3 of "Projective uniqueness and the number of convex polytopes": Steps 3 to 6 in each realization
 
 === HAND PROOF
 Step 3. The form `C = (c; T-E, K(T-E); -D, -DE)` is 0 at `h₂ = (0;0,0;-E,1)`, `k₁ = (0;-K,1;0,0)` and `y₂ = (0;-D,0;-T,1)`, for each number `c`. The rows `f₁` and `J` contain these three vertices and `y₃, y₇, y₈`, and
-the three are independent. So `C` is 0 at `y₃, y₇, y₈`. At `y₃ = (0;-t,1;-t,1)` this is the equation (3.5).
+the three are independent. So `C` is 0 at `y₃, y₇, y₈`. At `y₃ = (0;-t,1;-t,1)` this is the equation (8.5).
 Step 4. `y₄` is in the span of `Z₂, Z₃, y₃` and on `f₂` and `A`.
 Step 5. `G₂` is 0 at `k₁, k₂, A₀, y₄` and positive at `A₁`. The vertex `y₅` is on the independent rows `A, A', G₁, G₂` and off `f₄`; the printed vector is 0 on these rows and positive on `f₄`.
 Step 6. `y₆` is in the span of `Z₁, y₄, y₅`, and `α = q₀ = q₁` there. The printed combination has these properties, and its coordinate `q₁` is `D⁴(H-K) > 0`.
 
 === FIDELITY
-Printed text (Section 3.3, Step 3): "The rows f_1 and J contain h_2,k_1,y_2,y_3,y_7,y_8. So y_3,y_7,y_8 are in the span of h_2,k_1,y_2. The form (0; T-E,K(T-E); -D,-DE) is 0 at these three vertices. So it is 0 at y_3:
+Printed text (Section 8.3, Step 3): "The rows f_1 and J contain h_2,k_1,y_2,y_3,y_7,y_8. So y_3,y_7,y_8 are in the span of h_2,k_1,y_2. The form (0; T-E,K(T-E); -D,-DE) is 0 at these three vertices. So it is 0 at y_3:
 (T-E)(K-t)+D(t-E)=0." (Step 7): "Let c be the number such that C=(c; T-E,K(T-E); -D,-DE) is 0 at Z_3. By Step 3, C is 0 at y_7 and y_8".
 (Step 4): "With G=T^2(t-T)+T^2-D(t-T)-D+D^3 this gives y_4 = ((H-1)(T^2-D); -G, 0; -(G+HD^2), D^2)."
 (Step 5): "G_2=(0;0,0;D^2,G+HD^2). [...] y_5=((H-1)(T^2-D)-D^2(H-K); -(G+HD^2), D^2; -(G+HD^2), D^2)."
@@ -24,7 +24,7 @@ Lean: `steps_3_to_6`: in each realization of `H_n` (`n ≥ 6`) with the coordina
 vertices and the form are positive multiples of the printed vectors (`Pm u P`: `u = r P` with `r > 0`). The library names are `s 0 = h₁`, `s 1 = h₂`, `s 2 = k₁`, `s 3 = k₂`, `s j = y_{j-2}` for `4 ≤ j ≤ 14`, `f 12 = G₂`.
 The coordinates `0, …, 4` are `α, p₀, p₁, q₀, q₁`. The number `c` is arbitrary, so the statement on `C` contains the one of Step 7.
 Reader verdicts:
-- `CountingPolytopes.HubStepsThreeToSix.steps_3_to_6`: WEAKER, Section 3.3, Steps 3 to 6; the form C at y_7 and y_8: Missing: the form Z of Step 3 (`HubSteps.normal_form` gives it) and in Step 4 the expression of y_4 by Z_2, Z_3 and y_3 (`HubSteps.steps_4_to_6` gives it). All other results of Steps 3 to 6 and the form C at y_7, y_8 are there, in the basis of Section 3.2.
+- `CountingPolytopes.HubStepsThreeToSix.steps_3_to_6`: WEAKER, Section 8.3, Steps 3 to 6; the form C at y_7 and y_8: Missing: the form Z of Step 3 (`HubSteps.normal_form` gives it) and in Step 4 the expression of y_4 by Z_2, Z_3 and y_3 (`HubSteps.steps_4_to_6` gives it). All other results of Steps 3 to 6 and the form C at y_7, y_8 are there, in the basis of Section 8.2.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
 -/
 

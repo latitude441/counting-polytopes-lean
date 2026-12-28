@@ -10,27 +10,27 @@ import Library.CapsAllDims.Pack
 /-!
 # Hand proof and fidelity statement
 
-Lemma 7.5 of "Projective uniqueness and the number of convex polytopes": one vector in each of M disjoint boxes
+Lemma 5.5 of "Projective uniqueness and the number of convex polytopes": one vector in each of M disjoint boxes
 
 === HAND PROOF
-Printed: Lemma 7.5. Let Rθ ≤ 1/(10k) and M ≤ ⌊L/(3R)⌋^k. If δ = 1, let also R ≥ 2 and M ≥ 2. We take M of these boxes. For δ = 0 we choose a vector as in Lemma 7.1 in each box. For δ = 1 we take the linking caps b_c in the first two boxes Q(c) and choose a vector as in Lemma 7.2 in each other box. These M vectors are admissible.
+Printed: Lemma 5.5. Let Rθ ≤ 1/(10k) and M ≤ ⌊L/(3R)⌋^k. If δ = 1, let also R ≥ 2 and M ≥ 2. We take M of these boxes. For δ = 0 we choose a vector as in Lemma 5.1 in each box. For δ = 1 we take the linking caps b_c in the first two boxes Q(c) and choose a vector as in Lemma 5.2 in each other box. These M vectors are admissible.
 Here n ≥ 200 is a prime number, L = ⌊n/16⌋ and h_0 = (n+1)/2. The set Ω_0 consists of the t with t_1 in h_0 + {0, ..., L-1} and t_l in {0, ..., L-1} for l ≥ 2. "These boxes" are ⌊L/(3R)⌋^k disjoint boxes in Ω_0 that are fixed for given n and R.
 
 1. The boxes. Divide {0, ..., L-1} into ⌊L/(3R)⌋ blocks of length 3R. Let the centre of a box have, at each place, the residue number ⌊3R/2⌋ in one of these blocks, and add h_0 at the first place. An integer a with |a| < 3R/2 satisfies 0 ≤ ⌊3R/2⌋ + a < 3R. So all cells of the box are in the chosen blocks, and the box is in Ω_0. Two boxes with a common cell have the same block at each place, so they are equal.
 
 2. Ω_0 is in the free region. For t in Ω_0 and l ≥ 2 the class t_1 - 3 t_l is between h_0 - 3(L-1) ≥ 52 and h_0 + L - 1 ≤ n - 5, because n ≥ 200.
 
-3. The holes. All vectors have h > 0. By Lemmas 7.1, 7.2 and 7.3 the form of the centre is negative at the vector, and each cell with a form ≤ 0 at the vector is over its box. For the linking caps this uses 2 < 3R/2. The boxes are disjoint and in the free region. This is (i) of Definition 5.2.
+3. The holes. All vectors have h > 0. By Lemmas 5.1, 5.2 and 5.3 the form of the centre is negative at the vector, and each cell with a form ≤ 0 at the vector is over its box. For the linking caps this uses 2 < 3R/2. The boxes are disjoint and in the free region. This is (i) of Definition 3.2.
 
 4. The zero cells are valid. Let the form of a cell be 0 at one of the vectors. By step 3 the cell is over the box of this vector. So it is in the free region, and it is in no hole of a pair cap. If it were in the hole of another vector, then it would be over a second box, which is not possible. It is not in the hole of the vector itself, because the form is 0 there. So the cell is valid.
 
-5. By Lemmas 7.1, 7.2 and 7.3 there are d cells with independent forms that are 0 at the vector. By step 4 they are valid. This is (ii). For a linking cap and each sign, Lemma 7.3 gives 2k such cells with independent forms T_t, u > 0, and y, y' independent for two different centres. This is (iii).
+5. By Lemmas 5.1, 5.2 and 5.3 there are d cells with independent forms that are 0 at the vector. By step 4 they are valid. This is (ii). For a linking cap and each sign, Lemma 5.3 gives 2k such cells with independent forms T_t, u > 0, and y, y' independent for two different centres. This is (iii).
 
 === STATEMENTS
-* families_even_paper : Lemma 7.5 for d = 2k, k = m + 1, R ≥ 1. * families_odd_paper : Lemma 7.5 for d = 2k + 1, R ≥ 2, M ≥ 2 and n odd.
-Each statement says: there are ⌊L/(3R)⌋^k centres c with disjoint boxes in Ω_0, such that for each choice of M of them (an injective map σ from the numbers 0, ..., M-1) and each choice of the vectors as in the lemma, the M vectors are admissible. "A vector as in Lemma 7.1" is a vector of the ray `capRay` for a choice of the offsets in `Ch`, and "a vector as in Lemma 7.2" is a vector of the ray `capRayO` for a choice in `ChO`. `Short.Link.cap c` is the linking cap b_c.
-The conclusion gives the printed form of Definition 5.2 (`AdmPE`, `AdmPO`) and the equivalent kernel form (`AdmE`, `AdmO`), which Proposition 5.5 and Theorem 6.1 use.
-* boxes : step 1. * om0_free : step 2. * adm_even_gen, adm_odd_gen : steps 3 and 4. * link_props : Lemma 7.3 in the form of steps 3 and 5.
+* families_even_paper : Lemma 5.5 for d = 2k, k = m + 1, R ≥ 1. * families_odd_paper : Lemma 5.5 for d = 2k + 1, R ≥ 2, M ≥ 2 and n odd.
+Each statement says: there are ⌊L/(3R)⌋^k centres c with disjoint boxes in Ω_0, such that for each choice of M of them (an injective map σ from the numbers 0, ..., M-1) and each choice of the vectors as in the lemma, the M vectors are admissible. "A vector as in Lemma 5.1" is a vector of the ray `capRay` for a choice of the offsets in `Ch`, and "a vector as in Lemma 5.2" is a vector of the ray `capRayO` for a choice in `ChO`. `Short.Link.cap c` is the linking cap b_c.
+The conclusion gives the printed form of Definition 3.2 (`AdmPE`, `AdmPO`) and the equivalent kernel form (`AdmE`, `AdmO`), which Proposition 3.5 and Theorem 4.1 use.
+* boxes : step 1. * om0_free : step 2. * adm_even_gen, adm_odd_gen : steps 3 and 4. * link_props : Lemma 5.3 in the form of steps 3 and 5.
 * adm_even_boxes, adm_odd_boxes : the lemma for any disjoint boxes in the free region.
 Differences from the paper.
 1. The paper fixes the boxes. Lean says that boxes with the printed properties exist and proves the lemma for all choices from them.
@@ -173,7 +173,7 @@ theorem adm_odd_gen (B : κ → Ce (m + 1) n → Prop) (c1 : ∀ i t, B i t → 
   exact ⟨ht, ne, fun i j s h h' => c2 i j s.1 (box i s h.le) (box j s h'.le), fun i s h => c1 i s.1 (box i s h.le),
     fun i x h => ker i x fun s hs => h s (val i s hs) hs, a, b, lk a (.inl rfl), lk b (.inr rfl), hab⟩
 
-/-- what the proof uses of the linking cap `b_c` (Lemma 7.3) -/
+/-- what the proof uses of the linking cap `b_c` (Lemma 5.3) -/
 theorem link_props [NeZero n] {k R : ℕ} (hk : 1 ≤ k) (hn : 55 ≤ n) (ho : Odd n) (hR : 2 ≤ R) (c : Ce k n) :
     0 < 2 * (Short.Link.cap c).1.2 + (Short.Link.cap c).2 ∧ TO (c, false) (Short.Link.cap c) < 0 ∧ (∀ s : Ce k n × Bool, TO s (Short.Link.cap c) ≤ 0 → InBox R c s.1) ∧
     (∀ x : Sp k × ℝ, (∀ s : Ce k n × Bool, TO s (Short.Link.cap c) = 0 → TO s x = 0) → ∃ r : ℝ, x = r • Short.Link.cap c) ∧ (Short.Link.cap c).2 ≠ 0 ∧
@@ -204,9 +204,9 @@ theorem link_props [NeZero n] {k R : ℕ} (hk : 1 ≤ k) (hn : 55 ≤ n) (ho : O
   · intro x hx
     exact ker_line _ f1 i1 (fun e => n1 (by rw [e, map_zero])) (fun p => by rw [Short.Link.minus_projection]; exact (z p.1 p.2).2) x fun p => hx _ (z p.1 p.2).2
 
-/-! ## 3. Lemma 7.5 -/
+/-! ## 3. Lemma 5.5 -/
 
-/-- Lemma 7.5 for any disjoint boxes in the free region, even `d` -/
+/-- Lemma 5.5 for any disjoint boxes in the free region, even `d` -/
 theorem adm_even_boxes [NeZero n] {R : ℕ} (hR : 1 ≤ R) (hr : (R : ℝ) * th n ≤ 1 / (10 * ((m + 1 : ℕ) : ℝ))) (c : κ → Ce (m + 1) n) (c1 : ∀ i t, InBox R (c i) t → Fr t)
     (c2 : ∀ i j t, InBox R (c i) t → InBox R (c j) t → i = j) (w : κ → Sp (m + 1)) (hw : ∀ i, ∃ e ∈ Ch (m + 1) R, w i ∈ capRay R (c i) e) : AdmE n w := by
   choose e he hw using hw
@@ -214,7 +214,7 @@ theorem adm_even_boxes [NeZero n] {R : ℕ} (hR : 1 ≤ R) (hr : (R : ℝ) * th 
   exact adm_even_gen (fun i => InBox R (c i)) c1 c2 w (fun i => (props i).1) (fun i => ⟨c i, (hw i).2⟩) (fun i => (props i).2.1) fun i x hx =>
     (props i).2.2.1 x fun l b => hx _ ((hw i).1 l b)
 
-/-- Lemma 7.5 for any disjoint boxes in the free region, odd `d`; `a` and `b` are the names of the two boxes with the linking caps -/
+/-- Lemma 5.5 for any disjoint boxes in the free region, odd `d`; `a` and `b` are the names of the two boxes with the linking caps -/
 theorem adm_odd_boxes [NeZero n] (hn : 55 ≤ n) (ho : Odd n) {R : ℕ} (hR : 2 ≤ R) (hr : (R : ℝ) * th n ≤ 1 / (10 * ((m + 1 : ℕ) : ℝ))) (c : κ → Ce (m + 1) n)
     (c1 : ∀ i t, InBox R (c i) t → Fr t) (c2 : ∀ i j t, InBox R (c i) t → InBox R (c j) t → i = j) (w : κ → Sp (m + 1) × ℝ) (a b : κ) (hab : a ≠ b)
     (wa : w a = Short.Link.cap (c a)) (wb : w b = Short.Link.cap (c b)) (hw : ∀ i, i ≠ a → i ≠ b → ∃ e ∈ ChO (m + 1) R, w i ∈ capRayO R (c i) e.1 e.2) : AdmO n w := by
@@ -239,7 +239,7 @@ theorem adm_odd_boxes [NeZero n] (hn : 55 ≤ n) (ho : Odd n) {R : ℕ} (hR : 2 
     have self : ∀ i, InBox R (c i) (c i) := fun i => (all i).2.2.1 (c i, false) (all i).2.1.le
     exact c2 a b _ (self a) (h ▸ self b)
 
-/-- **Lemma 7.5, even `d = 2k`, `k = m + 1`, for each integer `R ≥ 1` with `Rθ ≤ 1/(10k)`.** -/
+/-- **Lemma 5.5, even `d = 2k`, `k = m + 1`, for each integer `R ≥ 1` with `Rθ ≤ 1/(10k)`.** -/
 theorem families_even_paper [NeZero n] (hn : 200 ≤ n) {R : ℕ} (hR : 1 ≤ R) (hr : (R : ℝ) * th n ≤ 1 / (10 * ((m + 1 : ℕ) : ℝ))) :
     ∃ c : Fin ((n / 16 / (3 * R)) ^ (m + 1)) → Ce (m + 1) n,
       (∀ i t, InBox R (c i) t → Om0 t) ∧ (∀ i j t, InBox R (c i) t → InBox R (c j) t → i = j) ∧
@@ -250,7 +250,7 @@ theorem families_even_paper [NeZero n] (hn : 200 ≤ n) {R : ℕ} (hR : 1 ≤ R)
   have := adm_even_boxes hR hr (fun i => c (σ i)) (fun i t h => om0_free hn (h1 _ t h)) (fun i j t h h' => hσ (h2 _ _ t h h')) w hw
   exact ⟨(admE_iff w).1 this, this⟩
 
-/-- **Lemma 7.5, odd `d = 2k + 1`, for each integer `R ≥ 2` with `Rθ ≤ 1/(10k)`.** The first two boxes get their linking caps. -/
+/-- **Lemma 5.5, odd `d = 2k + 1`, for each integer `R ≥ 2` with `Rθ ≤ 1/(10k)`.** The first two boxes get their linking caps. -/
 theorem families_odd_paper [NeZero n] (hn : 200 ≤ n) (ho : Odd n) {R : ℕ} (hR : 2 ≤ R) (hr : (R : ℝ) * th n ≤ 1 / (10 * ((m + 1 : ℕ) : ℝ))) :
     ∃ c : Fin ((n / 16 / (3 * R)) ^ (m + 1)) → Ce (m + 1) n,
       (∀ i t, InBox R (c i) t → Om0 t) ∧ (∀ i j t, InBox R (c i) t → InBox R (c j) t → i = j) ∧

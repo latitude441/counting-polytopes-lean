@@ -8,10 +8,10 @@ import CountingPolytopes.Remarks.HubPrinted
 /-!
 # Hand proof and fidelity statement
 
-The number `ω = H - 1` of Section 3 is a zero of `R55`, and `D` and `s` are in `ℚ(ω)`
+The number `ω = H - 1` of Section 8 is a zero of `R55`, and `D` and `s` are in `ℚ(ω)`
 
 === HAND PROOF
-Let Φ, Ψ be the polynomials (A1), (A2) (`N5`, `N6` in the library), and let H > 1, D > 0, Θ > 0, e₁ = e₂ = e₃ = 0, ω = H - 1. By (3.14), Φ(ω, D) = Ψ(ω, D) = 0 and s = b₁/a₁ with a₁ > 0.
+Let Φ, Ψ be the polynomials (A1), (A2) (`N5`, `N6` in the library), and let H > 1, D > 0, Θ > 0, e₁ = e₂ = e₃ = 0, ω = H - 1. By (8.14), Φ(ω, D) = Ψ(ω, D) = 0 and s = b₁/a₁ with a₁ > 0.
 1. There are polynomials U, V in ω and D with integer coefficients and U Φ + V Ψ = q R55, where q = (ω+1)^23 (ω^4 + 6ω^3 + 13ω^2 + 9ω + 2)^2 is a polynomial in ω alone with positive coefficients
    (`check1`; this is the resultant with respect to D without a common factor). So q(ω) R55(ω) = 0. As ω > 0, q(ω) > 0. So R55(ω) = 0 (`omega_of`).
 2. There are U₁, V₁ with U₁ Φ + V₁ Ψ = S₀(ω) + S₁(ω) D (`check2`; the first subresultant). So S₀(ω) + S₁(ω) D = 0. The value S₁(ω) is positive: interval arithmetic with an interval for ω of length less
@@ -19,12 +19,12 @@ Let Φ, Ψ be the polynomials (A1), (A2) (`N5`, `N6` in the library), and let H 
 3. How Lean checks 1 and 2 (`comb`). The difference M of both sides is a list of rows (one for each power of D) of integers. The sum of the absolute values of all entries of M is at most the same expression with
    sums of absolute values in the place of the polynomials (`tot_add`, `tot_mul`). This number is less than B = 2^200. The value of each row at ω = B is 0. A polynomial with |coefficients| < B and the value 0 at B is 0:
    B divides the constant term, so this term is 0; divide by ω and go on (`zero_of_evI`).
-4. The coefficients of R55 change their sign once. So R55 has at most one positive zero (`one_zero`, `IsOmega.eq`), and the solution (H, D, s) of Lemma 3.3 gives one (`existsUnique_omega`).
+4. The coefficients of R55 change their sign once. So R55 has at most one positive zero (`one_zero`, `IsOmega.eq`), and the solution (H, D, s) of Lemma 8.3 gives one (`existsUnique_omega`).
 
 === STATEMENTS AND FIDELITY
 Reader verdicts. `existsUnique_omega`: no printed statement corresponds to it; it gives the number for the other theorems.
-The statements and their definitions were read alone and then compared with the text of the proposition. The paper prints this text as Proposition 4.11.
-Source: Proposition 4.11, the least field of the polytopes `ℋ_n` of Section 3, part (a). The text uses the simple zero of the resultant for D ∈ ℚ(ω); the proof here gives D by a formula.
+The statements and their definitions were read alone and then compared with the text of the proposition. The paper prints this text as Proposition 9.11.
+Source: Proposition 9.11, the least field of the polytopes `ℋ_n` of Section 8, part (a). The text uses the simple zero of the resultant for D ∈ ℚ(ω); the proof here gives D by a formula.
 * IsOmega w : w > 0 and w is a zero of `R55`.
 * existsUnique_omega : there is exactly one such number.
 * state_mem : let H > 1, D > 0, Θ = H(H+D)^2 - 2HD - D^2 > 0 and e₁ = e₂ = e₃ = 0. Each subfield of ℝ that contains H - 1 contains H, D and s.

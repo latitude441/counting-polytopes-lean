@@ -13,10 +13,10 @@ import Library.CompanionPaper.ManyTypesPerField
 `box_count`: `S` caps for each of `M` boxes and `A` fixed vertices give `Q` pairwise inequivalent projectively unique polytopes with `A + M` vertices, if `Q (A + M S)^(4(m+1)) ≤ S^M`. Such a polytope has a realization over `L` if and only if `L` contains the columns.
 
 === HAND PROOF
-Use `count_core'` of `Remarks/OneLeastField.lean`, the counting step of Theorem 1.2 that keeps the names of the vertices, with `hpoly`, `hpu` and `frame`; the form of the centre cell of a box is `-1` at the caps of the box and not negative at all other vertices. The field: `cols_in` and `chart_L`.
+Use `count_core'` of `Remarks/OneLeastField.lean`, the counting step of Theorem 1.1 that keeps the names of the vertices, with `hpoly`, `hpu` and `frame`; the form of the centre cell of a box is `-1` at the caps of the box and not negative at all other vertices. The field: `cols_in` and `chart_L`.
 
 === FIDELITY
-A step of the proof of `even_dimensions` in `GivenFieldCount.lean`, which is Theorem 8.4 of the paper for even `d`. The printed proof takes the same way; nobody has compared this module with it line by line. No published result is assumed.
+A step of the proof of `even_dimensions` in `GivenFieldCount.lean`, which is Theorem 6.2 of the paper for even `d`. The printed proof takes the same way; nobody has compared this module with it line by line. No published result is assumed.
 -/
 
 open Module

@@ -17,7 +17,7 @@ The abstract count of simplicial polytopes
 5. A combinatorial equivalence between two of these polytopes is determined, as far as it matters, by the images of the A fixed vertices. So each class has at most (A + M)^A members, and there are at least S^M / (A + M)^A classes.
 
 === STATEMENTS AND FIDELITY
-An auxiliary module: the statements are steps of the proof of Theorem 7.11. They were not read by an independent reader.
+An auxiliary module: the statements are steps of the proof of Theorem 5.11. They were not read by an independent reader.
 * simp_count : the statement of steps 1 to 5 with all hypotheses named. It is auxiliary.
 -/
 

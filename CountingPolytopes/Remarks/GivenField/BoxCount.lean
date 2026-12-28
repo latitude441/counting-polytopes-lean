@@ -14,7 +14,7 @@ import CountingPolytopes.Remarks.GivenField.BoxSystem
 Use `generic_columns` with the sphere as the form at the centres of the clusters, and `few_choices` for the number of tuples with one cap. A shift of the rows is a linear bijection of the forms.
 
 === FIDELITY
-A step of the proof of `even_dimensions` in `GivenFieldCount.lean`, which is Theorem 8.4 of the paper for even `d`. The printed proof takes the same way; nobody has compared this module with it line by line. No published result is assumed.
+A step of the proof of `even_dimensions` in `GivenFieldCount.lean`, which is Theorem 6.2 of the paper for even `d`. The printed proof takes the same way; nobody has compared this module with it line by line. No published result is assumed.
 -/
 
 open Module

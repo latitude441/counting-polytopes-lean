@@ -22,7 +22,7 @@ Let `r = d - 4`. We can suppose that `ε ≤ 1`.
 Printed text: "Let d ≥ 4, let F ⊂ ℝ be a number field and let ε > 0. For all sufficiently large N there are at least N^((4-ε)N) combinatorial types of projectively unique d-polytopes with exactly N vertices and with the least field F.
 For F = ℚ each of these types has a realization with rational coordinates."
 * `types_with_field` : the first sentence. A number field in `ℝ` is a subfield `F` of `ℝ` of finite degree over `ℚ`. The types are given as a list of `k ≥ N^((4-ε)N)` polytopes with the vertex set `Fin N`, no two of them combinatorially
-  equivalent. The least field is written out as in Section 4.6: for each subfield `L` of `ℝ`, some polytope that is combinatorially equivalent to `v t` has all vertex coordinates in `L` if and only if `F ⊆ L`.
+  equivalent. The least field is written out as in Section 2: for each subfield `L` of `ℝ`, some polytope that is combinatorially equivalent to `v t` has all vertex coordinates in `L` if and only if `F ⊆ L`.
   `N0` depends on `d`, `F` and `ε`. No difference from the text.
 * `rational_types` : the second sentence, as a count: at least `N^((4-ε)N)` types with a polytope whose coordinates are rational numbers.
 No published result is assumed.
@@ -116,7 +116,7 @@ theorem base_bound (r : ℕ) {δ : ℝ} (h0 : 0 < δ) (h1 : δ ≤ 1) : ∃ N0 :
 
 HAND PROOF. Steps 1 to 3 at the head of the file: `d - 4` pyramids in succession over the 4-polytopes with `N - (d - 4)` vertices of Proposition 11.6 of the companion paper.
 
-FIDELITY. No difference from the text; the last line of the statement of the properties is the definition of the least field in Section 4.6. -/
+FIDELITY. No difference from the text; the last line of the statement of the properties is the definition of the least field in Section 2. -/
 theorem types_with_field (d : ℕ) (hd : 4 ≤ d) (F : Subfield ℝ) (hF : FiniteDimensional ℚ F) (ε : ℝ) (hε : 0 < ε) : ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N →
     ∃ (k : ℕ) (v : Fin k → Fin N → Fin d → ℝ), (N : ℝ) ^ ((4 - ε) * N) ≤ k ∧
       (∀ t, PU6.IsPolytope (v t) ∧ PU6.ProjectivelyUnique (v t) ∧

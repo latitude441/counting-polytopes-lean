@@ -7,33 +7,33 @@ import CountingPolytopes.ShortProofs.BoxCaps
 /-!
 # Hand proof and fidelity statement
 
-Lemma 7.2 of "Projective uniqueness and the number of convex polytopes": caps in a box, odd dimension
+Lemma 5.2 of "Projective uniqueness and the number of convex polytopes": caps in a box, odd dimension
 
 === HAND PROOF
-Printed: Lemma 7.2. Let δ = 1. Let the points p_(m,±) = c ± R e_m + a_(m,±) be given, and let p' = c + a' with |a'_m| ≤ ηR for all m. There is exactly one ray of vectors w = (y; u; h) with T_(p,1)(w) = 0 for the 2k points p, T_(p',-1)(w) = 0 and T_(c,1)(w) < 0. These d forms are independent. Each cell (t, σ) with T_(t,σ)(w) ≤ 0 has t in Q(c). We have h > 0, and y is a positive multiple of the y in Lemma 7.1.
+Printed: Lemma 5.2. Let δ = 1. Let the points p_(m,±) = c ± R e_m + a_(m,±) be given, and let p' = c + a' with |a'_m| ≤ ηR for all m. There is exactly one ray of vectors w = (y; u; h) with T_(p,1)(w) = 0 for the 2k points p, T_(p',-1)(w) = 0 and T_(c,1)(w) < 0. These d forms are independent. Each cell (t, σ) with T_(t,σ)(w) ≤ 0 has t in Q(c). We have h > 0, and y is a positive multiple of the y in Lemma 5.1.
 Here R ≥ 1 is an integer with Rθ ≤ 1/(10k), η = 1/(100k), and the entries of the vectors a_(m,±) have absolute value at most ηR.
 
-1. We have T_(t,1)(y; u; h) = T_t(y; h - u) and T_(t,-1)(y; u; h) = T_t(y; h - u) + 2u. So the conditions at the 2k points and at c say that (y; h - u) is on the ray of Lemma 7.1. Scale w such that (y; h - u) is the vector w_0 of this ray with T_c(w_0) = -1.
+1. We have T_(t,1)(y; u; h) = T_t(y; h - u) and T_(t,-1)(y; u; h) = T_t(y; h - u) + 2u. So the conditions at the 2k points and at c say that (y; h - u) is on the ray of Lemma 5.1. Scale w such that (y; h - u) is the vector w_0 of this ray with T_c(w_0) = -1.
 
-2. The last condition is 2u = -T_(p')(w_0). By Lemma 7.1 (c) this number is positive. So w is determined, and there is exactly one ray.
+2. The last condition is 2u = -T_(p')(w_0). By Lemma 5.1 (c) this number is positive. So w is determined, and there is exactly one ray.
 
-3. A common zero of the d forms has (y; h - u) = s w_0 for a number s by Lemma 7.1, and then 2u = -s T_(p')(w_0). So it is s times w. If T_(c,1) is negative at it, then s > 0.
+3. A common zero of the d forms has (y; h - u) = s w_0 for a number s by Lemma 5.1, and then 2u = -s T_(p')(w_0). So it is s times w. If T_(c,1) is negative at it, then s > 0.
 
-4. The d forms are independent. In a linear relation evaluate at the vector with y = 0, h - u = 0 and 2u = 1. The forms with the sign + are 0 there and the form of (p', -1) is 1. So the coefficient of the last form is 0. The other 2k forms are independent on the vectors with u = 0 by Lemma 7.1. So all coefficients are 0.
+4. The d forms are independent. In a linear relation evaluate at the vector with y = 0, h - u = 0 and 2u = 1. The forms with the sign + are 0 there and the form of (p', -1) is 1. So the coefficient of the last form is 0. The other 2k forms are independent on the vectors with u = 0 by Lemma 5.1. So all coefficients are 0.
 
-5. Let T_(t,σ)(w) ≤ 0. Since u > 0, T_t(w_0) ≤ T_(t,σ)(w) ≤ 0. By Lemma 7.1 (a), t is in Q(c).
+5. Let T_(t,σ)(w) ≤ 0. Since u > 0, T_t(w_0) ≤ T_(t,σ)(w) ≤ 0. By Lemma 5.1 (a), t is in Q(c).
 
-6. The height is h = h(w_0) + u > 0 by Lemma 7.1 (d). The vector y is the y of w_0, and each vector of the ray of Lemma 7.1 is a positive multiple of w_0.
+6. The height is h = h(w_0) + u > 0 by Lemma 5.1 (d). The vector y is the y of w_0, and each vector of the ray of Lemma 5.1 is a positive multiple of w_0.
 
 === STATEMENTS
-* box_odd_paper : the printed Lemma 7.2 for each k ≥ 1, each integer R ≥ 1 with Rθ ≤ 1/(10k), and all offsets of absolute value at most R/(100k). The conclusion says: the d = 2k + 1 forms are independent; there is a vector w with T_(c,+)(w) = -1 at which they are 0; each common zero is a multiple of w; each common zero with T_(c,+) < 0 is a positive multiple of w; each cell with a form ≤ 0 at w is over the box; 2u > 0; 2h > 0; and for each vector w0 of the ray of Lemma 7.1 the y of w is a positive multiple of the y of w0.
+* box_odd_paper : the printed Lemma 5.2 for each k ≥ 1, each integer R ≥ 1 with Rθ ≤ 1/(10k), and all offsets of absolute value at most R/(100k). The conclusion says: the d = 2k + 1 forms are independent; there is a vector w with T_(c,+)(w) = -1 at which they are 0; each common zero is a multiple of w; each common zero with T_(c,+) < 0 is a positive multiple of w; each cell with a form ≤ 0 at w is over the box; 2u > 0; 2h > 0; and for each vector w0 of the ray of Lemma 5.1 the y of w is a positive multiple of the y of w0.
 * ptO : the d signed cells. `none` is the cell (p', -) and `some (m, ±)` is the cell (p_(m,±), +).
-* capRay, capRayO : the rays of Lemmas 7.1 and 7.2, as sets of vectors, for a given choice of the offsets. Lemmas 7.4 and 7.5 use them.
-* capRay_props, capRayO_props : each of these sets is a ray {r w : r > 0}, and the properties of its vectors that Lemmas 7.4 and 7.5 use.
+* capRay, capRayO : the rays of Lemmas 5.1 and 5.2, as sets of vectors, for a given choice of the offsets. Lemmas 5.4 and 5.5 use them.
+* capRay_props, capRayO_props : each of these sets is a ray {r w : r > 0}, and the properties of its vectors that Lemmas 5.4 and 5.5 use.
 Differences from the paper.
 1. Lean writes a vector (y; u; h) in the coordinates ((y; h - u), 2u). So `w.2` is 2u, and `2 * w.1.2 + w.2` is 2h. The sign + is `false`, and the sign - is `true`.
 2. "Exactly one ray" is stated as: there is a vector w with the conditions, and each vector with the conditions is a positive multiple of w.
-3. "The y in Lemma 7.1" is the y of any vector of the ray of Lemma 7.1 for the same points.
+3. "The y in Lemma 5.1" is the y of any vector of the ray of Lemma 5.1 for the same points.
 4. The fact u > 0 is in the printed proof and not in the printed statement. Lean states it also.
 5. Lean allows k = 1. The paper has k ≥ 2.
 -/
@@ -50,13 +50,13 @@ def ptO (R : ℕ) (c : Ce k n) (e : Of k) (e' : Fin k → ℤ) : Option (Fin k �
   | none => (fun i => c i + (e' i : ZMod n), true)
   | some p => (pt R c e p.1 p.2, false)
 
-/-- the ray of Lemma 7.1: `T_p(w) = 0` at the `2k` points and `T_c(w) < 0` -/
+/-- the ray of Lemma 5.1: `T_p(w) = 0` at the `2k` points and `T_c(w) < 0` -/
 def capRay (R : ℕ) (c : Ce k n) (e : Of k) : Set (Sp k) := {w | (∀ l b, TT (pt R c e l b) w = 0) ∧ TT c w < 0}
 
-/-- the ray of Lemma 7.2: the `d` forms are 0 at `w`, and `T_(c,+)(w) < 0` -/
+/-- the ray of Lemma 5.2: the `d` forms are 0 at `w`, and `T_(c,+)(w) < 0` -/
 def capRayO (R : ℕ) (c : Ce k n) (e : Of k) (e' : Fin k → ℤ) : Set (Sp k × ℝ) := {w | (∀ o, TO (ptO R c e e' o) w = 0) ∧ TO (c, false) w < 0}
 
-/-- **Lemma 7.2, for each integer `R ≥ 1`.** -/
+/-- **Lemma 5.2, for each integer `R ≥ 1`.** -/
 theorem box_odd_paper [NeZero n] (hk : 1 ≤ k) (hR : 1 ≤ R) (hr : (R : ℝ) * th n ≤ 1 / (10 * k)) (c : Ce k n) (e : Of k)
     (he : ∀ l b i, |(e l b i : ℝ)| ≤ 1 / (100 * k) * R) (e' : Fin k → ℤ) (he' : ∀ i, |(e' i : ℝ)| ≤ 1 / (100 * k) * R) :
     LinearIndependent ℝ (fun o : Option (Fin k × Bool) => TO (ptO R c e e' o)) ∧
@@ -117,7 +117,7 @@ theorem box_odd_paper [NeZero n] (hk : 1 ≤ k) (hR : 1 ≤ R) (hr : (R : ℝ) *
   · obtain ⟨s, s0, rfl⟩ := ray v hv.1 hv.2
     exact ⟨s⁻¹, inv_pos.2 s0, by show w0.1 = s⁻¹ • (s • w0.1); rw [inv_smul_smul₀ s0.ne']⟩
 
-/-- what the later lemmas use of a vector of the ray of Lemma 7.1 -/
+/-- what the later lemmas use of a vector of the ray of Lemma 5.1 -/
 theorem capRay_props [NeZero n] (hk : 1 ≤ k) (hR : 1 ≤ R) (hr : (R : ℝ) * th n ≤ 1 / (10 * k)) (c : Ce k n) (e : Of k)
     (he : ∀ l b i, |(e l b i : ℝ)| ≤ 1 / (100 * k) * R) :
     (∃ w, capRay R c e = {x | ∃ r : ℝ, 0 < r ∧ x = r • w}) ∧ (capRay R c e).Nonempty ∧ ∀ w ∈ capRay R c e, 0 < w.2 ∧ (∀ t : Ce k n, TT t w ≤ 0 → InBox R c t) ∧
@@ -136,7 +136,7 @@ theorem capRay_props [NeZero n] (hk : 1 ≤ k) (hR : 1 ≤ R) (hr : (R : ℝ) * 
     · rw [Prod.smul_fst, Pi.smul_apply, map_smul, smul_eq_mul]
       exact mul_pos r0 (pos t ht i)
 
-/-- what the later lemmas use of a vector of the ray of Lemma 7.2 -/
+/-- what the later lemmas use of a vector of the ray of Lemma 5.2 -/
 theorem capRayO_props [NeZero n] (hk : 1 ≤ k) (hR : 1 ≤ R) (hr : (R : ℝ) * th n ≤ 1 / (10 * k)) (c : Ce k n) (e : Of k)
     (he : ∀ l b i, |(e l b i : ℝ)| ≤ 1 / (100 * k) * R) (e' : Fin k → ℤ) (he' : ∀ i, |(e' i : ℝ)| ≤ 1 / (100 * k) * R) :
     (∃ w, capRayO R c e e' = {x | ∃ r : ℝ, 0 < r ∧ x = r • w}) ∧ (capRayO R c e e').Nonempty ∧ ∀ w ∈ capRayO R c e e', 0 < 2 * w.1.2 + w.2 ∧

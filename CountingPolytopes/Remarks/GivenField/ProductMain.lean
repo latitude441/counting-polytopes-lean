@@ -15,7 +15,7 @@ import Library.DimSix.Main
 A cell with a column that is at least `N1` is in no hole of a further cap. So a valid cell of one pair can be completed by large columns at the other places. Two vertices of one pair are separated in the pair (the four-dimensional case). A vertex of another pair is zero at no three large columns of one row, unless it is a side of the row polygon. A further cap is known from its zero cells by the condition `ker`, and the hole cell shows that no other vertex has the same facets.
 
 === FIDELITY
-A step of the proof of `even_dimensions` in `GivenFieldCount.lean`, which is Theorem 8.4 of the paper for even `d`. The printed proof takes the same way; nobody has compared this module with it line by line. No published result is assumed.
+A step of the proof of `even_dimensions` in `GivenFieldCount.lean`, which is Theorem 6.2 of the paper for even `d`. The printed proof takes the same way; nobody has compared this module with it line by line. No published result is assumed.
 -/
 
 open Module

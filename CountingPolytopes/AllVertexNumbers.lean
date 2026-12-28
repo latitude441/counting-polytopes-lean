@@ -12,15 +12,15 @@ Remark 1.3 of "Projective uniqueness and the number of convex polytopes": in hig
 === HAND PROOF
 Printed: Remark 1.3. Let d ≥ 76. Then for each N ≥ d + 1 there is a projectively unique d-polytope with exactly N vertices.
 
-The paper derives the remark from a theorem of Adiprasito and Ziegler and from constructions of McMullen. The proof here uses neither. It uses Theorem 1.1 and prisms over simplices, and it gives the claim for each d ≥ 16.
+The paper derives the remark from a theorem of Adiprasito and Ziegler and from constructions of McMullen. The proof here uses neither. It uses Theorem 1.2 and prisms over simplices, and it gives the claim for each d ≥ 16.
 
 1. The prism over a simplex with m ≥ 1 vertices has dimension m and 2m vertices. Its vertex vectors in ℝ^m × ℝ are (e_i, 0) and (e_i, 1). They span the space. The sum of the coordinates of the first factor is 1 at all of them. Let y be the point of ℝ^m and t the last coordinate. The form (∑ y_j) - y_i + t is 0 at (e_i, 0) and positive at the other vertices, and 2(∑ y_j) - y_i - t is 0 at (e_i, 1) and positive at the other vertices. So these are the vertex vectors of a polytope (`prism_hpoly`).
 
 2. The prism is projectively unique (`prism_hpu`). Let x'_(i,0) and x'_(i,1) be the vertex vectors of a polytope Q with the same face lattice. The forms y_i and t define faces of the prism. So there are forms D_i and B of Q such that D_i is positive at x'_(i,0) and x'_(i,1) and 0 at the other vertices, and B is 0 at all x'_(i,0) and positive at all x'_(i,1). Let c_i = B(x'_(i,1))/D_i(x'_(i,1)) > 0. The linear map L = (c_1 D_1, …, c_m D_m, B) takes x'_(i,1) to B(x'_(i,1)) · (e_i, 1) and x'_(i,0) to c_i D_i(x'_(i,0)) · (e_i, 0). So L takes the vertex vectors of Q to positive multiples of those of the prism. These span the space, so L is surjective. The two spaces have the same dimension, so L is bijective.
 
-3. A pyramid over a projectively unique polytope is projectively unique (Lemma 2.3). It has one more vertex and one more dimension. The r-fold pyramid over the prism of step 1 has dimension m + r and 2m + r vertices (`pyramids`). Let d + 1 ≤ N ≤ 2d. Take m = N - d and r = 2d - N. This gives a projectively unique d-polytope with N vertices (`few_vertices`).
+3. A pyramid over a projectively unique polytope is projectively unique (Lemma 2.1). It has one more vertex and one more dimension. The r-fold pyramid over the prism of step 1 has dimension m + r and 2m + r vertices (`pyramids`). Let d + 1 ≤ N ≤ 2d. Take m = N - d and r = 2d - N. This gives a projectively unique d-polytope with N vertices (`few_vertices`).
 
-4. Let d ≥ 16. If N ≥ d + 17, use Theorem 1.1. If d + 1 ≤ N ≤ d + 16, then N ≤ 2d, and step 3 applies (`all_vertex_numbers`). For d ≥ 76 this is the remark.
+4. Let d ≥ 16. If N ≥ d + 17, use Theorem 1.2. If d + 1 ≤ N ≤ d + 16, then N ≤ 2d, and step 3 applies (`all_vertex_numbers`). For d ≥ 76 this is the remark.
 
 === STATEMENTS
 * remark_1_3 : the printed statement. The polytope is a list of N points of ℝ^d.

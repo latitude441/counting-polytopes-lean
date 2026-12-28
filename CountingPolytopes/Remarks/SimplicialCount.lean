@@ -15,7 +15,7 @@ The signs of the cell forms determine a ray
 3. `same_ray`: let w, w' be two such vectors, and let p, p' be vectors near w + εz and w' + εz'. So T_s has at p the sign of T_s(w) if this is not 0, and a_s T_s(p) > 0 for s in B; the same for p'. Suppose that each T_s with s in B has the sign of a_s at p' also, and each T_s with s in B' has the sign of a'_s at p also. Then a_s T_s(w') ≥ 0 for s in B, so φ(w') ≥ β η(w'), that is, β' ≥ β. In the same way β ≥ β'. So β = β' and T_s(w') = 0 for all s in B. Since η and these forms span the dual space, w' is a positive multiple of w.
 
 === STATEMENTS AND FIDELITY
-An auxiliary module: the statements are steps of the proof of Theorem 7.11. They were not read by an independent reader.
+An auxiliary module: the statements are steps of the proof of Theorem 5.11. They were not read by an independent reader.
 * The three lemmas are auxiliary.
 -/
 

@@ -8,24 +8,24 @@ import Library.CapsAllDims.KernelOdd
 /-!
 # Hand proof and fidelity statement
 
-Lemma 5.4 of "Projective uniqueness and the number of convex polytopes": the valid forms that are zero at a listed vector determine its line
+Lemma 3.4 of "Projective uniqueness and the number of convex polytopes": the valid forms that are zero at a listed vector determine its line
 
 === HAND PROOF
-Printed: Lemma 5.4. Let x be a listed vector. If all valid forms that are zero at x are zero at a vector x*, then x* is a multiple of x. Write x* = (y; u; h). For even d there is no u and there are no signs.
+Printed: Lemma 3.4. Let x be a listed vector. If all valid forms that are zero at x are zero at a vector x*, then x* is a multiple of x. Write x* = (y; u; h). For even d there is no u and there are no signs.
 
 1. General caps. For x = w_m this is a part of the definition of admissible vectors: d valid forms that are zero at x are independent, so their common kernel is a line.
 
-2. Use of a cross. In the other cases choose l with 2 ≤ l ≤ k such that x has coordinates only in the blocks 1 and l and in u, h. All cells of a cross are valid (Lemma 5.3). Take each cross of l, with each sign at which its forms are zero at x. In a cross the index in each other block m takes the values c, c + 1 and c - 1. The three vectors a_c, a_(c+1), a_(c-1) are not on a line, so y_m = 0. If both signs can be used, then u = 0.
+2. Use of a cross. In the other cases choose l with 2 ≤ l ≤ k such that x has coordinates only in the blocks 1 and l and in u, h. All cells of a cross are valid (Lemma 3.3). Take each cross of l, with each sign at which its forms are zero at x. In a cross the index in each other block m takes the values c, c + 1 and c - 1. The three vectors a_c, a_(c+1), a_(c-1) are not on a line, so y_m = 0. If both signs can be used, then u = 0.
 
-3. Pair caps. For a pair cap x each cell of its rim gives one equation for (y₁, y_l, h). By Lemma 5.1 the vector (y₁, y_l, h) is a multiple of the cap.
+3. Pair caps. For a pair cap x each cell of its rim gives one equation for (y₁, y_l, h). By Lemma 3.1 the vector (y₁, y_l, h) is a multiple of the cap.
 
 4. Vertices of the polygons. Each index has at least three different rim partners: the classes 16, 17 and 19 are classes of rim pairs, and 3 is invertible modulo n. Let x be the vertex j of the polygon i. Fix the index of the block i at j and at j + 1. The partner block takes three values that are not on a line, so its coordinate is zero. Two independent equations h = a_j · y_i = a_(j+1) · y_i are left. They determine the line of x.
 
 5. Apexes. For x = a_σ use only the sign σ. Fix each index in turn; this makes both blocks zero. The equation h = σ u is left.
 
 === STATEMENTS
-* kernel_even_short : Lemma 5.4 for d = 2k, with k = m + 1 and m ≥ 1. The `example` compares it with the library theorem `PT4.Dim.kernel_even`: the statements are the same.
-* kernel_odd_short : Lemma 5.4 for d = 2k + 1. The `example` compares it with `PT4.Dim.kernel_odd`: the statements are the same.
+* kernel_even_short : Lemma 3.4 for d = 2k, with k = m + 1 and m ≥ 1. The `example` compares it with the library theorem `PT4.Dim.kernel_even`: the statements are the same.
+* kernel_odd_short : Lemma 3.4 for d = 2k + 1. The `example` compares it with `PT4.Dim.kernel_odd`: the statements are the same.
 Conventions: n ≥ 55, 3 invertible modulo n and m ≥ 1 are the hypotheses of the section. `AdmE` and `AdmO` are the definition of admissible vectors. For odd d the Lean coordinates are (y; h - u) and 2u, so the form of a cell with the sign + is T of the first coordinate, and the apexes are positive multiples of (0, 1) and (o, -1).
 -/
 
@@ -171,7 +171,7 @@ theorem forced (hn : 55 ≤ n) (h3 : IsUnit (3 : ZMod n)) (l : Fin m) (b : V4 n)
     · simpa [g4, UE] using c0
     · simpa [g4, UE] using c1
     · simpa [g4, UE] using c4
-  · -- a pair cap: every cell of its rim, then Lemma 5.1
+  · -- a pair cap: every cell of its rim, then Lemma 3.1
     exact ((holes_short (by omega) (fam a.1).1 ((by decide : ∀ i : Fin 8, (fam i).1 ≠ .O) a.1) (fce a)).2 z).1 fun s hs => Kz s ⟨a, hs⟩ hs
 
 /-- fixing each index in turn eliminates both blocks -/
@@ -200,7 +200,7 @@ theorem apexed (hn : 55 ≤ n) (h3 : IsUnit (3 : ZMod n)) (hm : 1 ≤ m) (y : Sp
 
 variable {κ : Type}
 
-/-- **Lemma 5.4, even `d`.** -/
+/-- **Lemma 3.4, even `d`.** -/
 theorem kernel_even_short (hn : 55 ≤ n) (h3 : IsUnit (3 : ZMod n)) (hm : 1 ≤ m) {w : κ → Sp (m + 1)} (hw : AdmE n w) (a : Vd m n κ) (y : Sp (m + 1))
     (h : ∀ t : Ce (m + 1) n, Vl w t → TT t (gd n w a) = 0 → TT t y = 0) : ∃ r : ℝ, y = r • gd n w a := by
   rcases a with a | k
@@ -208,7 +208,7 @@ theorem kernel_even_short (hn : 55 ≤ n) (h3 : IsUnit (3 : ZMod n)) (hm : 1 ≤
     exact forced hn h3 l b y fun t ht hi => h t (ht.vl hn hm hw) ((bs_pr_zero (by omega) t l (Gen.fb_fv hn _ (ht l)) b).2 hi)
   · exact hw.ker k y h
 
-/-- **Lemma 5.4, odd `d`.** -/
+/-- **Lemma 3.4, odd `d`.** -/
 theorem kernel_odd_short (hn : 55 ≤ n) (h3 : IsUnit (3 : ZMod n)) (hm : 1 ≤ m) {w : κ → Sp (m + 1) × ℝ} (hw : AdmO n w) (a : Vo m n κ) (y : Sp (m + 1) × ℝ)
     (h : ∀ s : Ce (m + 1) n × Bool, Vlo w s → TO s (go n w a) = 0 → TO s y = 0) : ∃ r : ℝ, y = r • go n w a := by
   rcases a with (b | a) | k

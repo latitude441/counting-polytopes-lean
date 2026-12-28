@@ -5,9 +5,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import CountingPolytopes.Remarks.PropertySign
 
 /-!
-# Proof of Lemma 3.3: the reason, term by term
+# Proof of Lemma 8.3: the reason, term by term
 
-Printed words (Section 3.4, proof of Lemma 3.3): "Indeed, no term increases, and the term that comes from the
+Printed words (Section 8.4, proof of Lemma 8.3): "Indeed, no term increases, and the term that comes from the
 positive constant term of p decreases strictly".
 
 The terms are those of `p(t)/t^m = ∑_i a_i t^(i-m)`, `t > 0`, where `p` has property (S) with `m` positive terms (`HasS p m`).
@@ -15,9 +15,9 @@ The terms are those of `p(t)/t^m = ∑_i a_i t^(i-m)`, `t > 0`, where `p` has pr
 The hand proof and the fidelity statement of each theorem are in the comment before it.
 
 Reader verdicts:
-- `CountingPolytopes.PropertySign.term_antitoneOn`: SAME, Section 3.4, proof of Lemma 3.3, "no term increases".
-- `CountingPolytopes.PropertySign.constant_term_strictAntiOn`: SAME, Section 3.4, proof of Lemma 3.3, "the term that comes from the positive constant term of p decreases strictly": also states that the constant term is positive.
-- `CountingPolytopes.PropertySign.strictAnti_by_terms`: SAME, Section 3.4, proof of Lemma 3.3, "Then p(t)/t^m decreases strictly on t>0".
+- `CountingPolytopes.PropertySign.term_antitoneOn`: SAME, Section 8.4, proof of Lemma 8.3, "no term increases".
+- `CountingPolytopes.PropertySign.constant_term_strictAntiOn`: SAME, Section 8.4, proof of Lemma 8.3, "the term that comes from the positive constant term of p decreases strictly": also states that the constant term is positive.
+- `CountingPolytopes.PropertySign.strictAnti_by_terms`: SAME, Section 8.4, proof of Lemma 8.3, "Then p(t)/t^m decreases strictly on t>0".
 A separate reader read the Lean statements and their definitions alone, without the proofs, and then compared them with the printed text.
 `div_pow_eq_sum_terms` is a step; it states no printed sentence.
 -/

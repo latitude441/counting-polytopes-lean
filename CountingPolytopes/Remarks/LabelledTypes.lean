@@ -9,7 +9,7 @@ import Library.PaperForms.ProjectiveImages
 /-!
 # Hand proof and fidelity statement
 
-Labelled types and types of `d`-polytopes: the exponents of Proposition 7.6 and display (1.1) of "Projective uniqueness and the number of convex polytopes"
+Labelled types and types of `d`-polytopes: the exponents of Proposition 5.6 and display (1.2) of "Projective uniqueness and the number of convex polytopes"
 
 === HAND PROOF
 1. Families. Let x_i (i in a finite set I) be vectors of a real space E of finite dimension, and let a linear form l be positive at each x_i that is not 0. A face is the set of the zeros of a linear form that is ≥ 0 on the family. A ray is the set of all i with x_i in ℝ x_w, for some x_w ≠ 0, if this set is a face. In the quotient of E by ℝ x_w for a ray of x_w, the faces of the images of the x_i are exactly the faces of the family that contain w (`fc_qt`), and some form is again positive at the images that are not 0 (`ptd_qt`).
@@ -18,24 +18,24 @@ Labelled types and types of `d`-polytopes: the exponents of Proposition 7.6 and 
 4. In a family in dimension at most n + 1 there are n members b_1, ..., b_n such that a permutation as in step 3 that fixes them keeps all faces (`base`): take a ray v, and use induction in the quotient by v; then use step 3.
 5. For a d-polytope with N vertices v_i take the vectors (1, v_i) in dimension d + 1. Each vertex is a face. So an automorphism that fixes the d vertices of step 4 is the identity (`polytope_base`), and there are at most N^d automorphisms (`card_aut_le`).
 6. Let polytopes v_1, ..., v_K of different types be given. The map (t, π) ↦ (faces of v_t ∘ π) to the labelled types takes a value at most N^d times: t is determined by the type, and two permutations with the same value differ by an automorphism of v_t. So K N! ≤ N^d · (number of the labelled types) (`count`). For K = 1 this is the first claim. For all types it is `types_mul_factorial`.
-7. We have N! ≥ (N/e)^N ≥ N^((1-ε)N) N^d for all large N (`factorial_big`). With Theorem 1.2 this gives the lower bound, and with the theorem of Alon the upper bounds.
+7. We have N! ≥ (N/e)^N ≥ N^((1-ε)N) N^d for all large N (`factorial_big`). With Theorem 1.1 this gives the lower bound, and with the theorem of Alon the upper bounds.
 
 === STATEMENTS AND FIDELITY
 Reader verdicts:
-- `CountingPolytopes.Labelled.labelled_of_type`: SAME, Proposition 7.6 (a): Every d-polytope with N vertices, no hypothesis; at least N!/N^d labelled face systems are realized by polytopes of its type.
-- `CountingPolytopes.Labelled.card_aut_le`: SAME, the step |Aut| <= N^d in the proof of Proposition 7.6 (a): For all N and d, at most N^d permutations of the labels keep the faces.
-- `CountingPolytopes.Labelled.labelled_lower`: SAME, Proposition 7.6 (b): The same exponent, labelled projectively unique types, the bound on N after epsilon; d >= 4 is the printed range.
-- `CountingPolytopes.Labelled.types_upper`: SAME, Proposition 7.6 (c): The same exponent, all unlabelled types; conditional on the hypothesis `alon`, which is word for word the bound of Alon (Theorem 5.1) as the paper cites it.
-- `CountingPolytopes.Labelled.unique_types_upper`: SAME, Section 1, display (1.1), upper half: The printed constant d^2-1 for u(d,N), with the bound of Alon as a named hypothesis; `TypeBounds.lower` is the lower half.
+- `CountingPolytopes.Labelled.labelled_of_type`: SAME, Proposition 5.6 (a): Every d-polytope with N vertices, no hypothesis; at least N!/N^d labelled face systems are realized by polytopes of its type.
+- `CountingPolytopes.Labelled.card_aut_le`: SAME, the step |Aut| <= N^d in the proof of Proposition 5.6 (a): For all N and d, at most N^d permutations of the labels keep the faces.
+- `CountingPolytopes.Labelled.labelled_lower`: SAME, Proposition 5.6 (b): The same exponent, labelled projectively unique types, the bound on N after epsilon; d >= 4 is the printed range.
+- `CountingPolytopes.Labelled.types_upper`: SAME, Proposition 5.6 (c): The same exponent, all unlabelled types; conditional on the hypothesis `alon`, which is word for word the bound of Alon (Theorem 5.1) as the paper cites it.
+- `CountingPolytopes.Labelled.unique_types_upper`: SAME, Section 1, display (1.2), upper half: The printed constant d^2-1 for u(d,N), with the bound of Alon as a named hypothesis; `TypeBounds.lower` is the lower half.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
-Printed text (Proposition 7.6): "(a) Each combinatorial type of $d$-polytopes with $N$ vertices has at least $N!/N^d$ labelled types. (b) Let $d\ge4$ and $\varepsilon>0$. For all sufficiently large $N$ there are at least \[ N^{(d(\lfloor d/2\rfloor-1)+1-\varepsilon)N} \] labelled types of projectively unique $d$-polytopes with $N$ vertices. (c) Let $d\ge1$ and $\varepsilon>0$. For all sufficiently large $N$ there are at most $N^{(d^2-1+\varepsilon)N}$ combinatorial types of $d$-polytopes with $N$ vertices."
-Printed display (1.1): "For each $d\ge4$, each $\varepsilon>0$ and all large $N$ we have $N^{(d(\lfloor d/2\rfloor-1)-\varepsilon)N} \le u(d,N) \le N^{(d^2-1+\varepsilon)N}$." Here $u(d,N)$ is the number of types of projectively unique $d$-polytopes with $N$ vertices. An earlier text had $d^2$ in the place of $d^2-1$.
+Printed text (Proposition 5.6): "(a) Each combinatorial type of $d$-polytopes with $N$ vertices has at least $N!/N^d$ labelled types. (b) Let $d\ge4$ and $\varepsilon>0$. For all sufficiently large $N$ there are at least \[ N^{(d(\lfloor d/2\rfloor-1)+1-\varepsilon)N} \] labelled types of projectively unique $d$-polytopes with $N$ vertices. (c) Let $d\ge1$ and $\varepsilon>0$. For all sufficiently large $N$ there are at most $N^{(d^2-1+\varepsilon)N}$ combinatorial types of $d$-polytopes with $N$ vertices."
+Printed display (1.2): "For each $d\ge4$, each $\varepsilon>0$ and all large $N$ we have $N^{(d(\lfloor d/2\rfloor-1)-\varepsilon)N} \le u(d,N) \le N^{(d^2-1+\varepsilon)N}$." Here $u(d,N)$ is the number of types of projectively unique $d$-polytopes with $N$ vertices. An earlier text had $d^2$ in the place of $d^2-1$.
 * LabelledTypes d N P : the sets of the vertex sets of the faces of the d-polytopes with the vertices v 0, ..., v (N-1) and the property P. So two polytopes have the same labelled type exactly if the identity of the labels is an isomorphism of the face lattices. Types d N P : the classes of these polytopes up to combinatorial equivalence. Both are finite, so `Nat.card` is the true number.
 * card_aut_le : a d-polytope with N vertices has at most N^d combinatorial automorphisms.
 * labelled_of_type : part (a). The labelled types of the type of v are those of the polytopes that are combinatorially equivalent to v.
 * labelled_lower : part (b), with no hypothesis.
 * types_upper : part (c). The hypothesis `alon` is N. Alon, The number of polytopes, configurations and real matroids (1986), Theorem 5.1, as the paper cites it: "the number of labelled types is at most $N^{(d^2+\varepsilon)N}$ for each $\varepsilon>0$ and all large $N$".
-* unique_types_upper : the same bound for u(d, N), with the same hypothesis. It is the right half of display (1.1), with the printed constant d² - 1. The left half is `TypeBounds.lower`, which is Theorem 1.2. The theorem `TypeBounds.display_1_1` has both halves with the older constant d².
+* unique_types_upper : the same bound for u(d, N), with the same hypothesis. It is the right half of display (1.2), with the printed constant d² - 1. The left half is `TypeBounds.lower`, which is Theorem 1.1. The theorem `TypeBounds.display_1_2` has both halves with the older constant d².
 Differences from the text: (1) The library counts a labelled type by its set of faces. (2) `alon` is assumed only for the given d. (3) In the proof the d vertices come from successive quotients by rays, not from a complete flag that is chosen first.
 -/
 
@@ -603,7 +603,7 @@ theorem types_upper (d : ℕ)
     _ ≤ (N : ℝ) ^ d * (N : ℝ) ^ (((d : ℝ) ^ 2 + ε / 2) * N) := mul_le_mul_of_nonneg_left a1 (by positivity)
     _ = _ := by rw [← mul_assoc, ← Real.rpow_add p, mul_comm]; congr 2; ring
 
-/-- **The upper bound for `u(d, N)`**, the number of the types of projectively unique `d`-polytopes with `N` vertices, with the constant `d² - 1`: the right half of display (1.1). -/
+/-- **The upper bound for `u(d, N)`**, the number of the types of projectively unique `d`-polytopes with `N` vertices, with the constant `d² - 1`: the right half of display (1.2). -/
 theorem unique_types_upper (d : ℕ)
     (alon : ∀ ε : ℝ, 0 < ε → ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (Nat.card (LabelledTypes d N fun _ => True) : ℝ) ≤ (N : ℝ) ^ (((d : ℝ) ^ 2 + ε) * N))
     (ε : ℝ) (hε : 0 < ε) : ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (Nat.card (Types d N PU6.ProjectivelyUnique) : ℝ) ≤ (N : ℝ) ^ (((d : ℝ) ^ 2 - 1 + ε) * N) := by
