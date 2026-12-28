@@ -67,7 +67,7 @@ Reader verdicts:
 
 **Informal statement** (printed text):
 
-> For each $d\ge4$ there is a constant $c$ that depends only on $d$ such that for all large $N$ the logarithm of the number of types is at least $d(k-1)\,N\log N-dk\,N\log\log N-c\,N .$ This holds for the projectively unique $d$-polytopes with exactly $N$ vertices (Theorem 5.9), and it also holds for the simplicial $d$-polytopes with exactly $N$ vertices (Theorem 5.11). For $N>d+2$ no polytope belongs to both classes, as we explain below, so these are two different sets of types.
+> For each $d\ge4$ there is a constant $c$ that depends only on $d$ such that for all large $N$ the logarithm of the number of types in each of two classes is at least $d(k-1)\,N\log N-dk\,N\log\log N-c\,N .$ The first class consists of the projectively unique $d$-polytopes with exactly $N$ vertices (Theorem 5.9), and the second one of the simplicial $d$-polytopes with exactly $N$ vertices (Theorem 5.11). For $N>d+2$ no polytope belongs to both classes, as we explain below, so these are two different sets of types.
 
 **Status:** proved.
 
@@ -141,7 +141,7 @@ theorem CountingPolytopes.MovingVertices.not_unique {ι : Type} [Fintype ι] {d 
 No Lean theorem has this display as one statement. The first theorem is the bound for the projectively unique polytopes, the second one the bound for the simplicial polytopes, and each of them has its own constant `c`; a larger constant makes the bound weaker, so the larger one of the two is right for both.
 The third theorem says that a simplicial `d`-polytope with more than `d + 2` vertices is not projectively unique. This gives the last sentence, because both properties depend on the type only.
 
-Reader verdicts: the lines for these three theorems are in the entries of Theorem 5.9, of Theorem 5.11 and of "Section 1: simplicial polytopes". This display is new in the present version of the paper, and no separate reader has compared the entry with it.
+Reader verdicts: the lines for these three theorems are in the entries of Theorem 5.9, of Theorem 5.11 and of "Section 1: simplicial polytopes". This display is new in the present version of the paper. A second AI reader has compared the printed text and the statement of this entry with the paper. The only fault was in the quotation of the printed text, and it is corrected.
 
 ### Section 1, text of the section and of the abstract: (1.2), the order N log N, the constants, the comparison with a published lower bound
 
@@ -153,11 +153,11 @@ Printed (introduction): "$u(d,N)$ is the number of types of projectively unique 
 * display_1_2_printed (file `Remarks/Display12.lean`) : the two printed inequalities, for each d ≥ 4, each ε > 0 and all large N, in one theorem. The hypothesis Alon_Theorem_5_1 stands before both halves; the paper uses it only for the second one, and `lower` is the first one without it.
 * display_1_2 : these two inequalities with the larger number d² in the place of d² - 1, for each d ≥ 4, each ε > 0 and all large N. The published bound (N. Alon, The number of polytopes, configurations and real matroids, Mathematika 33 (1986), Theorem 5.1) is the named hypothesis Alon_Theorem_5_1.
 * lower : the left inequality alone, with no hypothesis.
-Printed (introduction): "Therefore $\log u(d,N)$ has the order $N\log N$ for each $d\ge4$." and "So the constant $d-3$ is replaced by $d(\lfloor d/2\rfloor-1)$, which is larger for each $d\ge4$ and grows quadratically and not linearly with $d$, as the constant $d^2-1$ in the upper bound does."
+Printed (introduction): "Therefore $\log u(d,N)$ has the order $N\log N$ for each $d\ge4$." and "So the constant $d-3$ is replaced by $d(\lfloor d/2\rfloor-1)$, which is larger for each $d\ge4$. Like the constant $d^2-1$ in the upper bound, it grows quadratically with $d$ and not only linearly."
 * log_order : for d ≥ 4, log u(d, N) = Θ(N log N) for N → ∞, and the same for the number of all types. Hypothesis: Alon_Theorem_5_1.
 * constants_quadratic : d²/8 ≤ d(⌊d/2⌋-1) ≤ d²/2 for each d ≥ 4.
 Printed (introduction): "Each type has at most $N!$ labellings. So there are at least $N^{(d-3-\varepsilon)N}$ types without labels for all large $N$."
-Printed (abstract): "So the projectively unique types alone improve this lower bound for all polytopes in each dimension $d\ge4$, and in high dimensions the new constant is about half of the constant $d^2-1$ in the known upper bound."
+Printed (abstract): "These types alone improve the best lower bound by other authors that we found in print for the number of all $d$-polytopes, which has the constant $d-3$ in place of $d(\lfloor d/2\rfloor-1)$." and "In high dimensions the new constant is about half of the constant $d^2-1$ in the known upper bound."
 * larger_bound : the comparison of the constants for each d ≥ 4, the two numbers for d = 4, the bound by N! labellings, and the bound N^{(d-3-ε)N} for the number of types without labels. The published bound (A. Padrol, E. Philippe, F. Santos, Many regular triangulations and many polytopes, Math. Ann. 389 (2024), Theorem 1.1) is the named hypothesis PadrolPhilippeSantos_Theorem_1_1.
 * larger_number : for each d ≥ 4 and each ε with 0 < ε < 3/2, and all large N, N^{(d-3+ε)N} < u(d,N). No hypothesis.
 Differences: (1) "The best such bound by other authors that we know" and "Apart from this we know no better published lower bound" are statements about the literature and are not stated. (2) log u(d,N) is the natural logarithm.
@@ -850,7 +850,7 @@ Reader verdicts:
 
 **Informal statement** (printed text):
 
-Printed text (Section 3.1): "So T_{t,sigma} is 0 exactly at the vertices v^l_{t_l-1}, v^l_{t_l} of the k polygons and at a_sigma. These d vectors are independent. So each cell gives a facet of the direct sum of
+Printed text (Section 3.1): "Thus T_{t,sigma} is 0 exactly at the vertices v^l_{t_l-1}, v^l_{t_l} of the k polygons and at a_sigma. These d vectors are independent. Therefore each cell gives a facet of the direct sum of
 the k polygons and, for delta=1, of the segment with the ends a_+-." Lean: `facet_even` and `facet_odd`. The statement is on the vectors: the form of the cell is at least 0 at all vertex vectors of the direct
 sum, it is 0 exactly at the printed ones, and these are independent; their number is `d` and the space has dimension `d + 1` (`2k + 1` and `2k + 2`). The word "facet" is read as this. For odd `d` the
 library uses the coordinates `((y; h - u), 2u)`; `ap false` and `ap true` are `a_+` and a positive multiple of `a_-`, and the sign `+` is `false`.
@@ -970,7 +970,7 @@ Reader verdicts:
 **Informal statement** (printed text):
 
 Printed text (Section 3.2): "the cells in the holes of these 8n caps have the classes H={0,1,5,6,10,11,15,18,20,23,25,28,32,34,35,36,38,42,44,45,46,48}, and those in the rims have the classes
-B={-3,-2,-1,2,3,4,7,8,9,12,13,14,16,17,19,21,22,24,26,27,29,31,33,37,39,41,43,47,49,51}. [...] The number of the pairs of a cap family and a cell of its hole is 22=|H|. [...] So the holes of different caps are
+B={-3,-2,-1,2,3,4,7,8,9,12,13,14,16,17,19,21,22,24,26,27,29,31,33,37,39,41,43,47,49,51}. [...] The number of such pairs is 3·2+3·2+5+5=22=|H|. [...] So the holes of different caps are
 disjoint. The sets H and B are disjoint, and |B|=30. [...] each row and each column of (Z/n)^2 contains exactly 30 rim pairs. (3.4)" Lean: `holeClasses`, `rimClasses` are the printed lists; `class_sets` has their
 lengths and that they are disjoint, also modulo `n`; `hole_iff` and `rim_iff` say that a pair is in a hole (a rim) of one of the caps exactly if its class is in the list; `holes_disjoint` says that the holes of
 different caps are disjoint; `thirty` is (3.4), for `n ≥ 55` and `3` a unit modulo `n`.
@@ -2512,7 +2512,7 @@ theorem CountingPolytopes.Labelled.card_aut_le {N d : ℕ} {v : Fin N → Fin d 
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-Printed display (1.2): "Let $u(d,N)$ be the number of types of projectively unique $d$-polytopes with $N$ vertices. For each $d\ge4$, each $\varepsilon>0$ and all large $N$ we have $N^{(d(\lfloor d/2\rfloor-1)-\varepsilon)N} \le u(d,N) \le N^{(d^2-1+\varepsilon)N}$, where the second inequality uses [Al, Theorem 5.1]."
+Printed display (1.2): "$u(d,N)$ is the number of types of projectively unique $d$-polytopes with $N$ vertices." "For each $d\ge4$, each $\varepsilon>0$ and all large $N$ we have $N^{(d(\lfloor d/2\rfloor-1)-\varepsilon)N} \le u(d,N) \le N^{(d^2-1+\varepsilon)N}$, where the second inequality uses [Al, Theorem 5.1]."
 * LabelledTypes d N P : the sets of the vertex sets of the faces of the d-polytopes with the vertices v 0, ..., v (N-1) and the property P. So two polytopes have the same labelled type exactly if the identity of the labels is an isomorphism of the face lattices. Types d N P : the classes of these polytopes up to combinatorial equivalence. Both are finite, so `Nat.card` is the true number.
 * card_aut_le : a d-polytope with N vertices has at most N^d combinatorial automorphisms.
 * labelled_of_type : part (a). The labelled types of the type of v are those of the polytopes that are combinatorially equivalent to v.
@@ -4286,8 +4286,8 @@ Printed (Appendix A): the vectors k2, y4, ..., y8, y10 and the forms A', G1, G2,
 * printed_points, printed_forms, printed_equations : these are the vectors, forms and polynomials of the library, with the same text as in the source of the paper.
 Printed (Step 4): "y4=(HT^2-2HD-D^2)Z2-(H^2+HD-D)Z3+(T^2-D)y3=((H-1)(T^2-D);-G,0;-(G+HD^2),D^2)." (Step 6): "The coordinate q1 of the right side is D^4(H-K)>0"
 * steps_4_to_6.
-Printed (Step 7): "We multiply χ(y6) by t-K-D and eliminate E with (8.5). The result is D(D^2+T-t)(H-K)(HK+DK-tK-D+t-K)(T^2-D)=0." "This gives (K(T-E)-D)(t-K-D)=-D(HK+DK-tK-D+t-K)." "Then E=H+sD/(1+s), and (8.5) becomes K=H-D^2s. The second inequality of (8.4) becomes Lambda:=H-1-s(D^2+1)>0."
-* step_7 : the value of C at the printed right side for D^2 y6, times t-K-D, is D^2 times the printed product; and the second identity. step_7_end : the last two sentences, for D > 0 and s > 0.
+Printed (Step 7): "We multiply χ(y6) by t-K-D and eliminate E with (8.5). The result is D(D^2+T-t)(H-K)(HK+DK-tK-D+t-K)(T^2-D)=0." "This gives (K(T-E)-D)(t-K-D)=-D(HK+DK-tK-D+t-K)." "Then E=H+sD/(1+s), and (8.5) becomes K=κ_1=H-D^2s. The second inequality of (8.4) becomes Lambda:=H-1-s(D^2+1)>0."
+* step_7 : the value of χ at the printed right side for D^2 y6, times t-K-D, is D^2 times the printed product; and the second identity. step_7_end : the last two sentences, for D > 0 and s > 0.
 Printed (Steps 8 to 10): the values G3(k1)=s Lambda (T^2-D)D^4, E1(Z1)=Lambda D^3, E2(Z1)=Lambda(T^2+H)D^3, G3(y8)=s Lambda (T^2-D)^2D^5, A'(k1)=(H+2D)s^2D^4, P(k1)=(T+1)(T^2-D)s^2D^4, the formula (8.10) for y9, and "A'(Z2)P(Z3)-A'(Z3)P(Z2)=-s(T^2-D)D^3 e1(H,D,s)".
 * steps_8_to_10 : these eight formulas.
 Printed (Steps 11, 12): "Its value there is -s Lambda (T^2-D)^3D^5(Lambda e1+e2)."; "r=(T;T+D,0;T+D,0)=-DA0+(T+D)A1=(T+1)A2-A3"; the formulas for y11, p2 and y12; "f3(y11)=0, f3(p2)=D>0"; "G1(y12)=-Lambda(T^2-D)D^3 e3(H,D,s)".
@@ -4297,19 +4297,19 @@ Printed (Section 8.3): "in each realization of H_n there are a basis of R^5 and 
 Differences: (1) The labels of the displays can differ by one from those of the text. (2) The sentences of the steps that say why a vertex is determined are proof steps of the library theorem normal; in `normal_form` only their result is stated; `steps_1_to_14` has the spans and the forms of these sentences too. (3) The printed text does not say that E3 is not determined by its own vertices for n = 6, 7; it does not claim the contrary.
 * PT4.HubS.Real.step1, step2, step3, step13, step14 : the steps with these numbers, in the file of `Library/` that has the coordinates of the fixed vertices.
 
-Printed text (Section 8.3, Step 3): "The rows f_1 and J contain h_2,k_1,y_2,y_3,y_7,y_8. So y_3,y_7,y_8 are in the span of h_2,k_1,y_2. The form (0; T-E,K(T-E); -D,-DE) is 0 at these three vertices. So it is 0 at y_3:
-(T-E)(K-t)+D(t-E)=0." (Step 7): "Let c be the number such that C=(c; T-E,K(T-E); -D,-DE) is 0 at Z_3. By Step 3, C is 0 at y_7 and y_8".
-(Step 4): "With G=T^2(t-T)+T^2-D(t-T)-D+D^3 this gives y_4 = ((H-1)(T^2-D); -G, 0; -(G+HD^2), D^2)."
+Printed text (Section 8.3, Step 3): "The rows f_1 and J contain h_2,k_1,y_2,y_3,y_7,y_8. So y_3,y_7,y_8 are in the span of h_2,k_1,y_2. The form (0; T-E,K(T-E); -D,-DE) vanishes at h_2, k_1 and y_2, and so also at y_3, y_7 and y_8. At y_3 this gives
+(T-E)(K-t)+D(t-E)=0." (Step 7): "Let c be the number such that the form χ=(c; T-E,K(T-E); -D,-DE) vanishes at Z_3. By Step 3, χ vanishes at y_7 and y_8, because α=0 there."
+(Step 4): "With G=T^2(t-T)+T^2-D(t-T)-D+D^3 this gives y_4 = [...] = ((H-1)(T^2-D); -G, 0; -(G+HD^2), D^2)."
 (Step 5): "G_2=(0;0,0;D^2,G+HD^2). [...] y_5=((H-1)(T^2-D)-D^2(H-K); -(G+HD^2), D^2; -(G+HD^2), D^2)."
 (Step 6): "With V=G+HD^2+(H-1)(T^2-D)-D^2(H-K) we get D^2 y_6=(H-K)D^2(D^2+G+HD^2) Z_1 - V y_4 + (V+D^2(H-K)) y_5. The coordinate q_1 of the right side is D^4(H-K)>0, so the sign is correct."
 Lean: `steps_3_to_6`: in each realization of `H_n` (`n ≥ 6`) with the coordinates of the paper (`Fr x`: the chain vertices `A₀, Z₀, A₁, Z₁, A₂` are positive multiples of the printed vectors) there are such numbers, and the
 vertices and the form are positive multiples of the printed vectors (`Pm u P`: `u = r P` with `r > 0`). The library names are `s 0 = h₁`, `s 1 = h₂`, `s 2 = k₁`, `s 3 = k₂`, `s j = y_{j-2}` for `4 ≤ j ≤ 14`, `f 12 = G₂`.
-The coordinates `0, …, 4` are `α, p₀, p₁, q₀, q₁`. The number `c` is arbitrary, so the statement on `C` contains the one of Step 7.
+The coordinates `0, …, 4` are `α, p₀, p₁, q₀, q₁`. The number `c` is arbitrary, so the statement on the form `χ` (the Lean comments and the reader lines call it `C`) contains the one of Step 7.
 
 Lean: `steps_1_to_14` (file `Remarks/HubStepsTogether.lean`): in each realization of `H_n` (`n ≥ 6`) with the coordinates of Section 8.2 (`Fr x`) there is one list of numbers `H, D, s, E, K, K', t, T, G, V, c, Λ, Θ` for which the statements of all fourteen steps hold. The conclusion is the structure `Steps`, with one field for each step, and the comment of the field says what it contains.
 In Lean `V` is `W`, `Λ` is `L` and `Θ` is `Th`. `In3 v a b c` says that `v` is in the span of `a, b, c`. That a row contains a vertex is a part of the hypothesis (the table), so the conclusion does not repeat it.
 
-What the older theorems on single steps do not have is in their reader lines, and `steps_1_to_14` has it. The sentence after Step 14, "in each realization of H_n there are a basis of R^5 and numbers H,D,s with [the seven inequalities] and e1=e2=e3=0 such that each vertex is a positive multiple of a vector that depends only on (H,D,s)", is `normal_form`; there the basis is a part of the conclusion, and all chain vertices are included.
+What the older theorems on single steps do not have is in their reader lines, and `steps_1_to_14` has it. The sentence after Step 14, "in each realization of H_n there are a basis of R^5 and numbers H,D,s with (8.9) and e1=e2=e3=0 such that each vertex is a positive multiple of a vector that depends only on (H,D,s)", is `normal_form`; there the basis is a part of the conclusion, and all chain vertices are included.
 
 **Status:** proved.
 
@@ -5152,7 +5152,7 @@ Reader verdicts:
 >
 > By Descartes' rule each such row has one positive zero. The zeros of two adjacent rows lie on different sides of their separator. Hence from row to row the zeros increase strictly in the $-\to+$ blocks and decrease strictly in the $+\to-$ block. [...] Hence a nonpositive row forces every subsequent row to be negative. This gives (S) in all four lists [...]
 >
-> At a common zero $(\omega_1,D_1)$ take $c=D_1/(2\omega_1+1)$. Along this ray (S) gives $\Phi<0<\Psi$ for every $\omega>\omega_1$. But at any fixed $\omega$ admitting a common positive zero in $D$, property (S) in $D$ gives $\Phi,\Psi$ identical signs everywhere on $D>0$. Thus $\omega$ is unique.
+> At a common zero $(\omega_1,D_1)$ take $c=D_1/(2\omega_1+1)$. [...] Along this ray (S) gives $\Phi<0<\Psi$ for every $\omega>\omega_1$. But at any fixed $\omega$ admitting a common positive zero in $D$, property (S) in $D$ gives $\Phi,\Psi$ identical signs everywhere on $D>0$. [...] Thus $\omega$ is unique.
 
 **Status:** proved.
 
@@ -5517,7 +5517,7 @@ The sentences of the proof that are in other entries, or that follow from more t
 
 - `a₁ > 0`, (8.14) at `s = b₁/a₁`, the equivalent system, the table of the separators, and "Rows preceding each block are positive and those following it negative": `OneSolutionText.equivalent_system` and `OneSolutionText.table`, in the entry before this one.
 - "and e₁ determines s": `equivalent_system` has `a₁ > 0`, and `e₁ = a₁s - b₁`, so `e₁ = 0` is `s = b₁/a₁`.
-- "It remains to show that Φ and Ψ have at most one common zero with ω,D>0", "So there is no second common zero with a larger ω" and "Thus ω is unique": from `ray` and `identical_signs`. At a second common zero with a larger `ω` the ray through the first one has a point with `Φ < 0 < Ψ`, and the signs there are equal.
+- "It remains to show that Φ and Ψ have at most one common zero with ω,D>0", "Thus there is no second common zero with a larger ω" and "Thus ω is unique": from `ray` and `identical_signs`. At a second common zero with a larger `ω` the ray through the first one has a point with `Φ < 0 < Ψ`, and the signs there are equal.
 - Lemma 8.3 itself is `lem_state`; see its entry.
 - Figure 8.3 is a picture for this proof. The rounded numbers and the signs in its caption are not part of this entry.
 
