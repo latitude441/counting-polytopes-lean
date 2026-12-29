@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use these Lean proofs, please cite the paper and this release."
 type: software
 title: "Lean proofs for \"Projective uniqueness and the number of convex polytopes\""
-version: counting-polytopes-v1
+version: counting-polytopes-v1.1
 license: Apache-2.0
 repository-code: "https://github.com/latitude441/counting-polytopes-lean"
 authors:

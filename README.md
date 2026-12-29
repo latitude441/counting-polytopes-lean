@@ -6,7 +6,7 @@ Lean 4 proofs of the results of the paper *Projective uniqueness and the number 
 
 **To read them in words,** see `CountingPolytopes/WhatTheStatementsMean.md`. It says what each main formal statement means: what is counted, what "projectively unique" and "for all large `N`" mean, and where a published theorem of other authors is assumed.
 
-**Paper.** W. J. Cahill, *Projective uniqueness and the number of convex polytopes*, December 2026, DOI [10.5281/zenodo.25704680](https://doi.org/10.5281/zenodo.25704680). **Release:** `counting-polytopes-v1`. **Toolchain:** `leanprover/lean4:v4.36.0-rc1`, with Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**Paper.** W. J. Cahill, *Projective uniqueness and the number of convex polytopes*, December 2026, DOI [10.5281/zenodo.25704680](https://doi.org/10.5281/zenodo.25704680). The DOI is reserved. It answers "not found" until the paper is published; until then, `VERIFY.md` and `CORRESPONDENCE.md` have the printed text of the statements. **Release (a git tag):** `counting-polytopes-v1.1`. **Toolchain:** `leanprover/lean4:v4.36.0-rc1`, with Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 ## What is proved, and what is not
 
@@ -32,15 +32,27 @@ AI systems wrote the Lean statements, the Lean proofs and the proofs in words, u
 
 ## Check
 
-You need Linux or macOS, `git`, `curl`, `bash` and [elan](https://github.com/leanprover/elan). elan installs the Lean version that `lean-toolchain` names.
+You need Linux or macOS, `git`, `curl` and `bash`, **32 GB of memory** (one file alone needs 17.8 GB) and 14 GB of free disk. We ran it on Linux only.
+
+First install [elan](https://github.com/leanprover/elan), if you do not have it. It is the installer of Lean, and it fetches the Lean version that `lean-toolchain` names. The second line makes `lake` known in the shell that is open.
+
+```bash
+curl -sSf https://elan.lean-lang.org/elan-init.sh | sh -s -- -y
+. "$HOME/.elan/env"
+```
+
+Then:
 
 ```bash
 git clone https://github.com/latitude441/counting-polytopes-lean
 cd counting-polytopes-lean
-git checkout counting-polytopes-v1
+git checkout counting-polytopes-v1.1
+# a good moment to compare the hashes: VERIFY.md, Section 4
 lake exe cache get    # compiled Mathlib, for the commit in lake-manifest.json
-bash check.sh CountingPolytopes
+LEAN_NUM_THREADS=4 bash check.sh CountingPolytopes
 ```
+
+The build prints nothing for 10 minutes or more. To follow it, use another terminal: `tail -f .lake/build-CountingPolytopes.log`.
 
 `check.sh` stops at the first failure and ends with the line `CHECK PASS: CountingPolytopes`. It does three things:
 
@@ -50,9 +62,20 @@ bash check.sh CountingPolytopes
 
 `check.sh` does not compare the statements with the paper or with `VERIFY.md`. For that, use the hashes in Section 4 of `VERIFY.md`, and read the statements.
 
-**What it costs.** We ran `check.sh` on the files of this release, on a busy shared Linux machine with 32 processors (6 threads for Lean), from an empty build folder, with the compiled Mathlib in place. It took 18 minutes and 47 seconds of wall time and 97 minutes of processor time, for 302 Lean files. Earlier runs, before the last changes, took between 14 and 29 minutes, so the time depends much on the other work of the machine. The build folder has 2.6 GB. On top of this: 7.3 GB for the compiled Mathlib and its packages, and 3.1 GB for the Lean toolchain.
+**What it costs.** Use a machine with 32 GB of memory or more, and about 14 GB of free disk.
 
-**Memory and threads.** In an earlier run we saw up to 8.6 GB of memory for one Lean process, and about 36 GB for 7 processes at one time. The optional run of `leanchecker` (`VERIFY.md`, Section 5) takes 14 GB for one of its modules. A machine with 16 GB can fail. To set the number of threads, put it before the command: `LEAN_NUM_THREADS=6 bash check.sh CountingPolytopes` is the command of our run. A smaller number, for example `LEAN_NUM_THREADS=2`, runs fewer Lean processes at one time and needs less memory and more time.
+| What | Measured |
+|---|---|
+| Memory, largest file | `Library/TwentyOne/RunC.lean`: 17.8 GB at its peak (resident memory; about 3 GB of it are shared files of Mathlib). The next one, `Library/TwentyOne/Elim4.lean`, needed 14 GB in one of our runs. |
+| Memory, whole build | with `LEAN_NUM_THREADS=4`: 20 GB at the peak for all Lean processes together, without the shared files |
+| Time, `check.sh` with `LEAN_NUM_THREADS=4` | 33 minutes (115 minutes of processor time) |
+| Time, `check.sh` with `LEAN_NUM_THREADS=8` | 11 minutes (66 minutes of processor time) |
+| Time, download of Lean and of the compiled Mathlib | 1 minute on a fast line |
+| Disk | 14 GB in total: 7.3 GB for Mathlib and its packages, 3.0 GB for the build folder, 3.1 GB for Lean (in `~/.elan`), 0.5 GB for the downloaded archives (in `~/.cache`) |
+
+Both times are for the 302 Lean files of this release, from an empty build folder with the compiled Mathlib in place, on 28 December 2026. The machine was a rented Linux server with 32 processors that did much other work at the same time (Ubuntu 22.04). We have no time for a laptop. The build was not tried on macOS.
+
+**Memory and threads.** `LEAN_NUM_THREADS` sets how many Lean processes run at one time. Without it Lean uses every processor, and on a machine with many processors this can take all the memory. With 16 GB the build fails, also with one thread, because one file alone needs more. If a process is "killed" or the machine stops to answer, use a smaller number; a second call of `check.sh` goes on with the files that are ready.
 
 ## Files
 
@@ -70,11 +93,14 @@ In `CountingPolytopes/`:
 | `AllVertexNumbers.lean`, `AdmissibleCaps.lean`, `PrintedTables.lean` | Remark 1.3, the printed form of Definition 3.2, and the three incidence tables |
 | `Remarks/` | the other results: Propositions 5.6, 5.8, 5.10, 6.1, 7.3, 9.9 to 9.11 and 9.13, Lemma 9.12, Theorems 5.7, 5.9, 5.11 and 6.2 (the last one in `Remarks/GivenField/`), and claims of the text |
 | `ShortProofs/` | proofs that follow the printed ones; for some lemmas they are the only proof here |
+| `Readings/` | a blind reading of 28 December 2026 for twelve theorems on Section 1 and Table 1.1: the printed text (`CLAIM.md`), the Lean statements that the reader had (`STATEMENTS.lean.txt`), and the verdicts (`READING.md`): 5 FAITHFUL, 7 FAITHFUL-ON-SCOPE, with the scope of each |
 | `AXIOMS.txt` | the axioms of each theorem, written by `check.sh` |
 
 `Library/CompanionPaper/` has 11 files from the Lean proofs of the companion paper, W. J. Cahill, *Projectively unique polytopes in every dimension at least four: their number and their fields of realization* (DOI [10.5281/zenodo.25703394](https://doi.org/10.5281/zenodo.25703394), <https://github.com/latitude441/unique-polytopes-lean>). They have the definitions and the auxiliary results that the proofs here use, among them Proposition 11.6 of that paper for Proposition 6.1 and Theorem 6.2. Lean proves them here again; nothing is taken from that repository as given.
 
 The first comment of most Lean files has the proof in words and a statement of each theorem in words ("Hand proof" and "Fidelity"). Some of these comments quote sentences of the paper in the words of an earlier version; `CORRESPONDENCE.md` has the present text.
+
+**Names in the Lean files.** `PT4`, `PT4Fin`, `PT4FlagP`, `PU6`, `PU8`, `PU8M`, `PL`, `Short`, `HubN`, `HubS`, `T21` and other short namespaces are working names; they have no meaning in the paper. The definitions that you need are in `PU6` (`PU6.IsPolytope`, `PU6.ProjectivelyUnique`), with the text of `Challenge.lean`. `UniquePolytopes` is the namespace of the companion paper, and `UniquePolytopes.Remark13` has the number of a remark there, not of Remark 1.3 here.
 
 Status words in `CLAIMS.tsv`: `proved` (a Lean theorem without `sorry`), `proved relative to a cited hypothesis` (a Lean theorem of the entry has a published theorem as a named hypothesis; the column `assumptions` says which one), `definition` (a definition of the paper and its Lean form).
 
@@ -82,7 +108,12 @@ Status words in `CLAIMS.tsv`: `proved` (a Lean theorem without `sorry`), `proved
 
 - Lean: `lean-toolchain`
 - Mathlib and its dependencies: `lake-manifest.json` (exact commits)
-- This repository: the tag `counting-polytopes-v1`. `git rev-parse 'counting-polytopes-v1^{commit}'` prints its commit.
+- This repository: the tag `counting-polytopes-v1.1`. `git rev-parse 'counting-polytopes-v1.1^{commit}'` prints its commit.
+
+## Changes
+
+- `counting-polytopes-v1.1` (28 December 2026): no Lean file changed, so the statements, the proofs and `AXIOMS.txt` are those of `counting-polytopes-v1`. New: the folder `Readings/`, a check of the proofs of Theorems 1.1 and 1.2 with two other checkers (`nanoda_bin` and `con-leche`), a new run of the comparison program on the present files, measured memory and times, the install lines for elan, and what to do about the comparison program in a container. `check.sh` tells where to follow the build and warns if the compiled Mathlib is missing.
+- `counting-polytopes-v1` (28 December 2026): the first release.
 
 ## Citation
 

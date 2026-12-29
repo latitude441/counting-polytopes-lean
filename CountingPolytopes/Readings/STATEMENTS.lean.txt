@@ -1,0 +1,142 @@
+-- The Lean statements that the reader had, with every definition that they use. The proofs are replaced by `sorry`: this is a reading copy, not a proof.
+-- It ends in .txt so that no build takes it for a source file. The definitions for the four items on another paper are left out.
+import Mathlib
+
+namespace PU6
+
+def IsPolytope {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+
+def IsFace {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) : Prop :=
+  ∃ (b : ℝ) (a : Fin d → ℝ), (∀ i, 0 ≤ b + ∑ k, a k * v i k) ∧ Z = {i | b + ∑ k, a k * v i k = 0}
+
+def IsCombIso {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∀ Z : Set ι, IsFace v Z ↔ IsFace w (σ '' Z)
+
+def CombEquiv {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) : Prop :=
+  ∃ σ : ι ≃ κ, IsCombIso v w σ
+
+def IsProjIso {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] (ℝ × (Fin d → ℝ))) (k : ι → ℝ),
+    ∀ i, 0 < k i ∧ g (1, v i) = k i • ((1, w (σ i)) : ℝ × (Fin d → ℝ))
+
+def ProjectivelyUnique {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ), IsPolytope w → ∀ σ : ι ≃ κ, IsCombIso v w σ → IsProjIso v w σ
+
+end PU6
+
+namespace UniquePolytopes.Remark13
+
+open PU6 (IsPolytope IsFace IsCombIso CombEquiv ProjectivelyUnique)
+
+abbrev Pol (N d : ℕ) := {p : Fin N → Fin d → ℝ // IsPolytope p}
+
+def Labelled (N d : ℕ) : Set (Set (Set (Fin N))) := {T | ∃ p : Pol N d, T = {Z | IsFace p.1 Z}}
+
+instance typeSetoid (N d : ℕ) : Setoid (Pol N d) := ⟨fun p q => CombEquiv p.1 q.1, by sorry, by sorry, by sorry⟩
+
+abbrev Types (N d : ℕ) := Quotient (typeSetoid N d)
+
+noncomputable def labelledNumber (N d : ℕ) : ℕ := (Labelled N d).ncard
+
+noncomputable def typeNumber (N d : ℕ) : ℕ := Nat.card (Types N d)
+
+noncomputable def uniqueNumber (N d : ℕ) : ℕ := {t : Types N d | ∃ p : Pol N d, ProjectivelyUnique p.1 ∧ t = ⟦p⟧}.ncard
+
+def PadrolPhilippeSantos_Theorem_1_1 : Prop :=
+  ∀ d : ℕ, 3 < d → ∀ δ : ℝ, 0 < δ → ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (N.factorial : ℝ) ^ ((d : ℝ) - 2 - δ) ≤ labelledNumber N d
+
+def Alon_Theorem_5_1 : Prop :=
+  ∀ d : ℕ, 4 ≤ d → ∀ ε : ℝ, 0 < ε → ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (labelledNumber N d : ℝ) ≤ (N : ℝ) ^ (((d : ℝ) ^ 2 + ε) * N)
+
+end UniquePolytopes.Remark13
+
+namespace CountingPolytopes.Labelled
+
+variable {N d : ℕ}
+
+def faces (v : Fin N → Fin d → ℝ) : Set (Set (Fin N)) := {Z | PU6.IsFace v Z}
+
+def LabelledTypes (d N : ℕ) (P : (Fin N → Fin d → ℝ) → Prop) : Type := {S : Set (Set (Fin N)) // ∃ v : Fin N → Fin d → ℝ, PU6.IsPolytope v ∧ P v ∧ faces v = S}
+
+def typeSetoid (d N : ℕ) (P : (Fin N → Fin d → ℝ) → Prop) : Setoid {v : Fin N → Fin d → ℝ // PU6.IsPolytope v ∧ P v} where
+  r v w := PU6.CombEquiv v.1 w.1
+  iseqv := sorry
+
+def Types (d N : ℕ) (P : (Fin N → Fin d → ℝ) → Prop) : Type := Quotient (typeSetoid d N P)
+
+theorem unique_types_upper (d : ℕ)
+    (alon : ∀ ε : ℝ, 0 < ε → ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (Nat.card (LabelledTypes d N fun _ => True) : ℝ) ≤ (N : ℝ) ^ (((d : ℝ) ^ 2 + ε) * N))
+    (ε : ℝ) (hε : 0 < ε) : ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (Nat.card (Types d N PU6.ProjectivelyUnique) : ℝ) ≤ (N : ℝ) ^ (((d : ℝ) ^ 2 - 1 + ε) * N) := by sorry
+
+end CountingPolytopes.Labelled
+
+namespace CountingPolytopes.TypeBounds
+
+open UniquePolytopes.Remark13 Filter Asymptotics
+
+noncomputable def constant (d : ℕ) : ℝ := d * (((d / 2 : ℕ) : ℝ) - 1)
+
+theorem constants :
+    (constant 4 = 4 ∧ constant 5 = 5 ∧ constant 6 = 12 ∧ constant 7 = 14 ∧ constant 8 = 24 ∧ constant 9 = 27 ∧ constant 10 = 40 ∧ constant 11 = 44 ∧
+      constant 12 = 60 ∧ constant 13 = 65) ∧
+    (∀ d : ℕ, Even d → constant d = d * (d - 2) / 2) ∧ ∀ d : ℕ, Odd d → constant d = d * (d - 3) / 2 := by sorry
+
+theorem constants_quadratic (d : ℕ) (hd : 4 ≤ d) : (d : ℝ) ^ 2 / 8 ≤ constant d ∧ constant d ≤ (d : ℝ) ^ 2 / 2 := by sorry
+
+theorem lower (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) : ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (N : ℝ) ^ ((constant d - ε) * N) ≤ uniqueNumber N d := by sorry
+
+theorem log_order (alon : Alon_Theorem_5_1) (d : ℕ) (hd : 4 ≤ d) :
+    ((fun N : ℕ => Real.log (uniqueNumber N d)) =Θ[atTop] fun N : ℕ => (N : ℝ) * Real.log N) ∧
+      (fun N : ℕ => Real.log (typeNumber N d)) =Θ[atTop] fun N : ℕ => (N : ℝ) * Real.log N := by sorry
+
+theorem larger_bound (pps : PadrolPhilippeSantos_Theorem_1_1) :
+    (∀ d : ℕ, 4 ≤ d → (d : ℝ) - 3 < constant d) ∧ (constant 4 = 4 ∧ ((4 : ℕ) : ℝ) - 3 = 1) ∧
+    (∀ N d : ℕ, labelledNumber N d ≤ N.factorial * typeNumber N d) ∧
+    ∀ d : ℕ, 4 ≤ d → ∀ ε : ℝ, 0 < ε → ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (N : ℝ) ^ (((d : ℝ) - 3 - ε) * N) ≤ typeNumber N d := by sorry
+
+theorem larger_number (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) (hε' : ε < 3 / 2) : ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (N : ℝ) ^ (((d : ℝ) - 3 + ε) * N) < uniqueNumber N d := by sorry
+
+theorem display_1_2_printed (alon : Alon_Theorem_5_1) (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) : ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N →
+    (N : ℝ) ^ (((d : ℝ) * (((d / 2 : ℕ) : ℝ) - 1) - ε) * N) ≤ uniqueNumber N d ∧
+      (uniqueNumber N d : ℝ) ≤ (N : ℝ) ^ (((d : ℝ) ^ 2 - 1 + ε) * N) := by sorry
+
+end CountingPolytopes.TypeBounds
+
+namespace CountingPolytopes.TableBounds
+
+open UniquePolytopes.Remark13 (typeNumber uniqueNumber labelledNumber Alon_Theorem_5_1 PadrolPhilippeSantos_Theorem_1_1 Pol)
+
+theorem bounds (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) :
+    (PadrolPhilippeSantos_Theorem_1_1 → ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (N : ℝ) ^ (((d : ℝ) - 3 - ε) * N) ≤ typeNumber N d) ∧
+    (∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (N : ℝ) ^ (((d : ℝ) * (((d / 2 : ℕ) : ℝ) - 1) - ε) * N) ≤ uniqueNumber N d) ∧
+    (Alon_Theorem_5_1 → ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (typeNumber N d : ℝ) ≤ (N : ℝ) ^ (((d : ℝ) ^ 2 - 1 + ε) * N)) := by sorry
+
+def table : List (ℕ × ℕ × ℕ × ℕ) :=
+  [(4, 1, 4, 15), (5, 2, 5, 24), (6, 3, 12, 35), (7, 4, 14, 48), (8, 5, 24, 63), (9, 6, 27, 80), (10, 7, 40, 99), (11, 8, 44, 120)]
+
+theorem table_1_1_bounds : ∀ r ∈ table, ∀ ε : ℝ, 0 < ε →
+    (PadrolPhilippeSantos_Theorem_1_1 → ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (N : ℝ) ^ (((r.2.1 : ℝ) - ε) * N) ≤ typeNumber N r.1) ∧
+    (∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (N : ℝ) ^ (((r.2.2.1 : ℝ) - ε) * N) ≤ uniqueNumber N r.1) ∧
+    (Alon_Theorem_5_1 → ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (typeNumber N r.1 : ℝ) ≤ (N : ℝ) ^ (((r.2.2.2 : ℝ) + ε) * N)) := by sorry
+
+end CountingPolytopes.TableBounds
+
+section
+
+open Filter Topology
+
+namespace CountingPolytopes.SmallRemarks
+
+open TypeBounds
+
+theorem table_1_1 :
+    (List.map (fun d : ℕ => (d : ℝ) - 3) [4, 5, 6, 7, 8, 9, 10, 11] = [1, 2, 3, 4, 5, 6, 7, 8]) ∧
+    (List.map (fun d : ℕ => constant d) [4, 5, 6, 7, 8, 9, 10, 11] = [4, 5, 12, 14, 24, 27, 40, 44]) ∧
+    (List.map (fun d : ℕ => (d : ℝ) ^ 2 - 1) [4, 5, 6, 7, 8, 9, 10, 11] = [15, 24, 35, 48, 63, 80, 99, 120]) := by sorry
+
+theorem about_one_half : Tendsto (fun d : ℕ => constant d / ((d : ℝ) ^ 2 - 1)) atTop (𝓝 (1 / 2)) := by sorry
+
+end CountingPolytopes.SmallRemarks
+
+end

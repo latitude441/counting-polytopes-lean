@@ -12,7 +12,9 @@ A long statement can use many definitions. The entry names those that the statem
 
 **Informal statement** (printed text):
 
-> *Let $d\ge76$. Then for each $N\ge d+1$ there is a projectively unique $d$-polytope with exactly $N$ vertices.* This follows from  [cited paper] and from the constructions of McMullen  [cited paper]; see also  [cited paper]. The proof is in Section 7.
+> *Let $d\ge76$. Then for each $N\ge d+1$ there is a projectively unique $d$-polytope with exactly $N$ vertices.* This follows from [AZ, Theorem II] and from the constructions of McMullen [McM]; see also [BGT, Theorem 2.6]. The proof is in Section 7.
+
+[AZ] is K. A. Adiprasito and G. M. Ziegler, *Many projectively unique polytopes*, Invent. Math. 199 (2015), doi:10.1007/s00222-014-0519-y; [McM] is P. McMullen, *Constructions for projectively unique polytopes*, Discrete Math. 14 (1976), doi:10.1016/0012-365X(76)90067-4; [BGT] is T. Bogart, J. Gouveia and J. C. Torres, *An algebraic approach to projective uniqueness with an application to order polytopes*, Discrete Comput. Geom. 67 (2022).
 
 **Status:** proved.
 
@@ -164,7 +166,7 @@ Differences: (1) "The best such bound by other authors that we know" and "Apart 
 * unique_types_upper : the right half of (1.2), with `d² - 1`; see Proposition 5.6.
 * UniquePolytopes.Remark13.remark_1_3_comparison : (1.2) and the comparison, in a file that comes from the Lean proofs of the companion paper. The file `Remarks/TypeBounds.lean` imports it.
 
-The reader compared the Lean theorems with an earlier version of the paper, which had some of these sentences in other words.
+The verdicts under "Reader verdicts" compare the Lean theorems with an earlier version of the paper, which had some of these sentences in other words. The second reading below has the present text. It leaves out `display_1_2` and `remark_1_3_comparison`, the two theorems with the weaker constant `d²`.
 
 **Status:** proved relative to a cited hypothesis.
 
@@ -403,6 +405,17 @@ Reader verdicts:
 - `CountingPolytopes.Labelled.unique_types_upper`: SAME, Section 1, display (1.2), upper half: The printed constant d^2-1 for u(d,N), with the bound of Alon as a named hypothesis; `TypeBounds.lower` is the lower half. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
 - `UniquePolytopes.Remark13.remark_1_3_comparison`: WEAKER, Section 1, display (1.2) and the comparison: The lower half of (1.2), the upper half with the constant d^2, and the comparison with the published lower bound, with both cited bounds as named hypotheses. Missing: the upper constant d^2-1. `CountingPolytopes.Labelled.unique_types_upper` has this. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
 
+Second reading, 28 December 2026, with the present printed text: another AI reader had only the printed text and the Lean statements with their definitions, and no proof ([`CLAIM.md`](CountingPolytopes/Readings/CLAIM.md) and [`READING.md`](CountingPolytopes/Readings/READING.md) in `CountingPolytopes/Readings/`). FAITHFUL-ON-SCOPE means that the theorem covers a part of the printed text, or covers it under a cited theorem.
+
+- `CountingPolytopes.TypeBounds.display_1_2_printed` (item 6): FAITHFUL-ON-SCOPE: the theorem of Alon is assumed over both inequalities, and the print cites it for the second one only; `TypeBounds.lower` has the first one without it.
+- `CountingPolytopes.TypeBounds.lower` (item 7): FAITHFUL: the first inequality, with no cited hypothesis.
+- `CountingPolytopes.Labelled.unique_types_upper` (item 8): FAITHFUL-ON-SCOPE: it assumes the bound of Alon for the same `d`, as the print cites it.
+- `CountingPolytopes.TypeBounds.log_order` (item 9): FAITHFUL-ON-SCOPE: it assumes the theorem of Alon.
+- `CountingPolytopes.TypeBounds.constants` (item 5): FAITHFUL: the two formulas; the values for `d = 4` to `13` are extra.
+- `CountingPolytopes.TypeBounds.constants_quadratic` (item 10): FAITHFUL: "larger than `d - 3`" is not written, but it follows at once.
+- `CountingPolytopes.TypeBounds.larger_bound` (item 11): FAITHFUL-ON-SCOPE: it assumes the theorem of Padrol, Philippe and Santos. Not stated: that Theorem 1.1 also bounds the number of all types from below. The `N!` labellings are stated as a total, not for each type.
+- `CountingPolytopes.TypeBounds.larger_number` (item 12): FAITHFUL-ON-SCOPE: the projectively unique types alone exceed the published bound. Not stated: the constant `d(⌊d/2⌋-1)` itself, which `TypeBounds.lower` has, and that the number of all types is at least the number of the projectively unique ones.
+
 ### Section 1, text of the section: the images of at most 3k+2 vertices determine the map
 
 **Informal statement** (printed text):
@@ -577,7 +590,7 @@ theorem CountingPolytopes.TableBounds.bounds (d : ℕ) (hd : 4 ≤ d) (ε : ℝ)
 
 `table_1_1_bounds` is the table with its caption: for each printed column, each `ε > 0` and all large `N` the three bounds with the printed numbers. `typeNumber N d` counts the types without labels of all `d`-polytopes with `N` vertices, and `uniqueNumber N d` those that are projectively unique. `bounds` has the three formulas for each `d ≥ 4`.
 
-The first sentence on the simplicial polytopes is Theorem 5.11; it is not a part of this Lean theorem. The reader compared the theorem with an earlier wording of the caption, which made the same claims on the three rows.
+The first sentence on the simplicial polytopes is Theorem 5.11; it is not a part of this Lean theorem. The verdicts under "Reader verdicts" compare the theorem with an earlier wording of the caption, which made the same claims on the three rows. The second reading below has the present caption.
 
 HYPOTHESES of `table_1_1_bounds` and `bounds`: the first row has the theorem of Padrol, Philippe and Santos (2024, Theorem 1.1) and the last row the theorem of Alon (1986, Theorem 5.1). The paper takes the rows from the same theorems. The second row has no hypothesis.
 
@@ -586,6 +599,12 @@ Reader verdicts:
 - `CountingPolytopes.SmallRemarks.table_1_1`: WEAKER, Table 1.1: All 24 numbers agree. Missing: the claim of the caption that they are constants in bounds for numbers of types. `CountingPolytopes.TableBounds.table_1_1_bounds` has the bounds. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 - `CountingPolytopes.TableBounds.table_1_1_bounds`: SAME, Table 1.1 with its caption: All 24 numbers agree and stand as constants in the bounds; the first and the last row count all d-polytopes, the second row the projectively unique ones. The first and the last row assume the two theorems that the paper cites for them. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 - `CountingPolytopes.TableBounds.bounds`: SAME, Table 1.1, the three formulas: The three bounds for each d >= 4, with the same two cited theorems for the first and the last row and none for the second. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+
+Second reading, 28 December 2026, with the present printed text: another AI reader had only the printed text and the Lean statements with their definitions, and no proof ([`CLAIM.md`](CountingPolytopes/Readings/CLAIM.md) and [`READING.md`](CountingPolytopes/Readings/READING.md) in `CountingPolytopes/Readings/`). FAITHFUL-ON-SCOPE means that the theorem covers a part of the printed text, or covers it under a cited theorem.
+
+- `CountingPolytopes.SmallRemarks.table_1_1` (item 14): FAITHFUL: the 24 numbers, for the label "the numbers".
+- `CountingPolytopes.TableBounds.table_1_1_bounds` (item 15): FAITHFUL-ON-SCOPE: the first and the last row assume the two cited theorems. Not stated: that the second row holds for the simplicial types; `CountingPolytopes.Simplicial.count_simplicial_eps` (Theorem 5.11) states this.
+- `CountingPolytopes.TableBounds.bounds` (item 16): FAITHFUL-ON-SCOPE: the same scope as `table_1_1_bounds`.
 
 ### Section 1, text of the section and of the abstract: the quotient of the two constants tends to 1/2
 
@@ -618,6 +637,10 @@ The rows are those of Table 1.1. `about_one_half`: the quotient of `d(⌊d/2⌋-
 Reader verdicts:
 
 - `CountingPolytopes.SmallRemarks.about_one_half`: SAME, Section 1, "about one half" (the words of the version that the reader had): The quotient of the two constants tends to 1/2 as d grows. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+
+Second reading, 28 December 2026, with the present printed text: another AI reader had only the printed text and the Lean statements with their definitions, and no proof ([`CLAIM.md`](CountingPolytopes/Readings/CLAIM.md) and [`READING.md`](CountingPolytopes/Readings/READING.md) in `CountingPolytopes/Readings/`). FAITHFUL-ON-SCOPE means that the theorem covers a part of the printed text, or covers it under a cited theorem.
+
+- `CountingPolytopes.SmallRemarks.about_one_half` (item 13): FAITHFUL: the constants do not contain `N`, so the order of the two limits is not a part of the statement.
 
 ### Section 1, text of the section: simplicial polytopes are not projectively unique; the two numbers of parameters
 
@@ -2623,7 +2646,7 @@ The verdict on `count_large_fields` is older: it compares with an earlier printe
 
 **Informal statement** (printed text):
 
-> More generally, each number field $L\subset\RR$ that contains all vertex coordinates of a polytope of these types has degree at least $\frac{n-1}2$, so at least $\frac c3N$. The slack ideals of these types are not toric, by [GMTW, Corollary 5.1].
+> More generally, each number field $L\subset\mathbb R$ that contains all vertex coordinates of a polytope of these types has degree at least $\frac{n-1}2$, so at least $\frac c3N$. The slack ideals of these types are not toric, by [GMTW, Corollary 5.1].
 
 **Status:** proved.
 
@@ -2961,7 +2984,7 @@ Reader verdicts:
 > \[
 > e=d(\lfloor d/2\rfloor-1).
 > \]
-> Let $F\subset\RR$ be a number field, and let $\varepsilon>0$. For all sufficiently large $N$ there are at least $N^{(e-\varepsilon)N}$ combinatorial types of projectively unique $d$-polytopes with exactly $N$ vertices and with the least field $F$. For $F=\mathbb Q$ each of these types has a realization with rational coordinates.
+> Let $F\subset\mathbb R$ be a number field, and let $\varepsilon>0$. For all sufficiently large $N$ there are at least $N^{(e-\varepsilon)N}$ combinatorial types of projectively unique $d$-polytopes with exactly $N$ vertices and with the least field $F$. For $F=\mathbb Q$ each of these types has a realization with rational coordinates.
 
 **Status:** proved.
 
@@ -7017,12 +7040,13 @@ theorem CountingPolytopes.Slide.folkerts_not_unique {a₁ a₂ b₁ b₂ c₁ c�
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
 * The points are written out in the file: those of Table 3 (exact model) of the preprint of Xu, and those of Proposition 2 of the preprint of Folkerts for all values of the six parameters that it permits. Lean proves that they are the vertices of a 4-polytope, and says the claim for each polytope of the combinatorial type.
+* On 28 December 2026 another AI reader compared the coordinates with the public PDF files of the two preprints. The 13 vectors of `xuVec` are the left block of Table 3 of the preprint of Xu (doi:10.5281/zenodo.25666451, version 1). The 15 vectors of `foVec` and the intervals of the parameters agree with (2.2), (3.3), (3.5) and (3.7) to (3.9) of the preprint of Folkerts (doi:10.5281/zenodo.25635089, version 3).
 * That the polytopes have no realization with rational coordinates is a theorem of the two preprints. It is not used and not stated here.
 
 Reader verdicts:
 
-- `CountingPolytopes.Slide.xu_not_unique`: SAME, the polytope of Xu. The Lean statement was read without its proof and compared with the printed text. The reader did not have the preprint and did not compare the coordinates with it.
-- `CountingPolytopes.Slide.folkerts_not_unique`: SAME, the polytopes of Folkerts. The Lean statement was read without its proof and compared with the printed text. The reader did not have the preprint and did not compare the coordinates with it.
+- `CountingPolytopes.Slide.xu_not_unique`: SAME, the polytope of Xu. The Lean statement was read without its proof and compared with the printed text. This reader did not have the preprint; for the coordinates see the note above.
+- `CountingPolytopes.Slide.folkerts_not_unique`: SAME, the polytopes of Folkerts. The Lean statement was read without its proof and compared with the printed text. This reader did not have the preprint; for the coordinates see the note above.
 
 ### Section 10, text of the section: the display on the lower and the upper limit
 

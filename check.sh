@@ -17,6 +17,9 @@ mode=${2:-}
 [ -f "$paper/CLAIMS.tsv" ] || { echo "FAIL: there is no folder $paper with a CLAIMS.tsv"; exit 2; }
 
 echo "step 1: lake build $paper"
+echo "  This step is silent until its end: 10 minutes to 40 minutes from an empty build folder. To follow it, use another terminal: tail -f .lake/build-$paper.log"
+echo "  LEAN_NUM_THREADS=${LEAN_NUM_THREADS:-not set, so Lean uses every processor}. One file needs 18 GB of memory; README.md, \"What it costs\", has the figures."
+[ -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ] || echo "  WARNING: there is no compiled Mathlib here. Stop, and run: lake exe cache get. Without it Lean compiles Mathlib too, which takes hours."
 lake build "$paper" > ".lake/build-$paper.log" 2>&1 || { grep -E '^error|✖' ".lake/build-$paper.log" | head -20; echo "FAIL: step 1 (full log: .lake/build-$paper.log)"; exit 3; }
 tail -1 ".lake/build-$paper.log"
 
