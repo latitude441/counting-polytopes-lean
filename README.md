@@ -10,7 +10,7 @@ Lean 4 proofs of the results of the paper *Projective uniqueness and the number 
 
 ## What is proved, and what is not
 
-Each theorem, proposition and lemma of the paper and Remark 1.3 has a Lean theorem, and each of the two numbered definitions has a Lean definition. `CLAIMS.tsv` has 50 rows for them, and 29 rows for claims of the text without a number.
+Each theorem, proposition and lemma of the paper and Remark 1.3 has a Lean theorem, and each of the two numbered definitions has a Lean definition. `CLAIMS.tsv` has 49 rows for them, one row for an addition to Theorem 5.9, and 29 rows for claims of the text without a number.
 
 - **Theorem 1.1.** For `d ≥ 4`, `ε > 0` and all large `N` there are at least `N^((d(⌊d/2⌋ - 1) - ε)N)` types of projectively unique `d`-polytopes with exactly `N` vertices.
 - **Theorem 1.2.** For each `d ≥ 4` and each `N ≥ d + 17` there is a projectively unique `d`-polytope with exactly `N` vertices.
@@ -112,7 +112,7 @@ Status words in `CLAIMS.tsv`: `proved` (a Lean theorem without `sorry`), `proved
 
 ## Changes
 
-- `counting-polytopes-v1.1` (28 December 2026): no Lean file changed, so the statements, the proofs and `AXIOMS.txt` are those of `counting-polytopes-v1`. New: the folder `Readings/`, a check of the proofs of Theorems 1.1 and 1.2 with two other checkers (`nanoda_bin` and `con-leche`), a new run of the comparison program on the present files, measured memory and times, the install lines for elan, and what to do about the comparison program in a container. `check.sh` tells where to follow the build and warns if the compiled Mathlib is missing.
+- `counting-polytopes-v1.1` (28 December 2026): no Lean file changed, so the statements, the proofs and `AXIOMS.txt` are those of `counting-polytopes-v1`. New: the folder `Readings/`, the Lean statement in each entry of `CORRESPONDENCE.md` for a numbered statement (some entries had only its name), a check of the proofs of Theorems 1.1 and 1.2 with two other checkers (`nanoda_bin` and `con-leche`), a new run of the comparison program on the present files, measured memory and times, the install lines for elan, and what to do about the comparison program in a container. `check.sh` tells where to follow the build and warns if the compiled Mathlib is missing.
 - `counting-polytopes-v1` (28 December 2026): the first release.
 
 ## Citation

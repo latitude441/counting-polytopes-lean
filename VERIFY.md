@@ -307,7 +307,7 @@ theorem CountingPolytopes.thm_rigid_even {n m : ℕ} [NeZero n] {κ : Type} (hn 
 
 The project definitions that the statement uses, with links to their Lean text in Section 3 (everything else is from Mathlib):
 
-- [`PT4.Dim.AdmE`](#def-pt4-dim-adme): The conditions of Definition 5.2 on the general caps `w` for even `d`, that is, (i) and (ii), in the form that the proofs use; `CountingPolytopes/AdmissibleCaps.lean` joins it to the printed form.
+- [`PT4.Dim.AdmE`](#def-pt4-dim-adme): The conditions of Definition 3.2 on the general caps `w` for even `d`, that is, (i) and (ii), in the form that the proofs use; `CountingPolytopes/AdmissibleCaps.lean` joins it to the printed form.
 - [`PT4.Dim.Sp`](#def-pt4-dim-sp): Homogeneous coordinates of R^(2k): k planes and the height.
 - [`PT4.Dim.gd`](#def-pt4-dim-gd): The vectors with the labels `Vd`: the forced vectors and the general caps `w`.
 - [`PT4.Dim.Vd`](#def-pt4-dim-vd): The labels of all vertices in an even dimension: the forced vectors and the general caps.
@@ -402,7 +402,7 @@ The project definitions that the statement uses, with links to their Lean text i
 - [`PT4.Dim.Vo`](#def-pt4-dim-vo): The labels of all vertices in an odd dimension: the two apexes, the forced vectors and the general caps.
 - [`PT4.Dim.go`](#def-pt4-dim-go): The vectors with the labels `Vo`: the two apexes, the forced vectors with 0 in the added coordinate, and the general caps `w`.
 - [`PU6.HPU`](#def-pu6-hpu): Homogeneous projective uniqueness (strong form: only one direction of the face correspondence is used).
-- [`PT4.Dim.AdmO`](#def-pt4-dim-admo): The conditions of Definition 5.2 on the general caps `w` for odd `d`, that is, (i) to (iii), in the form that the proofs use; `CountingPolytopes/AdmissibleCaps.lean` joins it to the printed form.
+- [`PT4.Dim.AdmO`](#def-pt4-dim-admo): The conditions of Definition 3.2 on the general caps `w` for odd `d`, that is, (i) to (iii), in the form that the proofs use; `CountingPolytopes/AdmissibleCaps.lean` joins it to the printed form.
 - [`PU6.HPoly`](#def-pu6-hpoly): Homogeneous polytopes: the vectors span, lie in an open half-space, and each of them is an exposed ray.
 - [`PT4.Dim.Bs`](#def-pt4-dim-bs-2): Labels of the forced vectors: polygon vertices (l, j) and pair caps (l, (family, row)).
 - [`PT4.Dim.ap`](#def-pt4-dim-ap): The two apexes.
@@ -1751,12 +1751,12 @@ theorem CountingPolytopes.HubField.least_field_hub {w : ℝ} (hw : CountingPolyt
 The project definitions that the statement uses, with links to their Lean text in Section 3 (everything else is from Mathlib):
 
 - [`PT4.HubN.OkF`](#def-pt4-hubn-okf): The form with this name is present at the length `n`: `f i` for `i < 21`, `L k` for `1 ≤ k` and `2k + 2 ≤ n`, `M k` for `3 ≤ k` and `2k + 1 ≤ n`, `Om` always, `W` for even `n`, `U` for odd `n`.
-- [`PT4.HubN.V`](#def-pt4-hubn-v): The names of the points of the table of Section 3: `s i` for the fixed points `s_i`, `A k` and `Z k` for the points of the two chains.
+- [`PT4.HubN.V`](#def-pt4-hubn-v): The names of the vertices of the table `H_n` of Section 8.1 of the paper: `s i` for the fixed vertices, `A k` and `Z k` for the vertices of the two chains.
 - [`CountingPolytopes.LeastField.IsPolytopeOf`](#def-countingpolytopes-leastfield-ispolytopeof): `v` is a polytope of the table `T`: its vertices are the points of a realization of `T` in an affine chart.
 - [`PT4.HubN.Ok`](#def-pt4-hubn-ok): The vertices and forms that are present at length n.
 - [`PU6.CombEquiv`](#def-pu6-combequiv): Combinatorial equivalence.
 - [`PU6.ProjectivelyUnique`](#def-pu6-projectivelyunique): A polytope is projectively unique when the projective transformations act transitively on its realizations with labelled vertices: for each polytope `w` and each isomorphism `σ` of the face lattices, a projective transformation carries `v i` to `w (σ i)` for all `i`.
-- [`PT4.HubN.F`](#def-pt4-hubn-f): The names of the linear forms of the table of Section 3: `f i` for the fixed forms `f_i`, `L k` and `M k` for the two chains of forms, and the closing forms `Om`, `W` and `U`.
+- [`PT4.HubN.F`](#def-pt4-hubn-f): The names of the rows of the table `H_n` of Section 8.1 of the paper: `f i` for the fixed rows, `L k` and `M k` for the two chains of rows, and the closing rows `Om` (`J` in the paper), `W` and `U`.
 - [`CountingPolytopes.HubField.IsOmega`](#def-countingpolytopes-hubfield-isomega): `ω` is a positive zero of the polynomial `R55` of degree 55.
 - [`CountingPolytopes.PrintedTables.hubTable`](#def-countingpolytopes-printedtables-hubtable): The table `ℋ_n`.
 - [`PU6.IsPolytope`](#def-pu6-ispolytope): `v` lists, without repetition, the vertices of a `d`-dimensional convex polytope in `ℝ^d`.
@@ -2597,7 +2597,7 @@ fun {m n : ℕ} {κ : Type} (w : κ → PT4.Dim.Sp (m + 1)) (t : PT4.Dim.Ce (m +
 Uses: [`PT4.Dim.Sp`](#def-pt4-dim-sp), [`PT4.Dim.Ce`](#def-pt4-dim-ce), [`PT4.Dim.TT`](#def-pt4-dim-tt), [`PT4.Dim.FVd`](#def-pt4-dim-fvd).
 
 <a id="def-pt4-dim-adme"></a>
-**`PT4.Dim.AdmE`** (line 122). The conditions of Definition 5.2 on the general caps `w` for even `d`, that is, (i) and (ii), in the form that the proofs use; `CountingPolytopes/AdmissibleCaps.lean` joins it to the printed form.
+**`PT4.Dim.AdmE`** (line 122). The conditions of Definition 3.2 on the general caps `w` for even `d`, that is, (i) and (ii), in the form that the proofs use; `CountingPolytopes/AdmissibleCaps.lean` joins it to the printed form.
 
 ```lean
 structure PT4.Dim.AdmE (n : ℕ) {m : ℕ} {κ : Type} (w : κ → PT4.Dim.Sp (m + 1)) : Prop
@@ -2701,7 +2701,7 @@ fun (n : ℕ) {m : ℕ} {κ : Type} (w : κ → PT4.Dim.Sp (m + 1) × ℝ) (a : 
 Uses: [`PT4.Dim.Vlo`](#def-pt4-dim-vlo), [`PT4.Dim.TO`](#def-pt4-dim-to), [`PT4.Dim.Sp`](#def-pt4-dim-sp), [`PT4.Dim.ctrS`](#def-pt4-dim-ctrs), [`PT4.Dim.Ce`](#def-pt4-dim-ce), [`PT4.Dim.TT`](#def-pt4-dim-tt).
 
 <a id="def-pt4-dim-admo"></a>
-**`PT4.Dim.AdmO`** (line 152). The conditions of Definition 5.2 on the general caps `w` for odd `d`, that is, (i) to (iii), in the form that the proofs use; `CountingPolytopes/AdmissibleCaps.lean` joins it to the printed form.
+**`PT4.Dim.AdmO`** (line 152). The conditions of Definition 3.2 on the general caps `w` for odd `d`, that is, (i) to (iii), in the form that the proofs use; `CountingPolytopes/AdmissibleCaps.lean` joins it to the printed form.
 
 ```lean
 structure PT4.Dim.AdmO (n : ℕ) {m : ℕ} {κ : Type} (w : κ → PT4.Dim.Sp (m + 1) × ℝ) : Prop
@@ -3008,7 +3008,7 @@ constructor:
 ### File `Library/Hub/Defs.lean`
 
 <a id="def-pt4-hubn-v"></a>
-**`PT4.HubN.V`** (line 39). The names of the points of the table of Section 3: `s i` for the fixed points `s_i`, `A k` and `Z k` for the points of the two chains.
+**`PT4.HubN.V`** (line 39). The names of the vertices of the table `H_n` of Section 8.1 of the paper: `s i` for the fixed vertices, `A k` and `Z k` for the vertices of the two chains.
 
 ```lean
 inductive PT4.HubN.V : Type
@@ -3020,7 +3020,7 @@ PT4.HubN.V.Z : ℕ → PT4.HubN.V
 ```
 
 <a id="def-pt4-hubn-f"></a>
-**`PT4.HubN.F`** (line 42). The names of the linear forms of the table of Section 3: `f i` for the fixed forms `f_i`, `L k` and `M k` for the two chains of forms, and the closing forms `Om`, `W` and `U`.
+**`PT4.HubN.F`** (line 42). The names of the rows of the table `H_n` of Section 8.1 of the paper: `f i` for the fixed rows, `L k` and `M k` for the two chains of rows, and the closing rows `Om` (`J` in the paper), `W` and `U`.
 
 ```lean
 inductive PT4.HubN.F : Type
@@ -3363,7 +3363,7 @@ ec81f6784605ab1b2d41fd0c9d541189c3f8901a  lakefile.toml
 39993ff45149b9fdbcfec00f2ea0564ba5b5690c  lake-manifest.json
 2afd38716ad6182657562d3dac3c98461c1385f2  lean-toolchain
 e6b1433dfcd1630875b46fb598ddcc8d929873b2  Library
-ac649fbb594575c82df5ad5193fd69bac158f91c  CountingPolytopes
+1c5a27b9840c7ca769da1a68fbbcd33954647c78  CountingPolytopes
 ```
 
 If step 2 agrees, the Lean files, the settings and the check script are the ones that this guide describes, whatever the commit is. Run it before you build. Only the commit hash covers this guide, `README.md` and the licences.

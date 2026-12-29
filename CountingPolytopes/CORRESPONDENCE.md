@@ -415,6 +415,178 @@ Printed text:
 
 Status: definition. Lean: `CountingPolytopes.GeneralCaps.Admissible`, `Short.Adm.AdmPE`, `Short.Adm.AdmPO`, `PT4.Dim.AdmE`, `PT4.Dim.AdmO`.
 
+The Lean definitions, as Lean prints them:
+
+```lean
+structure CountingPolytopes.GeneralCaps.Admissible (n : ℕ) {m δ M : ℕ}
+  (w : Fin M → CountingPolytopes.GeneralCaps.Space (m + 1) δ) : Prop
+number of parameters: 5
+fields:
+  CountingPolytopes.GeneralCaps.Admissible.height : ∀ (a : Fin M), 0 < (w a).2.2
+  CountingPolytopes.GeneralCaps.Admissible.hole_nonempty : ∀ (a : Fin M),
+      (CountingPolytopes.GeneralCaps.hole n (w a)).Nonempty
+  CountingPolytopes.GeneralCaps.Admissible.hole_free : ∀ (a : Fin M),
+      CountingPolytopes.GeneralCaps.hole n (w a) ⊆ CountingPolytopes.GeneralCaps.freeRegion m δ n
+  CountingPolytopes.GeneralCaps.Admissible.hole_disjoint : ∀ (a b : Fin M),
+      a ≠ b → Disjoint (CountingPolytopes.GeneralCaps.hole n (w a)) (CountingPolytopes.GeneralCaps.hole n (w b))
+  CountingPolytopes.GeneralCaps.Admissible.rim : ∀ (a : Fin M),
+      ∃ (s : Fin (2 * (m + 1) + δ) → CountingPolytopes.GeneralCaps.Cell (m + 1) δ n),
+        (∀ (i : Fin (2 * (m + 1) + δ)),
+            CountingPolytopes.GeneralCaps.Valid w (s i) ∧ (CountingPolytopes.GeneralCaps.cellForm (s i)) (w a) = 0) ∧
+          LinearIndependent ℝ fun (i : Fin (2 * (m + 1) + δ)) ↦ CountingPolytopes.GeneralCaps.cellForm (s i)
+  CountingPolytopes.GeneralCaps.Admissible.link : δ = 1 →
+      ∃ (a : Fin M) (b : Fin M),
+        (w a).2.1 ≠ 0 ∧
+          (w b).2.1 ≠ 0 ∧
+            LinearIndependent ℝ ![(w a).1, (w b).1] ∧
+              ∀ (c : Fin M),
+                c = a ∨ c = b →
+                  ∀ (σ : Fin δ → ℤˣ),
+                    Module.finrank ℝ
+                        ↥(Submodule.span ℝ
+                            {f : Module.Dual ℝ ((Fin (m + 1) → Fin 2 → ℝ) × ℝ) |
+                              ∃ (t : Fin (m + 1) → ZMod n),
+                                CountingPolytopes.GeneralCaps.Valid w (t, σ) ∧
+                                  (CountingPolytopes.GeneralCaps.cellForm (t, σ)) (w c) = 0 ∧
+                                    f = CountingPolytopes.GeneralCaps.planeForm t}) =
+                      2 * (m + 1)
+constructor:
+  CountingPolytopes.GeneralCaps.Admissible.mk {n m δ M : ℕ} {w : Fin M → CountingPolytopes.GeneralCaps.Space (m + 1) δ}
+    (height : ∀ (a : Fin M), 0 < (w a).2.2)
+    (hole_nonempty : ∀ (a : Fin M), (CountingPolytopes.GeneralCaps.hole n (w a)).Nonempty)
+    (hole_free :
+      ∀ (a : Fin M), CountingPolytopes.GeneralCaps.hole n (w a) ⊆ CountingPolytopes.GeneralCaps.freeRegion m δ n)
+    (hole_disjoint :
+      ∀ (a b : Fin M),
+        a ≠ b → Disjoint (CountingPolytopes.GeneralCaps.hole n (w a)) (CountingPolytopes.GeneralCaps.hole n (w b)))
+    (rim :
+      ∀ (a : Fin M),
+        ∃ (s : Fin (2 * (m + 1) + δ) → CountingPolytopes.GeneralCaps.Cell (m + 1) δ n),
+          (∀ (i : Fin (2 * (m + 1) + δ)),
+              CountingPolytopes.GeneralCaps.Valid w (s i) ∧ (CountingPolytopes.GeneralCaps.cellForm (s i)) (w a) = 0) ∧
+            LinearIndependent ℝ fun (i : Fin (2 * (m + 1) + δ)) ↦ CountingPolytopes.GeneralCaps.cellForm (s i))
+    (link :
+      δ = 1 →
+        ∃ (a : Fin M) (b : Fin M),
+          (w a).2.1 ≠ 0 ∧
+            (w b).2.1 ≠ 0 ∧
+              LinearIndependent ℝ ![(w a).1, (w b).1] ∧
+                ∀ (c : Fin M),
+                  c = a ∨ c = b →
+                    ∀ (σ : Fin δ → ℤˣ),
+                      Module.finrank ℝ
+                          ↥(Submodule.span ℝ
+                              {f : Module.Dual ℝ ((Fin (m + 1) → Fin 2 → ℝ) × ℝ) |
+                                ∃ (t : Fin (m + 1) → ZMod n),
+                                  CountingPolytopes.GeneralCaps.Valid w (t, σ) ∧
+                                    (CountingPolytopes.GeneralCaps.cellForm (t, σ)) (w c) = 0 ∧
+                                      f = CountingPolytopes.GeneralCaps.planeForm t}) =
+                        2 * (m + 1)) :
+    CountingPolytopes.GeneralCaps.Admissible n w
+
+structure Short.Adm.AdmPE (n : ℕ) {m : ℕ} {κ : Type} (w : κ → PT4.Dim.Sp (m + 1)) : Prop
+number of parameters: 4
+fields:
+  Short.Adm.AdmPE.height : ∀ (a : κ), 0 < (w a).2
+  Short.Adm.AdmPE.hole_ne : ∀ (a : κ), ∃ (t : PT4.Dim.Ce (m + 1) n), (PT4.Dim.TT t) (w a) < 0
+  Short.Adm.AdmPE.hole_free : ∀ (a : κ) (t : PT4.Dim.Ce (m + 1) n), (PT4.Dim.TT t) (w a) < 0 → PT4.Dim.Fr t
+  Short.Adm.AdmPE.hole_disj : ∀ (a b : κ) (t : PT4.Dim.Ce (m + 1) n),
+      (PT4.Dim.TT t) (w a) < 0 → (PT4.Dim.TT t) (w b) < 0 → a = b
+  Short.Adm.AdmPE.rim : ∀ (a : κ),
+      ∃ (s : Fin (2 * (m + 1)) → PT4.Dim.Ce (m + 1) n),
+        (∀ (i : Fin (2 * (m + 1))), PT4.Dim.Vl w (s i) ∧ (PT4.Dim.TT (s i)) (w a) = 0) ∧
+          LinearIndependent ℝ fun (i : Fin (2 * (m + 1))) ↦ PT4.Dim.TT (s i)
+constructor:
+  Short.Adm.AdmPE.mk {n m : ℕ} {κ : Type} {w : κ → PT4.Dim.Sp (m + 1)} (height : ∀ (a : κ), 0 < (w a).2)
+    (hole_ne : ∀ (a : κ), ∃ (t : PT4.Dim.Ce (m + 1) n), (PT4.Dim.TT t) (w a) < 0)
+    (hole_free : ∀ (a : κ) (t : PT4.Dim.Ce (m + 1) n), (PT4.Dim.TT t) (w a) < 0 → PT4.Dim.Fr t)
+    (hole_disj : ∀ (a b : κ) (t : PT4.Dim.Ce (m + 1) n), (PT4.Dim.TT t) (w a) < 0 → (PT4.Dim.TT t) (w b) < 0 → a = b)
+    (rim :
+      ∀ (a : κ),
+        ∃ (s : Fin (2 * (m + 1)) → PT4.Dim.Ce (m + 1) n),
+          (∀ (i : Fin (2 * (m + 1))), PT4.Dim.Vl w (s i) ∧ (PT4.Dim.TT (s i)) (w a) = 0) ∧
+            LinearIndependent ℝ fun (i : Fin (2 * (m + 1))) ↦ PT4.Dim.TT (s i)) :
+    Short.Adm.AdmPE n w
+
+structure Short.Adm.AdmPO (n : ℕ) {m : ℕ} {κ : Type} (w : κ → PT4.Dim.Sp (m + 1) × ℝ) : Prop
+number of parameters: 4
+fields:
+  Short.Adm.AdmPO.height : ∀ (a : κ), 0 < 2 * (w a).1.2 + (w a).2
+  Short.Adm.AdmPO.hole_ne : ∀ (a : κ), ∃ (s : PT4.Dim.Ce (m + 1) n × Bool), (PT4.Dim.TO s) (w a) < 0
+  Short.Adm.AdmPO.hole_free : ∀ (a : κ) (s : PT4.Dim.Ce (m + 1) n × Bool), (PT4.Dim.TO s) (w a) < 0 → PT4.Dim.Fr s.1
+  Short.Adm.AdmPO.hole_disj : ∀ (a b : κ) (s : PT4.Dim.Ce (m + 1) n × Bool),
+      (PT4.Dim.TO s) (w a) < 0 → (PT4.Dim.TO s) (w b) < 0 → a = b
+  Short.Adm.AdmPO.rim : ∀ (a : κ),
+      ∃ (s : Fin (2 * (m + 1) + 1) → PT4.Dim.Ce (m + 1) n × Bool),
+        (∀ (i : Fin (2 * (m + 1) + 1)), PT4.Dim.Vlo w (s i) ∧ (PT4.Dim.TO (s i)) (w a) = 0) ∧
+          LinearIndependent ℝ fun (i : Fin (2 * (m + 1) + 1)) ↦ PT4.Dim.TO (s i)
+  Short.Adm.AdmPO.link : ∃ (a : κ) (b : κ),
+      Short.Adm.LkP n w a ∧ Short.Adm.LkP n w b ∧ LinearIndependent ℝ ![(w a).1.1, (w b).1.1]
+constructor:
+  Short.Adm.AdmPO.mk {n m : ℕ} {κ : Type} {w : κ → PT4.Dim.Sp (m + 1) × ℝ}
+    (height : ∀ (a : κ), 0 < 2 * (w a).1.2 + (w a).2)
+    (hole_ne : ∀ (a : κ), ∃ (s : PT4.Dim.Ce (m + 1) n × Bool), (PT4.Dim.TO s) (w a) < 0)
+    (hole_free : ∀ (a : κ) (s : PT4.Dim.Ce (m + 1) n × Bool), (PT4.Dim.TO s) (w a) < 0 → PT4.Dim.Fr s.1)
+    (hole_disj :
+      ∀ (a b : κ) (s : PT4.Dim.Ce (m + 1) n × Bool), (PT4.Dim.TO s) (w a) < 0 → (PT4.Dim.TO s) (w b) < 0 → a = b)
+    (rim :
+      ∀ (a : κ),
+        ∃ (s : Fin (2 * (m + 1) + 1) → PT4.Dim.Ce (m + 1) n × Bool),
+          (∀ (i : Fin (2 * (m + 1) + 1)), PT4.Dim.Vlo w (s i) ∧ (PT4.Dim.TO (s i)) (w a) = 0) ∧
+            LinearIndependent ℝ fun (i : Fin (2 * (m + 1) + 1)) ↦ PT4.Dim.TO (s i))
+    (link :
+      ∃ (a : κ) (b : κ), Short.Adm.LkP n w a ∧ Short.Adm.LkP n w b ∧ LinearIndependent ℝ ![(w a).1.1, (w b).1.1]) :
+    Short.Adm.AdmPO n w
+
+structure PT4.Dim.AdmE (n : ℕ) {m : ℕ} {κ : Type} (w : κ → PT4.Dim.Sp (m + 1)) : Prop
+number of parameters: 4
+fields:
+  PT4.Dim.AdmE.ht : ∀ (a : κ), 0 < (w a).2
+  PT4.Dim.AdmE.ne : ∀ (a : κ), ∃ (t : PT4.Dim.Ce (m + 1) n), (PT4.Dim.TT t) (w a) < 0
+  PT4.Dim.AdmE.dj : ∀ (a b : κ) (t : PT4.Dim.Ce (m + 1) n), (PT4.Dim.TT t) (w a) < 0 → (PT4.Dim.TT t) (w b) < 0 → a = b
+  PT4.Dim.AdmE.fr : ∀ (a : κ) (t : PT4.Dim.Ce (m + 1) n), (PT4.Dim.TT t) (w a) < 0 → PT4.Dim.Fr t
+  PT4.Dim.AdmE.ker : ∀ (a : κ) (x : PT4.Dim.Sp (m + 1)),
+      (∀ (t : PT4.Dim.Ce (m + 1) n), PT4.Dim.Vl w t → (PT4.Dim.TT t) (w a) = 0 → (PT4.Dim.TT t) x = 0) →
+        ∃ (c : ℝ), x = c • w a
+constructor:
+  PT4.Dim.AdmE.mk {n m : ℕ} {κ : Type} {w : κ → PT4.Dim.Sp (m + 1)} (ht : ∀ (a : κ), 0 < (w a).2)
+    (ne : ∀ (a : κ), ∃ (t : PT4.Dim.Ce (m + 1) n), (PT4.Dim.TT t) (w a) < 0)
+    (dj : ∀ (a b : κ) (t : PT4.Dim.Ce (m + 1) n), (PT4.Dim.TT t) (w a) < 0 → (PT4.Dim.TT t) (w b) < 0 → a = b)
+    (fr : ∀ (a : κ) (t : PT4.Dim.Ce (m + 1) n), (PT4.Dim.TT t) (w a) < 0 → PT4.Dim.Fr t)
+    (ker :
+      ∀ (a : κ) (x : PT4.Dim.Sp (m + 1)),
+        (∀ (t : PT4.Dim.Ce (m + 1) n), PT4.Dim.Vl w t → (PT4.Dim.TT t) (w a) = 0 → (PT4.Dim.TT t) x = 0) →
+          ∃ (c : ℝ), x = c • w a) :
+    PT4.Dim.AdmE n w
+
+structure PT4.Dim.AdmO (n : ℕ) {m : ℕ} {κ : Type} (w : κ → PT4.Dim.Sp (m + 1) × ℝ) : Prop
+number of parameters: 4
+fields:
+  PT4.Dim.AdmO.ht : ∀ (a : κ), 0 < 2 * (w a).1.2 + (w a).2
+  PT4.Dim.AdmO.ne : ∀ (a : κ), ∃ (s : PT4.Dim.Ce (m + 1) n × Bool), (PT4.Dim.TO s) (w a) < 0
+  PT4.Dim.AdmO.dj : ∀ (a b : κ) (s : PT4.Dim.Ce (m + 1) n × Bool),
+      (PT4.Dim.TO s) (w a) < 0 → (PT4.Dim.TO s) (w b) < 0 → a = b
+  PT4.Dim.AdmO.fr : ∀ (a : κ) (s : PT4.Dim.Ce (m + 1) n × Bool), (PT4.Dim.TO s) (w a) < 0 → PT4.Dim.Fr s.1
+  PT4.Dim.AdmO.ker : ∀ (a : κ) (x : PT4.Dim.Sp (m + 1) × ℝ),
+      (∀ (s : PT4.Dim.Ce (m + 1) n × Bool), PT4.Dim.Vlo w s → (PT4.Dim.TO s) (w a) = 0 → (PT4.Dim.TO s) x = 0) →
+        ∃ (c : ℝ), x = c • w a
+  PT4.Dim.AdmO.lk : ∃ (a : κ) (b : κ),
+      PT4.Dim.Lk n w a ∧ PT4.Dim.Lk n w b ∧ ∀ (r s : ℝ), r • (w a).1.1 = s • (w b).1.1 → r = 0 ∧ s = 0
+constructor:
+  PT4.Dim.AdmO.mk {n m : ℕ} {κ : Type} {w : κ → PT4.Dim.Sp (m + 1) × ℝ} (ht : ∀ (a : κ), 0 < 2 * (w a).1.2 + (w a).2)
+    (ne : ∀ (a : κ), ∃ (s : PT4.Dim.Ce (m + 1) n × Bool), (PT4.Dim.TO s) (w a) < 0)
+    (dj : ∀ (a b : κ) (s : PT4.Dim.Ce (m + 1) n × Bool), (PT4.Dim.TO s) (w a) < 0 → (PT4.Dim.TO s) (w b) < 0 → a = b)
+    (fr : ∀ (a : κ) (s : PT4.Dim.Ce (m + 1) n × Bool), (PT4.Dim.TO s) (w a) < 0 → PT4.Dim.Fr s.1)
+    (ker :
+      ∀ (a : κ) (x : PT4.Dim.Sp (m + 1) × ℝ),
+        (∀ (s : PT4.Dim.Ce (m + 1) n × Bool), PT4.Dim.Vlo w s → (PT4.Dim.TO s) (w a) = 0 → (PT4.Dim.TO s) x = 0) →
+          ∃ (c : ℝ), x = c • w a)
+    (lk :
+      ∃ (a : κ) (b : κ),
+        PT4.Dim.Lk n w a ∧ PT4.Dim.Lk n w b ∧ ∀ (r s : ℝ), r • (w a).1.1 = s • (w b).1.1 → r = 0 ∧ s = 0) :
+    PT4.Dim.AdmO n w
+```
+
 Differences and notes:
 
 - `Admissible` in `AdmissibleCaps.lean` is the printed definition with the printed formulas, in the coordinates `(y; u; h)` and for both parities. `δ` is a natural number, and `u` and `σ` are functions
@@ -964,6 +1136,40 @@ Status: proved relative to a cited hypothesis. Lean: `CountingPolytopes.Labelled
 
 Hypotheses: (a) and (b): none; (c), types_upper: Alon 1986, The number of polytopes, configurations and real matroids, Theorem 5.1.
 
+The Lean statements, as Lean prints them:
+
+```lean
+theorem CountingPolytopes.Labelled.labelled_of_type {N d : ℕ} {v : Fin N → Fin d → ℝ} (hv : PU6.IsPolytope v) :
+  ↑N.factorial / ↑N ^ d ≤
+    ↑(Nat.card (CountingPolytopes.Labelled.LabelledTypes d N fun (w : Fin N → Fin d → ℝ) ↦ PU6.CombEquiv v w))
+
+theorem CountingPolytopes.Labelled.labelled_lower (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) :
+  ∃ (N0 : ℕ),
+    ∀ (N : ℕ),
+      N0 ≤ N →
+        ↑N ^ ((↑d * (↑(d / 2) - 1) + 1 - ε) * ↑N) ≤
+          ↑(Nat.card (CountingPolytopes.Labelled.LabelledTypes d N PU6.ProjectivelyUnique))
+
+theorem CountingPolytopes.Labelled.types_upper (d : ℕ)
+  (alon :
+    ∀ (ε : ℝ),
+      0 < ε →
+        ∃ (N0 : ℕ),
+          ∀ (N : ℕ),
+            N0 ≤ N →
+              ↑(Nat.card (CountingPolytopes.Labelled.LabelledTypes d N fun (x : Fin N → Fin d → ℝ) ↦ True)) ≤
+                ↑N ^ ((↑d ^ 2 + ε) * ↑N))
+  (ε : ℝ) (hε : 0 < ε) :
+  ∃ (N0 : ℕ),
+    ∀ (N : ℕ),
+      N0 ≤ N →
+        ↑(Nat.card (CountingPolytopes.Labelled.Types d N fun (x : Fin N → Fin d → ℝ) ↦ True)) ≤
+          ↑N ^ ((↑d ^ 2 - 1 + ε) * ↑N)
+
+theorem CountingPolytopes.Labelled.card_aut_le {N d : ℕ} {v : Fin N → Fin d → ℝ} (hv : PU6.IsPolytope v) :
+  Nat.card { σ : Equiv.Perm (Fin N) // PU6.IsCombIso v v σ } ≤ N ^ d
+```
+
 Differences and notes:
 
 Printed display (1.2): "$u(d,N)$ is the number of types of projectively unique $d$-polytopes with $N$ vertices." "For each $d\ge4$, each $\varepsilon>0$ and all large $N$ we have $N^{(d(\lfloor d/2\rfloor-1)-\varepsilon)N} \le u(d,N) \le N^{(d^2-1+\varepsilon)N}$, where the second inequality uses [Al, Theorem 5.1]."
@@ -1049,6 +1255,21 @@ Printed text:
 
 Status: proved. Lean: `CountingPolytopes.CountLaws.count_same_flags`.
 
+The Lean statement, as Lean prints it:
+
+```lean
+theorem CountingPolytopes.CountLaws.count_same_flags (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) :
+  ∃ (N0 : ℕ),
+    ∀ (N : ℕ),
+      N0 ≤ N →
+        ∃ (K : ℕ) (v : Fin K → Fin N → Fin d → ℝ),
+          ↑N ^ ((↑d * (↑(d / 2) - 1) - ε) * ↑N) ≤ ↑K ∧
+            (∀ (t : Fin K), PU6.IsPolytope (v t) ∧ PU6.ProjectivelyUnique (v t)) ∧
+              (∀ (t t' : Fin K), t ≠ t' → ¬PU6.CombEquiv (v t) (v t')) ∧
+                ∀ (t t' : Fin K),
+                  CountingPolytopes.SameFlags.flagVector (v t) = CountingPolytopes.SameFlags.flagVector (v t')
+```
+
 Differences and notes:
 
 * count_same_flags : for d ≥ 4 and ε > 0 there is N0 so that for all N ≥ N0 there are K ≥ N^((d(⌊d/2⌋-1)-ε)N) projectively unique d-polytopes with exactly N vertices, pairwise not combinatorially equivalent, all with the same flag vector.
@@ -1068,6 +1289,20 @@ Printed text:
 > \]
 
 Status: proved. Lean: `CountingPolytopes.SecondOrder.count_second_order`.
+
+The Lean statement, as Lean prints it:
+
+```lean
+theorem CountingPolytopes.SecondOrder.count_second_order (d : ℕ) (hd : 4 ≤ d) :
+  ∃ (c : ℝ) (N0 : ℕ),
+    ∀ (N : ℕ),
+      N0 ≤ N →
+        ∃ (K : ℕ) (v : Fin K → Fin N → Fin d → ℝ),
+          Real.exp (↑d * (↑(d / 2) - 1) * ↑N * Real.log ↑N - ↑d * ↑(d / 2) * ↑N * Real.log (Real.log ↑N) - c * ↑N) ≤
+              ↑K ∧
+            (∀ (t : Fin K), PU6.IsPolytope (v t) ∧ PU6.ProjectivelyUnique (v t)) ∧
+              ∀ (t t' : Fin K), t ≠ t' → ¬PU6.CombEquiv (v t) (v t')
+```
 
 Differences and notes:
 
@@ -1132,6 +1367,22 @@ Printed text:
 
 Status: proved. Lean: `CountingPolytopes.ManyFacets.count_many_facets`.
 
+The Lean statement, as Lean prints it:
+
+```lean
+theorem CountingPolytopes.ManyFacets.count_many_facets (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) :
+  ∃ (c : ℝ),
+    0 < c ∧
+      ∃ (N0 : ℕ),
+        ∀ (N : ℕ),
+          N0 ≤ N →
+            ∃ (K : ℕ) (v : Fin K → Fin N → Fin d → ℝ),
+              ↑N ^ ((↑d * (↑(d / 2) - 1) - ε) * ↑N) ≤ ↑K ∧
+                (∀ (t : Fin K), PU6.IsPolytope (v t) ∧ PU6.ProjectivelyUnique (v t)) ∧
+                  (∀ (t t' : Fin K), t ≠ t' → ¬PU6.CombEquiv (v t) (v t')) ∧
+                    ∀ (t : Fin K), c * ↑N ^ (d / 2) ≤ ↑(CountingPolytopes.ManyFacets.facets (v t))
+```
+
 Differences and notes:
 
 * facets v : the number of the faces Z of v for which the vectors (1, v i), i in Z, have the rank d. For a d-polytope these are the faces of dimension d - 1.
@@ -1171,6 +1422,29 @@ Printed text:
 > combinatorial types of simplicial $d$-polytopes with exactly $N$ vertices. In particular, for each $\varepsilon>0$ there are at least $N^{(d(k-1)-\varepsilon)N}$ types for all large $N$.
 
 Status: proved. Lean: `CountingPolytopes.Simplicial.count_simplicial`, `CountingPolytopes.Simplicial.count_simplicial_eps`.
+
+The Lean statements, as Lean prints them:
+
+```lean
+theorem CountingPolytopes.Simplicial.count_simplicial (d : ℕ) (hd : 4 ≤ d) :
+  ∃ (c : ℝ) (N0 : ℕ),
+    ∀ (N : ℕ),
+      N0 ≤ N →
+        ∃ (K : ℕ) (v : Fin K → Fin N → Fin d → ℝ),
+          Real.exp (↑d * (↑(d / 2) - 1) * ↑N * Real.log ↑N - ↑d * ↑(d / 2) * ↑N * Real.log (Real.log ↑N) - c * ↑N) ≤
+              ↑K ∧
+            (∀ (t : Fin K), PU6.IsPolytope (v t) ∧ CountingPolytopes.Simplicial.IsSimplicial (v t)) ∧
+              ∀ (t t' : Fin K), t ≠ t' → ¬PU6.CombEquiv (v t) (v t')
+
+theorem CountingPolytopes.Simplicial.count_simplicial_eps (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) :
+  ∃ (N0 : ℕ),
+    ∀ (N : ℕ),
+      N0 ≤ N →
+        ∃ (K : ℕ) (v : Fin K → Fin N → Fin d → ℝ),
+          ↑N ^ ((↑d * (↑(d / 2) - 1) - ε) * ↑N) ≤ ↑K ∧
+            (∀ (t : Fin K), PU6.IsPolytope (v t) ∧ CountingPolytopes.Simplicial.IsSimplicial (v t)) ∧
+              ∀ (t t' : Fin K), t ≠ t' → ¬PU6.CombEquiv (v t) (v t')
+```
 
 Differences and notes:
 
@@ -1452,6 +1726,16 @@ Printed text:
 > Let $d\ge8$. For each $N\ge d+1$ there is a projectively unique $d$-polytope with exactly $N$ vertices.
 
 Status: proved. Lean: `CountingPolytopes.FromEight.all_from_eight`, `CountingPolytopes.FromEight.four_numbers`.
+
+The Lean statements, as Lean prints them:
+
+```lean
+theorem CountingPolytopes.FromEight.all_from_eight (d : ℕ) (hd : 8 ≤ d) (N : ℕ) (hN : d + 1 ≤ N) :
+  ∃ (v : Fin N → Fin d → ℝ), PU6.IsPolytope v ∧ PU6.ProjectivelyUnique v
+
+theorem CountingPolytopes.FromEight.four_numbers (a b c e d : ℕ) (hb : 1 ≤ b) (he : 1 ≤ e) (hd : a + b + c + e ≤ d) :
+  ∃ (v : Fin (d + 1 + (a * b + a * c + c * e)) → Fin d → ℝ), PU6.IsPolytope v ∧ PU6.ProjectivelyUnique v
+```
 
 Differences and notes:
 
@@ -1993,6 +2277,33 @@ Printed text:
 
 Status: proved. Lean: `CountingPolytopes.lem_chain21`, `CountingPolytopes.SixNumbersPrinted.lem_chain21`.
 
+The Lean statements, as Lean prints them:
+
+```lean
+theorem CountingPolytopes.lem_chain21 {X : ℕ → Fin 5 → ℝ} (G : PT4.T21.Geo X) :
+  ∃ (g : (Fin 5 → ℝ) ≃ₗ[ℝ] Fin 5 → ℝ) (x : ℝ) (P : ℝ) (Y : ℝ) (u : ℝ),
+    (1 < x ∧ x < u ∧ 0 < P ∧ P < x ∧ 0 < Y ∧ u - 1 < Y) ∧
+      (P = x * u ^ 2 - u ^ 3 - x * u + x + u ∧
+          x * u * Y = x * u * P - x ^ 2 + x * P - u * P + u ^ 2 - P ∧
+            (2 * u ^ 5 - 4 * u ^ 3 - 2 * u ^ 2 + 4 * u - 1) * x =
+                -u ^ 6 + 2 * u ^ 5 + u ^ 4 - 2 * u ^ 3 - 2 * u ^ 2 + u ∧
+              0 =
+                3 * u ^ 10 - 9 * u ^ 8 - 12 * u ^ 7 + 16 * u ^ 6 + 23 * u ^ 5 - 5 * u ^ 4 - 21 * u ^ 3 - u ^ 2 +
+                    6 * u -
+                  1) ∧
+        (1 < u ∧ u < 5 / 4) ∧
+          ∀ i < 44,
+            ∃ (s : ℝ),
+              s ≠ 0 ∧
+                PT4.T21.pl g X (PT4.T21.ob PT4.T21.Cc.KN i) =
+                  s • PT4.T21.evV (PT4.T21.rr x P Y u 0 0) (PT4.T21.vc PT4.T21.Cc.KN i)
+
+theorem CountingPolytopes.SixNumbersPrinted.lem_chain21 {x : Fin 21 → PT4.E5} {h : Fin 25 → Module.Dual ℝ PT4.E5}
+  {g : PT4.E5 ≃ₗ[ℝ] PT4.E5} {p : Short.Six.Numbers} (R : Short.Table.Realization Short.Six.T21 4 x h)
+  (hg : Short.Six.Frame g x) (hs : Short.Six.Shape g x h p) :
+  CountingPolytopes.SixNumbersPrinted.Eqs p.x p.u (p.x * p.u * (p.q - 1)) ((p.u - 1) / (1 - p.a))
+```
+
 Differences and notes:
 
 - See Lemma 9.5. The four equations are the second part of the conclusion, with `q₁(u)` written out.
@@ -2084,6 +2395,36 @@ Printed text:
 
 Status: proved. Lean: `CountingPolytopes.LeastField.least_field_21`, `CountingPolytopes.LeastField.least_field_22`, `CountingPolytopes.LeastField.existsUnique_u`, `CountingPolytopes.LeastField.degree`.
 
+The Lean statements, as Lean prints them:
+
+```lean
+theorem CountingPolytopes.LeastField.least_field_21 {u : ℝ} (hu : CountingPolytopes.LeastField.IsU u) :
+  (∃ (v : { v : ℕ // v < 21 } → Fin 4 → ℝ),
+      CountingPolytopes.LeastField.IsPolytopeOf CountingPolytopes.PrintedTables.table21 v) ∧
+    ∀ (v : { v : ℕ // v < 21 } → Fin 4 → ℝ),
+      CountingPolytopes.LeastField.IsPolytopeOf CountingPolytopes.PrintedTables.table21 v →
+        PU6.ProjectivelyUnique v ∧
+          ∀ (L : Subfield ℝ),
+            (∃ (κ : Type) (x : Fintype κ) (w : κ → Fin 4 → ℝ),
+                PU6.IsPolytope w ∧ PU6.CombEquiv v w ∧ ∀ (i : κ) (j : Fin 4), w i j ∈ L) ↔
+              ℚ⟮u⟯.toSubfield ≤ L
+
+theorem CountingPolytopes.LeastField.least_field_22 {u : ℝ} (hu : CountingPolytopes.LeastField.IsU u) :
+  (∃ (v : { v : ℕ // v < 22 } → Fin 4 → ℝ),
+      CountingPolytopes.LeastField.IsPolytopeOf CountingPolytopes.PrintedTables.table22 v) ∧
+    ∀ (v : { v : ℕ // v < 22 } → Fin 4 → ℝ),
+      CountingPolytopes.LeastField.IsPolytopeOf CountingPolytopes.PrintedTables.table22 v →
+        PU6.ProjectivelyUnique v ∧
+          ∀ (L : Subfield ℝ),
+            (∃ (κ : Type) (x : Fintype κ) (w : κ → Fin 4 → ℝ),
+                PU6.IsPolytope w ∧ PU6.CombEquiv v w ∧ ∀ (i : κ) (j : Fin 4), w i j ∈ L) ↔
+              ℚ⟮u⟯.toSubfield ≤ L
+
+theorem CountingPolytopes.LeastField.existsUnique_u : ∃! u : ℝ, CountingPolytopes.LeastField.IsU u
+
+theorem CountingPolytopes.LeastField.degree {u : ℝ} (h : CountingPolytopes.LeastField.IsU u) : Module.finrank ℚ ↥ℚ⟮u⟯ = 10
+```
+
 Differences and notes:
 
 Section 2 defines the least field: a subfield $K$ of $\mathbb R$ is the least field of $P$ if for each subfield $L$ of $\mathbb R$ there is a polytope that is combinatorially equivalent to $P$ and has all its vertex coordinates in $L$ if and only if $K\subseteq L$. The Lean statements write this out.
@@ -2126,6 +2467,20 @@ Printed text:
 
 Status: proved. Lean: `CountingPolytopes.OneField.one_field`.
 
+The Lean statement, as Lean prints it:
+
+```lean
+theorem CountingPolytopes.OneField.one_field :
+  ∃ (K : Subfield ℝ),
+    FiniteDimensional ℚ ↥K ∧
+      ∀ (d : ℕ),
+        4 ≤ d →
+          ∀ (N : ℕ),
+            d + 17 ≤ N →
+              ∃ (v : Fin N → Fin d → ℝ),
+                PU6.IsPolytope v ∧ PU6.ProjectivelyUnique v ∧ ∀ (i : Fin N) (j : Fin d), v i j ∈ K
+```
+
 Differences and notes:
 
 Difference from the text: the proof takes algebraic coordinates for 21 and 22 vertices from the general theorem on polynomial systems, and the paper takes the field of Proposition 9.9.
@@ -2148,6 +2503,55 @@ Printed text:
 > (c) For each $d\ge4$ and each $N\ge d+19$ there is a projectively unique $d$-polytope with exactly $N$ vertices whose least field is $\mathbb Q(\omega)$.
 
 Status: proved. Lean: `CountingPolytopes.HubField.hub_field`, `CountingPolytopes.HubField.least_field_hub`, `CountingPolytopes.HubField.least_fields`, `CountingPolytopes.HubField.degree`, `CountingPolytopes.HubField.existsUnique_omega`, `CountingPolytopes.LeastField.existsUnique_u`, `CountingPolytopes.lem_box`.
+
+The Lean statements, as Lean prints them:
+
+```lean
+theorem CountingPolytopes.HubField.hub_field {H D s : ℝ} (h1 : 1 < H) (h2 : 0 < D)
+  (h3 : 0 < H * (H + D) ^ 2 - 2 * H * D - D ^ 2) (e1 : PT4.HubN.E1 H D s = 0) (e2 : PT4.HubN.E2 H D s = 0)
+  (e3 : PT4.HubN.E3 H D s = 0) :
+  CountingPolytopes.HubField.IsOmega (H - 1) ∧ Module.finrank ℚ ↥ℚ⟮H - 1⟯ = 55 ∧ D ∈ ℚ⟮H - 1⟯ ∧ s ∈ ℚ⟮H - 1⟯
+
+theorem CountingPolytopes.HubField.least_field_hub {w : ℝ} (hw : CountingPolytopes.HubField.IsOmega w) {n : ℕ} (hn : 6 ≤ n) :
+  (∃ (v : { v : PT4.HubN.V // PT4.HubN.Ok n v } → Fin 4 → ℝ),
+      CountingPolytopes.LeastField.IsPolytopeOf (CountingPolytopes.PrintedTables.hubTable n) v) ∧
+    ∀ (v : { v : PT4.HubN.V // PT4.HubN.Ok n v } → Fin 4 → ℝ),
+      CountingPolytopes.LeastField.IsPolytopeOf (CountingPolytopes.PrintedTables.hubTable n) v →
+        PU6.ProjectivelyUnique v ∧
+          ∀ (L : Subfield ℝ),
+            (∃ (κ : Type) (x : Fintype κ) (y : κ → Fin 4 → ℝ),
+                PU6.IsPolytope y ∧ PU6.CombEquiv v y ∧ ∀ (i : κ) (j : Fin 4), y i j ∈ L) ↔
+              ℚ⟮w⟯.toSubfield ≤ L
+
+theorem CountingPolytopes.HubField.least_fields {u w : ℝ} (hu : CountingPolytopes.LeastField.IsU u)
+  (hw : CountingPolytopes.HubField.IsOmega w) :
+  Module.finrank ℚ ↥ℚ⟮u⟯ = 10 ∧
+    Module.finrank ℚ ↥ℚ⟮w⟯ = 55 ∧
+      ∀ (d : ℕ),
+        4 ≤ d →
+          (∀ (N : ℕ),
+              N = d + 17 ∨ N = d + 18 →
+                ∃ (v : Fin N → Fin d → ℝ),
+                  PU6.IsPolytope v ∧ PU6.ProjectivelyUnique v ∧ CountingPolytopes.HubField.IsLeastField v ℚ⟮u⟯) ∧
+            ∀ (N : ℕ),
+              d + 19 ≤ N →
+                ∃ (v : Fin N → Fin d → ℝ),
+                  PU6.IsPolytope v ∧ PU6.ProjectivelyUnique v ∧ CountingPolytopes.HubField.IsLeastField v ℚ⟮w⟯
+
+theorem CountingPolytopes.HubField.degree {w : ℝ} (h : PT4.HubN.evZ CountingPolytopes.HubField.R55 w = 0) :
+  Module.finrank ℚ ↥ℚ⟮w⟯ = 55
+
+theorem CountingPolytopes.HubField.existsUnique_omega : ∃! w : ℝ, CountingPolytopes.HubField.IsOmega w
+
+theorem CountingPolytopes.LeastField.existsUnique_u : ∃! u : ℝ, CountingPolytopes.LeastField.IsU u
+
+theorem CountingPolytopes.lem_box :
+  ∃ (H : ℝ) (D : ℝ) (s : ℝ),
+    |H - 1.942419299156577680341142159189528980| ≤ 1 / 10 ^ 24 ∧
+      |D - 4.204526622318936838237428782330401619| ≤ 1 / 10 ^ 18 ∧
+        |s - 49204835667406831726009447094337453e-36| ≤ 1 / 10 ^ 17 ∧
+          PT4.HubN.E1 H D s = 0 ∧ PT4.HubN.E2 H D s = 0 ∧ PT4.HubN.E3 H D s = 0
+```
 
 Differences and notes:
 
