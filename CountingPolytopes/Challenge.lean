@@ -62,8 +62,8 @@ def Theorem_1_1 : Prop :=
     ∃ (K : ℕ) (v : Fin K → Fin N → Fin d → ℝ), (N : ℝ) ^ (((d : ℝ) * (((d / 2 : ℕ) : ℝ) - 1) - ε) * N) ≤ K ∧
       (∀ t, IsPolytope (v t) ∧ ProjectivelyUnique (v t)) ∧ ∀ s t, s ≠ t → ¬ CombEquiv (v s) (v t)
 
-/-- **Theorem 1.2.** Let `d ≥ 4`. For each `N ≥ d + 17` there is a projectively unique `d`-polytope with exactly `N` vertices. -/
+/-- **Theorem 1.2.** Let `d ≥ 4`. For each `N ≥ d + 15` there is a projectively unique `d`-polytope with exactly `N` vertices. -/
 def Theorem_1_2 : Prop :=
-  ∀ d : ℕ, 4 ≤ d → ∀ N : ℕ, d + 17 ≤ N → ∃ v : Fin N → Fin d → ℝ, IsPolytope v ∧ ProjectivelyUnique v
+  ∀ d : ℕ, 4 ≤ d → ∀ N : ℕ, d + 15 ≤ N → ∃ v : Fin N → Fin d → ℝ, IsPolytope v ∧ ProjectivelyUnique v
 
 end CountingPolytopes.Challenge

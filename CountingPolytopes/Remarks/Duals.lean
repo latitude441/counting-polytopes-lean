@@ -24,9 +24,9 @@ E = ℝ × ℝ^d, x_i = (1, v_i), and h_F is a form of the facet F: h_F ≥ 0 at
 Reader verdicts:
 - `CountingPolytopes.Duals.dual_unique`: SAME, Section 5.10, the first sentence of the last paragraph: Every combinatorial dual of a projectively unique d-polytope is projectively unique.
 - `CountingPolytopes.Duals.exists_dual`: WEAKER, Section 5.10, the first sentence of the last paragraph: Missing: the projective uniqueness of the dual, which `dual_unique` gives. Given: each d-polytope has a dual, with the numbers of vertices and facets exchanged.
-- `CountingPolytopes.Duals.theorem_1_2_facets`: SAME, Section 5.10, Theorem 1.2 for facets: d >= 4 and each N >= d+17, exactly N facets.
+- `CountingPolytopes.Duals.theorem_1_2_facets` — WEAKER (second AI reader, 29 December 2026): the statement is the facet form of Theorem 1.2 alone. It does not state the facet form of the counting theorem or the duality of projective uniqueness in general.
 - `CountingPolytopes.Duals.theorem_1_1_facets`: SAME, Section 5.10, Theorem 1.1 for facets: The same d, exponent and large N, exactly N facets, pairwise not equivalent.
-The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+The three unchanged statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 Printed: "The dual of a projectively unique polytope is projectively unique [McM, Theorem 3.3]. So Theorem 1.1, and also Theorem 1.2, which is proved in Sections 7 to 9, are true with the number of facets in the place of the number of vertices."
 * Faces v : the face lattice, that is, the vertex sets of all faces (with the empty face and the polytope), ordered by inclusion.
 * IsDual v w : there is an order-reversing bijection from the faces of v to the faces of w.
@@ -447,8 +447,8 @@ theorem dual_unique {ι κ : Type} [Fintype ι] [Fintype κ] {d : ℕ} {v : ι �
   show hom w i = (r i)⁻¹ • T (hom u (σ i))
   rw [(hr i).2, smul_smul, inv_mul_cancel₀ (hr i).1.ne', one_smul]
 
-/-- **Theorem 1.2 with facets.** Let `d ≥ 4`. For each `N ≥ d + 17` there is a projectively unique `d`-polytope with exactly `N` facets. -/
-theorem theorem_1_2_facets (d : ℕ) (hd : 4 ≤ d) (N : ℕ) (hN : d + 17 ≤ N) :
+/-- **Theorem 1.2 with facets.** Let `d ≥ 4`. For each `N ≥ d + 15` there is a projectively unique `d`-polytope with exactly `N` facets. -/
+theorem theorem_1_2_facets (d : ℕ) (hd : 4 ≤ d) (N : ℕ) (hN : d + 15 ≤ N) :
     ∃ (n : ℕ) (w : Fin n → Fin d → ℝ), IsPolytope w ∧ ProjectivelyUnique w ∧ facetNumber w = N := by
   obtain ⟨v, h1, h2⟩ := CountingPolytopes.thm_every d hd N hN
   obtain ⟨w, a, b, c⟩ := exists_dual v h1

@@ -1,5 +1,6 @@
 CountingPolytopes.thm_count: Classical.choice, Quot.sound, propext
 CountingPolytopes.thm_every: Classical.choice, Quot.sound, propext
+CountingPolytopes.VertexNumbers.every_number: Classical.choice, Quot.sound, propext
 CountingPolytopes.AllVertexNumbers.remark_1_3: Classical.choice, Quot.sound, propext
 CountingPolytopes.AllVertexNumbers.all_vertex_numbers: Classical.choice, Quot.sound, propext
 CountingPolytopes.SecondOrder.count_second_order: Classical.choice, Quot.sound, propext
@@ -136,6 +137,7 @@ CountingPolytopes.ProductsMissExcess.second_supplies_missing: Classical.choice, 
 CountingPolytopes.FromEight.all_from_eight: Classical.choice, Quot.sound, propext
 CountingPolytopes.FromEight.four_numbers: Classical.choice, Quot.sound, propext
 CountingPolytopes.DimsFourToSeven.four_to_seven: Classical.choice, Quot.sound, propext
+CountingPolytopes.DimsFourToSeven.mem_openPairs: Classical.choice, Quot.sound, propext
 CountingPolytopes.DimsFourToSeven.card_openPairs: Classical.choice, Quot.sound, propext
 CountingPolytopes.prop_hub: Classical.choice, Quot.sound, propext
 CountingPolytopes.lem_hubsep: Classical.choice, Quot.sound, propext
@@ -211,6 +213,9 @@ CountingPolytopes.SixNumbersPrinted.u_lt: Classical.choice, Quot.sound, propext
 CountingPolytopes.SixNumbersPrinted.decimals: Classical.choice, Quot.sound, propext
 CountingPolytopes.prop_22: Classical.choice, Quot.sound, propext
 CountingPolytopes.SixNewVertex.new_vertex: Classical.choice, Quot.sound, propext
+CountingPolytopes.VertexNumbers.twenty: Classical.choice, Quot.sound, propext
+CountingPolytopes.VertexNumbers.nineteen: Classical.choice, Quot.sound, propext
+CountingPolytopes.VertexNumbers.nineteen_facets: Classical.choice, Quot.sound, propext
 CountingPolytopes.LeastField.least_field_21: Classical.choice, Quot.sound, propext
 CountingPolytopes.LeastField.least_field_22: Classical.choice, Quot.sound, propext
 CountingPolytopes.LeastField.existsUnique_u: Classical.choice, Quot.sound, propext

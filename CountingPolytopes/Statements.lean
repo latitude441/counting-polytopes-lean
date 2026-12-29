@@ -11,6 +11,7 @@ import CountingPolytopes.ShortProofs.PairCaps
 import CountingPolytopes.ShortProofs.SixNumbers
 import CountingPolytopes.ShortProofs.StandardForm
 import CountingPolytopes.ShortProofs.TableCriterion
+import CountingPolytopes.VertexNumbers
 import Library.CapsAllDims.Main
 import Library.PaperForms.Pyramids
 import Library.TwentyOne.Main
@@ -42,17 +43,17 @@ open Module
 
 /-! ## Section 1 -/
 
-/-- **Theorem 1.2.** For each `d ≥ 4` and each `N ≥ d + 17` there is a projectively unique `d`-polytope with exactly `N` vertices.
+/-- **Theorem 1.2.** For each `d ≥ 4` and each `N ≥ d + 15` there is a projectively unique `d`-polytope with exactly `N` vertices.
 
-HAND PROOF. Let N' = N - (d - 4). Then N' ≥ 21. There is a projectively unique 4-polytope with N' vertices: for N' = 21 this is Proposition 9.1 (`prop_21`), for N' = 22 Proposition
-9.8 (`prop_22`), and for N' ≥ 23 Proposition 8.1 (`prop_hub`) with n = N' - 17 ≥ 6. Put this polytope in a hyperplane of ℝ⁵ and add a point outside the hyperplane. This
+HAND PROOF. Let N' = N - (d - 4). Then N' ≥ 19. For N' = 19 or 20 use `VertexNumbers.nineteen` or `VertexNumbers.twenty`. For N' = 21 or 22 use
+`prop_21` or `prop_22`. For N' ≥ 23 use `prop_hub` with n = N' - 17 ≥ 6. Put this 4-polytope in a hyperplane of ℝ⁵ and add a point outside the hyperplane. This
 is a pyramid. By Lemma 2.1 (`lem_pyr`) it is a projectively unique 5-polytope, and it has one vertex more. After d - 4 such steps we have a projectively unique d-polytope
 with N' + (d - 4) = N vertices.
 
 STATEMENT. The printed theorem. The list `v` has exactly `N` points; `PU6.IsPolytope v` says that they are the vertices of a `d`-polytope, and `PU6.ProjectivelyUnique v` is the
-definition of Section 2. The last printed sentence ("For d = 4 this is each N ≥ 21") is the case `d = 4`, because 4 + 17 = 21. There is no difference in content. -/
-theorem thm_every (d : ℕ) (hd : 4 ≤ d) (N : ℕ) (hN : d + 17 ≤ N) : ∃ v : Fin N → Fin d → ℝ, PU6.IsPolytope v ∧ PU6.ProjectivelyUnique v :=
-  PT4.T21.every_vertex_number_all_dim d hd N hN
+definition of Section 2. For `d = 4` the bound is `N ≥ 19`. -/
+theorem thm_every (d : ℕ) (hd : 4 ≤ d) (N : ℕ) (hN : d + 15 ≤ N) : ∃ v : Fin N → Fin d → ℝ, PU6.IsPolytope v ∧ PU6.ProjectivelyUnique v :=
+  VertexNumbers.every_number d hd N hN
 
 /-- **Theorem 1.1.** For each `d ≥ 4` and each `ε > 0` there are, for all large `N`, at least `N ^ ((d (⌊d/2⌋ - 1) - ε) N)` projectively unique `d`-polytopes with exactly
 `N` vertices, no two of them combinatorially equivalent.

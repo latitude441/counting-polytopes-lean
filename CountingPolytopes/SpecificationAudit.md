@@ -15,7 +15,7 @@ Lean proofs of the companion paper *Projectively unique polytopes in every dimen
 | 5a | projectively unique, with labels | `ProjectivelyUnique` | Adiprasito and Ziegler, Definition 2.0.1 and Section 5.1; Section 2 of the paper | SAME WITH A CONVENTION (labels) |
 | 5b | the same Lean definition | `ProjectivelyUnique` | the form without labels, for example Gouveia, Macchia, Thomas and Wiebe, Section 4 | DIFFERS: the Lean form is stronger |
 
-This reading found no hidden hypothesis that makes Theorem 1.2 or Theorem 1.1 weaker than its words. Section 5 needs care.
+The earlier reading found no hidden hypothesis weakening Theorem 1.1. The definitions above are unchanged. Theorem 1.2 with `N ≥ d + 15` was read again on 29 December 2026 (SAME). Section 5 explains the convention about labels.
 
 ## 2. How to read the Lean text
 
@@ -135,7 +135,7 @@ def ProjectivelyUnique {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :
 states this or the converse, and nothing here uses them.
 
 **Effect on the paper.**
-- Theorem 1.2 is proved in the stronger form. So it is true in both forms.
+- Theorem 1.2 uses the stronger form, so its conclusion also gives existence in the form without labels.
 - The number of types in Theorem 1.1 is a lower bound. So it also holds in both forms.
 - Lemma 2.1 has "projectively unique" as a hypothesis. There the Lean form covers the definition with labels only, and this is the definition of the paper.
 

@@ -11,7 +11,7 @@ import CountingPolytopes.Statements
 Each theorem has as its type the statement of `Challenge.lean`. The definitions there and those of `Library/` unfold to the same terms, so the theorems of `Statements.lean` have
 these types too.
 
-In words. Theorem 1.2: there are projectively unique 4-polytopes with 21 and with 22 vertices (two finite incidence tables) and with `n + 17` vertices for each `n ≥ 6` (the tables
+In words. For Theorem 1.2 there are projectively unique 4-polytopes with 19, 20, 21 and 22 vertices (four incidence tables) and with `n + 17` vertices for each `n ≥ 6` (the tables
 `ℋ_n`), and pyramids give all higher dimensions. Theorem 1.1: a direct sum of `⌊d/2⌋` polygons, for odd `d` with a segment, gets a fixed set of pair caps, which makes each
 realization regular, and further caps in disjoint boxes. Each cap can be chosen in many ways, and only few choices give the same type.
 -/
@@ -31,11 +31,11 @@ theorem theorem_1_1 : Theorem_1_1 := fun d hd ε hε => thm_count d hd ε hε
 
 /-- **Theorem 1.2**, in the words of `Challenge.lean`.
 
-HAND PROOF. As for Theorem 1.1, this is `thm_every` in `Statements.lean`. Its comment has the
-proof: 4-polytopes with 21, 22 and n + 17 vertices (n ≥ 6) from three rigid incidence tables, and then d - 4 pyramids.
+HAND PROOF. The theorem `thm_every` uses `VertexNumbers.every_number`. Take d - 4 pyramids
+over the 4-polytope with N - (d - 4) ≥ 19 vertices.
 
-STATEMENT. The printed theorem: for d ≥ 4 and N ≥ d + 17 there is a list of exactly N points that are the vertices of a projectively unique d-polytope. The printed sentence on
-d = 4 is the case N ≥ 21. There is no difference in content. -/
+STATEMENT. For d ≥ 4 and N ≥ d + 15 there is a list of exactly N points that are the vertices of a projectively unique d-polytope.
+For d = 4 the bound is N ≥ 19. -/
 theorem theorem_1_2 : Theorem_1_2 := fun d hd N hN => thm_every d hd N hN
 
 end CountingPolytopes.Solution

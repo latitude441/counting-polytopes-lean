@@ -2,11 +2,11 @@
 
 Paper: W. J. Cahill, *Projective uniqueness and the number of convex polytopes*, December 2026, doi:10.5281/zenodo.25704680.
 
-For each numbered statement: the printed text, the Lean statement, and every difference between them that a reading of the two texts found. The full files are `Statements.lean`
+For each numbered statement: the printed text, the Lean statement, and every difference between them that a reading of the two texts found. The full files are `VertexNumbers.lean` (19 and 20 vertices and Theorem 1.2), `Statements.lean`
 (the numbered statements) and `Challenge.lean` (Theorems 1.1 and 1.2, stated from Mathlib definitions only; `Solution.lean` proves them). `SpecificationAudit.md` compares each
 definition of `Challenge.lean` with the literature. `CLAIMS.tsv` is the same list as a table. The page [`WhatTheStatementsMean.md`](WhatTheStatementsMean.md) says in words what each main formal statement means. Lines that begin with `>` are the printed text of the version of December 2026, with numbers in the place of references. Sentences in quotation marks after the word "Printed" are of the same version, with the formulas in plain characters. The comments of the Lean files quote some of these sentences in the words of an earlier version; where the two differ, this file has the present text. The companion paper [CI] is W. J. Cahill, *Projectively unique polytopes in every dimension at least four: their number and their fields of realization*.
 "Proved" means that the theorem compiles without `sorry` and uses the axioms
-`propext`, `Classical.choice` and `Quot.sound` only; see `AXIOMS.txt`. A second reading compared the Lean statements with the paper, and its corrections are in the entries.
+`propext`, `Classical.choice` and `Quot.sound` only; see `AXIOMS.txt`. A second reading compared the Lean statements with the paper, and its corrections are in the entries. Entries marked “to be checked” require a fresh build and axiom check. Revised statements also need fresh readings.
 
 Hypotheses: a published theorem that is not proved here is never an axiom; it is a named hypothesis of the theorem, and `CLAIMS.tsv` and the entry name it. The status of the four entries with such a theorem is "proved relative to a cited hypothesis"; the line "Hypotheses" says which theorems of the entry have none. There are two: the bound of Alon (1986, Theorem 5.1) for the number of labelled types in the upper bounds of display (1.2), of Table 1.1, of the display in Section 10 and of
 Proposition 5.6 (c), and the bound of Padrol, Philippe and Santos (2024, Theorem 1.1) in Table 1.1 and in the comparison with a published lower bound in Section 1. The paper cites the same theorems there. Theorems 1.1 and 1.2 and all other theorems have no such hypothesis.
@@ -14,13 +14,13 @@ Proposition 5.6 (c), and the bound of Padrol, Philippe and Santos (2024, Theorem
 Each numbered statement of the paper has a Lean proof or, for Definitions 3.2 and 7.1, a Lean definition. Remark 1.3 is in `AllVertexNumbers.lean`, the printed form of Definition 3.2 in
 `AdmissibleCaps.lean`, and the properties of the three tables in `PrintedTables.lean`. A second reading compared these three files with the paper in the way of the next paragraph.
 
-The folder `Remarks/` has Propositions 5.6, 5.8, 5.10, 6.1, 7.3, 9.9, 9.10, 9.11 and 9.13, Lemma 9.12 and Theorems 5.7, 5.9, 5.11 and 6.2, a stronger form of Lemmas 9.5 to 9.7, and claims in the text of the abstract, of Sections 1, 3 to 5 and 7 to 10 and of the appendices. Their entries have a line for each Lean theorem that says what a separate AI reader found: SAME, STRONGER or WEAKER, with the
+The folder `Remarks/` has Propositions 5.6, 5.8, 5.10, 6.1, 7.3, 9.9, 9.10, 9.11 and 9.13, Lemma 9.12 and Theorems 5.7, 5.9, 5.11 and 6.2, a stronger form of Lemmas 9.5 to 9.7, and claims in the text of the abstract, of Sections 1, 3 to 5 and 7 to 10 and of the appendices. Previously reviewed entries have a line for each Lean theorem that says what a separate AI reader found: SAME, STRONGER or WEAKER, with the
 missing part. No entry has the status "proved in part".
 
 The theorems for Lemmas 4.6, 5.2, 5.4, 5.5, 7.2, 9.2, 9.3 and 9.4 are newer than the others. In a second reading their Lean statements and definitions were read alone, without the printed
 text and without the proofs, and then compared with the printed text. Each of the eight lemmas is covered in full, and the entries name the differences.
 
-Each Lean name of `CLAIMS.tsv` has a line of a reader in an entry, under "Reader verdicts". All readers were AI systems. A line with WEAKER names the part that is missing and the theorem that has it. The reader of a line did not write the proof. The folder [`Readings/`](Readings/READING.md) has a second reading of twelve theorems on Section 1 and Table 1.1, with the full text that the reader had.
+“Reader verdicts” records comparisons for unchanged statements. A reading of a revised statement carries its date. All readers were AI systems. A line with WEAKER names the part that is missing and the theorem that has it. The reader of a line did not write the proof. The folder [`Readings/`](Readings/READING.md) has a second reading of twelve theorems on Section 1 and Table 1.1, with the full text that the reader had.
 
 Proofs: Theorems 1.1 and 1.2 and most of the lemmas have a proof in `Library/`. For Lemmas 3.1, 4.3, 4.5, 4.6, 5.1 to 5.5, 7.2 and 9.2 to 9.4 the theorem of this list is the one of
 `ShortProofs/`; the first comment of each file says which steps it takes from the library. For Lemma 8.3 and Theorem 4.1, and for a part of Lemmas 5.1 and 5.3,
@@ -72,25 +72,26 @@ Reader verdicts:
 
 Printed text:
 
-> Let $d\ge4$. For each $N\ge d+17$ there is a projectively unique $d$-polytope with exactly $N$ vertices. For $d=4$ this is each $N\ge21$.
+> Let $d\ge4$. For each $N\ge d+15$ there is a projectively unique $d$-polytope with exactly $N$ vertices. For $d=4$ this is each $N\ge19$.
 
-Status: proved. Lean: `CountingPolytopes.thm_every`; in `Challenge.lean`: `Theorem_1_2`.
+**To be checked.** `CountingPolytopes.thm_every` uses `CountingPolytopes.VertexNumbers.every_number`. The challenge is `CountingPolytopes.Challenge.Theorem_1_2`, with solution `CountingPolytopes.Solution.theorem_1_2`.
 
 In `Statements.lean`:
 
 ```lean
-theorem thm_every (d : ℕ) (hd : 4 ≤ d) (N : ℕ) (hN : d + 17 ≤ N) : ∃ v : Fin N → Fin d → ℝ, PU6.IsPolytope v ∧ PU6.ProjectivelyUnique v
+theorem thm_every (d : ℕ) (hd : 4 ≤ d) (N : ℕ) (hN : d + 15 ≤ N) : ∃ v : Fin N → Fin d → ℝ, PU6.IsPolytope v ∧ PU6.ProjectivelyUnique v
 ```
 
-Differences and notes:
+In `VertexNumbers.lean` the same theorem uses the definitions from `Challenge.lean`, which unfold to those of `PU6`.
 
-- The conclusion is the printed one: the list has exactly `N` points, they are the vertices of a `d`-polytope, and the polytope is projectively unique.
-- The last sentence of the theorem is the case `d = 4`.
+```lean
+theorem every_number (d : ℕ) (hd : 4 ≤ d) (N : ℕ) (hN : d + 15 ≤ N) :
+    ∃ v : Fin N → Fin d → ℝ, IsPolytope v ∧ ProjectivelyUnique v
+```
 
-Reader verdicts:
+Four incidence tables give 4-polytopes with 19, 20, 21 and 22 vertices. The hub family covers every larger count. Taking `d - 4` pyramids adds `d - 4` vertices, giving the bound `d + 15`.
 
-- `CountingPolytopes.thm_every`: SAME, Theorem 1.2: Exactly N points, the vertices of a projectively unique d-polytope, for each d >= 4 and N >= d+17; the last sentence is the case d = 4. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-- `CountingPolytopes.Solution.theorem_1_2`: SAME, Theorem 1.2: It proves the proposition `Theorem_1_2` of `Challenge.lean`, which is the printed theorem written with Mathlib definitions only. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+`CountingPolytopes.thm_every`, `CountingPolytopes.Solution.theorem_1_2` with `Theorem_1_2`, and `CountingPolytopes.VertexNumbers.every_number`: SAME (second AI reader, 29 December 2026): for d ≥ 4 and N ≥ d + 15 there is a projectively unique d-polytope with exactly N vertices.
 
 ## Remark 1.3
 
@@ -113,7 +114,7 @@ theorem all_vertex_numbers (d : ℕ) (hd : 16 ≤ d) (N : ℕ) (hN : d + 1 ≤ N
 Differences and notes:
 
 - `remark_1_3` is the printed sentence. `all_vertex_numbers` is stronger: it has `d ≥ 16` in place of `d ≥ 76`.
-- The proof is not the printed one, and it uses no published theorem. For `N ≥ d + 17` it uses Theorem 1.2. For `d + 1 ≤ N ≤ 2d` it takes a pyramid, repeated `2d - N` times, over the prism over a
+- The proof is not the printed one, and it uses no published theorem. For `N ≥ d + 15` it uses Theorem 1.2. For `d + 1 ≤ N ≤ 2d` it takes a pyramid, repeated `2d - N` times, over the prism over a
   simplex with `N - d` vertices.
 - The text after the remark says that for `49 ≤ d ≤ 75` there is such a polytope for each `N` with `d + 1 ≤ N ≤ d + 84`. This is a special case of `all_vertex_numbers`.
 - The sentences on the sources of the remark are not mathematical claims, and Lean does not state them. No other statement of the paper uses the remark.
@@ -1398,17 +1399,24 @@ Printed text:
 
 > The dual of a projectively unique polytope is projectively unique [McMullen, Theorem 3.3]. So Theorem 1.1, and also Theorem 1.2, which is proved in Sections 7 to 9, are true with the number of facets in the place of the number of vertices.
 
-Status: proved. Lean: `CountingPolytopes.Duals.dual_unique`, `CountingPolytopes.Duals.exists_dual`, `CountingPolytopes.Duals.theorem_1_1_facets`, `CountingPolytopes.Duals.theorem_1_2_facets`.
+**To be checked for the revised facet bound.** `CountingPolytopes.Duals.dual_unique`, `CountingPolytopes.Duals.exists_dual`, `CountingPolytopes.Duals.theorem_1_1_facets` and `CountingPolytopes.Duals.theorem_1_2_facets`.
 
 Differences and notes:
 
 `Faces v` is the face lattice, and `IsDual v w` says that there is an order-reversing bijection of the face lattices. `facetNumber v` counts the maximal proper faces. The theorem that the paper cites is proved here and is not a hypothesis.
 
+For each `d ≥ 4` and `N ≥ d + 15`, apply `exists_dual` to the polytope from Theorem 1.2. Its dual is projectively unique by `dual_unique` and has exactly `N` facets, one per original vertex.
+
+```lean
+theorem theorem_1_2_facets (d : ℕ) (hd : 4 ≤ d) (N : ℕ) (hN : d + 15 ≤ N) :
+    ∃ (n : ℕ) (w : Fin n → Fin d → ℝ), IsPolytope w ∧ ProjectivelyUnique w ∧ facetNumber w = N
+```
+
 Reader verdicts:
 
 - `CountingPolytopes.Duals.dual_unique`: SAME, Section 5.10, the first sentence of the last paragraph: Every combinatorial dual of a projectively unique d-polytope is projectively unique. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 - `CountingPolytopes.Duals.exists_dual`: WEAKER, Section 5.10, the first sentence of the last paragraph: Missing: the projective uniqueness of the dual, which `dual_unique` gives. Given: each d-polytope has a dual, with the numbers of vertices and facets exchanged. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.Duals.theorem_1_2_facets`: SAME, Section 5.10, Theorem 1.2 for facets: d >= 4 and each N >= d+17, exactly N facets. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.Duals.theorem_1_2_facets` — WEAKER (second AI reader, 29 December 2026): the statement is the facet form of Theorem 1.2 alone. It does not state the facet form of the counting theorem or the duality of projective uniqueness in general.
 - `CountingPolytopes.Duals.theorem_1_1_facets`: SAME, Section 5.10, Theorem 1.1 for facets: The same d, exponent and large N, exactly N facets, pairwise not equivalent. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 
 ## Theorem 5.11
@@ -1739,7 +1747,7 @@ theorem CountingPolytopes.FromEight.four_numbers (a b c e d : ℕ) (hb : 1 ≤ b
 
 Differences and notes:
 
-Differences from the text: (1) The number `e` of the Lean theorem `four_numbers` is the number `f` of the paper, and the paper writes `e` for the excess. (2) For some of the excesses 0 to 15 the Lean proof uses other numbers than Table 7.1 of the paper. The list of the 29 open pairs in the dimensions 4 to 7 is not a part of the statement.
+The parameter `e` in `four_numbers` is the paper’s `f`. The proof uses pyramids over prisms for `N ≤ 2d` below the bound of Theorem 1.2. The remaining excesses from 8 through 13 use Table 7.1. The 21 pairs in dimensions 4 through 7 are treated separately in `DimsFourToSeven.lean`.
 * four_numbers : for natural numbers a, c ≥ 0, b, e ≥ 1 and d ≥ a + b + c + e there is a projectively unique d-polytope with exactly d + 1 + (ab + ac + ce) vertices.
 * all_from_eight : for each d ≥ 8 and each N ≥ d + 1 there is a projectively unique d-polytope with exactly N vertices. No hypothesis.
 `PU6.IsPolytope v`: the points v i span ℝ^d affinely and are in convex position, so they are the vertices of a d-polytope. `Fin N` has N elements, and the points are different.
@@ -1753,19 +1761,28 @@ Reader verdicts:
 
 Printed text:
 
-> With Theorem 1.2 we get all $N\ge d+1$ except the following $29$ pairs $(d,N)$, which our constructions do not reach:
-> $d=4$: $10\le N\le20$, $d=5$: $13\le N\le21$, $d=6$: $17\le N\le22$, $d=7$: $21\le N\le23$. (7.2)
+> Together with Theorem 1.2 this gives all $N\ge d+1$ except for the $21$ pairs $(d,N)$ given by
+> $d=4$: $10\le N\le18$, $d=5$: $13\le N\le19$, $d=6$: $17\le N\le20$, $d=7$: $N=21$. (7.2)
 
-Status: proved. Lean: `CountingPolytopes.DimsFourToSeven.four_to_seven`, `CountingPolytopes.DimsFourToSeven.card_openPairs`.
+**To be checked.** In `CountingPolytopes.DimsFourToSeven` the statements are
 
-Differences and notes:
+```lean
+def openPairs : Finset (ℕ × ℕ) :=
+  {4} ×ˢ Finset.Icc 10 18 ∪ {5} ×ˢ Finset.Icc 13 19 ∪ {6} ×ˢ Finset.Icc 17 20 ∪ ({7} : Finset ℕ) ×ˢ ({21} : Finset ℕ)
 
-`openPairs` is the list (7.2). `four_to_seven`: for `4 ≤ d ≤ 7` and each `N ≥ d + 1` with `(d, N)` not in the list there is a projectively unique `d`-polytope with exactly `N` vertices. That the constructions do not reach the 29 pairs is a remark on the text. Lean claims nothing about these pairs.
+theorem mem_openPairs (d N : ℕ) : (d, N) ∈ openPairs ↔
+    (d = 4 ∧ 10 ≤ N ∧ N ≤ 18) ∨ (d = 5 ∧ 13 ≤ N ∧ N ≤ 19) ∨
+    (d = 6 ∧ 17 ≤ N ∧ N ≤ 20) ∨ (d = 7 ∧ N = 21)
 
-Reader verdicts:
+theorem card_openPairs : openPairs.card = 21
 
-- `CountingPolytopes.DimsFourToSeven.four_to_seven`: SAME, Section 7, display (7.2): Existence for 4 <= d <= 7 and all N >= d+1 except the printed pairs. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.DimsFourToSeven.card_openPairs`: SAME, Section 7, display (7.2), the number 29: The list is the printed one, pair for pair, and it has 29 elements. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+theorem four_to_seven (d N : ℕ) (h4 : 4 ≤ d) (h7 : d ≤ 7) (hN : d + 1 ≤ N) (h : (d, N) ∉ openPairs) :
+    ∃ v : Fin N → Fin d → ℝ, PU6.IsPolytope v ∧ PU6.ProjectivelyUnique v
+```
+
+The four disjoint rows contain 9, 7, 4 and 1 pairs. For `4 ≤ d ≤ 7` and `N ≥ d + 1`, `four_to_seven` gives a projectively unique `d`-polytope with exactly `N` vertices whenever `(d, N) ∉ openPairs`. Existence for the listed pairs is left undecided.
+
+STRONGER (second AI reader, 29 December 2026): the 21 pairs agree with display (7.2), and `four_to_seven` also gives a polytope for every other pair with d from 4 to 7.
 
 ## Proposition 8.1
 
@@ -2386,6 +2403,35 @@ coordinates of Lemma 9.2 (the realization is unique up to the coordinates by the
 Reader verdicts:
 
 - `CountingPolytopes.SixNewVertex.new_vertex`: SAME, Section 9.5, the new vertex: One realization in the printed frame, z with the four printed decimals, zero on the four rows, negative on F21, positive on the other 20. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+
+## Section 9. Twenty vertices (`prop:20`)
+
+> There is a projectively unique $4$-polytope with $20$ vertices.
+
+`CountingPolytopes.VertexNumbers.twenty` in `VertexNumbers.lean` uses the definitions of `Challenge.lean`.
+
+```lean
+theorem twenty : ∃ v : Fin 20 → Fin 4 → ℝ, IsPolytope v ∧ ProjectivelyUnique v
+```
+
+## Section 9. Nineteen vertices (`prop:19`)
+
+> There is a projectively unique $4$-polytope with $19$ vertices. Its facets have the vertex sets of [the table `tab:19`](../VERIFY-OTHER.md#def-pt4-r19-tab19).
+
+In `CountingPolytopes.VertexNumbers`, `nineteen` states existence. `nineteen_facets` adds the complete facet list to the existence statement.
+
+```lean
+theorem nineteen : ∃ v : Fin 19 → Fin 4 → ℝ, IsPolytope v ∧ ProjectivelyUnique v
+
+theorem nineteen_facets :
+    ∃ v : Fin 19 → Fin 4 → ℝ, IsPolytope v ∧ ProjectivelyUnique v ∧
+      ∀ Z : Set (Fin 19), (IsFace v Z ∧ Module.finrank ℝ (vectorSpan ℝ (v '' Z)) = 3) ↔
+        ∃ f < 26, ∀ i : Fin 19, i ∈ Z ↔ (i : ℕ) ∈ PT4.R19.Tab19.getD f []
+```
+
+The labels are 0 through 18. A facet is a face whose affine span has dimension three. The equivalence tests both directions against rows 0 through 25 of [`PT4.R19.Tab19`](../Library/Nineteen/Table.lean).
+
+Both propositions have no hypotheses. Readings (second AI reader, 29 December 2026): `CountingPolytopes.VertexNumbers.twenty` SAME; `nineteen` with `nineteen_facets` FAITHFUL (the same witness has exactly the 26 facet vertex sets; the printed table itself was not given to the reader).
 
 ## Proposition 9.9
 

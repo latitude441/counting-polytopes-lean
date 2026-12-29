@@ -20,7 +20,7 @@ The paper derives the remark from a theorem of Adiprasito and Ziegler and from c
 
 3. A pyramid over a projectively unique polytope is projectively unique (Lemma 2.1). It has one more vertex and one more dimension. The r-fold pyramid over the prism of step 1 has dimension m + r and 2m + r vertices (`pyramids`). Let d + 1 ≤ N ≤ 2d. Take m = N - d and r = 2d - N. This gives a projectively unique d-polytope with N vertices (`few_vertices`).
 
-4. Let d ≥ 16. If N ≥ d + 17, use Theorem 1.2. If d + 1 ≤ N ≤ d + 16, then N ≤ 2d, and step 3 applies (`all_vertex_numbers`). For d ≥ 76 this is the remark.
+4. Let d ≥ 16. If N ≥ d + 15, use Theorem 1.2. If d + 1 ≤ N ≤ d + 14, then N ≤ 2d, and step 3 applies (`all_vertex_numbers`). For d ≥ 76 this is the remark.
 
 === STATEMENTS
 * remark_1_3 : the printed statement. The polytope is a list of N points of ℝ^d.
@@ -157,7 +157,7 @@ theorem few_vertices (d N : ℕ) (h1 : d + 1 ≤ N) (h2 : N ≤ 2 * d) : ∃ v :
 
 /-- For `d ≥ 16` and each `N ≥ d + 1` there is a projectively unique `d`-polytope with exactly `N` vertices. -/
 theorem all_vertex_numbers (d : ℕ) (hd : 16 ≤ d) (N : ℕ) (hN : d + 1 ≤ N) : ∃ v : Fin N → Fin d → ℝ, PU6.IsPolytope v ∧ PU6.ProjectivelyUnique v := by
-  rcases Nat.lt_or_ge N (d + 17) with h | h
+  rcases Nat.lt_or_ge N (d + 15) with h | h
   · exact few_vertices d N hN (by omega)
   · exact CountingPolytopes.thm_every d (by omega) N h
 

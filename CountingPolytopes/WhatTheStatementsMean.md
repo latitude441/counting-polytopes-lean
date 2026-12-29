@@ -1,10 +1,10 @@
 # What the formal statements mean
 
 This page is for a reader who does not read Lean. It says in words what each main formal statement claims, what its words mean, and what it does not claim.
-The numbers are those of the paper *Projective uniqueness and the number of convex polytopes* (December 2026). The exact Lean text of each statement is in [`VERIFY.md`](../VERIFY.md); that of `MovingVertices.not_unique` and `TypeBounds.lower` is in [`VERIFY-OTHER.md`](../VERIFY-OTHER.md).
+The numbers are those of *Projective uniqueness and the number of convex polytopes* (December 2026). See [`VERIFY.md`](../VERIFY.md) for the main formal statements and [`VERIFY-OTHER.md`](../VERIFY-OTHER.md) for the other results, including the facet version and the list in dimensions four through seven.
 [`CORRESPONDENCE.md`](CORRESPONDENCE.md) has the printed text beside the Lean text, with every difference that we found.
 
-**Who compared the statements.** AI systems wrote the formal statements, and separate AI systems compared them with the printed text. No human auditor has compared them. Lean checks the proofs. It cannot check that a statement says what the paper says.
+**Who compared the statements.** AI systems wrote the formal statements, and separate AI systems compared the earlier statements with the printed text. The revised vertex and facet bounds, display (7.2) and the statements of `VertexNumbers.lean` were read again on 29 December 2026; `CORRESPONDENCE.md` records the verdicts. No human auditor has compared them. Lean checks the proofs. It cannot check that a statement says what the paper says.
 
 ## 1. The words
 
@@ -44,7 +44,7 @@ If a row does not say otherwise, `d ≥ 4` and `ε > 0` are fixed, a bound with 
 | In the paper | Lean name | What it says | Assumption |
 |---|---|---|---|
 | Theorem 1.1 | `CountingPolytopes.Solution.theorem_1_1` | Let `d ≥ 4` and `ε > 0`. For all large `N` there are at least `N^((d(⌊d/2⌋-1)-ε)N)` types of projectively unique `d`-polytopes with exactly `N` vertices. | none |
-| Theorem 1.2 | `CountingPolytopes.Solution.theorem_1_2` | Let `d ≥ 4` and `N ≥ d + 17`. There is a projectively unique `d`-polytope with exactly `N` vertices. | none |
+| Theorem 1.2 | `CountingPolytopes.Solution.theorem_1_2`, `CountingPolytopes.VertexNumbers.every_number` | For each `d ≥ 4` and `N ≥ d + 15` there is a projectively unique `d`-polytope with exactly `N` vertices. In dimension four this covers every `N ≥ 19`. | none |
 | Remark 1.3 | `CountingPolytopes.AllVertexNumbers.remark_1_3` | For `d ≥ 76` this is true for each `N ≥ d + 1`. | none |
 | Display (1.1) | the theorems for Theorems 5.9 and 5.11, and `CountingPolytopes.MovingVertices.not_unique` | The two bounds with a second term, for the projectively unique types and for the simplicial types. For `N > d + 2` no simplicial polytope is projectively unique. | none |
 | Display (1.2) | `CountingPolytopes.TypeBounds.display_1_2_printed`, `CountingPolytopes.TypeBounds.lower` | For large `N` the number `u(d,N)` is between `N^((d(⌊d/2⌋-1)-ε)N)` and `N^((d²-1+ε)N)`. | Alon. In `display_1_2_printed` this assumption stands before both bounds, but only the upper one needs it; `lower` is the lower bound with no assumption. |
@@ -54,10 +54,13 @@ If a row does not say otherwise, `d ≥ 4` and `ε > 0` are fixed, a bound with 
 | Proposition 5.8 | `CountingPolytopes.CountLaws.count_same_flags` | The bound of Theorem 1.1 holds for types that all have the same flag vector. | none |
 | Theorem 5.9 | `CountingPolytopes.SecondOrder.count_second_order` | There are at least `exp(d(k-1) N log N - dk N log log N - cN)` projectively unique types. | none |
 | Proposition 5.10 | `CountingPolytopes.ManyFacets.count_many_facets` | There is a number `c > 0` such that the bound of Theorem 1.1 holds for types with at least `c N^⌊d/2⌋` facets. | none |
+| Section 5.10 | `CountingPolytopes.Duals.theorem_1_2_facets` | For each `d ≥ 4` and `N ≥ d + 15` there is a projectively unique `d`-polytope with exactly `N` facets. The statement leaves the number of vertices unspecified. | none |
 | Theorem 5.11 | `CountingPolytopes.Simplicial.count_simplicial`, `count_simplicial_eps` | The bounds of Theorems 5.9 and 1.1 hold for simplicial polytopes. | none |
 | Proposition 6.1 | `CountingPolytopes.FieldTypes.types_with_field`, `rational_types` | For each number field `F ⊂ ℝ` there are at least `N^((4-ε)N)` projectively unique types with the least field `F`. | none |
 | Theorem 6.2 | `UniquePolytopes.Seg.every_dimension` | The same with the larger bound of Theorem 1.1. | none |
 | Proposition 7.3 | `CountingPolytopes.FromEight.all_from_eight` | For `d ≥ 8` and each `N ≥ d + 1` there is a projectively unique `d`-polytope with exactly `N` vertices. | none |
+| Display (7.2) | `CountingPolytopes.DimsFourToSeven.four_to_seven`, `mem_openPairs`, `card_openPairs` | For `4 ≤ d ≤ 7` and `N ≥ d + 1`, existence with exactly `N` vertices holds outside 21 pairs. The excluded values of `N` are 10–18 for dimension 4, 13–19 for 5, 17–20 for 6 and 21 for 7. | none |
+| Section 9 | `CountingPolytopes.VertexNumbers.nineteen`, `nineteen_facets`, `twenty` | There are projectively unique 4-polytopes with 19 and 20 vertices. One with 19 vertices has precisely the 26 facets in the printed table. | none |
 | Proposition 9.9 | `CountingPolytopes.LeastField.least_field_21`, `least_field_22`, `degree` | Let `u` be the zero in the interval `(1, 5/4)` of the polynomial of degree 10 in display (9.5) of the paper. The 4-polytopes that realize the incidence tables `T_21` and `T_22` of the paper (with 21 and 22 vertices) have the least field `ℚ(u)`, and this field has degree 10 over `ℚ`. | none |
 | Proposition 9.10 | `CountingPolytopes.OneField.one_field` | One number field contains the coordinates of a projectively unique `d`-polytope with `N` vertices for all pairs with `d ≥ 4` and `N ≥ d + 17`. | none |
 | Proposition 9.11 | `CountingPolytopes.HubField.hub_field`, `least_field_hub`, `least_fields` | Let `ω = H - 1`, where `(H, D, s)` is the triple of Lemma 8.4. (a) The field `ℚ(ω)` has degree 55 over `ℚ` and contains `D` and `s`. (b) For `n ≥ 6` it is the least field of the 4-polytopes that realize the incidence table `H_n` of the paper. (c) For all `d ≥ 4` and `N ≥ d + 19` there is a projectively unique `d`-polytope with exactly `N` vertices and the least field `ℚ(ω)`. | none |
@@ -79,6 +82,6 @@ If one of the two published theorems were false, the statements that assume it w
 
 - They do not say that the constant `d(⌊d/2⌋-1)` is the best possible, and they do not say that `log u(d,N)/(N log N)` has a limit.
 - They do not say what part of all types is projectively unique.
-- They do not join the refinements: the types of Theorem 5.7, Proposition 5.8, Proposition 5.10 and Theorem 6.2 come from separate theorems.
+- The constructions leave existence undecided for the 21 pairs in display (7.2). For example, in dimension four the list runs from 10 through 18, and the new examples cover 19 and 20.
 - They do not say that no `d`-polytope with fewer vertices than in Theorem 1.2 is projectively unique.
 - Words such as "the best such bound by other authors that we know" are statements about the literature. Lean does not state them.

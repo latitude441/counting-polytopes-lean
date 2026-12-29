@@ -8,6 +8,8 @@ One entry for each row of `CLAIMS.tsv` that Section 1 does not cover, in the ord
 
 A long statement can use many definitions. The entry names those that the statement mentions directly; Section 3 names, for each of them, the definitions that it uses in turn.
 
+The revised facet and small-dimension statements and the propositions for 19 and 20 vertices below are transcribed from source. Their axiom checks and independent readings remain to be done.
+
 ### 1.3, remark
 
 **Informal statement** (printed text):
@@ -55,7 +57,7 @@ theorem CountingPolytopes.AllVertexNumbers.all_vertex_numbers (d : ℕ) (hd : 16
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
 - `remark_1_3` is the printed sentence. `all_vertex_numbers` is stronger: it has `d ≥ 16` in place of `d ≥ 76`.
-- The proof is not the printed one, and it uses no published theorem. For `N ≥ d + 17` it uses Theorem 1.2. For `d + 1 ≤ N ≤ 2d` it takes a pyramid, repeated `2d - N` times, over the prism over a
+- The proof is not the printed one, and it uses no published theorem. For `N ≥ d + 15` it uses Theorem 1.2. For `d + 1 ≤ N ≤ 2d` it takes a pyramid, repeated `2d - N` times, over the prism over a
   simplex with `N - d` vertices.
 - The text after the remark says that for `49 ≤ d ≤ 75` there is such a polytope for each `N` with `d + 1 ≤ N ≤ d + 84`. This is a special case of `all_vertex_numbers`.
 - The sentences on the sources of the remark are not mathematical claims, and Lean does not state them. No other statement of the paper uses the remark.
@@ -2880,13 +2882,15 @@ Reader verdicts:
 - `CountingPolytopes.FacetBound.facets_order`: SAME, Section 5.10, the first sentence: The constant depends only on d. That the order is reached is not stated. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 - `CountingPolytopes.FacetBound.facets_le`: STRONGER, Section 5.10, the first sentence: An explicit bound, 2 times the sum of C(N,j) for j <= floor(d/2). The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 
+<a id="facet-version"></a>
+
 ### Section 5.10, text of the section: the dual, and Theorems 1.1 and 1.2 for facets
 
 **Informal statement** (printed text):
 
 > The dual of a projectively unique polytope is projectively unique [McMullen, Theorem 3.3]. So Theorem 1.1, and also Theorem 1.2, which is proved in Sections 7 to 9, are true with the number of facets in the place of the number of vertices.
 
-**Status:** proved.
+**To be checked** for the revised bound in `theorem_1_2_facets`.
 
 **Lean theorem** `CountingPolytopes.Duals.dual_unique` (file `CountingPolytopes/Remarks/Duals.lean`):
 
@@ -2949,19 +2953,17 @@ theorem CountingPolytopes.Duals.theorem_1_1_facets (d : ℕ) (hd : 4 ≤ d) (ε 
 **Lean theorem** `CountingPolytopes.Duals.theorem_1_2_facets` (file `CountingPolytopes/Remarks/Duals.lean`):
 
 ```lean
-theorem CountingPolytopes.Duals.theorem_1_2_facets (d : ℕ) (hd : 4 ≤ d) (N : ℕ) (hN : d + 17 ≤ N) :
+theorem CountingPolytopes.Duals.theorem_1_2_facets (d : ℕ) (hd : 4 ≤ d) (N : ℕ) (hN : d + 15 ≤ N) :
   ∃ (n : ℕ) (w : Fin n → Fin d → ℝ),
     PU6.IsPolytope w ∧ PU6.ProjectivelyUnique w ∧ CountingPolytopes.Duals.facetNumber w = N
 ```
 
-```text
-'CountingPolytopes.Duals.theorem_1_2_facets' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
+`CountingPolytopes.Duals.theorem_1_2_facets` uses only `propext`, `Classical.choice` and `Quot.sound` (`CountingPolytopes/AXIOMS.txt`).
 
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- No cited theorem is assumed.
 - Conditions of the statement itself:
   - `4 ≤ d` (named `hd`)
-  - `d + 17 ≤ N` (named `hN`)
+  - `d + 15 ≤ N` (named `hN`)
 
 **Definitions of the project:** [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.ProjectivelyUnique`](VERIFY.md#def-pu6-projectivelyunique), [`CountingPolytopes.Duals.IsDual`](#def-countingpolytopes-duals-isdual), [`CountingPolytopes.Duals.facetNumber`](#def-countingpolytopes-duals-facetnumber), [`PU6.CombEquiv`](VERIFY.md#def-pu6-combequiv).
 
@@ -2969,11 +2971,13 @@ theorem CountingPolytopes.Duals.theorem_1_2_facets (d : ℕ) (hd : 4 ≤ d) (N :
 
 `Faces v` is the face lattice, and `IsDual v w` says that there is an order-reversing bijection of the face lattices. `facetNumber v` counts the maximal proper faces. The theorem that the paper cites is proved here and is not a hypothesis.
 
+For each `d ≥ 4` and `N ≥ d + 15`, apply `exists_dual` to the polytope from Theorem 1.2. Its dual is projectively unique by `dual_unique` and has exactly `N` facets, one per original vertex.
+
 Reader verdicts:
 
 - `CountingPolytopes.Duals.dual_unique`: SAME, Section 5.10, the first sentence of the last paragraph: Every combinatorial dual of a projectively unique d-polytope is projectively unique. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 - `CountingPolytopes.Duals.exists_dual`: WEAKER, Section 5.10, the first sentence of the last paragraph: Missing: the projective uniqueness of the dual, which `dual_unique` gives. Given: each d-polytope has a dual, with the numbers of vertices and facets exchanged. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.Duals.theorem_1_2_facets`: SAME, Section 5.10, Theorem 1.2 for facets: d >= 4 and each N >= d+17, exactly N facets. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.Duals.theorem_1_2_facets` — WEAKER (second AI reader, 29 December 2026): the statement is the facet form of Theorem 1.2 alone. It does not state the facet form of the counting theorem or the duality of projective uniqueness in general.
 - `CountingPolytopes.Duals.theorem_1_1_facets`: SAME, Section 5.10, Theorem 1.1 for facets: The same d, exponent and large N, exactly N facets, pairwise not equivalent. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 
 ### 6.2, theorem
@@ -4168,7 +4172,7 @@ theorem CountingPolytopes.FromEight.four_numbers (a b c e d : ℕ) (hb : 1 ≤ b
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-Differences from the text: (1) The number `e` of the Lean theorem `four_numbers` is the number `f` of the paper, and the paper writes `e` for the excess. (2) For some of the excesses 0 to 15 the Lean proof uses other numbers than Table 7.1 of the paper. The list of the 29 open pairs in the dimensions 4 to 7 is not a part of the statement.
+The parameter `e` in `four_numbers` is the paper’s `f`. The proof uses pyramids over prisms for `N ≤ 2d` below the bound of Theorem 1.2. The remaining excesses from 8 through 13 use Table 7.1. The 21 pairs in dimensions 4 through 7 are treated separately in `DimsFourToSeven.lean`.
 * four_numbers : for natural numbers a, c ≥ 0, b, e ≥ 1 and d ≥ a + b + c + e there is a projectively unique d-polytope with exactly d + 1 + (ab + ac + ce) vertices.
 * all_from_eight : for each d ≥ 8 and each N ≥ d + 1 there is a projectively unique d-polytope with exactly N vertices. No hypothesis.
 `PU6.IsPolytope v`: the points v i span ℝ^d affinely and are in convex position, so they are the vertices of a d-polytope. `Fin N` has N elements, and the points are different.
@@ -4178,14 +4182,16 @@ Reader verdicts:
 - `CountingPolytopes.FromEight.all_from_eight`: SAME, Proposition 7.3: d >= 8, every N >= d+1, a projectively unique d-polytope with exactly N vertices. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 - `CountingPolytopes.FromEight.four_numbers`: SAME, Proposition 7.3, the first claim of the proof: a,c >= 0, b,e >= 1, d >= a+b+c+e, excess ab+ac+ce, so N = d+1+ab+ac+ce. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 
+<a id="open-pairs"></a>
+
 ### Section 7, text of the section: dimensions four to seven, display (7.2)
 
 **Informal statement** (printed text):
 
-> With Theorem 1.2 we get all $N\ge d+1$ except the following $29$ pairs $(d,N)$, which our constructions do not reach:
-> $d=4$: $10\le N\le20$, $d=5$: $13\le N\le21$, $d=6$: $17\le N\le22$, $d=7$: $21\le N\le23$. (7.2)
+> Together with Theorem 1.2 this gives all $N\ge d+1$ except for the $21$ pairs $(d,N)$ given by
+> $d=4$: $10\le N\le18$, $d=5$: $13\le N\le19$, $d=6$: $17\le N\le20$, $d=7$: $N=21$. (7.2)
 
-**Status:** proved.
+**To be checked.** The formal statements use the revised list of 21 pairs.
 
 **Lean theorem** `CountingPolytopes.DimsFourToSeven.four_to_seven` (file `CountingPolytopes/Remarks/DimsFourToSeven.lean`):
 
@@ -4195,40 +4201,38 @@ theorem CountingPolytopes.DimsFourToSeven.four_to_seven (d N : ℕ) (h4 : 4 ≤ 
   ∃ (v : Fin N → Fin d → ℝ), PU6.IsPolytope v ∧ PU6.ProjectivelyUnique v
 ```
 
-```text
-'CountingPolytopes.DimsFourToSeven.four_to_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
+`CountingPolytopes.DimsFourToSeven.four_to_seven` uses only `propext`, `Classical.choice` and `Quot.sound` (`CountingPolytopes/AXIOMS.txt`).
 
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- No cited theorem is assumed.
 - Conditions of the statement itself:
   - `4 ≤ d` (named `h4`)
   - `d ≤ 7` (named `h7`)
   - `d + 1 ≤ N` (named `hN`)
   - `(d, N) ∉ CountingPolytopes.DimsFourToSeven.openPairs` (named `h`)
 
+**Membership in the printed list** (`CountingPolytopes/Remarks/DimsFourToSeven.lean`)
+
+```lean
+theorem CountingPolytopes.DimsFourToSeven.mem_openPairs (d N : ℕ) : (d, N) ∈ CountingPolytopes.DimsFourToSeven.openPairs ↔
+    (d = 4 ∧ 10 ≤ N ∧ N ≤ 18) ∨ (d = 5 ∧ 13 ≤ N ∧ N ≤ 19) ∨
+    (d = 6 ∧ 17 ≤ N ∧ N ≤ 20) ∨ (d = 7 ∧ N = 21)
+```
+
 **Lean theorem** `CountingPolytopes.DimsFourToSeven.card_openPairs` (file `CountingPolytopes/Remarks/DimsFourToSeven.lean`):
 
 ```lean
-theorem CountingPolytopes.DimsFourToSeven.card_openPairs : CountingPolytopes.DimsFourToSeven.openPairs.card = 29
+theorem CountingPolytopes.DimsFourToSeven.card_openPairs : CountingPolytopes.DimsFourToSeven.openPairs.card = 21
 ```
 
-```text
-'CountingPolytopes.DimsFourToSeven.card_openPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions in front of the statement: none. Lean lists none.
+`mem_openPairs` and `card_openPairs` have no hypotheses. Their axiom lists are to be generated after the build.
 
 **Definitions of the project:** [`CountingPolytopes.DimsFourToSeven.openPairs`](#def-countingpolytopes-dimsfourtoseven-openpairs), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.ProjectivelyUnique`](VERIFY.md#def-pu6-projectivelyunique).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-`openPairs` is the list (7.2). `four_to_seven`: for `4 ≤ d ≤ 7` and each `N ≥ d + 1` with `(d, N)` not in the list there is a projectively unique `d`-polytope with exactly `N` vertices. That the constructions do not reach the 29 pairs is a remark on the text. Lean claims nothing about these pairs.
+The four disjoint rows contain 9, 7, 4 and 1 pairs. For `4 ≤ d ≤ 7` and `N ≥ d + 1`, `four_to_seven` gives a projectively unique `d`-polytope with exactly `N` vertices whenever `(d, N) ∉ openPairs`. Existence for the listed pairs is left undecided.
 
-Reader verdicts:
-
-- `CountingPolytopes.DimsFourToSeven.four_to_seven`: SAME, Section 7, display (7.2): Existence for 4 <= d <= 7 and all N >= d+1 except the printed pairs. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.DimsFourToSeven.card_openPairs`: SAME, Section 7, display (7.2), the number 29: The list is the printed one, pair for pair, and it has 29 elements. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+STRONGER (second AI reader, 29 December 2026): the 21 pairs agree with display (7.2), and `four_to_seven` also gives a polytope for every other pair with d from 4 to 7.
 
 ### 8.1, proposition
 
@@ -6574,6 +6578,39 @@ Reader verdicts:
 
 - `CountingPolytopes.SixNewVertex.new_vertex`: SAME, Section 9.5, the new vertex: One realization in the printed frame, z with the four printed decimals, zero on the four rows, negative on F21, positive on the other 20. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 
+<a id="vertex-numbers"></a>
+
+### Section 9. Twenty vertices (`prop:20`)
+
+> There is a projectively unique $4$-polytope with $20$ vertices.
+
+`CountingPolytopes.VertexNumbers.twenty` in `VertexNumbers.lean` uses the definitions of `Challenge.lean`.
+
+```lean
+theorem CountingPolytopes.VertexNumbers.twenty : ∃ v : Fin 20 → Fin 4 → ℝ, IsPolytope v ∧ ProjectivelyUnique v
+```
+
+### Section 9. Nineteen vertices (`prop:19`)
+
+> There is a projectively unique $4$-polytope with $19$ vertices. Its facets have the vertex sets of [the table `tab:19`](#def-pt4-r19-tab19).
+
+In `CountingPolytopes/VertexNumbers.lean`, `nineteen` states existence. `nineteen_facets` adds the complete facet list to the existence statement.
+
+```lean
+theorem CountingPolytopes.VertexNumbers.nineteen : ∃ v : Fin 19 → Fin 4 → ℝ, IsPolytope v ∧ ProjectivelyUnique v
+
+theorem CountingPolytopes.VertexNumbers.nineteen_facets :
+    ∃ v : Fin 19 → Fin 4 → ℝ, IsPolytope v ∧ ProjectivelyUnique v ∧
+      ∀ Z : Set (Fin 19), (IsFace v Z ∧ Module.finrank ℝ (vectorSpan ℝ (v '' Z)) = 3) ↔
+        ∃ f < 26, ∀ i : Fin 19, i ∈ Z ↔ (i : ℕ) ∈ PT4.R19.Tab19.getD f []
+```
+
+The labels are 0 through 18. A facet is a face whose affine span has dimension three. The equivalence tests both directions against rows 0 through 25 of [`PT4.R19.Tab19`](Library/Nineteen/Table.lean).
+
+The three statements have no hypotheses. The build and independent readings of `CountingPolytopes.VertexNumbers.twenty`, `CountingPolytopes.VertexNumbers.nineteen` and `CountingPolytopes.VertexNumbers.nineteen_facets` remain to be done.
+
+**Definitions.** See [`IsPolytope`](VERIFY.md#def-countingpolytopes-challenge-ispolytope), [`ProjectivelyUnique`](VERIFY.md#def-countingpolytopes-challenge-projectivelyunique), [`IsFace`](VERIFY.md#def-countingpolytopes-challenge-isface) and [`Tab19`](#def-pt4-r19-tab19). The axiom lists are to be generated after the build.
+
 ### 9.9, proposition
 
 **Informal statement** (printed text):
@@ -8177,11 +8214,11 @@ Uses: [`CountingPolytopes.GeneralCaps.cellForm`](#def-countingpolytopes-generalc
 ### File `CountingPolytopes/Remarks/DimsFourToSeven.lean`
 
 <a id="def-countingpolytopes-dimsfourtoseven-openpairs"></a>
-**`CountingPolytopes.DimsFourToSeven.openPairs`** (line 32). The list (7.2): the pairs `(d, N)` that the constructions do not reach.
+**`CountingPolytopes.DimsFourToSeven.openPairs`** is the set of 21 pairs in display (7.2).
 
 ```lean
 def CountingPolytopes.DimsFourToSeven.openPairs : Finset (ℕ × ℕ) :=
-{4} ×ˢ Finset.Icc 10 20 ∪ {5} ×ˢ Finset.Icc 13 21 ∪ {6} ×ˢ Finset.Icc 17 22 ∪ {7} ×ˢ Finset.Icc 21 23
+  {4} ×ˢ Finset.Icc 10 18 ∪ {5} ×ˢ Finset.Icc 13 19 ∪ {6} ×ˢ Finset.Icc 17 20 ∪ ({7} : Finset ℕ) ×ˢ ({21} : Finset ℕ)
 ```
 
 ### File `CountingPolytopes/Remarks/DirectSum.lean`
@@ -12044,6 +12081,41 @@ fun (n : ℕ) (x : PT4.HubN.V → PT4.E5) (h : PT4.HubN.F → PT4.E5) ↦
 ```
 
 Uses: [`PT4.HubN.OkF`](VERIFY.md#def-pt4-hubn-okf), [`PT4.HubN.V`](VERIFY.md#def-pt4-hubn-v), [`PT4.HubN.Ok`](VERIFY.md#def-pt4-hubn-ok), [`PT4.E5`](#def-pt4-e5), [`PT4.HubS.Inc`](VERIFY.md#def-pt4-hubs-inc), [`PT4.HubN.F`](VERIFY.md#def-pt4-hubn-f).
+
+### File `Library/Nineteen/Table.lean`
+
+<a id="def-pt4-r19-tab19"></a>
+**`PT4.R19.Tab19`** lists the facet vertex sets in order from row 0 to row 25.
+
+```lean
+def PT4.R19.Tab19 : List (List Nat) :=
+  [[0, 2, 3, 4, 5],
+   [0, 3, 4, 7, 8],
+   [1, 2, 3, 8, 11],
+   [0, 2, 3, 10, 11],
+   [0, 4, 5, 10, 11],
+   [1, 3, 6, 8, 12],
+   [3, 4, 6, 8, 12, 14],
+   [1, 2, 3, 4, 5, 9, 15],
+   [1, 2, 6, 7, 10, 12, 15],
+   [0, 2, 5, 9, 14, 15],
+   [0, 2, 10, 14, 15],
+   [1, 3, 4, 9, 12, 14, 15],
+   [1, 2, 6, 7, 8, 10, 16],
+   [0, 3, 7, 8, 11, 16],
+   [2, 8, 10, 11, 16],
+   [0, 4, 7, 11, 13, 16],
+   [7, 10, 12, 13, 15, 16],
+   [4, 6, 8, 9, 14, 17],
+   [0, 5, 9, 10, 14, 17],
+   [6, 7, 12, 13, 14, 17],
+   [4, 5, 7, 8, 9, 13, 18],
+   [4, 5, 11, 13, 16, 18],
+   [5, 9, 10, 11, 17, 18],
+   [6, 7, 8, 9, 13, 17, 18],
+   [10, 11, 14, 15, 16, 17, 18],
+   [12, 13, 14, 15, 16, 17, 18]]
+```
 
 ### File `Library/PaperForms/Pyramids.lean`
 
