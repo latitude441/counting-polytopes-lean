@@ -13,9 +13,10 @@ CountingPolytopes.TypeBounds.log_order: Classical.choice, Quot.sound, propext
 CountingPolytopes.TypeBounds.constants: Classical.choice, Quot.sound, propext
 CountingPolytopes.TypeBounds.constants_quadratic: Classical.choice, Quot.sound, propext
 CountingPolytopes.TypeBounds.larger_bound: Classical.choice, Quot.sound, propext
+CountingPolytopes.TypeBounds.published_lower: Classical.choice, Quot.sound, propext
 CountingPolytopes.TypeBounds.larger_number: Classical.choice, Quot.sound, propext
 CountingPolytopes.Labelled.unique_types_upper: Classical.choice, Quot.sound, propext
-UniquePolytopes.Remark13.remark_1_3_comparison: Classical.choice, Quot.sound, propext
+CountingPolytopes.TypeBounds.comparison: Classical.choice, Quot.sound, propext
 PT4.Dim.CoreG.frame_odd: Classical.choice, Quot.sound, propext
 CountingPolytopes.FrameVertices.determined_even: Classical.choice, Quot.sound, propext
 CountingPolytopes.FrameVertices.determined_odd: Classical.choice, Quot.sound, propext
@@ -74,6 +75,7 @@ CountingPolytopes.Labelled.labelled_of_type: Classical.choice, Quot.sound, prope
 CountingPolytopes.Labelled.labelled_lower: Classical.choice, Quot.sound, propext
 CountingPolytopes.Labelled.types_upper: Classical.choice, Quot.sound, propext
 CountingPolytopes.Labelled.card_aut_le: Classical.choice, Quot.sound, propext
+CountingPolytopes.Labelled.alon_bound: Classical.choice, Quot.sound, propext
 CountingPolytopes.OneLeast.count_one_field: Classical.choice, Quot.sound, propext
 CountingPolytopes.CountLaws.count_large_fields: Classical.choice, Quot.sound, propext
 CountingPolytopes.ToricRational.not_toric_of_degree: Classical.choice, Quot.sound, propext

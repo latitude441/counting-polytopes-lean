@@ -1,0 +1,874 @@
+=== ITEM S01
+DEFINITIONS
+def D1 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+def D2 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) : Prop :=
+  ∃ (b : ℝ) (a : Fin d → ℝ), (∀ i, 0 ≤ b + ∑ k, a k * v i k) ∧ Z = {i | b + ∑ k, a k * v i k = 0}
+def D3 {N d : ℕ} (v : Fin N → Fin d → ℝ) : Set (Set (Fin N)) := {Z | D2 v Z}
+def D4 (d N : ℕ) (P : (Fin N → Fin d → ℝ) → Prop) : Type :=
+  {S : Set (Set (Fin N)) // ∃ v : Fin N → Fin d → ℝ, D1 v ∧ P v ∧ D3 v = S}
+STATEMENT
+∀ d : ℕ, 1 ≤ d → ∀ ε : ℝ, 0 < ε → ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N →
+  (Nat.card (D4 d N fun _ => True) : ℝ) ≤ (N : ℝ) ^ (((d : ℝ) ^ 2 + ε) * N)
+
+=== ITEM S02
+DEFINITIONS
+def D1 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+def D2 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) : Prop :=
+  ∃ (b : ℝ) (a : Fin d → ℝ), (∀ i, 0 ≤ b + ∑ k, a k * v i k) ∧ Z = {i | b + ∑ k, a k * v i k = 0}
+def D3 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∀ Z : Set ι, D2 v Z ↔ D2 w (σ '' Z)
+def D4 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) : Prop :=
+  ∃ σ : ι ≃ κ, D3 v w σ
+def D5 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] (ℝ × (Fin d → ℝ))) (k : ι → ℝ),
+    ∀ i, 0 < k i ∧ g (1, v i) = k i • ((1, w (σ i)) : ℝ × (Fin d → ℝ))
+def D6 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ), D1 w → ∀ σ : ι ≃ κ, D3 v w σ → D5 v w σ
+abbrev D7 (N d : ℕ) := {p : Fin N → Fin d → ℝ // D1 p}
+instance D8 (N d : ℕ) : Setoid (D7 N d) := ⟨fun p q => D4 p.1 q.1, (proof that this is an equivalence relation, left out)⟩
+abbrev D9 (N d : ℕ) := Quotient (D8 N d)
+noncomputable def D10 (N d : ℕ) : ℕ := Nat.card (D9 N d)
+noncomputable def D11 (N d : ℕ) : ℕ := {t : D9 N d | ∃ p : D7 N d, D6 p.1 ∧ t = ⟦p⟧}.ncard
+STATEMENT
+((4 * (4 / 2 - 1) = 4 ∧ 5 * (5 / 2 - 1) = 5 ∧ 6 * (6 / 2 - 1) = 12 ∧ 7 * (7 / 2 - 1) = 14 ∧ 8 * (8 / 2 - 1) = 24 ∧ 9 * (9 / 2 - 1) = 27) ∧
+  (∀ d : ℕ, Even d → (d : ℝ) * (((d / 2 : ℕ) : ℝ) - 1) = d * (d - 2) / 2) ∧
+  (∀ d : ℕ, Odd d → (d : ℝ) * (((d / 2 : ℕ) : ℝ) - 1) = d * (d - 3) / 2) ∧
+  ∀ d : ℕ, 4 ≤ d → (d : ℝ) - 3 < d * (((d / 2 : ℕ) : ℝ) - 1)) ∧
+∀ d : ℕ, 4 ≤ d → ∀ ε : ℝ, 0 < ε → ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N →
+  (N : ℝ) ^ (((d : ℝ) - 3 - ε) * N) ≤ D10 N d ∧
+  (D10 N d : ℝ) ≤ (N : ℝ) ^ (((d : ℝ) ^ 2 + ε) * N) ∧
+  (N : ℝ) ^ (((d : ℝ) * (((d / 2 : ℕ) : ℝ) - 1) - ε) * N) ≤ D10 N d ∧
+  D11 N d ≤ D10 N d
+
+=== ITEM S03
+DEFINITIONS
+def D1 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+def D2 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) : Prop :=
+  ∃ (b : ℝ) (a : Fin d → ℝ), (∀ i, 0 ≤ b + ∑ k, a k * v i k) ∧ Z = {i | b + ∑ k, a k * v i k = 0}
+def D3 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∀ Z : Set ι, D2 v Z ↔ D2 w (σ '' Z)
+def D4 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) : Prop :=
+  ∃ σ : ι ≃ κ, D3 v w σ
+def D5 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] (ℝ × (Fin d → ℝ))) (k : ι → ℝ),
+    ∀ i, 0 < k i ∧ g (1, v i) = k i • ((1, w (σ i)) : ℝ × (Fin d → ℝ))
+def D6 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ), D1 w → ∀ σ : ι ≃ κ, D3 v w σ → D5 v w σ
+def D7 (d N : ℕ) (P : (Fin N → Fin d → ℝ) → Prop) : Setoid {v : Fin N → Fin d → ℝ // D1 v ∧ P v} where
+  r v w := D4 v.1 w.1
+  iseqv := (proof that this is an equivalence relation, left out)
+def D8 (d N : ℕ) (P : (Fin N → Fin d → ℝ) → Prop) : Type := Quotient (D7 d N P)
+noncomputable def D9 (d N : ℕ) : ℕ := Nat.card (D8 d N D6)
+noncomputable def D10 (d N : ℕ) : EReal := ((Real.log (D9 d N) / (N * Real.log N) : ℝ) : EReal)
+noncomputable def D11 (d : ℕ) : EReal := Filter.limsup (D10 d) Filter.atTop
+STATEMENT
+∀ d : ℕ, 1 ≤ d → D11 d ≤ (((d : ℝ) ^ 2 - 1 : ℝ) : EReal)
+
+=== ITEM S04
+DEFINITIONS
+def D1 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+def D2 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) : Prop :=
+  ∃ (b : ℝ) (a : Fin d → ℝ), (∀ i, 0 ≤ b + ∑ k, a k * v i k) ∧ Z = {i | b + ∑ k, a k * v i k = 0}
+def D3 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∀ Z : Set ι, D2 v Z ↔ D2 w (σ '' Z)
+def D4 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) : Prop :=
+  ∃ σ : ι ≃ κ, D3 v w σ
+def D5 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] (ℝ × (Fin d → ℝ))) (k : ι → ℝ),
+    ∀ i, 0 < k i ∧ g (1, v i) = k i • ((1, w (σ i)) : ℝ × (Fin d → ℝ))
+def D6 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ), D1 w → ∀ σ : ι ≃ κ, D3 v w σ → D5 v w σ
+abbrev D7 (N d : ℕ) := {p : Fin N → Fin d → ℝ // D1 p}
+instance D8 (N d : ℕ) : Setoid (D7 N d) := ⟨fun p q => D4 p.1 q.1, (proof that this is an equivalence relation, left out)⟩
+abbrev D9 (N d : ℕ) := Quotient (D8 N d)
+noncomputable def D10 (N d : ℕ) : ℕ := Nat.card (D9 N d)
+noncomputable def D11 (N d : ℕ) : ℕ := {t : D9 N d | ∃ p : D7 N d, D6 p.1 ∧ t = ⟦p⟧}.ncard
+def D12 : List (ℕ × ℕ × ℕ × ℕ) :=
+  [(4, 1, 4, 15), (5, 2, 5, 24), (6, 3, 12, 35), (7, 4, 14, 48), (8, 5, 24, 63), (9, 6, 27, 80), (10, 7, 40, 99), (11, 8, 44, 120)]
+STATEMENT
+∀ d a b c : ℕ, (d, a, b, c) ∈ D12 → ∀ ε : ℝ, 0 < ε → ∀ᶠ N : ℕ in Filter.atTop,
+  (D10 N d : ℝ) ≤ (N : ℝ) ^ (((c : ℝ) + ε) * N) ∧
+  (N : ℝ) ^ (((b : ℝ) - ε) * N) ≤ D11 N d ∧
+  (N : ℝ) ^ (((a : ℝ) - ε) * N) ≤ D10 N d
+
+=== ITEM S05
+DEFINITIONS
+def D1 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+def D2 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) : Prop :=
+  ∃ (b : ℝ) (a : Fin d → ℝ), (∀ i, 0 ≤ b + ∑ k, a k * v i k) ∧ Z = {i | b + ∑ k, a k * v i k = 0}
+def D3 {N d : ℕ} (v : Fin N → Fin d → ℝ) : Set (Set (Fin N)) := {Z | D2 v Z}
+def D4 (d N : ℕ) (P : (Fin N → Fin d → ℝ) → Prop) : Type :=
+  {S : Set (Set (Fin N)) // ∃ v : Fin N → Fin d → ℝ, D1 v ∧ P v ∧ D3 v = S}
+STATEMENT
+∀ d : ℕ, 1 ≤ d → ∀ ε : ℝ, ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N →
+  (Nat.card (D4 d N fun _ => True) : ℝ) ≤ (N : ℝ) ^ (((d : ℝ) ^ 2 + ε) * N)
+
+=== ITEM S06
+DEFINITIONS
+def D1 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+def D2 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) : Prop :=
+  ∃ (b : ℝ) (a : Fin d → ℝ), (∀ i, 0 ≤ b + ∑ k, a k * v i k) ∧ Z = {i | b + ∑ k, a k * v i k = 0}
+def D3 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∀ Z : Set ι, D2 v Z ↔ D2 w (σ '' Z)
+def D4 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) : Prop :=
+  ∃ σ : ι ≃ κ, D3 v w σ
+def D5 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] (ℝ × (Fin d → ℝ))) (k : ι → ℝ),
+    ∀ i, 0 < k i ∧ g (1, v i) = k i • ((1, w (σ i)) : ℝ × (Fin d → ℝ))
+def D6 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ), D1 w → ∀ σ : ι ≃ κ, D3 v w σ → D5 v w σ
+def D7 (d N : ℕ) (P : (Fin N → Fin d → ℝ) → Prop) : Setoid {v : Fin N → Fin d → ℝ // D1 v ∧ P v} where
+  r v w := D4 v.1 w.1
+  iseqv := (proof that this is an equivalence relation, left out)
+def D8 (d N : ℕ) (P : (Fin N → Fin d → ℝ) → Prop) : Type := Quotient (D7 d N P)
+STATEMENT
+∀ d : ℕ, 1 ≤ d → ∀ ε : ℝ, 0 < ε → ∀ N0 : ℕ, ∃ N : ℕ, N0 ≤ N ∧
+  (Nat.card (D8 d N D6) : ℝ) ≤ (N : ℝ) ^ (((d : ℝ) ^ 2 - 1 + ε) * N)
+
+=== ITEM S07
+DEFINITIONS
+def D1 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+def D2 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) : Prop :=
+  ∃ (b : ℝ) (a : Fin d → ℝ), (∀ i, 0 ≤ b + ∑ k, a k * v i k) ∧ Z = {i | b + ∑ k, a k * v i k = 0}
+abbrev D3 (N d : ℕ) := {p : Fin N → Fin d → ℝ // D1 p}
+def D4 (N d : ℕ) : Set (Set (Set (Fin N))) := {T | ∃ p : D3 N d, T = {Z | D2 p.1 Z}}
+noncomputable def D5 (N d : ℕ) : ℕ := (D4 N d).ncard
+STATEMENT
+∀ d : ℕ, 3 < d → ∀ δ : ℝ, 0 < δ → ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N →
+  (N.factorial : ℝ) ^ ((d : ℝ) - 2 - δ) ≤ D5 N d
+
+=== ITEM S08
+DEFINITIONS
+def D1 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+def D2 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) : Prop :=
+  ∃ (b : ℝ) (a : Fin d → ℝ), (∀ i, 0 ≤ b + ∑ k, a k * v i k) ∧ Z = {i | b + ∑ k, a k * v i k = 0}
+def D3 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∀ Z : Set ι, D2 v Z ↔ D2 w (σ '' Z)
+def D4 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) : Prop :=
+  ∃ σ : ι ≃ κ, D3 v w σ
+def D5 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] (ℝ × (Fin d → ℝ))) (k : ι → ℝ),
+    ∀ i, 0 < k i ∧ g (1, v i) = k i • ((1, w (σ i)) : ℝ × (Fin d → ℝ))
+def D6 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ), D1 w → ∀ σ : ι ≃ κ, D3 v w σ → D5 v w σ
+abbrev D7 (N d : ℕ) := {p : Fin N → Fin d → ℝ // D1 p}
+instance D8 (N d : ℕ) : Setoid (D7 N d) := ⟨fun p q => D4 p.1 q.1, (proof that this is an equivalence relation, left out)⟩
+abbrev D9 (N d : ℕ) := Quotient (D8 N d)
+noncomputable def D10 (N d : ℕ) : ℕ := Nat.card (D9 N d)
+noncomputable def D11 (N d : ℕ) : ℕ := {t : D9 N d | ∃ p : D7 N d, D6 p.1 ∧ t = ⟦p⟧}.ncard
+def D12 : List (ℕ × ℕ × ℕ × ℕ) :=
+  [(4, 1, 4, 15), (5, 2, 5, 24), (6, 3, 12, 35), (7, 4, 14, 48), (8, 5, 24, 63), (9, 6, 27, 80), (10, 7, 40, 99), (11, 8, 44, 120)]
+STATEMENT
+∀ r ∈ D12, ∀ ε : ℝ, 0 < ε →
+  (∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (N : ℝ) ^ (((r.2.1 : ℝ) - ε) * N) ≤ D10 N r.1) ∧
+  (∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (N : ℝ) ^ (((r.2.2.1 : ℝ) - ε) * N) ≤ D11 N r.1) ∧
+  ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (D10 N r.1 : ℝ) ≤ (N : ℝ) ^ (((r.2.2.2 : ℝ) + ε) * N)
+
+=== ITEM S09
+DEFINITIONS
+def D1 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+def D2 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) : Prop :=
+  ∃ (b : ℝ) (a : Fin d → ℝ), (∀ i, 0 ≤ b + ∑ k, a k * v i k) ∧ Z = {i | b + ∑ k, a k * v i k = 0}
+def D3 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∀ Z : Set ι, D2 v Z ↔ D2 w (σ '' Z)
+def D4 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) : Prop :=
+  ∃ σ : ι ≃ κ, D3 v w σ
+def D5 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] (ℝ × (Fin d → ℝ))) (k : ι → ℝ),
+    ∀ i, 0 < k i ∧ g (1, v i) = k i • ((1, w (σ i)) : ℝ × (Fin d → ℝ))
+def D6 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ), D1 w → ∀ σ : ι ≃ κ, D3 v w σ → D5 v w σ
+abbrev D7 (N d : ℕ) := {p : Fin N → Fin d → ℝ // D1 p}
+instance D8 (N d : ℕ) : Setoid (D7 N d) := ⟨fun p q => D4 p.1 q.1, (proof that this is an equivalence relation, left out)⟩
+abbrev D9 (N d : ℕ) := Quotient (D8 N d)
+noncomputable def D10 (N d : ℕ) : ℕ := Nat.card (D9 N d)
+noncomputable def D11 (N d : ℕ) : ℕ := {t : D9 N d | ∃ p : D7 N d, D6 p.1 ∧ t = ⟦p⟧}.ncard
+STATEMENT
+(∀ d : ℕ, 4 ≤ d → ∀ ε : ℝ, 0 < ε → ∀ᶠ N : ℕ in Filter.atTop,
+  ((N : ℝ) ^ (((d : ℝ) * (((d / 2 : ℕ) : ℝ) - 1) - ε) * N) ≤ D11 N d ∧ D11 N d ≤ D10 N d) ∧
+  (N : ℝ) ^ (((d : ℝ) - 3 - ε) * N) ≤ D10 N d ∧ (D10 N d : ℝ) ≤ (N : ℝ) ^ (((d : ℝ) ^ 2 + ε) * N)) ∧
+(∀ d : ℕ, 4 ≤ d → (d : ℝ) - 3 < d * (((d / 2 : ℕ) : ℝ) - 1)) ∧
+(∀ d : ℕ, Odd d → (d : ℝ) * (((d / 2 : ℕ) : ℝ) - 1) = d * (d - 3) / 2) ∧ (∀ d : ℕ, Even d → (d : ℝ) * (((d / 2 : ℕ) : ℝ) - 1) = d * (d - 2) / 2) ∧
+(4 * (4 / 2 - 1) = 4 ∧ 5 * (5 / 2 - 1) = 5 ∧ 6 * (6 / 2 - 1) = 12 ∧ 7 * (7 / 2 - 1) = 14 ∧ 8 * (8 / 2 - 1) = 24 ∧ 9 * (9 / 2 - 1) = 27)
+
+=== ITEM S10
+DEFINITIONS
+def D1 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+def D2 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) : Prop :=
+  ∃ (b : ℝ) (a : Fin d → ℝ), (∀ i, 0 ≤ b + ∑ k, a k * v i k) ∧ Z = {i | b + ∑ k, a k * v i k = 0}
+def D3 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∀ Z : Set ι, D2 v Z ↔ D2 w (σ '' Z)
+def D4 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) : Prop :=
+  ∃ σ : ι ≃ κ, D3 v w σ
+abbrev D5 (N d : ℕ) := {p : Fin N → Fin d → ℝ // D1 p}
+def D6 (N d : ℕ) : Set (Set (Set (Fin N))) := {T | ∃ p : D5 N d, T = {Z | D2 p.1 Z}}
+instance D7 (N d : ℕ) : Setoid (D5 N d) := ⟨fun p q => D4 p.1 q.1, (proof that this is an equivalence relation, left out)⟩
+abbrev D8 (N d : ℕ) := Quotient (D7 N d)
+noncomputable def D9 (N d : ℕ) : ℕ := (D6 N d).ncard
+noncomputable def D10 (N d : ℕ) : ℕ := Nat.card (D8 N d)
+noncomputable def D11 (d : ℕ) : ℝ := d * (((d / 2 : ℕ) : ℝ) - 1)
+STATEMENT
+(∀ d : ℕ, 4 ≤ d → ∀ ε : ℝ, 0 < ε → ∀ᶠ N : ℕ in Filter.atTop, (N : ℝ) ^ (((d : ℝ) - 3 - ε) * N) ≤ D10 N d) ∧
+(∀ d N : ℕ, D9 N d ≤ D10 N d * N.factorial) ∧
+(∀ d : ℕ, 4 ≤ d → (d : ℝ) < D11 d + 3) ∧ ((4 : ℕ) : ℝ) - 3 = 1 ∧ D11 4 = 4
+
+=== ITEM S11
+DEFINITIONS
+def D1 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+def D2 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) : Prop :=
+  ∃ (b : ℝ) (a : Fin d → ℝ), (∀ i, 0 ≤ b + ∑ k, a k * v i k) ∧ Z = {i | b + ∑ k, a k * v i k = 0}
+def D3 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∀ Z : Set ι, D2 v Z ↔ D2 w (σ '' Z)
+def D4 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) : Prop :=
+  ∃ σ : ι ≃ κ, D3 v w σ
+def D5 (d N : ℕ) (P : (Fin N → Fin d → ℝ) → Prop) : Setoid {v : Fin N → Fin d → ℝ // D1 v ∧ P v} where
+  r v w := D4 v.1 w.1
+  iseqv := (proof that this is an equivalence relation, left out)
+def D6 (d N : ℕ) (P : (Fin N → Fin d → ℝ) → Prop) : Type := Quotient (D5 d N P)
+STATEMENT
+∀ d : ℕ, 0 < d → ∀ ε : ℝ, 0 < ε → ∀ᶠ N : ℕ in Filter.atTop,
+  (Nat.card (D6 d N fun _ => True) : ℝ) ≤ (N : ℝ) ^ ((((d : ℝ) - 1) * ((d : ℝ) + 1) + ε) * N)
+
+=== ITEM S12
+DEFINITIONS
+def D1 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+def D2 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) : Prop :=
+  ∃ (b : ℝ) (a : Fin d → ℝ), (∀ i, 0 ≤ b + ∑ k, a k * v i k) ∧ Z = {i | b + ∑ k, a k * v i k = 0}
+def D3 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∀ Z : Set ι, D2 v Z ↔ D2 w (σ '' Z)
+def D4 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) : Prop :=
+  ∃ σ : ι ≃ κ, D3 v w σ
+def D5 (d N : ℕ) (P : (Fin N → Fin d → ℝ) → Prop) : Setoid {v : Fin N → Fin d → ℝ // D1 v ∧ P v} where
+  r v w := D4 v.1 w.1
+  iseqv := (proof that this is an equivalence relation, left out)
+def D6 (d N : ℕ) (P : (Fin N → Fin d → ℝ) → Prop) : Type := Quotient (D5 d N P)
+STATEMENT
+∀ d : ℕ, 1 ≤ d → ∀ ε : ℝ, 0 < ε → ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N →
+  (Nat.card (D6 d N fun _ => True) : ℝ) ≤ (N : ℝ) ^ (((d : ℝ) ^ 2 - 1 + ε) * N)
+
+=== ITEM S13
+DEFINITIONS
+def D1 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+def D2 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) : Prop :=
+  ∃ (b : ℝ) (a : Fin d → ℝ), (∀ i, 0 ≤ b + ∑ k, a k * v i k) ∧ Z = {i | b + ∑ k, a k * v i k = 0}
+def D3 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∀ Z : Set ι, D2 v Z ↔ D2 w (σ '' Z)
+def D4 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) : Prop :=
+  ∃ σ : ι ≃ κ, D3 v w σ
+def D5 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] (ℝ × (Fin d → ℝ))) (k : ι → ℝ),
+    ∀ i, 0 < k i ∧ g (1, v i) = k i • ((1, w (σ i)) : ℝ × (Fin d → ℝ))
+def D6 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ), D1 w → ∀ σ : ι ≃ κ, D3 v w σ → D5 v w σ
+abbrev D7 (N d : ℕ) := {p : Fin N → Fin d → ℝ // D1 p}
+instance D8 (N d : ℕ) : Setoid (D7 N d) := ⟨fun p q => D4 p.1 q.1, (proof that this is an equivalence relation, left out)⟩
+abbrev D9 (N d : ℕ) := Quotient (D8 N d)
+noncomputable def D10 (N d : ℕ) : ℕ := Nat.card (D9 N d)
+noncomputable def D11 (N d : ℕ) : ℕ := {t : D9 N d | ∃ p : D7 N d, D6 p.1 ∧ t = ⟦p⟧}.ncard
+STATEMENT
+∀ ε : ℝ, 0 < ε → ∀ d : ℕ, 4 ≤ d → ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N →
+  (D10 N d : ℝ) ≤ (N : ℝ) ^ (((d : ℝ) ^ 2 - 1 + ε) * N) ∧
+  (N : ℝ) ^ (((d : ℝ) * (((d / 2 : ℕ) : ℝ) - 1) - ε) * N) ≤ D11 N d ∧
+  (N : ℝ) ^ (((d : ℝ) - 3 - ε) * N) ≤ D10 N d
+
+=== ITEM S14
+DEFINITIONS
+def D1 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+def D2 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) : Prop :=
+  ∃ (b : ℝ) (a : Fin d → ℝ), (∀ i, 0 ≤ b + ∑ k, a k * v i k) ∧ Z = {i | b + ∑ k, a k * v i k = 0}
+def D3 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∀ Z : Set ι, D2 v Z ↔ D2 w (σ '' Z)
+def D4 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) : Prop :=
+  ∃ σ : ι ≃ κ, D3 v w σ
+def D5 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] (ℝ × (Fin d → ℝ))) (k : ι → ℝ),
+    ∀ i, 0 < k i ∧ g (1, v i) = k i • ((1, w (σ i)) : ℝ × (Fin d → ℝ))
+def D6 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ), D1 w → ∀ σ : ι ≃ κ, D3 v w σ → D5 v w σ
+abbrev D7 (N d : ℕ) := {p : Fin N → Fin d → ℝ // D1 p}
+instance D8 (N d : ℕ) : Setoid (D7 N d) := ⟨fun p q => D4 p.1 q.1, (proof that this is an equivalence relation, left out)⟩
+abbrev D9 (N d : ℕ) := Quotient (D8 N d)
+noncomputable def D10 (N d : ℕ) : ℕ := {t : D9 N d | ∃ p : D7 N d, D6 p.1 ∧ t = ⟦p⟧}.ncard
+STATEMENT
+∀ d : ℕ, 4 ≤ d → ∃ N0 : ℕ, ∀ ε : ℝ, 0 < ε → ∀ N : ℕ, N0 ≤ N →
+  (N : ℝ) ^ (((d : ℝ) * (((d / 2 : ℕ) : ℝ) - 1) - ε) * N) ≤ D10 N d ∧
+    (D10 N d : ℝ) ≤ (N : ℝ) ^ (((d : ℝ) ^ 2 + ε) * N)
+
+=== ITEM S15
+DEFINITIONS
+def D1 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+def D2 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) : Prop :=
+  ∃ (b : ℝ) (a : Fin d → ℝ), (∀ i, 0 ≤ b + ∑ k, a k * v i k) ∧ Z = {i | b + ∑ k, a k * v i k = 0}
+def D3 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∀ Z : Set ι, D2 v Z ↔ D2 w (σ '' Z)
+def D4 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) : Prop :=
+  ∃ σ : ι ≃ κ, D3 v w σ
+def D5 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] (ℝ × (Fin d → ℝ))) (k : ι → ℝ),
+    ∀ i, 0 < k i ∧ g (1, v i) = k i • ((1, w (σ i)) : ℝ × (Fin d → ℝ))
+def D6 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ), D1 w → ∀ σ : ι ≃ κ, D3 v w σ → D5 v w σ
+abbrev D7 (N d : ℕ) := {p : Fin N → Fin d → ℝ // D1 p}
+instance D8 (N d : ℕ) : Setoid (D7 N d) := ⟨fun p q => D4 p.1 q.1, (proof that this is an equivalence relation, left out)⟩
+abbrev D9 (N d : ℕ) := Quotient (D8 N d)
+noncomputable def D10 (N d : ℕ) : ℕ := Nat.card (D9 N d)
+noncomputable def D11 (N d : ℕ) : ℕ := {t : D9 N d | ∃ p : D7 N d, D6 p.1 ∧ t = ⟦p⟧}.ncard
+STATEMENT
+∀ d : ℕ, 4 ≤ d →
+  (∃ (c C : ℝ) (N0 : ℕ), 0 < c ∧ 0 < C ∧ ∀ N : ℕ, N0 ≤ N →
+    c * ((N : ℝ) * Real.log N) ≤ Real.log (D11 N d) ∧ Real.log (D11 N d) ≤ C * ((N : ℝ) * Real.log N)) ∧
+  (∃ (c C : ℝ) (N0 : ℕ), 0 < c ∧ 0 < C ∧ ∀ N : ℕ, N0 ≤ N →
+    c * ((N : ℝ) * Real.log N) ≤ Real.log (D10 N d) ∧ Real.log (D10 N d) ≤ C * ((N : ℝ) * Real.log N))
+
+=== ITEM S16
+DEFINITIONS
+def D1 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+def D2 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) : Prop :=
+  ∃ (b : ℝ) (a : Fin d → ℝ), (∀ i, 0 ≤ b + ∑ k, a k * v i k) ∧ Z = {i | b + ∑ k, a k * v i k = 0}
+def D3 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∀ Z : Set ι, D2 v Z ↔ D2 w (σ '' Z)
+def D4 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) : Prop :=
+  ∃ σ : ι ≃ κ, D3 v w σ
+def D5 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] (ℝ × (Fin d → ℝ))) (k : ι → ℝ),
+    ∀ i, 0 < k i ∧ g (1, v i) = k i • ((1, w (σ i)) : ℝ × (Fin d → ℝ))
+def D6 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ), D1 w → ∀ σ : ι ≃ κ, D3 v w σ → D5 v w σ
+def D7 (d N : ℕ) (P : (Fin N → Fin d → ℝ) → Prop) : Setoid {v : Fin N → Fin d → ℝ // D1 v ∧ P v} where
+  r v w := D4 v.1 w.1
+  iseqv := (proof that this is an equivalence relation, left out)
+def D8 (d N : ℕ) (P : (Fin N → Fin d → ℝ) → Prop) : Type := Quotient (D7 d N P)
+noncomputable def D9 (d N : ℕ) : ℕ := Nat.card (D8 d N D6)
+noncomputable def D10 (d N : ℕ) : EReal := ((Real.log (D9 d N) / (N * Real.log N) : ℝ) : EReal)
+noncomputable def D11 (d : ℕ) : EReal := Filter.limsup (D10 d) Filter.atTop
+noncomputable def D12 (d : ℕ) : EReal := Filter.limsup (D10 d) Filter.atTop
+STATEMENT
+∀ d : ℕ, 4 ≤ d →
+  (((d : ℝ) * (((d / 2 : ℕ) : ℝ) - 1) : ℝ) : EReal) ≤ D11 d ∧ D11 d ≤ D12 d ∧ D12 d ≤ (((d : ℝ) ^ 2 - 1 : ℝ) : EReal)
+
+=== ITEM S17
+DEFINITIONS
+def D1 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+def D2 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) : Prop :=
+  ∃ (b : ℝ) (a : Fin d → ℝ), (∀ i, 0 ≤ b + ∑ k, a k * v i k) ∧ Z = {i | b + ∑ k, a k * v i k = 0}
+def D3 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∀ Z : Set ι, D2 v Z ↔ D2 w (σ '' Z)
+def D4 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) : Prop :=
+  ∃ σ : ι ≃ κ, D3 v w σ
+def D5 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] (ℝ × (Fin d → ℝ))) (k : ι → ℝ),
+    ∀ i, 0 < k i ∧ g (1, v i) = k i • ((1, w (σ i)) : ℝ × (Fin d → ℝ))
+def D6 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ), D1 w → ∀ σ : ι ≃ κ, D3 v w σ → D5 v w σ
+abbrev D7 (N d : ℕ) := {p : Fin N → Fin d → ℝ // D1 p}
+instance D8 (N d : ℕ) : Setoid (D7 N d) := ⟨fun p q => D4 p.1 q.1, (proof that this is an equivalence relation, left out)⟩
+abbrev D9 (N d : ℕ) := Quotient (D8 N d)
+noncomputable def D10 (N d : ℕ) : ℕ := Nat.card (D9 N d)
+noncomputable def D11 (N d : ℕ) : ℕ := {t : D9 N d | ∃ p : D7 N d, D6 p.1 ∧ t = ⟦p⟧}.ncard
+STATEMENT
+((4 * (4 / 2 - 1) = 4 ∧ 5 * (5 / 2 - 1) = 5 ∧ 6 * (6 / 2 - 1) = 12 ∧ 7 * (7 / 2 - 1) = 14 ∧ 8 * (8 / 2 - 1) = 24 ∧ 9 * (9 / 2 - 1) = 27) ∧
+  (∀ d : ℕ, Even d → (d : ℝ) * (((d / 2 : ℕ) : ℝ) - 1) = d * (d - 2) / 2) ∧
+  (∀ d : ℕ, Odd d → (d : ℝ) * (((d / 2 : ℕ) : ℝ) - 1) = d * (d - 3) / 2) ∧
+  ∀ d : ℕ, 4 ≤ d → (d : ℝ) - 3 < d * (((d / 2 : ℕ) : ℝ) - 1)) ∧
+∀ d : ℕ, 4 ≤ d → ∀ ε : ℝ, 0 < ε → ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N →
+  (N : ℝ) ^ (((d : ℝ) - 3 - ε) * N) ≤ D10 N d ∧
+  (D10 N d : ℝ) ≤ (N : ℝ) ^ (((d : ℝ) ^ 2 + ε) * N) ∧
+  (N : ℝ) ^ (((d : ℝ) * (((d / 2 : ℕ) : ℝ) - 1) - ε) * N) ≤ D11 N d ∧
+  D11 N d ≤ D10 N d
+
+=== ITEM S18
+DEFINITIONS
+def D1 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+def D2 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) : Prop :=
+  ∃ (b : ℝ) (a : Fin d → ℝ), (∀ i, 0 ≤ b + ∑ k, a k * v i k) ∧ Z = {i | b + ∑ k, a k * v i k = 0}
+def D3 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∀ Z : Set ι, D2 v Z ↔ D2 w (σ '' Z)
+def D4 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) : Prop :=
+  ∃ σ : ι ≃ κ, D3 v w σ
+def D5 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] (ℝ × (Fin d → ℝ))) (k : ι → ℝ),
+    ∀ i, 0 < k i ∧ g (1, v i) = k i • ((1, w (σ i)) : ℝ × (Fin d → ℝ))
+def D6 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ), D1 w → ∀ σ : ι ≃ κ, D3 v w σ → D5 v w σ
+def D7 (d N : ℕ) (P : (Fin N → Fin d → ℝ) → Prop) : Setoid {v : Fin N → Fin d → ℝ // D1 v ∧ P v} where
+  r v w := D4 v.1 w.1
+  iseqv := (proof that this is an equivalence relation, left out)
+def D8 (d N : ℕ) (P : (Fin N → Fin d → ℝ) → Prop) : Type := Quotient (D7 d N P)
+STATEMENT
+∀ d : ℕ, 1 ≤ d → ∀ ε : ℝ, 0 < ε → ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N →
+  (Nat.card (D8 d N D6) : ℝ) ≤ (N : ℝ) ^ (((d : ℝ) ^ 2 - 1 + ε) * N)
+
+=== ITEM S19
+DEFINITIONS
+def D1 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+def D2 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) : Prop :=
+  ∃ (b : ℝ) (a : Fin d → ℝ), (∀ i, 0 ≤ b + ∑ k, a k * v i k) ∧ Z = {i | b + ∑ k, a k * v i k = 0}
+def D3 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∀ Z : Set ι, D2 v Z ↔ D2 w (σ '' Z)
+def D4 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) : Prop :=
+  ∃ σ : ι ≃ κ, D3 v w σ
+def D5 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] (ℝ × (Fin d → ℝ))) (k : ι → ℝ),
+    ∀ i, 0 < k i ∧ g (1, v i) = k i • ((1, w (σ i)) : ℝ × (Fin d → ℝ))
+def D6 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ), D1 w → ∀ σ : ι ≃ κ, D3 v w σ → D5 v w σ
+abbrev D7 (N d : ℕ) := {p : Fin N → Fin d → ℝ // D1 p}
+instance D8 (N d : ℕ) : Setoid (D7 N d) := ⟨fun p q => D4 p.1 q.1, (proof that this is an equivalence relation, left out)⟩
+abbrev D9 (N d : ℕ) := Quotient (D8 N d)
+noncomputable def D10 (N d : ℕ) : ℕ := {t : D9 N d | ∃ p : D7 N d, D6 p.1 ∧ t = ⟦p⟧}.ncard
+STATEMENT
+∀ d : ℕ, 4 ≤ d → ∀ ε : ℝ, 0 < ε → ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N →
+  (N : ℝ) ^ (((d : ℝ) * (((d / 2 : ℕ) : ℝ) - 1) - ε) * N) ≤ D10 N d ∧
+    (D10 N d : ℝ) ≤ (N : ℝ) ^ (((d : ℝ) ^ 2 - 1 + ε) * N)
+
+=== ITEM S20
+DEFINITIONS
+def D1 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+def D2 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) : Prop :=
+  ∃ (b : ℝ) (a : Fin d → ℝ), (∀ i, 0 ≤ b + ∑ k, a k * v i k) ∧ Z = {i | b + ∑ k, a k * v i k = 0}
+def D3 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∀ Z : Set ι, D2 v Z ↔ D2 w (σ '' Z)
+def D4 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) : Prop :=
+  ∃ σ : ι ≃ κ, D3 v w σ
+def D5 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] (ℝ × (Fin d → ℝ))) (k : ι → ℝ),
+    ∀ i, 0 < k i ∧ g (1, v i) = k i • ((1, w (σ i)) : ℝ × (Fin d → ℝ))
+def D6 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ), D1 w → ∀ σ : ι ≃ κ, D3 v w σ → D5 v w σ
+def D7 (d N : ℕ) (P : (Fin N → Fin d → ℝ) → Prop) : Setoid {v : Fin N → Fin d → ℝ // D1 v ∧ P v} where
+  r v w := D4 v.1 w.1
+  iseqv := (proof that this is an equivalence relation, left out)
+def D8 (d N : ℕ) (P : (Fin N → Fin d → ℝ) → Prop) : Type := Quotient (D7 d N P)
+noncomputable def D9 (d N : ℕ) : ℕ := Nat.card (D8 d N D6)
+noncomputable def D10 (d N : ℕ) : EReal := ((Real.log (D9 d N) / (N * Real.log N) : ℝ) : EReal)
+noncomputable def D11 (d : ℕ) : EReal := Filter.liminf (D10 d) Filter.atTop
+noncomputable def D12 (d : ℕ) : EReal := Filter.limsup (D10 d) Filter.atTop
+STATEMENT
+∀ d : ℕ, 4 ≤ d →
+  (((d : ℝ) * (((d / 2 : ℕ) : ℝ) - 1) : ℝ) : EReal) ≤ D11 d ∧ D11 d ≤ D12 d ∧ D12 d ≤ (((d : ℝ) ^ 2 - 1 : ℝ) : EReal)
+
+=== ITEM S21
+DEFINITIONS
+def D1 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+def D2 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) : Prop :=
+  ∃ (b : ℝ) (a : Fin d → ℝ), (∀ i, 0 ≤ b + ∑ k, a k * v i k) ∧ Z = {i | b + ∑ k, a k * v i k = 0}
+def D3 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∀ Z : Set ι, D2 v Z ↔ D2 w (σ '' Z)
+def D4 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) : Prop :=
+  ∃ σ : ι ≃ κ, D3 v w σ
+def D5 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] (ℝ × (Fin d → ℝ))) (k : ι → ℝ),
+    ∀ i, 0 < k i ∧ g (1, v i) = k i • ((1, w (σ i)) : ℝ × (Fin d → ℝ))
+def D6 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ), D1 w → ∀ σ : ι ≃ κ, D3 v w σ → D5 v w σ
+abbrev D7 (N d : ℕ) := {p : Fin N → Fin d → ℝ // D1 p}
+instance D8 (N d : ℕ) : Setoid (D7 N d) := ⟨fun p q => D4 p.1 q.1, (proof that this is an equivalence relation, left out)⟩
+abbrev D9 (N d : ℕ) := Quotient (D8 N d)
+noncomputable def D10 (N d : ℕ) : ℕ := Nat.card (D9 N d)
+noncomputable def D11 (N d : ℕ) : ℕ := {t : D9 N d | ∃ p : D7 N d, D6 p.1 ∧ t = ⟦p⟧}.ncard
+def D12 : List (ℕ × ℕ × ℕ × ℕ) :=
+  [(4, 1, 4, 15), (5, 2, 5, 24), (6, 3, 12, 35), (7, 4, 14, 48), (8, 5, 24, 63), (9, 6, 28, 80), (10, 7, 40, 99), (11, 8, 44, 120)]
+STATEMENT
+∀ r ∈ D12, ∀ ε : ℝ, 0 < ε →
+  (∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (N : ℝ) ^ (((r.2.1 : ℝ) - ε) * N) ≤ D10 N r.1) ∧
+  (∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (N : ℝ) ^ (((r.2.2.1 : ℝ) - ε) * N) ≤ D11 N r.1) ∧
+  ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (D10 N r.1 : ℝ) ≤ (N : ℝ) ^ (((r.2.2.2 : ℝ) + ε) * N)
+
+=== ITEM S22
+DEFINITIONS
+def D1 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+def D2 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) : Prop :=
+  ∃ (b : ℝ) (a : Fin d → ℝ), (∀ i, 0 ≤ b + ∑ k, a k * v i k) ∧ Z = {i | b + ∑ k, a k * v i k = 0}
+def D3 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∀ Z : Set ι, D2 v Z ↔ D2 w (σ '' Z)
+def D4 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) : Prop :=
+  ∃ σ : ι ≃ κ, D3 v w σ
+def D5 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] (ℝ × (Fin d → ℝ))) (k : ι → ℝ),
+    ∀ i, 0 < k i ∧ g (1, v i) = k i • ((1, w (σ i)) : ℝ × (Fin d → ℝ))
+def D6 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ), D1 w → ∀ σ : ι ≃ κ, D3 v w σ → D5 v w σ
+def D7 (d N : ℕ) (P : (Fin N → Fin d → ℝ) → Prop) : Setoid {v : Fin N → Fin d → ℝ // D1 v ∧ P v} where
+  r v w := D4 v.1 w.1
+  iseqv := (proof that this is an equivalence relation, left out)
+def D8 (d N : ℕ) (P : (Fin N → Fin d → ℝ) → Prop) : Type := Quotient (D7 d N P)
+noncomputable def D9 (d N : ℕ) : ℕ := Nat.card (D8 d N D6)
+noncomputable def D10 (d N : ℕ) : EReal := ((Real.log (D9 d N) / N : ℝ) : EReal)
+noncomputable def D11 (d : ℕ) : EReal := Filter.limsup (D10 d) Filter.atTop
+STATEMENT
+∀ d : ℕ, 1 ≤ d → D11 d ≤ (((d : ℝ) ^ 2 - 1 : ℝ) : EReal)
+
+=== ITEM S23
+DEFINITIONS
+def D1 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+def D2 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) : Prop :=
+  ∃ (b : ℝ) (a : Fin d → ℝ), (∀ i, 0 ≤ b + ∑ k, a k * v i k) ∧ Z = {i | b + ∑ k, a k * v i k = 0}
+def D3 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∀ Z : Set ι, D2 v Z ↔ D2 w (σ '' Z)
+def D4 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) : Prop :=
+  ∃ σ : ι ≃ κ, D3 v w σ
+def D5 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] (ℝ × (Fin d → ℝ))) (k : ι → ℝ),
+    ∀ i, 0 < k i ∧ g (1, v i) = k i • ((1, w (σ i)) : ℝ × (Fin d → ℝ))
+def D6 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ), D1 w → ∀ σ : ι ≃ κ, D3 v w σ → D5 v w σ
+def D7 (d N : ℕ) (P : (Fin N → Fin d → ℝ) → Prop) : Setoid {v : Fin N → Fin d → ℝ // D1 v ∧ P v} where
+  r v w := D4 v.1 w.1
+  iseqv := (proof that this is an equivalence relation, left out)
+def D8 (d N : ℕ) (P : (Fin N → Fin d → ℝ) → Prop) : Type := Quotient (D7 d N P)
+noncomputable def D9 (d N : ℕ) : ℕ := Nat.card (D8 d N D6)
+noncomputable def D10 (d N : ℕ) : EReal := ((Real.log (D9 d N) / (N * Real.log N) : ℝ) : EReal)
+noncomputable def D11 (d : ℕ) : EReal := Filter.liminf (D10 d) Filter.atTop
+noncomputable def D12 (d : ℕ) : EReal := Filter.limsup (D10 d) Filter.atTop
+STATEMENT
+∀ d : ℕ, ¬ d < 4 →
+  D12 d ≤ (((d : ℝ) ^ 2 - 1 : ℝ) : EReal) ∧ D11 d ∈ Set.Icc (((d : ℝ) * (((d / 2 : ℕ) : ℝ) - 1) : ℝ) : EReal) (D12 d)
+
+=== ITEM S24
+DEFINITIONS
+def D1 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+def D2 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) : Prop :=
+  ∃ (b : ℝ) (a : Fin d → ℝ), (∀ i, 0 ≤ b + ∑ k, a k * v i k) ∧ Z = {i | b + ∑ k, a k * v i k = 0}
+def D3 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∀ Z : Set ι, D2 v Z ↔ D2 w (σ '' Z)
+def D4 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) : Prop :=
+  ∃ σ : ι ≃ κ, D3 v w σ
+def D5 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] (ℝ × (Fin d → ℝ))) (k : ι → ℝ),
+    ∀ i, 0 < k i ∧ g (1, v i) = k i • ((1, w (σ i)) : ℝ × (Fin d → ℝ))
+def D6 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ), D1 w → ∀ σ : ι ≃ κ, D3 v w σ → D5 v w σ
+abbrev D7 (N d : ℕ) := {p : Fin N → Fin d → ℝ // D1 p}
+instance D8 (N d : ℕ) : Setoid (D7 N d) := ⟨fun p q => D4 p.1 q.1, (proof that this is an equivalence relation, left out)⟩
+abbrev D9 (N d : ℕ) := Quotient (D8 N d)
+noncomputable def D10 (N d : ℕ) : ℕ := Nat.card (D9 N d)
+noncomputable def D11 (N d : ℕ) : ℕ := {t : D9 N d | ∃ p : D7 N d, D6 p.1 ∧ t = ⟦p⟧}.ncard
+STATEMENT
+∀ d : ℕ, 4 ≤ d →
+  Asymptotics.IsBigO Filter.atTop (fun N : ℕ => Real.log (D11 N d)) (fun N : ℕ => (N : ℝ) * Real.log N) ∧
+  Asymptotics.IsTheta Filter.atTop (fun N : ℕ => Real.log (D10 N d)) (fun N : ℕ => (N : ℝ) * Real.log N)
+
+=== ITEM S25
+DEFINITIONS
+def D1 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+def D2 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) : Prop :=
+  ∃ (b : ℝ) (a : Fin d → ℝ), (∀ i, 0 ≤ b + ∑ k, a k * v i k) ∧ Z = {i | b + ∑ k, a k * v i k = 0}
+abbrev D3 (N d : ℕ) := {p : Fin N → Fin d → ℝ // D1 p}
+def D4 (N d : ℕ) : Set (Set (Set (Fin N))) := {T | ∃ p : D3 N d, T = {Z | D2 p.1 Z}}
+noncomputable def D5 (N d : ℕ) : ℕ := (D4 N d).ncard
+STATEMENT
+∀ δ : ℝ, 0 < δ → ∀ d : ℕ, 4 ≤ d → ∀ᶠ N : ℕ in Filter.atTop,
+  (N.factorial : ℝ) ^ ((d : ℝ) - (2 + δ)) ≤ D5 N d
+
+=== ITEM S26
+DEFINITIONS
+def D1 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+def D2 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) : Prop :=
+  ∃ (b : ℝ) (a : Fin d → ℝ), (∀ i, 0 ≤ b + ∑ k, a k * v i k) ∧ Z = {i | b + ∑ k, a k * v i k = 0}
+def D3 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∀ Z : Set ι, D2 v Z ↔ D2 w (σ '' Z)
+def D4 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) : Prop :=
+  ∃ σ : ι ≃ κ, D3 v w σ
+abbrev D5 (N d : ℕ) := {p : Fin N → Fin d → ℝ // D1 p}
+def D6 (N d : ℕ) : Set (Set (Set (Fin N))) := {T | ∃ p : D5 N d, T = {Z | D2 p.1 Z}}
+instance D7 (N d : ℕ) : Setoid (D5 N d) := ⟨fun p q => D4 p.1 q.1, (proof that this is an equivalence relation, left out)⟩
+abbrev D8 (N d : ℕ) := Quotient (D7 N d)
+noncomputable def D9 (N d : ℕ) : ℕ := (D6 N d).ncard
+noncomputable def D10 (N d : ℕ) : ℕ := Nat.card (D8 N d)
+noncomputable def D11 (d : ℕ) : ℝ := d * (((d / 2 : ℕ) : ℝ) - 1)
+STATEMENT
+(∀ d : ℕ, 4 ≤ d → (d : ℝ) - 3 < D11 d) ∧ (D11 4 = 4 ∧ ((4 : ℕ) : ℝ) - 3 = 1) ∧
+(∀ N d : ℕ, D9 N d ≤ N.factorial * D10 N d) ∧
+∀ d : ℕ, 4 ≤ d → ∀ ε : ℝ, 0 < ε → ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (N : ℝ) ^ (((d : ℝ) - 3 - ε) * N) ≤ D10 N d
+
+=== ITEM S27
+DEFINITIONS
+def D1 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+def D2 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) : Prop :=
+  ∃ (b : ℝ) (a : Fin d → ℝ), (∀ i, 0 ≤ b + ∑ k, a k * v i k) ∧ Z = {i | b + ∑ k, a k * v i k = 0}
+def D3 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∀ Z : Set ι, D2 v Z ↔ D2 w (σ '' Z)
+def D4 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) : Prop :=
+  ∃ σ : ι ≃ κ, D3 v w σ
+def D5 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] (ℝ × (Fin d → ℝ))) (k : ι → ℝ),
+    ∀ i, 0 < k i ∧ g (1, v i) = k i • ((1, w (σ i)) : ℝ × (Fin d → ℝ))
+def D6 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ), D1 w → ∀ σ : ι ≃ κ, D3 v w σ → D5 v w σ
+abbrev D7 (N d : ℕ) := {p : Fin N → Fin d → ℝ // D1 p}
+instance D8 (N d : ℕ) : Setoid (D7 N d) := ⟨fun p q => D4 p.1 q.1, (proof that this is an equivalence relation, left out)⟩
+abbrev D9 (N d : ℕ) := Quotient (D8 N d)
+noncomputable def D10 (N d : ℕ) : ℕ := Nat.card (D9 N d)
+noncomputable def D11 (N d : ℕ) : ℕ := {t : D9 N d | ∃ p : D7 N d, D6 p.1 ∧ t = ⟦p⟧}.ncard
+STATEMENT
+∀ d : ℕ, 4 ≤ d → ∀ ε : ℝ, 0 < ε →
+  (∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (N : ℝ) ^ (((d : ℝ) - 3 - ε) * N) ≤ D10 N d) ∧
+  (∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (N : ℝ) ^ (((d : ℝ) * ((d : ℝ) / 2 - 1) - ε) * N) ≤ D11 N d) ∧
+  ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (D10 N d : ℝ) ≤ (N : ℝ) ^ (((d : ℝ) ^ 2 - 1 + ε) * N)
+
+=== ITEM S28
+DEFINITIONS
+def D1 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+def D2 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) : Prop :=
+  ∃ (b : ℝ) (a : Fin d → ℝ), (∀ i, 0 ≤ b + ∑ k, a k * v i k) ∧ Z = {i | b + ∑ k, a k * v i k = 0}
+def D3 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∀ Z : Set ι, D2 v Z ↔ D2 w (σ '' Z)
+def D4 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) : Prop :=
+  ∃ σ : ι ≃ κ, D3 v w σ
+def D5 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] (ℝ × (Fin d → ℝ))) (k : ι → ℝ),
+    ∀ i, 0 < k i ∧ g (1, v i) = k i • ((1, w (σ i)) : ℝ × (Fin d → ℝ))
+def D6 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ), D1 w → ∀ σ : ι ≃ κ, D3 v w σ → D5 v w σ
+abbrev D7 (N d : ℕ) := {p : Fin N → Fin d → ℝ // D1 p}
+instance D8 (N d : ℕ) : Setoid (D7 N d) := ⟨fun p q => D4 p.1 q.1, (proof that this is an equivalence relation, left out)⟩
+abbrev D9 (N d : ℕ) := Quotient (D8 N d)
+noncomputable def D10 (N d : ℕ) : ℕ := Nat.card (D9 N d)
+noncomputable def D11 (N d : ℕ) : ℕ := {t : D9 N d | ∃ p : D7 N d, D6 p.1 ∧ t = ⟦p⟧}.ncard
+STATEMENT
+∀ d : ℕ, 4 ≤ d →
+  Asymptotics.IsTheta Filter.atTop (fun N : ℕ => Real.log (D11 N d)) (fun N : ℕ => (N : ℝ) * Real.log N) ∧
+  Asymptotics.IsTheta Filter.atTop (fun N : ℕ => Real.log (D10 N d)) (fun N : ℕ => (N : ℝ) * Real.log N)
+
+=== ITEM S29
+DEFINITIONS
+def D1 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+def D2 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) : Prop :=
+  ∃ (b : ℝ) (a : Fin d → ℝ), (∀ i, 0 ≤ b + ∑ k, a k * v i k) ∧ Z = {i | b + ∑ k, a k * v i k = 0}
+def D3 {N d : ℕ} (v : Fin N → Fin d → ℝ) : Set (Set (Fin N)) := {Z | D2 v Z}
+def D4 (d N : ℕ) (P : (Fin N → Fin d → ℝ) → Prop) : Type :=
+  {S : Set (Set (Fin N)) // ∃ v : Fin N → Fin d → ℝ, D1 v ∧ P v ∧ D3 v = S}
+STATEMENT
+∀ ε : ℝ, 0 < ε → ∀ d : ℕ, d ≠ 0 → ∃ N0 : ℕ, ∀ N : ℕ, N0 < N →
+  ¬ (N : ℝ) ^ ((N : ℝ) * (ε + (d : ℝ) * d)) < (Nat.card (D4 d N fun _ => True) : ℝ)
+
+=== ITEM S30
+DEFINITIONS
+def D1 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+def D2 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) : Prop :=
+  ∃ (b : ℝ) (a : Fin d → ℝ), (∀ i, 0 ≤ b + ∑ k, a k * v i k) ∧ Z = {i | b + ∑ k, a k * v i k = 0}
+def D3 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∀ Z : Set ι, D2 v Z ↔ D2 w (σ '' Z)
+def D4 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) : Prop :=
+  ∃ σ : ι ≃ κ, D3 v w σ
+def D5 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] (ℝ × (Fin d → ℝ))) (k : ι → ℝ),
+    ∀ i, 0 < k i ∧ g (1, v i) = k i • ((1, w (σ i)) : ℝ × (Fin d → ℝ))
+def D6 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ), D1 w → ∀ σ : ι ≃ κ, D3 v w σ → D5 v w σ
+abbrev D7 (N d : ℕ) := {p : Fin N → Fin d → ℝ // D1 p}
+instance D8 (N d : ℕ) : Setoid (D7 N d) := ⟨fun p q => D4 p.1 q.1, (proof that this is an equivalence relation, left out)⟩
+abbrev D9 (N d : ℕ) := Quotient (D8 N d)
+noncomputable def D10 (N d : ℕ) : ℕ := {t : D9 N d | ∃ p : D7 N d, D6 p.1 ∧ t = ⟦p⟧}.ncard
+STATEMENT
+∀ d : ℕ, 4 ≤ d → ∀ ε : ℝ, 0 < ε →
+  (∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (D10 N d : ℝ) ≤ (N : ℝ) ^ (((d : ℝ) ^ 2 - 1 + ε) * N)) ∧
+  ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (N : ℝ) ^ (((d : ℝ) * (((d / 2 : ℕ) : ℝ) - 1) - ε) * N) ≤ D10 N d
+
+=== ITEM S31
+DEFINITIONS
+def D1 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+def D2 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) : Prop :=
+  ∃ (b : ℝ) (a : Fin d → ℝ), (∀ i, 0 ≤ b + ∑ k, a k * v i k) ∧ Z = {i | b + ∑ k, a k * v i k = 0}
+def D3 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∀ Z : Set ι, D2 v Z ↔ D2 w (σ '' Z)
+def D4 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) : Prop :=
+  ∃ σ : ι ≃ κ, D3 v w σ
+def D5 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] (ℝ × (Fin d → ℝ))) (k : ι → ℝ),
+    ∀ i, 0 < k i ∧ g (1, v i) = k i • ((1, w (σ i)) : ℝ × (Fin d → ℝ))
+def D6 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ), D1 w → ∀ σ : ι ≃ κ, D3 v w σ → D5 v w σ
+abbrev D7 (N d : ℕ) := {p : Fin N → Fin d → ℝ // D1 p}
+instance D8 (N d : ℕ) : Setoid (D7 N d) := ⟨fun p q => D4 p.1 q.1, (proof that this is an equivalence relation, left out)⟩
+abbrev D9 (N d : ℕ) := Quotient (D8 N d)
+noncomputable def D10 (N d : ℕ) : ℕ := {t : D9 N d | ∃ p : D7 N d, D6 p.1 ∧ t = ⟦p⟧}.ncard
+STATEMENT
+∀ d : ℕ, 4 ≤ d → ∀ ε : ℝ, 0 < ε → ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N →
+  (N : ℝ) ^ (((d : ℝ) * (((d / 2 : ℕ) : ℝ) - 1) - ε) * N) ≤ D10 N d ∧
+    (D10 N d : ℝ) ≤ (N : ℝ) ^ (((d : ℝ) ^ 2 + ε) * N)
+
+=== ITEM S32
+DEFINITIONS
+def D1 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+def D2 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) : Prop :=
+  ∃ (b : ℝ) (a : Fin d → ℝ), (∀ i, 0 ≤ b + ∑ k, a k * v i k) ∧ Z = {i | b + ∑ k, a k * v i k = 0}
+def D3 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∀ Z : Set ι, D2 v Z ↔ D2 w (σ '' Z)
+def D4 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) : Prop :=
+  ∃ σ : ι ≃ κ, D3 v w σ
+abbrev D5 (N d : ℕ) := {p : Fin N → Fin d → ℝ // D1 p}
+instance D6 (N d : ℕ) : Setoid (D5 N d) := ⟨fun p q => D4 p.1 q.1, (proof that this is an equivalence relation, left out)⟩
+abbrev D7 (N d : ℕ) := Quotient (D6 N d)
+noncomputable def D8 (N d : ℕ) : ℕ := Nat.card (D7 N d)
+STATEMENT
+∀ d : ℕ, 3 < d → ∀ δ : ℝ, 0 < δ → ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N →
+  (N.factorial : ℝ) ^ ((d : ℝ) - 2 - δ) ≤ D8 N d
+
+=== ITEM S33
+DEFINITIONS
+def D1 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  ConvexIndependent ℝ v
+def D2 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) : Prop :=
+  ∃ (b : ℝ) (a : Fin d → ℝ), (∀ i, 0 ≤ b + ∑ k, a k * v i k) ∧ Z = {i | b + ∑ k, a k * v i k = 0}
+def D3 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∀ Z : Set ι, D2 v Z ↔ D2 w (σ '' Z)
+def D4 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) : Prop :=
+  ∃ σ : ι ≃ κ, D3 v w σ
+def D5 (d N : ℕ) (P : (Fin N → Fin d → ℝ) → Prop) : Setoid {v : Fin N → Fin d → ℝ // D1 v ∧ P v} where
+  r v w := D4 v.1 w.1
+  iseqv := (proof that this is an equivalence relation, left out)
+def D6 (d N : ℕ) (P : (Fin N → Fin d → ℝ) → Prop) : Type := Quotient (D5 d N P)
+STATEMENT
+∀ d : ℕ, 1 ≤ d → ∀ ε : ℝ, 0 < ε → ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N →
+  (Nat.card (D6 d N fun _ => True) : ℝ) ≤ (N : ℝ) ^ (((d : ℝ) ^ 2 - 1 + ε) * N)
+
+=== ITEM S34
+DEFINITIONS
+def D1 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+def D2 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) : Prop :=
+  ∃ (b : ℝ) (a : Fin d → ℝ), (∀ i, 0 ≤ b + ∑ k, a k * v i k) ∧ Z = {i | b + ∑ k, a k * v i k = 0}
+def D3 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∀ Z : Set ι, D2 v Z ↔ D2 w (σ '' Z)
+def D4 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) : Prop :=
+  ∃ σ : ι ≃ κ, D3 v w σ
+def D5 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] (ℝ × (Fin d → ℝ))) (k : ι → ℝ),
+    ∀ i, 0 < k i ∧ g (1, v i) = k i • ((1, w (σ i)) : ℝ × (Fin d → ℝ))
+def D6 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ), D1 w → ∀ σ : ι ≃ κ, D3 v w σ → D5 v w σ
+def D7 (d N : ℕ) (P : (Fin N → Fin d → ℝ) → Prop) : Setoid {v : Fin N → Fin d → ℝ // D1 v ∧ P v} where
+  r v w := D4 v.1 w.1
+  iseqv := (proof that this is an equivalence relation, left out)
+def D8 (d N : ℕ) (P : (Fin N → Fin d → ℝ) → Prop) : Type := Quotient (D7 d N P)
+STATEMENT
+∀ ε : ℝ, 0 < ε → ∀ d : ℕ, 1 ≤ d → ∃ N0 : ℕ, ∀ N : ℕ, N < N0 ∨
+  (Nat.card (D8 d N D6) : ℝ) ≤ (N : ℝ) ^ (((d : ℝ) ^ 2 - 1 + ε) * N)
+
+=== ITEM S35
+DEFINITIONS
+def D1 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+def D2 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) : Prop :=
+  ∃ (b : ℝ) (a : Fin d → ℝ), (∀ i, 0 ≤ b + ∑ k, a k * v i k) ∧ Z = {i | b + ∑ k, a k * v i k = 0}
+def D3 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∀ Z : Set ι, D2 v Z ↔ D2 w (σ '' Z)
+def D4 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) : Prop :=
+  ∃ σ : ι ≃ κ, D3 v w σ
+def D5 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] (ℝ × (Fin d → ℝ))) (k : ι → ℝ),
+    ∀ i, 0 < k i ∧ g (1, v i) = k i • ((1, w (σ i)) : ℝ × (Fin d → ℝ))
+def D6 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ), D1 w → ∀ σ : ι ≃ κ, D3 v w σ → D5 v w σ
+abbrev D7 (N d : ℕ) := {p : Fin N → Fin d → ℝ // D1 p}
+instance D8 (N d : ℕ) : Setoid (D7 N d) := ⟨fun p q => D4 p.1 q.1, (proof that this is an equivalence relation, left out)⟩
+abbrev D9 (N d : ℕ) := Quotient (D8 N d)
+noncomputable def D10 (N d : ℕ) : ℕ := Nat.card (D9 N d)
+noncomputable def D11 (N d : ℕ) : ℕ := {t : D9 N d | ∃ p : D7 N d, D6 p.1 ∧ t = ⟦p⟧}.ncard
+STATEMENT
+∀ d : ℕ, 4 ≤ d → ∀ ε : ℝ, 0 < ε →
+  (∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (N : ℝ) ^ (((d : ℝ) - 3 - ε) * N) ≤ D10 N d) ∧
+  (∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (N : ℝ) ^ (((d : ℝ) * (((d / 2 : ℕ) : ℝ) - 1) - ε) * N) ≤ D11 N d) ∧
+  ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (D10 N d : ℝ) ≤ (N : ℝ) ^ (((d : ℝ) ^ 2 - 1 + ε) * N)
+
+=== ITEM S36
+DEFINITIONS
+def D1 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+def D2 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) : Prop :=
+  ∃ (b : ℝ) (a : Fin d → ℝ), Z = {i | b + ∑ k, a k * v i k = 0}
+def D3 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∀ Z : Set ι, D2 v Z ↔ D2 w (σ '' Z)
+def D4 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) : Prop :=
+  ∃ σ : ι ≃ κ, D3 v w σ
+def D5 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] (ℝ × (Fin d → ℝ))) (k : ι → ℝ),
+    ∀ i, 0 < k i ∧ g (1, v i) = k i • ((1, w (σ i)) : ℝ × (Fin d → ℝ))
+def D6 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ), D1 w → ∀ σ : ι ≃ κ, D3 v w σ → D5 v w σ
+def D7 (d N : ℕ) (P : (Fin N → Fin d → ℝ) → Prop) : Setoid {v : Fin N → Fin d → ℝ // D1 v ∧ P v} where
+  r v w := D4 v.1 w.1
+  iseqv := (proof that this is an equivalence relation, left out)
+def D8 (d N : ℕ) (P : (Fin N → Fin d → ℝ) → Prop) : Type := Quotient (D7 d N P)
+STATEMENT
+∀ d : ℕ, 1 ≤ d → ∀ ε : ℝ, 0 < ε → ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N →
+  (Nat.card (D8 d N D6) : ℝ) ≤ (N : ℝ) ^ (((d : ℝ) ^ 2 - 1 + ε) * N)
+
+=== ITEM S37
+DEFINITIONS
+def D1 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+def D2 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) : Prop :=
+  ∃ (b : ℝ) (a : Fin d → ℝ), (∀ i, 0 ≤ b + ∑ k, a k * v i k) ∧ Z = {i | b + ∑ k, a k * v i k = 0}
+def D3 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∀ Z : Set ι, D2 v Z ↔ D2 w (σ '' Z)
+def D4 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) : Prop :=
+  ∃ σ : ι ≃ κ, D3 v w σ
+abbrev D5 (N d : ℕ) := {p : Fin N → Fin d → ℝ // D1 p}
+def D6 (N d : ℕ) : Set (Set (Set (Fin N))) := {T | ∃ p : D5 N d, T = {Z | D2 p.1 Z}}
+instance D7 (N d : ℕ) : Setoid (D5 N d) := ⟨fun p q => D4 p.1 q.1, (proof that this is an equivalence relation, left out)⟩
+abbrev D8 (N d : ℕ) := Quotient (D7 N d)
+noncomputable def D9 (N d : ℕ) : ℕ := (D6 N d).ncard
+noncomputable def D10 (N d : ℕ) : ℕ := Nat.card (D8 N d)
+noncomputable def D11 (d : ℕ) : ℝ := d * (((d / 2 : ℕ) : ℝ) - 1)
+STATEMENT
+(∀ d : ℕ, 4 ≤ d → (d : ℝ) - 3 < D11 d) ∧ (D11 4 = 4 ∧ ((4 : ℕ) : ℝ) - 3 = 1) ∧
+(∀ N d : ℕ, D10 N d ≤ N.factorial * D9 N d) ∧
+∀ d : ℕ, 4 ≤ d → ∀ ε : ℝ, 0 < ε → ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (N : ℝ) ^ (((d : ℝ) - 3 - ε) * N) ≤ D10 N d
+
+=== ITEM S38
+DEFINITIONS
+def D1 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+def D2 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) : Prop :=
+  ∃ (b : ℝ) (a : Fin d → ℝ), (∀ i, 0 ≤ b + ∑ k, a k * v i k) ∧ Z = {i | b + ∑ k, a k * v i k = 0}
+def D3 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∀ Z : Set ι, D2 v Z ↔ D2 w (σ '' Z)
+def D4 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) : Prop :=
+  ∃ σ : ι ≃ κ, D3 v w σ
+def D5 {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : Prop :=
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] (ℝ × (Fin d → ℝ))) (k : ι → ℝ),
+    ∀ i, 0 < k i ∧ g (1, v i) = k i • ((1, w (σ i)) : ℝ × (Fin d → ℝ))
+def D6 {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :=
+  ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ), D1 w → ∀ σ : ι ≃ κ, D3 v w σ → D5 v w σ
+abbrev D7 (N d : ℕ) := {p : Fin N → Fin d → ℝ // D1 p}
+instance D8 (N d : ℕ) : Setoid (D7 N d) := ⟨fun p q => D4 p.1 q.1, (proof that this is an equivalence relation, left out)⟩
+abbrev D9 (N d : ℕ) := Quotient (D8 N d)
+noncomputable def D10 (N d : ℕ) : ℕ := {t : D9 N d | ∃ p : D7 N d, D6 p.1 ∧ t = ⟦p⟧}.ncard
+STATEMENT
+∀ d : ℕ, 4 ≤ d → ∀ ε : ℝ, 0 < ε → ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N →
+  (N : ℝ) ^ (((d : ℝ) * (((d / 2 : ℕ) : ℝ) - 1) + ε) * N) ≤ D10 N d ∧
+    (D10 N d : ℝ) ≤ (N : ℝ) ^ (((d : ℝ) ^ 2 - 1 + ε) * N)

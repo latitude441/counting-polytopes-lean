@@ -1,5 +1,7 @@
 # Blind statement reading, 28 December 2026
 
+**Note of 29 December 2026.** This report is on the statements of `counting-polytopes-v1.1`. Since `counting-polytopes-v1.3` the theorems of Alon and of Padrol, Philippe and Santos are no hypotheses any more, because Lean proves both bounds. So the limits "without the theorem of Alon" and "without the cited theorems" below do not hold for the present statements. [`ChangedStatements/READING.md`](ChangedStatements/READING.md) has the reading of the present statements.
+
 **Who read, and what.** An AI system read `CLAIM.md` and `STATEMENTS.lean.txt` of this folder, and no proof. It did not write the statements or the proofs. This is not a check by a person. It used the standard meanings of the Mathlib words `ConvexIndependent`, `Set.ncard`, `Nat.card`, `Quot` and `IsTheta` and did not look them up in the source of Mathlib.
 
 **The words.** FAITHFUL: the Lean theorem says what the label selects from the printed text. FAITHFUL-ON-SCOPE: it says a part of it, or it says it under a cited theorem as a hypothesis; the line "Scope" says which part. UNFAITHFUL: it says something else.

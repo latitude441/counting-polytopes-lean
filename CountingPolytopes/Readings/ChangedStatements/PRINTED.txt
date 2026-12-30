@@ -1,0 +1,147 @@
+# Printed texts
+
+Open this file only after OWN-WORDS.tsv is complete.
+
+The texts are quotations (TeX; the citations are shortened, [...] marks a place left out) from the paper "Projective uniqueness and the number of convex polytopes". COMPARE says which part of the
+quotation the formal statement has to say. Where the theorem is meant to differ from the print, COMPARE says how; then compare with
+that form.
+
+## How to decide
+MATCH: the formal statement, with its definitions, says each clause named under COMPARE, about the same objects, with the same numbers, the same
+conditions and the same order of the quantifiers. Another wording with the same meaning is a MATCH.
+MISMATCH: a clause is missing, or it is weaker, stronger or different, or a definition does not define the printed object.
+Two things are not a mismatch; write them in the column "extra": a wider range of the dimension d that contains the printed one, and an additional conclusion.
+
+## Words of the paper
+* A d-polytope is a convex polytope of dimension d. A face of it is given by its set of vertices. Two polytopes are combinatorially equivalent (have the same type) if
+  their face lattices are isomorphic.
+* Projectively unique: "We write a point $p\in\RR^d$ as the vector $(1,p)\in\RR^{d+1}$, and we allow a positive factor. [...] In this language a $d$-polytope $P$ with
+  vertex vectors $x_v$ is \emph{projectively unique} if the following holds. For each polytope $Q$ and each isomorphism from the face lattice of $P$ to the face lattice
+  of $Q$, there are a linear bijection $g$ and numbers $c_v>0$ such that $c_vg(x_v)$ is the vertex vector of the vertex of $Q$ that corresponds to $v$."
+* Labelled type: "A \emph{labelled type} of $d$-polytopes with $N$ vertices is a combinatorial type together with a numbering of the vertices by $1,\dots,N$, and two of
+  them are equal if the numbering induces an isomorphism of the face lattices."
+* "$u(d,N)$ is the number of types of projectively unique $d$-polytopes with $N$ vertices".
+* "Types" or "types without labels" are the combinatorial types.
+* "For all large N": there is a threshold, which may depend on all the numbers that are fixed before.
+
+## Which text belongs to which item
+S01  P05
+S02  P10
+S03  P01
+S04  P12
+S05  P05
+S06  P07
+S07  P03
+S08  P12
+S09  P10
+S10  P11
+S11  P08
+S12  P08
+S13  P04
+S14  P13
+S15  P06
+S16  P02
+S17  P10
+S18  P07
+S19  P09
+S20  P02
+S21  P12
+S22  P01
+S23  P02
+S24  P06
+S25  P03
+S26  P11
+S27  P04
+S28  P06
+S29  P05
+S30  P09
+S31  P13
+S32  P03
+S33  P08
+S34  P07
+S35  P04
+S36  P07
+S37  P11
+S38  P09
+
+## The texts
+
+=== TEXT P01 (items S03 S22)
+"Let
+$\alpha_d=\liminf_{N\to\infty}\frac{\log u(d,N)}{N\log N},\qquad\beta_d=\limsup_{N\to\infty}\frac{\log u(d,N)}{N\log N}$. By [the display before],
+$d(\lfloor d/2\rfloor-1)\le\alpha_d\le\beta_d\le d^2-1\qquad(d\ge4)$."
+COMPARE: the definition of $\beta_d$ and the last inequality only.
+
+=== TEXT P02 (items S16 S20 S23)
+"Let
+$\alpha_d=\liminf_{N\to\infty}\frac{\log u(d,N)}{N\log N},\qquad\beta_d=\limsup_{N\to\infty}\frac{\log u(d,N)}{N\log N}$. By [the display before],
+$d(\lfloor d/2\rfloor-1)\le\alpha_d\le\beta_d\le d^2-1\qquad(d\ge4)$."
+COMPARE: the definitions of the two numbers and the three inequalities.
+
+=== TEXT P03 (items S07 S25 S32)
+"Padrol, Philippe and Santos proved that for each fixed $d>3$ there are at least $(N!)^{d-2-o(1)}$ labelled types [Theorem 1.1]." (Of $d$-polytopes with $N$ vertices.)
+COMPARE: the whole sentence. The term $o(1)$ is for $N\to\infty$ with $d$ fixed.
+
+=== TEXT P04 (items S13 S27 S35)
+A table with the caption: "Constants $c$ in bounds $N^{(c\pm\varepsilon)N}$ for types without labels. The first two rows are lower bounds and the last one is an upper bound. The first row counts
+all $d$-polytopes; it is the bound of [PPS] for labelled types, divided by $N!$. The second row holds for the projectively unique types and, by Theorem 5.11, also for the simplicial ones. The last row
+is an upper bound for all $d$-polytopes; it follows from the theorem of Alon and Proposition 5.6." The names of the three rows are $d-3$; $d(\lfloor d/2\rfloor-1)$; $d^2-1$.
+COMPARE: the three bounds with the three formulas, for each $d\ge4$, each $\varepsilon>0$ and all large $N$. Not compared: the words on the simplicial types and on the sources of the bounds.
+
+=== TEXT P05 (items S01 S05 S29)
+"[...] the following bounds concern \emph{all} $d$-polytopes with $N$ vertices, for fixed $d\ge4$ and large $N$. [...] Alon proved for all $d$-polytopes that the number of labelled types
+is at most $N^{(d^2+\varepsilon)N}$ for each $\varepsilon>0$ and all large $N$ [Theorem 5.1]."
+COMPARE: the second sentence, for each fixed $d$.
+
+=== TEXT P06 (items S15 S24 S28)
+"Therefore $\log u(d,N)$ has the order $N\log N$ for each $d\ge4$."
+COMPARE: the whole sentence. "Order" means upper and lower bounds with positive constant factors, for $d$ fixed and $N\to\infty$.
+
+=== TEXT P07 (items S06 S18 S34 S36)
+"For each $d\ge4$, each $\varepsilon>0$ and all large $N$ we have
+$N^{(d(\lfloor d/2\rfloor-1)-\varepsilon)N} \le u(d,N) \le N^{(d^2-1+\varepsilon)N}$."
+COMPARE: the second inequality only.
+
+=== TEXT P08 (items S11 S12 S33)
+Proposition, part (c): "Let $d\ge1$ and $\varepsilon>0$. For all sufficiently large $N$ there are at most $N^{(d^2-1+\varepsilon)N}$ combinatorial types of $d$-polytopes with $N$ vertices."
+COMPARE: the whole of part (c).
+
+=== TEXT P09 (items S19 S30 S38)
+"For each $d\ge4$, each $\varepsilon>0$ and all large $N$ we have
+$N^{(d(\lfloor d/2\rfloor-1)-\varepsilon)N} \le u(d,N) \le N^{(d^2-1+\varepsilon)N}$."
+COMPARE: both inequalities.
+
+=== TEXT P10 (items S02 S09 S17)
+(a) "The constant $d(\lfloor d/2\rfloor-1)$ is $d(d-2)/2$ for even $d$ and $d(d-3)/2$ for odd $d$." A table has its values $4,5,12,14,24,27$ for $d=4,\dots,9$.
+(b) "So the constant $d-3$ is replaced by $d(\lfloor d/2\rfloor-1)$, which is larger for each $d\ge4$."
+(c) "So there are at least $N^{(d-3-\varepsilon)N}$ types without labels for all large $N$." (Of $d$-polytopes with $N$ vertices, for fixed $d\ge4$ and each $\varepsilon>0$.)
+(d) "For each $d\ge4$, each $\varepsilon>0$ and all large $N$ we have
+$N^{(d(\lfloor d/2\rfloor-1)-\varepsilon)N} \le u(d,N) \le N^{(d^2-1+\varepsilon)N}$."
+COMPARE: (a), (b) (only the comparison of the two numbers), (c), and (d) in this form: the first inequality as printed; for the upper bound, that $u(d,N)$ is at most the number of all types
+without labels, and that this number is at most $N^{(d^2+\varepsilon)N}$. The weaker constant $d^2$ in the place of $d^2-1$ is meant.
+
+=== TEXT P11 (items S10 S26 S37)
+(a) "So the constant $d-3$ is replaced by $d(\lfloor d/2\rfloor-1)$, which is larger for each $d\ge4$."
+(b) A table has for $d=4$ the values $d-3=1$ and $d(\lfloor d/2\rfloor-1)=4$.
+(c) "Each type has at most $N!$ labellings."
+(d) "So there are at least $N^{(d-3-\varepsilon)N}$ types without labels for all large $N$." (Of $d$-polytopes with $N$ vertices, for fixed $d\ge4$ and each $\varepsilon>0$.)
+COMPARE: (a), (b), (c) and (d). In (a) only the comparison of the two numbers. Part (c) is meant in the form for the totals: the number of the labelled types is at most $N!$ times the number of
+the types without labels.
+
+=== TEXT P12 (items S04 S08 S21)
+A table with the caption: "Constants $c$ in bounds $N^{(c\pm\varepsilon)N}$ for types without labels. The first two rows are lower bounds and the last one is an upper bound. The first row counts
+all $d$-polytopes; it is the bound of [PPS] for labelled types, divided by $N!$. The second row holds for the projectively unique types and, by Theorem 5.11, also for the simplicial ones. The last row
+is an upper bound for all $d$-polytopes; it follows from the theorem of Alon and Proposition 5.6."
+
+| $d$ | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
+|---|---|---|---|---|---|---|---|---|
+| $d-3$, from [PPS] | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+| $d(\lfloor d/2\rfloor-1)$, Theorem 1.1 | 4 | 5 | 12 | 14 | 24 | 27 | 40 | 44 |
+| $d^2-1$, from [Al] | 15 | 24 | 35 | 48 | 63 | 80 | 99 | 120 |
+
+COMPARE: the numbers of the table as constants in the three bounds, for each $\varepsilon>0$ and all large $N$. Not compared: the words on the simplicial types and on the sources of the bounds.
+
+=== TEXT P13 (items S14 S31)
+"For each $d\ge4$, each $\varepsilon>0$ and all large $N$ we have
+$N^{(d(\lfloor d/2\rfloor-1)-\varepsilon)N} \le u(d,N) \le N^{(d^2-1+\varepsilon)N}$."
+COMPARE: both inequalities, but with the constant $d^2$ in the place of $d^2-1$ in the second one. This theorem is meant to have this weaker constant.

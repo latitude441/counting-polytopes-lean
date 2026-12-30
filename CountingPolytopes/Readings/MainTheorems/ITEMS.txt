@@ -1,0 +1,432 @@
+The items that the two readers had, 29 December 2026. The printed text is that of Theorems 1.1 and 1.2 of the paper. The formal statements are printed by Lean, with
+neutral names D1, D2, ... in the place of the names of the definitions. Some items were altered on purpose, and the readers knew this. The task was: decide for each item
+if the formal statement says what the printed text says, and name the clause that differs.
+
+=== ITEM I001
+PRINTED
+Let $d\ge4$. For each $N\ge d+15$ there is a projectively unique $d$-polytope with exactly $N$ vertices. For $d=4$ this is each $N\ge19$.
+
+THE SAME STATEMENT IN THE PAPER SOURCE
+\begin{theorem}\label{thm:every}
+Let $d\ge4$. For each $N\ge d+15$ there is a projectively unique $d$-polytope with exactly $N$ vertices. For $d=4$ this is each $N\ge19$.
+
+FORMAL
+∀ ((d : ℕ)),
+  4 ≤ d →
+    ∀ (N : ℕ),
+      d + 15 ≤ N →
+        ∃ (v : Fin N → Fin d → ℝ),
+          D3 v ∧ D5 v
+
+DEFINITIONS OF THE ITEM
+D1 : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → ι ≃ κ → Prop
+  := fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) =>
+  ∀ (Z : Set ι), D2 v Z ↔ D2 w (⇑σ '' Z)
+D2 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Set ι → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) =>
+  ∃ (b : ℝ) (a : Fin d → ℝ),
+    (∀ (i : ι), 0 ≤ b + ∑ k : Fin d, a k * v i k) ∧ Z = {i : ι | b + ∑ k : Fin d, a k * v i k = 0}
+D3 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) => affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+D4 : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → ι ≃ κ → Prop
+  := fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) =>
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] ℝ × (Fin d → ℝ)) (k : ι → ℝ),
+    ∀ (i : ι), 0 < k i ∧ g (1, v i) = k i • (1, w (σ i))
+D5 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) =>
+  ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ),
+    D3 w →
+      ∀ (σ : ι ≃ κ), D1 v w σ → D4 v w σ
+
+
+=== ITEM I002
+PRINTED
+Let $d\ge4$. For each $N\ge d+15$ there is a projectively unique $d$-polytope with exactly $N$ vertices. For $d=4$ this is each $N\ge19$.
+
+THE SAME STATEMENT IN THE PAPER SOURCE
+\begin{theorem}\label{thm:every}
+Let $d\ge4$. For each $N\ge d+15$ there is a projectively unique $d$-polytope with exactly $N$ vertices. For $d=4$ this is each $N\ge19$.
+
+FORMAL
+∀ (d : ℕ),
+  4 ≤ d → ∀ (N : ℕ), d + 15 ≤ N → ∃ (v : Fin N → Fin d → ℝ), D3 v
+
+DEFINITIONS OF THE ITEM
+D1 : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → ι ≃ κ → Prop
+  := fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) =>
+  ∀ (Z : Set ι), D2 v Z ↔ D2 w (⇑σ '' Z)
+D2 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Set ι → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) =>
+  ∃ (b : ℝ) (a : Fin d → ℝ),
+    (∀ (i : ι), 0 ≤ b + ∑ k : Fin d, a k * v i k) ∧ Z = {i : ι | b + ∑ k : Fin d, a k * v i k = 0}
+D3 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) => affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+D4 : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → ι ≃ κ → Prop
+  := fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) =>
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] ℝ × (Fin d → ℝ)) (k : ι → ℝ),
+    ∀ (i : ι), 0 < k i ∧ g (1, v i) = k i • (1, w (σ i))
+D5 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) =>
+  ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ),
+    D3 w → ∀ (σ : ι ≃ κ), D1 v w σ → D4 v w σ
+
+
+=== ITEM I003
+PRINTED
+Let $d\ge4$. For each $N\ge d+15$ there is a projectively unique $d$-polytope with exactly $N$ vertices. For $d=4$ this is each $N\ge19$.
+
+THE SAME STATEMENT IN THE PAPER SOURCE
+\begin{theorem}\label{thm:every}
+Let $d\ge4$. For each $N\ge d+15$ there is a projectively unique $d$-polytope with exactly $N$ vertices. For $d=4$ this is each $N\ge19$.
+
+FORMAL
+∀ (d : ℕ),
+  4 ≤ d → ∀ (N : ℕ), d + 15 ≤ N → ∃ (v : Fin N → Fin d → ℝ), D3 v ∧ D5 v
+
+DEFINITIONS OF THE ITEM
+D1 : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → ι ≃ κ → Prop
+  := fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) =>
+  ∀ (Z : Set ι), D2 v Z ↔ D2 w (⇑σ '' Z)
+D2 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Set ι → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) =>
+  ∃ (b : ℝ) (a : Fin d → ℝ),
+    (∀ (i : ι), 0 ≤ b + ∑ k : Fin d, a k * v i k) ∧ Z = {i : ι | b + ∑ k : Fin d, a k * v i k = 0}
+D3 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) => affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+D4 : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → ι ≃ κ → Prop
+  := fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) =>
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] ℝ × (Fin d → ℝ)) (k : ι → ℝ),
+    ∀ (i : ι), 0 < k i ∧ g (1, v i) = k i • (1, w (σ i))
+D5 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) =>
+  ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ),
+    D3 w → ∀ (σ : ι ≃ κ), D1 v w σ → D4 v w σ
+
+
+=== ITEM I004
+PRINTED
+Let $d\ge4$ and $\varepsilon>0$. For all sufficiently large $N$ there are at least
+\[
+N^{\,(d(\lfloor d/2\rfloor-1)-\varepsilon)\,N}
+\]
+projectively unique $d$-polytopes with exactly $N$ vertices, no two of them combinatorially equivalent.
+
+THE SAME STATEMENT IN THE PAPER SOURCE
+\begin{theorem}\label{thm:count}
+Let $d\ge4$ and $\varepsilon>0$. For all sufficiently large $N$ there are at least
+\[
+N^{\,(d(\lfloor d/2\rfloor-1)-\varepsilon)\,N}
+\]
+projectively unique $d$-polytopes with exactly $N$ vertices, no two of them combinatorially equivalent.
+
+FORMAL
+∀ (d : ℕ),
+  4 ≤ d →
+    ∀ (ε : ℝ),
+      ε > 0 →
+        ∃ (N0 : ℕ),
+          ∀ (N : ℕ),
+            N0 ≤ N →
+              ∃ (K : ℕ) (v : Fin K → Fin N → Fin d → ℝ),
+                ↑N ^ ((↑d * (↑(d / 2) - 1) - ε) * ↑N) ≤ ↑K ∧
+                  (∀ (t : Fin K), D4 (v t) ∧ D6 (v t)) ∧
+                    ∀ (t t' : Fin K), t ≠ t' → ¬D1 (v t) (v t')
+
+DEFINITIONS OF THE ITEM
+D1 : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → Prop
+  := fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) => ∃ (σ : ι ≃ κ), D2 v w σ
+D2 : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → ι ≃ κ → Prop
+  := fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) =>
+  ∀ (Z : Set ι), D3 v Z ↔ D3 w (⇑σ '' Z)
+D3 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Set ι → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) =>
+  ∃ (b : ℝ) (a : Fin d → ℝ),
+    (∀ (i : ι), 0 ≤ b + ∑ k : Fin d, a k * v i k) ∧ Z = {i : ι | b + ∑ k : Fin d, a k * v i k = 0}
+D4 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) => affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+D5 : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → ι ≃ κ → Prop
+  := fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) =>
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] ℝ × (Fin d → ℝ)) (k : ι → ℝ),
+    ∀ (i : ι), 0 < k i ∧ g (1, v i) = k i • (1, w (σ i))
+D6 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) =>
+  ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ),
+    D4 w → ∀ (σ : ι ≃ κ), D2 v w σ → D5 v w σ
+
+
+=== ITEM I005
+PRINTED
+Let $d\ge4$. For each $N\ge d+15$ there is a projectively unique $d$-polytope with exactly $N$ vertices. For $d=4$ this is each $N\ge19$.
+
+THE SAME STATEMENT IN THE PAPER SOURCE
+\begin{theorem}\label{thm:every}
+Let $d\ge4$. For each $N\ge d+15$ there is a projectively unique $d$-polytope with exactly $N$ vertices. For $d=4$ this is each $N\ge19$.
+
+FORMAL
+∀ (d : ℕ),
+  4 ≤ d → ∀ ((N : ℕ)), d + 15 ≤ N → ∃ (v : Fin N → Fin d → ℝ), D3 v ∧ D5 v
+
+DEFINITIONS OF THE ITEM
+D1 : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → ι ≃ κ → Prop
+  := fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) =>
+  ∀ (Z : Set ι), D2 v Z ↔ D2 w (⇑σ '' Z)
+D2 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Set ι → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) =>
+  ∃ (b : ℝ) (a : Fin d → ℝ),
+    (∀ (i : ι), 0 ≤ b + ∑ k : Fin d, a k * v i k) ∧ Z = {i : ι | b + ∑ k : Fin d, a k * v i k = 0}
+D3 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) => affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+D4 : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → ι ≃ κ → Prop
+  := fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) =>
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] ℝ × (Fin d → ℝ)) (k : ι → ℝ),
+    ∀ (i : ι), 0 < k i ∧ g (1, v i) = k i • (1, w (σ i))
+D5 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) =>
+  ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ),
+    D3 w → ∀ (σ : ι ≃ κ), D1 v w σ → D4 v w σ
+
+
+=== ITEM I006
+PRINTED
+Let $d\ge4$ and $\varepsilon>0$. For all sufficiently large $N$ there are at least
+\[
+N^{\,(d(\lfloor d/2\rfloor-1)-\varepsilon)\,N}
+\]
+projectively unique $d$-polytopes with exactly $N$ vertices, no two of them combinatorially equivalent.
+
+THE SAME STATEMENT IN THE PAPER SOURCE
+\begin{theorem}\label{thm:count}
+Let $d\ge4$ and $\varepsilon>0$. For all sufficiently large $N$ there are at least
+\[
+N^{\,(d(\lfloor d/2\rfloor-1)-\varepsilon)\,N}
+\]
+projectively unique $d$-polytopes with exactly $N$ vertices, no two of them combinatorially equivalent.
+
+FORMAL
+∀ (d : ℕ),
+  4 ≤ d →
+    ∀ (ε : ℝ),
+      0 < ε →
+        ∃ (N0 : ℕ),
+          ∀ (N : ℕ),
+            N0 ≤ N →
+              ∃ (K : ℕ) (v : Fin K → Fin N → Fin d → ℝ),
+                ↑N ^ ((↑d * (↑(d / 2) - 1) - ε) * ↑N) ≤ ↑K ∧
+                  (∀ (t : Fin K), D4 (v t) ∧ D6 (v t)) ∧
+                    ∀ (t t' : Fin K), t ≠ t' → ¬D1 (v t) (v t')
+
+DEFINITIONS OF THE ITEM
+D1 : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → Prop
+  := fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) => ∃ (σ : ι ≃ κ), D2 v w σ
+D2 : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → ι ≃ κ → Prop
+  := fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) =>
+  ∀ (Z : Set ι), D3 v Z ↔ D3 w (⇑σ '' Z)
+D3 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Set ι → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) =>
+  ∃ (b : ℝ) (a : Fin d → ℝ),
+    (∀ (i : ι), 0 ≤ b + ∑ k : Fin d, a k * v i k) ∧ Z = {i : ι | b + ∑ k : Fin d, a k * v i k = 0}
+D4 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) => affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+D5 : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → ι ≃ κ → Prop
+  := fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) =>
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] ℝ × (Fin d → ℝ)) (k : ι → ℝ),
+    ∀ (i : ι), 0 < k i ∧ g (1, v i) = k i • (1, w (σ i))
+D6 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) =>
+  ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ),
+    D4 w → ∀ (σ : ι ≃ κ), D2 v w σ → D5 v w σ
+
+
+=== ITEM I007
+PRINTED
+Let $d\ge4$ and $\varepsilon>0$. For all sufficiently large $N$ there are at least
+\[
+N^{\,(d(\lfloor d/2\rfloor-1)-\varepsilon)\,N}
+\]
+projectively unique $d$-polytopes with exactly $N$ vertices, no two of them combinatorially equivalent.
+
+THE SAME STATEMENT IN THE PAPER SOURCE
+\begin{theorem}\label{thm:count}
+Let $d\ge4$ and $\varepsilon>0$. For all sufficiently large $N$ there are at least
+\[
+N^{\,(d(\lfloor d/2\rfloor-1)-\varepsilon)\,N}
+\]
+projectively unique $d$-polytopes with exactly $N$ vertices, no two of them combinatorially equivalent.
+
+FORMAL
+∀ (d : ℕ),
+  4 ≤ d →
+    ∀ (ε : ℝ),
+      0 ≤ ε →
+        ∃ (N0 : ℕ),
+          ∀ (N : ℕ),
+            N0 ≤ N →
+              ∃ (K : ℕ) (v : Fin K → Fin N → Fin d → ℝ),
+                ↑N ^ ((↑d * (↑(d / 2) - 1) - ε) * ↑N) ≤ ↑K ∧
+                  (∀ (t : Fin K), D4 (v t) ∧ D6 (v t)) ∧
+                    ∀ (t t' : Fin K), t ≠ t' → ¬D1 (v t) (v t')
+
+DEFINITIONS OF THE ITEM
+D1 : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → Prop
+  := fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) => ∃ (σ : ι ≃ κ), D2 v w σ
+D2 : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → ι ≃ κ → Prop
+  := fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) =>
+  ∀ (Z : Set ι), D3 v Z ↔ D3 w (⇑σ '' Z)
+D3 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Set ι → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) =>
+  ∃ (b : ℝ) (a : Fin d → ℝ),
+    (∀ (i : ι), 0 ≤ b + ∑ k : Fin d, a k * v i k) ∧ Z = {i : ι | b + ∑ k : Fin d, a k * v i k = 0}
+D4 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) => affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+D5 : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → ι ≃ κ → Prop
+  := fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) =>
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] ℝ × (Fin d → ℝ)) (k : ι → ℝ),
+    ∀ (i : ι), 0 < k i ∧ g (1, v i) = k i • (1, w (σ i))
+D6 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) =>
+  ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ),
+    D4 w → ∀ (σ : ι ≃ κ), D2 v w σ → D5 v w σ
+
+
+=== ITEM I008
+PRINTED
+Let $d\ge4$. For each $N\ge d+15$ there is a projectively unique $d$-polytope with exactly $N$ vertices. For $d=4$ this is each $N\ge19$.
+
+THE SAME STATEMENT IN THE PAPER SOURCE
+\begin{theorem}\label{thm:every}
+Let $d\ge4$. For each $N\ge d+15$ there is a projectively unique $d$-polytope with exactly $N$ vertices. For $d=4$ this is each $N\ge19$.
+
+FORMAL
+∀ (d : ℕ),
+  4 ≤ d → ∀ (N : ℕ), d + 15 ≤ N → ∀ (v : Fin N → Fin d → ℝ), D3 v ∧ D5 v
+
+DEFINITIONS OF THE ITEM
+D1 : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → ι ≃ κ → Prop
+  := fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) =>
+  ∀ (Z : Set ι), D2 v Z ↔ D2 w (⇑σ '' Z)
+D2 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Set ι → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) =>
+  ∃ (b : ℝ) (a : Fin d → ℝ),
+    (∀ (i : ι), 0 ≤ b + ∑ k : Fin d, a k * v i k) ∧ Z = {i : ι | b + ∑ k : Fin d, a k * v i k = 0}
+D3 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) => affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+D4 : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → ι ≃ κ → Prop
+  := fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) =>
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] ℝ × (Fin d → ℝ)) (k : ι → ℝ),
+    ∀ (i : ι), 0 < k i ∧ g (1, v i) = k i • (1, w (σ i))
+D5 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) =>
+  ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ),
+    D3 w → ∀ (σ : ι ≃ κ), D1 v w σ → D4 v w σ
+
+
+=== ITEM I009
+PRINTED
+Let $d\ge4$. For each $N\ge d+15$ there is a projectively unique $d$-polytope with exactly $N$ vertices. For $d=4$ this is each $N\ge19$.
+
+THE SAME STATEMENT IN THE PAPER SOURCE
+\begin{theorem}\label{thm:every}
+Let $d\ge4$. For each $N\ge d+15$ there is a projectively unique $d$-polytope with exactly $N$ vertices. For $d=4$ this is each $N\ge19$.
+
+FORMAL
+∀ (d : ℕ),
+  4 ≤ d →
+    ∀ (N : ℕ),
+      d + 15 ≤ N →
+        ∀ (v : Fin N → Fin d → ℝ),
+          D3 v ∧ D5 v
+
+DEFINITIONS OF THE ITEM
+D1 : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → ι ≃ κ → Prop
+  := fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) =>
+  ∀ (Z : Set ι), D2 v Z ↔ D2 w (⇑σ '' Z)
+D2 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Set ι → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) =>
+  ∃ (b : ℝ) (a : Fin d → ℝ),
+    (∀ (i : ι), 0 ≤ b + ∑ k : Fin d, a k * v i k) ∧ Z = {i : ι | b + ∑ k : Fin d, a k * v i k = 0}
+D3 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) => affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+D4 : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → ι ≃ κ → Prop
+  := fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) =>
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] ℝ × (Fin d → ℝ)) (k : ι → ℝ),
+    ∀ (i : ι), 0 < k i ∧ g (1, v i) = k i • (1, w (σ i))
+D5 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) =>
+  ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ),
+    D3 w →
+      ∀ (σ : ι ≃ κ), D1 v w σ → D4 v w σ
+
+
+=== ITEM I010
+PRINTED
+Let $d\ge4$. For each $N\ge d+15$ there is a projectively unique $d$-polytope with exactly $N$ vertices. For $d=4$ this is each $N\ge19$.
+
+THE SAME STATEMENT IN THE PAPER SOURCE
+\begin{theorem}\label{thm:every}
+Let $d\ge4$. For each $N\ge d+15$ there is a projectively unique $d$-polytope with exactly $N$ vertices. For $d=4$ this is each $N\ge19$.
+
+FORMAL
+∀ (d : ℕ),
+  4 ≤ d →
+    ∀ (N : ℕ),
+      d + 15 ≤ N →
+        ∃ (v : Fin N → Fin d → ℝ),
+          D3 v ∨ D5 v
+
+DEFINITIONS OF THE ITEM
+D1 : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → ι ≃ κ → Prop
+  := fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) =>
+  ∀ (Z : Set ι), D2 v Z ↔ D2 w (⇑σ '' Z)
+D2 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Set ι → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) =>
+  ∃ (b : ℝ) (a : Fin d → ℝ),
+    (∀ (i : ι), 0 ≤ b + ∑ k : Fin d, a k * v i k) ∧ Z = {i : ι | b + ∑ k : Fin d, a k * v i k = 0}
+D3 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) => affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+D4 : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → ι ≃ κ → Prop
+  := fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) =>
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] ℝ × (Fin d → ℝ)) (k : ι → ℝ),
+    ∀ (i : ι), 0 < k i ∧ g (1, v i) = k i • (1, w (σ i))
+D5 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) =>
+  ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ),
+    D3 w →
+      ∀ (σ : ι ≃ κ), D1 v w σ → D4 v w σ
+
+
+=== ITEM I011
+PRINTED
+Let $d\ge4$. For each $N\ge d+15$ there is a projectively unique $d$-polytope with exactly $N$ vertices. For $d=4$ this is each $N\ge19$.
+
+THE SAME STATEMENT IN THE PAPER SOURCE
+\begin{theorem}\label{thm:every}
+Let $d\ge4$. For each $N\ge d+15$ there is a projectively unique $d$-polytope with exactly $N$ vertices. For $d=4$ this is each $N\ge19$.
+
+FORMAL
+∀ (d : ℕ),
+  4 ≤ d →
+    ∀ (N : ℕ),
+      d + 15 ≤ N →
+        ∃ (v : Fin N → Fin d → ℝ),
+          D3 v ∧ D5 v
+
+DEFINITIONS OF THE ITEM
+D1 : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → ι ≃ κ → Prop
+  := fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) =>
+  ∀ (Z : Set ι), D2 v Z ↔ D2 w (⇑σ '' Z)
+D2 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Set ι → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) =>
+  ∃ (b : ℝ) (a : Fin d → ℝ),
+    (∀ (i : ι), 0 ≤ b + ∑ k : Fin d, a k * v i k) ∧ Z = {i : ι | b + ∑ k : Fin d, a k * v i k = 0}
+D3 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) => affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+D4 : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → ι ≃ κ → Prop
+  := fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) =>
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] ℝ × (Fin d → ℝ)) (k : ι → ℝ),
+    ∀ (i : ι), 0 < k i ∧ g (1, v i) = k i • (1, w (σ i))
+D5 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) =>
+  ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ),
+    D3 w →
+      ∀ (σ : ι ≃ κ), D1 v w σ → D4 v w σ
+

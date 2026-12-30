@@ -1,13 +1,13 @@
 # Verification guide: *Projective uniqueness and the number of convex polytopes*
 
-This guide includes revisions to Theorem 1.2, its facet version and display (7.2), and adds the results on 19 and 20 vertices. The entries for the revised statements use the Lean source. They were built, their axioms listed and their texts read again on 29 December 2026; Sections 4 and 5 record the fingerprints and the other checks. Release tags, compiled statements, axiom reports and measurements retained from `counting-polytopes-v1.1` describe that earlier release.
+This guide describes the release `counting-polytopes-v1.3` of 29 December 2026. Sections 4 and 5 have its fingerprints and the results of the checks. The table of measured memory and times in Section 5 is of the earlier release `counting-polytopes-v1.1`.
 
 See [`CORRESPONDENCE.md`](CountingPolytopes/CORRESPONDENCE.md) for the comparison with the printed text.
 
 What you must trust, and what you need not:
 
 - **Read these.** The statement of a theorem and the definitions that it uses. Lean cannot tell you if they say what the paper says. For the main theorems all of this
-  is in one file, `CountingPolytopes/Challenge.lean`, which imports Mathlib only. That file has Theorems 1.1 and 1.2. The other entries of Section 1 use the same definitions under the names of `Library/`, and further definitions; Section 3 prints them.
+  is in one file, `CountingPolytopes/Challenge.lean`, which imports Mathlib only. That file has Theorems 1.1 and 1.2. `AuditExtra/Challenge.lean` states the same two theorems a second time, with other definitions, and `AuditExtra/Solution.lean` proves them; you can read the form that you like better. The other entries of Section 1 use the same definitions under the names of `Library/`, and further definitions; Section 3 prints them.
 - **You need not read the proofs.** Lean checks them. Section 5 has the commands, and an independent comparison of `Challenge.lean` with `Solution.lean`.
 
 | Section | Content |
@@ -21,7 +21,7 @@ What you must trust, and what you need not:
 
 ## 1. The main theorems
 
-Each entry has the same eight parts: the informal statement, the Lean name, the exact Lean statement, the principal definitions in words, the axiom check, the hypotheses, the commit and the toolchain, and the commands. It also names the file with the hand proof. Updated entries flag the checks still to be done.
+Each entry has the same eight parts: the informal statement, the Lean name, the exact Lean statement, the principal definitions in words, the axiom check, the hypotheses, the commit and the toolchain, and the commands. It also names the file with the hand proof.
 
 ### 1.1 Theorem 1.1
 
@@ -90,7 +90,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed statement.
 
-**7. Commit and toolchain.** Release `counting-polytopes-v1.2` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `counting-polytopes-v1.3` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -147,7 +147,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed statement.
 
-**7. Commit and toolchain.** Release `counting-polytopes-v1.2`. See Section 4 for the toolchain and the fingerprints.
+**7. Commit and toolchain.** Release `counting-polytopes-v1.3`. See Section 4 for the toolchain and the fingerprints.
 
 **8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -207,7 +207,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed statement.
 
-**7. Commit and toolchain.** Release `counting-polytopes-v1.2` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `counting-polytopes-v1.3` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -233,8 +233,7 @@ lake env lean .lake/look.lean
 **3. Exact Lean statement**, printed by Lean:
 
 ```lean
-theorem CountingPolytopes.TypeBounds.display_1_2_printed (alon : UniquePolytopes.Remark13.Alon_Theorem_5_1) (d : ℕ)
-  (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) :
+theorem CountingPolytopes.TypeBounds.display_1_2_printed (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) :
   ∃ (N0 : ℕ),
     ∀ (N : ℕ),
       N0 ≤ N →
@@ -247,7 +246,6 @@ theorem CountingPolytopes.TypeBounds.display_1_2_printed (alon : UniquePolytopes
 The project definitions that the statement uses, with links to their Lean text in Section 3 (everything else is from Mathlib):
 
 - [`UniquePolytopes.Remark13.uniqueNumber`](#def-uniquepolytopes-remark13-uniquenumber): The number of the types without labels of the projectively unique polytopes.
-- [`UniquePolytopes.Remark13.Alon_Theorem_5_1`](#def-uniquepolytopes-remark13-alon-theorem-5-1): The statement of a published theorem, Alon 1986, Theorem 5.1: an upper bound for the number of the labelled types. It is assumed where it is used, and it is not proved here.
 - [`UniquePolytopes.Remark13.Types`](#def-uniquepolytopes-remark13-types): The types without labels of the `d`-polytopes with `N` vertices.
 - [`PU6.ProjectivelyUnique`](#def-pu6-projectivelyunique): A polytope is projectively unique when the projective transformations act transitively on its realizations with labelled vertices: for each polytope `w` and each isomorphism `σ` of the face lattices, a projective transformation carries `v i` to `w (σ i)` for all `i`.
 - [`UniquePolytopes.Remark13.Pol`](#def-uniquepolytopes-remark13-pol): The labelled `d`-polytopes with `N` vertices: the vertices are named by `0, .., N - 1`.
@@ -268,14 +266,14 @@ The project definitions that the statement uses, with links to their Lean text i
 
 **6. Hypotheses.**
 
-- **Published theorem, assumed and not proved here:** `alon : UniquePolytopes.Remark13.Alon_Theorem_5_1`. Source: N. Alon, The number of polytopes, configurations and real matroids, Mathematika 33 (1986), Theorem 5.1, in the form in which the paper cites it: for each fixed `d` and each `ε > 0` there are at most `N^((d² + ε)N)` labelled types of `d`-polytopes with `N` vertices, for all large `N`.
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
 - Conditions of the statement itself:
   - `4 ≤ d` (named `hd`)
   - `0 < ε` (named `hε`)
 
-The paper cites the same theorem of Alon for the right inequality. The left inequality does not need it: `CountingPolytopes.TypeBounds.lower` (`VERIFY-OTHER.md`) is the left inequality without a hypothesis.
+The paper cites a theorem of Alon for the right inequality: N. Alon, The number of polytopes, configurations and real matroids, Mathematika 33 (1986), Theorem 5.1. Lean does not assume it: `SignPatterns.alon` (`Library/SignPatterns/AlonBound.lean`) proves it in the form of the citation.
 
-**7. Commit and toolchain.** Release `counting-polytopes-v1.2` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `counting-polytopes-v1.3` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -366,7 +364,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed statement.
 
-**7. Commit and toolchain.** Release `counting-polytopes-v1.2` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `counting-polytopes-v1.3` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -461,7 +459,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed statement.
 
-**7. Commit and toolchain.** Release `counting-polytopes-v1.2` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `counting-polytopes-v1.3` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -527,7 +525,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed statement.
 
-**7. Commit and toolchain.** Release `counting-polytopes-v1.2` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `counting-polytopes-v1.3` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -598,7 +596,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed statement.
 
-**7. Commit and toolchain.** Release `counting-polytopes-v1.2` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `counting-polytopes-v1.3` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -634,16 +632,7 @@ lake env lean .lake/look.lean
 **3. Exact Lean statement**, printed by Lean:
 
 ```lean
-theorem CountingPolytopes.Labelled.types_upper (d : ℕ)
-  (alon :
-    ∀ (ε : ℝ),
-      0 < ε →
-        ∃ (N0 : ℕ),
-          ∀ (N : ℕ),
-            N0 ≤ N →
-              ↑(Nat.card (CountingPolytopes.Labelled.LabelledTypes d N fun (x : Fin N → Fin d → ℝ) ↦ True)) ≤
-                ↑N ^ ((↑d ^ 2 + ε) * ↑N))
-  (ε : ℝ) (hε : 0 < ε) :
+theorem CountingPolytopes.Labelled.types_upper (d : ℕ) (hd : 1 ≤ d) (ε : ℝ) (hε : 0 < ε) :
   ∃ (N0 : ℕ),
     ∀ (N : ℕ),
       N0 ≤ N →
@@ -672,13 +661,14 @@ The project definitions that the statement uses, with links to their Lean text i
 
 **6. Hypotheses.**
 
-- **Published theorem, assumed and not proved here:** `alon : ∀ (ε : ℝ), 0 < ε → ∃ (N0 : ℕ), ∀ (N : ℕ), N0 ≤ N → ↑(Nat.card (CountingPolytopes.Labelled.LabelledTypes d N fun (x : Fin N → Fin d → ℝ) ↦ True)) ≤ ↑N ^ ((↑d ^ 2 + ε) * ↑N)`. Source: N. Alon, The number of polytopes, configurations and real matroids, Mathematika 33 (1986), Theorem 5.1, in the form in which the paper cites it: for each fixed `d` and each `ε > 0` there are at most `N^((d² + ε)N)` labelled types of `d`-polytopes with `N` vertices, for all large `N`.
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
 - Conditions of the statement itself:
+  - `1 ≤ d` (named `hd`)
   - `0 < ε` (named `hε`)
 
-The printed proof uses the same theorem of Alon. Lean assumes it only for the given `d`.
+The printed proof uses the theorem of Alon (Mathematika 33 (1986), Theorem 5.1). Lean does not assume it: `CountingPolytopes.Labelled.alon_bound` is this bound for each `d ≥ 1`, with a proof in `Library/SignPatterns/`.
 
-**7. Commit and toolchain.** Release `counting-polytopes-v1.2` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `counting-polytopes-v1.3` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -759,7 +749,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed statement.
 
-**7. Commit and toolchain.** Release `counting-polytopes-v1.2` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `counting-polytopes-v1.3` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -828,7 +818,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed statement.
 
-**7. Commit and toolchain.** Release `counting-polytopes-v1.2` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `counting-polytopes-v1.3` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -895,7 +885,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed statement.
 
-**7. Commit and toolchain.** Release `counting-polytopes-v1.2` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `counting-polytopes-v1.3` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -964,7 +954,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed statement.
 
-**7. Commit and toolchain.** Release `counting-polytopes-v1.2` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `counting-polytopes-v1.3` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -1031,7 +1021,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed statement.
 
-**7. Commit and toolchain.** Release `counting-polytopes-v1.2` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `counting-polytopes-v1.3` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -1098,7 +1088,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed statement.
 
-**7. Commit and toolchain.** Release `counting-polytopes-v1.2` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `counting-polytopes-v1.3` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -1170,7 +1160,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed statement.
 
-**7. Commit and toolchain.** Release `counting-polytopes-v1.2` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `counting-polytopes-v1.3` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -1239,7 +1229,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed statement.
 
-**7. Commit and toolchain.** Release `counting-polytopes-v1.2` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `counting-polytopes-v1.3` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -1313,7 +1303,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed statement.
 
-**7. Commit and toolchain.** Release `counting-polytopes-v1.2` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `counting-polytopes-v1.3` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -1370,7 +1360,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed statement.
 
-**7. Commit and toolchain.** Release `counting-polytopes-v1.2` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `counting-polytopes-v1.3` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -1421,7 +1411,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed statement.
 
-**7. Commit and toolchain.** Release `counting-polytopes-v1.2` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `counting-polytopes-v1.3` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -1495,7 +1485,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed statement.
 
-**7. Commit and toolchain.** Release `counting-polytopes-v1.2` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `counting-polytopes-v1.3` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -1569,7 +1559,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed statement.
 
-**7. Commit and toolchain.** Release `counting-polytopes-v1.2` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `counting-polytopes-v1.3` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -1631,7 +1621,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed statement.
 
-**7. Commit and toolchain.** Release `counting-polytopes-v1.2` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `counting-polytopes-v1.3` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -1704,7 +1694,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. Some of the conditions above are additions of the Lean form; "Differences from the print" names them.
 
-**7. Commit and toolchain.** Release `counting-polytopes-v1.2` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `counting-polytopes-v1.3` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -1792,7 +1782,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. Some of the conditions above are additions of the Lean form; "Differences from the print" names them.
 
-**7. Commit and toolchain.** Release `counting-polytopes-v1.2` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `counting-polytopes-v1.3` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -1873,7 +1863,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. Some of the conditions above are additions of the Lean form; "Differences from the print" names them.
 
-**7. Commit and toolchain.** Release `counting-polytopes-v1.2` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `counting-polytopes-v1.3` of <https://github.com/latitude441/counting-polytopes-lean>; `git rev-parse 'counting-polytopes-v1.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh CountingPolytopes` builds everything and lists the axioms (Section 5). For this theorem alone, after the build:
 
@@ -2086,7 +2076,7 @@ Uses: [`CountingPolytopes.HubField.R55`](#def-countingpolytopes-hubfield-r55), [
 ### File `CountingPolytopes/Remarks/LabelledTypes.lean`
 
 <a id="def-countingpolytopes-labelled-faces"></a>
-**`CountingPolytopes.Labelled.faces`** (line 444). The labelled type of a polytope with the vertices `v 0, …, v (N-1)`: the set of the vertex sets of its faces.
+**`CountingPolytopes.Labelled.faces`** (line 447). The labelled type of a polytope with the vertices `v 0, …, v (N-1)`: the set of the vertex sets of its faces.
 
 ```lean
 def CountingPolytopes.Labelled.faces : {N d : ℕ} → (Fin N → Fin d → ℝ) → Set (Set (Fin N)) :=
@@ -2096,7 +2086,7 @@ fun {N d : ℕ} (v : Fin N → Fin d → ℝ) ↦ {Z : Set (Fin N) | PU6.IsFace 
 Uses: [`PU6.IsFace`](#def-pu6-isface).
 
 <a id="def-countingpolytopes-labelled-labelledtypes"></a>
-**`CountingPolytopes.Labelled.LabelledTypes`** (line 447). The labelled types of the `d`-polytopes with the vertex labels `0, …, N-1` and the property `P`.
+**`CountingPolytopes.Labelled.LabelledTypes`** (line 450). The labelled types of the `d`-polytopes with the vertex labels `0, …, N-1` and the property `P`.
 
 ```lean
 def CountingPolytopes.Labelled.LabelledTypes : (d N : ℕ) → ((Fin N → Fin d → ℝ) → Prop) → Type :=
@@ -2108,7 +2098,7 @@ fun (d N : ℕ) (P : (Fin N → Fin d → ℝ) → Prop) ↦
 Uses: [`CountingPolytopes.Labelled.faces`](#def-countingpolytopes-labelled-faces), [`PU6.IsPolytope`](#def-pu6-ispolytope).
 
 <a id="def-countingpolytopes-labelled-typesetoid"></a>
-**`CountingPolytopes.Labelled.typeSetoid`** (line 450). Combinatorial equivalence of `d`-polytopes with `N` vertices and the property `P`.
+**`CountingPolytopes.Labelled.typeSetoid`** (line 453). Combinatorial equivalence of `d`-polytopes with `N` vertices and the property `P`.
 
 ```lean
 def CountingPolytopes.Labelled.typeSetoid : (d N : ℕ) →
@@ -2121,7 +2111,7 @@ fun (d N : ℕ) (P : (Fin N → Fin d → ℝ) → Prop) ↦
 Uses: [`PU6.CombEquiv`](#def-pu6-combequiv), [`PU6.IsPolytope`](#def-pu6-ispolytope).
 
 <a id="def-countingpolytopes-labelled-types"></a>
-**`CountingPolytopes.Labelled.Types`** (line 455). The combinatorial types of the `d`-polytopes with `N` vertices and the property `P`.
+**`CountingPolytopes.Labelled.Types`** (line 458). The combinatorial types of the `d`-polytopes with `N` vertices and the property `P`.
 
 ```lean
 def CountingPolytopes.Labelled.Types : (d N : ℕ) → ((Fin N → Fin d → ℝ) → Prop) → Type :=
@@ -2904,7 +2894,7 @@ fun (N d : ℕ) ↦
 Uses: [`UniquePolytopes.Remark13.Types`](#def-uniquepolytopes-remark13-types), [`PU6.ProjectivelyUnique`](#def-pu6-projectivelyunique), [`UniquePolytopes.Remark13.Pol`](#def-uniquepolytopes-remark13-pol), [`UniquePolytopes.Remark13.typeSetoid`](#def-uniquepolytopes-remark13-typesetoid), [`PU6.IsPolytope`](#def-pu6-ispolytope).
 
 <a id="def-uniquepolytopes-remark13-alon-theorem-5-1"></a>
-**`UniquePolytopes.Remark13.Alon_Theorem_5_1`** (line 132). The statement of a published theorem, Alon 1986, Theorem 5.1: an upper bound for the number of the labelled types. It is assumed where it is used, and it is not proved here.
+**`UniquePolytopes.Remark13.Alon_Theorem_5_1`** (line 132). The statement of a published theorem, Alon 1986, Theorem 5.1: an upper bound for the number of the labelled types. `SignPatterns.alon` proves it. No theorem of `CLAIMS.tsv` assumes it; only the library theorem `UniquePolytopes.Remark13.remark_1_3_comparison` has it as an assumption.
 
 ```lean
 def UniquePolytopes.Remark13.Alon_Theorem_5_1 : Prop :=
@@ -3328,7 +3318,7 @@ def PT4.T21.F22 : List ℕ :=
 
 | What | Value |
 |---|---|
-| Release tag | `counting-polytopes-v1.2` |
+| Release tag | `counting-polytopes-v1.3` |
 | Lean toolchain | `leanprover/lean4:v4.36.0-rc1` |
 | Mathlib | `957aaac3eedba59f06dde6e25469a7a0c556097c` |
 | Address | <https://github.com/latitude441/counting-polytopes-lean> |
@@ -3347,48 +3337,46 @@ All packages, from `lake-manifest.json`:
 | batteries | `8e746d768c73b716c7d4bc07bd8e73f2a75bdb60` |
 | Cli | `34d2efffcb6dc8d5f3537cf6a7f88bfaa999ec49` |
 
-**Fingerprints.** The two directory fingerprints below are those of the present files. The tag `counting-polytopes-v1.1` identifies the earlier release only.
-
-1. From the checkout containing the revised statements, identify the commit.
+**Fingerprints.** After `git checkout counting-polytopes-v1.3`:
 
 ```bash
 git rev-parse 'HEAD^{commit}'
+for f in check.sh lakefile.toml lake-manifest.json lean-toolchain Library CountingPolytopes AuditExtra; do echo "$(git rev-parse "HEAD:$f")  $f"; done
 ```
 
-2. Record the Git object IDs of the files and directories below. The file IDs shown are from the earlier release and should be checked again.
-
-```bash
-for f in check.sh lakefile.toml lake-manifest.json lean-toolchain Library CountingPolytopes; do echo "$(git rev-parse "HEAD:$f")  $f"; done
-```
+The second command must print these lines:
 
 ```text
 ffe10d0dd100325fb4e1b670351066e2f9a891b8  check.sh
-ec81f6784605ab1b2d41fd0c9d541189c3f8901a  lakefile.toml
+20721af1261cb08ee88eb7d0604657ff4f61ff54  lakefile.toml
 39993ff45149b9fdbcfec00f2ea0564ba5b5690c  lake-manifest.json
 2afd38716ad6182657562d3dac3c98461c1385f2  lean-toolchain
-dabe7c63ed092fd84a449cd11fd038efc47fb3a0  Library
-692af2cf7968da53a9dc88740ec1baa90586010c  CountingPolytopes
+0f2162864f7bbf385cb3f09be436aff7649e0895  Library
+ccf9a142157d1226aff702ba218422b06b774ab2  CountingPolytopes
+ab34c0e45b1a4b3c047ea716bfc1c8041bf4b4a3  AuditExtra
 ```
 
-These directory IDs cover `Library/Nineteen`, `Library/Twenty` and the revised statements and proofs. Only the commit ID also covers the guides and licences.
+They cover every Lean file. Only the commit also covers the guides and licences; this file cannot contain it.
 
 ## 5. How to repeat the check
 
-You need Linux or macOS, `git`, `curl` and `bash`. See the measurements for the earlier release below. The first two lines install [elan](https://github.com/leanprover/elan), which fetches the Lean version that `lean-toolchain` names; leave them out if you have it. The comparison program below also needs Linux and `bwrap` (package `bubblewrap`).
+You need Linux or macOS, `git`, `curl` and `bash`. The first two lines install [elan](https://github.com/leanprover/elan), which fetches the Lean version that `lean-toolchain` names; leave them out if you have it. The comparison program below also needs Linux and `bwrap` (package `bubblewrap`).
 
 ```bash
 curl -sSf https://elan.lean-lang.org/elan-init.sh | sh -s -- -y
 . "$HOME/.elan/env"
-# Run from the root of the checkout containing the revised sources.
+git clone https://github.com/latitude441/counting-polytopes-lean
+cd counting-polytopes-lean
+git checkout counting-polytopes-v1.3
 lake exe cache get                          # compiled Mathlib
 LEAN_NUM_THREADS=4 bash check.sh CountingPolytopes
 ```
 
-The committed `CountingPolytopes/AXIOMS.txt` lists 261 theorems with the three standard axioms only; it was written on 29 December 2026 by `bash check.sh CountingPolytopes --write`.
+The committed `CountingPolytopes/AXIOMS.txt` lists 263 theorems with the three standard axioms only; it was written on 29 December 2026 by `bash check.sh CountingPolytopes --write`, on the files of this release.
 
-A successful comparison ends with `CHECK PASS: CountingPolytopes`. Read the statements and compare them with the paper separately.
+A successful check ends with `CHECK PASS: CountingPolytopes`. Read the statements and compare them with the paper separately.
 
-**Earlier measurements.** These figures describe `counting-polytopes-v1.1`. On 29 December 2026 the check of the present files took about 17 minutes with 8 threads on another rented server; its memory was not measured.
+**Earlier measurements.** These figures describe `counting-polytopes-v1.1`. On 29 December 2026 the check of `counting-polytopes-v1.2` took about 17 minutes with 8 threads on another rented server. The time and the memory for the present files were not measured.
 
 | What | Measured |
 |---|---|
@@ -3442,15 +3430,15 @@ unset LEAN_PATH
 lake comparator --config .lake/compare/comparator.json --challenge-from-export .lake/compare/VerifyChallenge.ndjson --solution-from-export .lake/compare/Solution.ndjson
 ```
 
-**The run of 29 December 2026.** On the present files the program accepted the solutions of Theorems 1.1 and 1.2 and ended with `Your solution is okay!`. It ran in a container with `--inadvisably-no-sandbox`.
+**The run of 29 December 2026.** On the present files the program accepted the solutions of Theorems 1.1 and 1.2 and ended with `Your solution is okay!`. It ran in a container, once with `--inadvisably-no-sandbox` and once with the sandbox on (see point 3 below). As a test we put the statement of Theorem 1.1 in the place of that of Theorem 1.2 in the challenge. The program refused this: `Challenge and solution theorem statement do not match`. The second pair of statements was compared in the same way, with `AuditExtra.Challenge` and `AuditExtra.Solution` in the place of the two modules, and the program accepted it.
 
 **In a container.** The program judges the files inside a sandbox, for which it needs `bwrap` (Ubuntu and Debian: `apt-get install bubblewrap`). In a container, for example on a rented machine, `bwrap` often cannot start; ours said `bwrap: Creating new namespace failed: Operation not permitted`, also for root. You then have three ways:
 
 1. Run the step on a Linux machine or a virtual machine that is not a container. Only the two exported files and the clone with its settings are needed there.
 2. Start the container with the right to make namespaces. With Docker this is `--privileged`, or `--cap-add SYS_ADMIN --security-opt seccomp=unconfined`. We did not test this.
-3. Add `--inadvisably-no-sandbox` to the last line. Lean then prints `WARNING: Sandbox disabled, this run is not trustworthy.` The sandbox protects the verdict against files that attack the program while it runs. So this way is good enough only if you have compared the hashes of Section 4 and do not suspect such an attack. We used this way.
+3. Add `--inadvisably-no-sandbox` to the last line. Lean then prints `WARNING: Sandbox disabled, this run is not trustworthy.` The sandbox protects the verdict against files that attack the program while it runs. So this way is good enough only if you have compared the hashes of Section 4 and do not suspect such an attack. We used this way for `counting-polytopes-v1.2` and earlier. For the present files we also ran the program with the sandbox on. `bwrap` could not mount a new `/proc` in the container. So the variable `COMPARATOR_BWRAP` named a small script that starts `bwrap` with the options of Lean, but with a read-only view of a private `/proc`.
 
-**Optional: two other checkers.** The Lean toolchain also brings `nanoda_bin`, a checker for Lean proofs written in Rust, and `con-leche`, another one. They do not use the kernel of Lean. After the export above, these lines give them the same exported proof. They need no sandbox and no `bwrap`:
+**Optional: the other checkers.** The Lean toolchain also brings `nanoda_bin`, a checker for Lean proofs written in Rust, and the checkers `lean4lean`, `con-leche` and `con-ron`. `leanchecker-paranoid` is a form of the kernel of Lean. After the export above, these lines give them the same exported proof. They need no sandbox and no `bwrap`:
 
 ```bash
 cat > .lake/compare/nanoda.json <<'EOF'
@@ -3459,10 +3447,27 @@ cat > .lake/compare/nanoda.json <<'EOF'
  "nat_extension": true, "string_extension": true, "num_threads": 4, "print_success_message": true}
 EOF
 "$BIN/nanoda_bin" .lake/compare/nanoda.json; echo "exit $?"
+"$BIN/lean4lean" --import .lake/compare/Solution.ndjson; echo "exit $?"
 "$BIN/con-leche" --jobs=4 .lake/compare/Solution.ndjson; echo "exit $?"
+"$BIN/con-ron" --jobs=4 .lake/compare/Solution.ndjson; echo "exit $?"
+"$BIN/leanchecker-paranoid" --silent --from-export .lake/compare/Solution.ndjson; echo "exit $?"
 ```
 
-**The runs of 29 December 2026.** On the present files `nanoda_bin` ended with `exit 0` and wrote `Checked 57159 declarations with no typechecker errors`; the note on one pretty printer error is about printing. `con-leche` did **not** finish: after 8 minutes it stopped with `exit 3` and `internal error: fuel exhausted: defeq loop` at a lemma of `PT4.R19` in the work on nineteen vertices. This is a limit inside `con-leche`; it is neither an acceptance nor a counterexample, and the proofs of Theorems 1.1 and 1.2 have no verdict from it. For `counting-polytopes-v1.1` it accepted 52254 declarations. Both programs check the proofs of Theorems 1.1 and 1.2 only, with everything these use. They do not compare the statements with `Challenge.lean`; the comparison program does that. As a test on 28 December 2026 we gave both a file with a proof of `False` that was added without the kernel; both refused it.
+**The runs of 29 December 2026.** On the present files all of them accept the exported proof of Theorems 1.1 and 1.2 and end with `exit 0`:
+
+| Program | Declarations checked |
+|---|---|
+| `nanoda_bin` | 57162 |
+| `lean4lean` | 55124 |
+| `con-leche` | 55123 |
+| `con-ron` | 55123 |
+| `leanchecker-paranoid` | it prints no number |
+
+The programs count in different ways. `nanoda_bin` notes one pretty printer error; this is about printing. The runs took from 37 to 74 minutes, all at the same time on a busy server.
+
+In `counting-polytopes-v1.2`, `lean4lean`, `con-leche` and `con-ron` accepted Theorem 1.1 when it was exported alone, but they stopped in the proof of Theorem 1.2, at the table lemma `PT4.R19.A.c443`. The messages were `(kernel) deterministic timeout` and `internal error: fuel exhausted: defeq loop`. The cause was a fixed limit inside these programs, not the load of the machine, and 12 declarations depended on this lemma. The two kernels of Lean and `nanoda_bin` accepted it. In the present files the lemma is split into `c443a` and `c443` (`Library/Nineteen/MainTree14.lean`), and no program stops there.
+
+These programs check the proofs of Theorems 1.1 and 1.2 with everything that these use. They do not compare the statements with `Challenge.lean`; the comparison program does that. `nanoda_bin` also accepts the proofs of all 263 theorems of `AXIOMS.txt` together (81959 declarations). As a test on 28 December 2026 we gave `nanoda_bin` and `con-leche` a file with a proof of `False` that was added without the kernel; both refused it.
 
 **Optional: run the kernel again on the compiled files.**
 
@@ -3473,7 +3478,7 @@ lake env bash -c '
   echo "END: $(wc -l < .lake/modules.txt) modules"'
 ```
 
-The command prints nothing until its end. On 29 December 2026 it ran on the present files: 362 modules, none refused, 24 minutes with four processes. The module list leaves out `CountingPolytopes.Remarks`, which has only imports, because `leanchecker` takes with a name also the modules in the folder of the same name; a copy of it under another name, as below, was not refused. The module `Library.TwentyOne.RunC` alone needs about 17 GB of memory. With less memory, use a smaller number after `-P`.
+The command prints nothing until its end. On 29 December 2026 it ran on the present files and on the four files of `AuditExtra/`: 372 modules, none refused, 13 minutes with 24 processes. The module list leaves out `CountingPolytopes.Remarks`, which has only imports, because `leanchecker` takes with a name also the modules in the folder of the same name; a copy of it under another name, as below, was not refused. The module `Library.TwentyOne.RunC` alone needs about 17 GB of memory. With less memory, use a smaller number after `-P`.
 
 For `CountingPolytopes.Remarks`, copy the file under another name and check the copy. The last line must be `exit 0`:
 
@@ -3490,9 +3495,9 @@ This is the same kernel, not an independent one. It finds a file in which someth
 
 **No program checks the meaning.** Lean shows that the statements above follow from the definitions above. Whether they say what the paper says is a question for a reader. `CORRESPONDENCE.md` and `SpecificationAudit.md` are our answer; they are not a proof. `WhatTheStatementsMean.md` says in words what each main statement means.
 
-**Who wrote and who compared.** AI systems wrote the formal statements, the formal proofs and the hand proofs in the comments. A line "Reader verdict" or "Reader verdicts" gives the result of a comparison of the Lean text with the printed text by another AI system: SAME or FAITHFUL (the Lean statement says the same), STRONGER, WEAKER or DIFFERENT. For twelve theorems on Section 1 and Table 1.1 there is a second reading, with everything that the reader had, in `CountingPolytopes/Readings/`. None of this is a check by a person, and no human auditor has compared the statements. For the main theorems, please compare Section 1 with the paper yourself. The revised statements were read again on 29 December 2026 by other AI systems.
+**Who wrote and who compared.** AI systems wrote the formal statements, the formal proofs and the hand proofs in the comments. A line "Reader verdict" or "Reader verdicts" gives the result of a comparison of the Lean text with the printed text by another AI system: SAME or FAITHFUL (the Lean statement says the same), STRONGER, WEAKER or DIFFERENT. For twelve theorems on Section 1 and Table 1.1 there is a second reading, with everything that the reader had, in `CountingPolytopes/Readings/`. For Theorems 1.1 and 1.2 the folder `CountingPolytopes/Readings/MainTheorems/` has a blind reading by two AI systems of different makers. For the thirteen statements that are new or changed in `counting-polytopes-v1.3` the folder `CountingPolytopes/Readings/ChangedStatements/` has a blind reading by one AI system. None of this is a check by a person, and no human auditor has compared the statements. For the main theorems, please compare Section 1 with the paper yourself.
 
-**Published theorems that are assumed.** The bound of Alon (1986, Theorem 5.1) is assumed in the upper bounds of display (1.2), of Table 1.1, of Proposition 5.6 (c) and of the display in Section 10, and in the statement on the order `N log N`. The bound of Padrol, Philippe and Santos (2024, Theorem 1.1) is assumed in the first row of Table 1.1 and in the comparison with the published lower bound; the paper cites it there. If one of them were false, these statements would show nothing. All other statements, among them Theorems 1.1, 1.2, 4.1, 5.7, 5.9, 5.11 and 6.2 and Remark 1.3, do not use them.
+**Published theorems.** No theorem of `CLAIMS.tsv` assumes a published theorem. The paper cites the bound of Alon (1986, Theorem 5.1) for the upper bounds of display (1.2), of Table 1.1, of Proposition 5.6 (c) and of the display in Section 10, and for the order `N log N`; `SignPatterns.alon` proves it in the form of the citation. The paper cites the bound of Padrol, Philippe and Santos (2024, Theorem 1.1) for the first row of Table 1.1 and for the comparison with the published lower bound; `CountingPolytopes.TypeBounds.published_lower` proves the inequality. The two proofs are not those of the authors, and Lean does not check that the two bounds are stated here as in the articles.
 
 **Printed text without a Lean statement.** The sentences on published results and on the history are citations, and Lean does not state them. The steps inside a printed proof have an entry only if `CLAIMS.tsv` lists them. We do not say that the list is complete for text without a number. The open questions of Section 10 are not claims. The last section of `CORRESPONDENCE.md` names five parts of the paper without a Lean theorem of their own, among them Tables B.3 and B.4 and the count in Section 10 for disjoint sets of facets.
 
@@ -3504,4 +3509,4 @@ This is the same kernel, not an independent one. It finds a file in which someth
 
 **Computations.** The paper has finite computations with polynomials and intervals. In Lean the kernel checks them inside the proofs. The programs in the ancillary files of the paper are not used here.
 
-**What the check of the proofs trusts.** The kernel of Lean, the three standard axioms, Mathlib's definitions, and the compiled Mathlib files that `lake exe cache get` downloads. To remove the last point, build Mathlib yourself (`lake build` without the cache step; this takes hours). The earlier kernel and independent checker results apply to the previous release. The revised proofs still need verification.
+**What the check of the proofs trusts.** The kernel of Lean, the three standard axioms, Mathlib's definitions, and the compiled Mathlib files that `lake exe cache get` downloads. To remove the last point, build Mathlib yourself (`lake build` without the cache step; this takes hours).

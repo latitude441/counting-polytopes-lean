@@ -10,7 +10,7 @@ import CountingPolytopes.Remarks.TableBounds
 The hand proof and the fidelity statement are in the comment before the theorem.
 
 Reader verdict:
-- `CountingPolytopes.TypeBounds.display_1_2_printed`: SAME, Section 1, display (1.2): Both inequalities with the printed constants. The theorem of Alon is a named hypothesis of the whole statement, so here the first inequality is also conditional on it; the paper uses it only for the second one.
+- `CountingPolytopes.TypeBounds.display_1_2_printed`: SAME, Section 1, display (1.2): Both inequalities with the printed constants. When this verdict was given, the theorem of Alon was a named hypothesis of the whole statement; it is now proved (`SignPatterns.alon`), and nothing else in the statement changed.
 A separate reader read the Lean statements and their definitions alone, without the proofs, and then compared them with the printed text.
 -/
 
@@ -35,15 +35,13 @@ Fidelity.
 * u(d,N) is `uniqueNumber N d`: the number of the classes, under isomorphism of face lattices, of the families of N points of ℝ^d that are the vertices of a
   d-polytope (affine span ℝ^d, convex position), where the class has a projectively unique member.
 * "For all large N" is `∃ N0, ∀ N ≥ N0`; N0 depends on d and ε. The powers are real powers of the real number N, and d² - 1 is computed in ℝ.
-* The right half uses the published bound of Alon (N. Alon, The number of polytopes, configurations and real matroids, Mathematika 33 (1986), Theorem 5.1) as the
-  named hypothesis `Alon_Theorem_5_1` (at most N^{(d²+ε)N} labelled types for d ≥ 4, ε > 0 and large N). The print cites the same theorem. The left half does not
-  use it, but in this theorem the hypothesis stands before both halves; the left half without it is `lower`.
+* The right half uses the bound of Alon (N. Alon, The number of polytopes, configurations and real matroids, Mathematika 33 (1986), Theorem 5.1: at most N^{(d²+ε)N}
+  labelled types for d ≥ 4, ε > 0 and large N), as the print does. The library proves this bound (`SignPatterns.alon`), so the theorem has no hypothesis.
 * There is no other difference from the printed display. -/
-theorem display_1_2_printed (alon : Alon_Theorem_5_1) (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) : ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N →
+theorem display_1_2_printed (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) : ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N →
     (N : ℝ) ^ (((d : ℝ) * (((d / 2 : ℕ) : ℝ) - 1) - ε) * N) ≤ uniqueNumber N d ∧
       (uniqueNumber N d : ℝ) ≤ (N : ℝ) ^ (((d : ℝ) ^ 2 - 1 + ε) * N) := by
-  obtain ⟨-, ⟨N1, h1⟩, h3⟩ := CountingPolytopes.TableBounds.bounds d hd ε hε
-  obtain ⟨N2, h2⟩ := h3 alon
+  obtain ⟨-, ⟨N1, h1⟩, ⟨N2, h2⟩⟩ := CountingPolytopes.TableBounds.bounds d hd ε hε
   exact ⟨max N1 N2, fun N hN => ⟨h1 N ((le_max_left _ _).trans hN),
     le_trans (by exact_mod_cast unique_le N d) (h2 N ((le_max_right _ _).trans hN))⟩⟩
 

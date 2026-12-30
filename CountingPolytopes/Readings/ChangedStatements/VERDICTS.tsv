@@ -1,0 +1,39 @@
+item	text	verdict	reason	extra
+S01	P05	MATCH	Number of labelled face systems at most N^((d^2+eps)N) for each eps>0 and all large N, d fixed.	wider range of d: d>=1
+S02	P10	MISMATCH	Clause (d), first inequality: the lower bound N^((d([d/2]-1)-eps)N) is stated for the number of all types (D10), not for u(d,N) (D11). All other clauses agree.	
+S03	P01	MATCH	beta_d is the limsup of log u/(N log N) and is at most d^2-1.	wider range of d: d>=1
+S04	P12	MATCH	All 24 numbers agree; rows 1 and 3 bound all types, row 2 bounds the projectively unique types; signs of eps agree.	
+S05	P05	MISMATCH	The condition eps>0 is missing: the bound is stated for every real eps, zero and negative included, which is stronger than the print.	wider range of d: d>=1
+S06	P07	MISMATCH	Quantifiers on N: for each N0 there is some N>=N0 (infinitely many N), in the place of all large N; weaker than the print.	wider range of d: d>=1
+S07	P03	MATCH	Labelled types: at least (N!)^(d-2-delta) for each delta>0 and all large N, d>3 fixed; this is the o(1) form.	
+S08	P12	MATCH	All 24 numbers agree; row 1 and row 3 for all types, row 2 for the projectively unique types; separate thresholds have the same meaning.	
+S09	P10	MATCH	(a), (b), (c) and (d) in the named form are all there: lower bound on u, u at most all types, all types at most N^((d^2+eps)N).	
+S10	P11	MATCH	(a) as d<e(d)+3, (b) 1 and 4, (c) labelled at most types times N!, (d) lower bound with d-3 for the types without labels.	part (c) for all d and N
+S11	P08	MATCH	(d-1)(d+1)=d^2-1; all types without labels, d>=1, eps>0, all large N.	
+S12	P08	MATCH	All types without labels at most N^((d^2-1+eps)N), d>=1, eps>0, all large N.	
+S13	P04	MATCH	Three bounds with d-3 (all types), d([d/2]-1) (projectively unique types) and d^2-1 (all types), signs of eps as printed.	
+S14	P13	MISMATCH	Order of the quantifiers: one N0 is chosen before eps and serves all eps>0; in the print the threshold may depend on eps. Stronger than the print.	
+S15	P06	MATCH	Upper and lower bounds with positive constants for log u against N log N, all large N, d>=4.	additional conclusion: the same order for the number of all types
+S16	P02	MISMATCH	The definition of alpha_d (D11) is a limsup, not a liminf; so the lower bound is for the limsup only and the statement says nothing on the liminf.	
+S17	P10	MATCH	(a), (b), (c) and (d) in the named form are all there: lower bound on u, u at most all types, all types at most N^((d^2+eps)N).	
+S18	P07	MATCH	u(d,N) at most N^((d^2-1+eps)N) for each eps>0 and all large N.	wider range of d: d>=1
+S19	P09	MATCH	Both inequalities for u(d,N) with the printed exponents, d>=4, eps>0, all large N.	
+S20	P02	MATCH	alpha_d is the liminf, beta_d the limsup of log u/(N log N); the three inequalities for d>=4.	
+S21	P12	MISMATCH	Definition of the table (D12): the entry of the second row for d=9 is 28; the print has 27.	
+S22	P01	MISMATCH	Definition of the quotient (D10): log u is divided by N only; the print divides by N log N.	wider range of d: d>=1
+S23	P02	MATCH	liminf and limsup of log u/(N log N); the three inequalities (membership in the closed interval gives two), d>=4.	
+S24	P06	MISMATCH	For log u only the upper bound O(N log N) is stated; the lower bound with a positive constant is missing (Theta is stated only for all types).	additional conclusion on all types
+S25	P03	MATCH	Labelled types: at least (N!)^(d-(2+delta)) for each delta>0 and all large N, d>=4; this is the o(1) form.	
+S26	P11	MATCH	(a), (b), (c) labelled at most N! times types, (d) lower bound with d-3 for the types without labels.	part (c) for all d and N
+S27	P04	MISMATCH	Second row: the constant is d(d/2-1) with the real quotient d/2; the floor is missing, so for odd d the constant is larger than the printed one.	
+S28	P06	MATCH	log u is Theta(N log N) for each d>=4.	additional conclusion: the same order for the number of all types
+S29	P05	MATCH	"Not greater" is the printed "at most"; exponent N(eps+d^2), eps>0, all large N, labelled types.	wider range of d: d>=1
+S30	P09	MATCH	Both inequalities for u(d,N) with the printed exponents; separate thresholds have the same meaning.	
+S31	P13	MATCH	Both inequalities for u(d,N), the upper one with the meant constant d^2; N0 after eps.	
+S32	P03	MISMATCH	The counted objects are the types without labels (classes under vertex bijections), not the labelled types.	
+S33	P08	MISMATCH	Definition of the polytopes (D1): the condition that the points span R^d is missing, so polytopes of dimension less than d are counted also; the objects are not d-polytopes.	
+S34	P07	MATCH	N<N0 or the bound: this is the bound for all N>=N0; exponent d^2-1+eps.	wider range of d: d>=1
+S35	P04	MATCH	Three bounds with d-3 (all types), d([d/2]-1) with the floor (projectively unique types) and d^2-1 (all types); separate thresholds have the same meaning.	
+S36	P07	MISMATCH	Definition of a face (D2): the condition that the affine function is non-negative on all vertices is missing, so each section by a hyperplane counts as a face; equivalence and projective uniqueness are then not the printed ones.	wider range of d: d>=1
+S37	P11	MISMATCH	Clause (c) is reversed: types at most N! times labelled types, in the place of labelled types at most N! times types.	
+S38	P09	MISMATCH	First inequality: the exponent has +eps, the print has -eps; stronger than the print.	

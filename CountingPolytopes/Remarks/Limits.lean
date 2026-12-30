@@ -17,14 +17,14 @@ Upper half. Let z > d²-1 be real. By the right half of (1.2) with ε = z - (d²
 === STATEMENTS AND FIDELITY
 Reader verdicts:
 - `CountingPolytopes.Limits.alpha_lower`: SAME, Section 10, the first inequality: d >= 4, no hypothesis.
-- `CountingPolytopes.Limits.limits`: SAME, Section 10, the whole display: All three inequalities for d >= 4, relative to the theorem of Alon as the paper quotes it; only the last inequality needs it.
+- `CountingPolytopes.Limits.limits`: SAME, Section 10, the whole display: All three inequalities for d >= 4. When this verdict was given, the theorem of Alon was a named hypothesis, for the last inequality only; it is now proved (`SignPatterns.labelled_upper`), and nothing else in the statement changed.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 Printed: "Let α_d and β_d be the lower and the upper limit of log u(d,N)/(N log N) for N→∞. By (1.2), d(⌊d/2⌋-1) ≤ α_d ≤ β_d ≤ d²-1 (d≥4)."
 * typeCount d N : the number u(d,N) of the types without labels of the projectively unique d-polytopes with N vertices.
 * ratio d N : log u(d,N)/(N log N), as an element of the extended real line, so that both limits exist without a further condition.
 * alpha d, beta d : the lower and the upper limit.
 * alpha_lower : the first inequality, with no hypothesis.
-* limits : the three inequalities. The right one has the named hypothesis Alon_Theorem_5_1 d (N. Alon, The number of polytopes, configurations and real matroids, Mathematika 33 (1986), Theorem 5.1), as (1.2) has in the paper. It is the hypothesis of `Labelled.types_upper`, word for word. The source was not read again for this file.
+* limits : the three inequalities, with no hypothesis. The right one comes from `Labelled.unique_types_upper`, which uses the theorem of Alon (Mathematika 33 (1986), Theorem 5.1) as (1.2) does in the paper; the library proves this theorem.
 -/
 
 open Filter Topology
@@ -43,11 +43,6 @@ noncomputable def ratio (d N : ℕ) : EReal := ((Real.log (typeCount d N) / (N *
 noncomputable def alpha (d : ℕ) : EReal := liminf (ratio d) atTop
 /-- The upper limit. -/
 noncomputable def beta (d : ℕ) : EReal := limsup (ratio d) atTop
-
-/-- N. Alon, The number of polytopes, configurations and real matroids, Mathematika 33 (1986), Theorem 5.1: for each `ε > 0` and all large `N` there are at most
-`N^((d² + ε) N)` labelled types of `d`-polytopes with `N` vertices. -/
-def Alon_Theorem_5_1 (d : ℕ) : Prop :=
-  ∀ ε : ℝ, 0 < ε → ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (Nat.card (LabelledTypes d N fun _ => True) : ℝ) ≤ (N : ℝ) ^ (((d : ℝ) ^ 2 + ε) * N)
 
 theorem denom_pos {N : ℕ} (h : 2 ≤ N) : 0 < (N : ℝ) * Real.log N := by
   have h1 : (1 : ℝ) < N := by exact_mod_cast h
@@ -83,11 +78,11 @@ theorem alpha_lower (d : ℕ) (hd : 4 ≤ d) : (((d : ℝ) * (((d / 2 : ℕ) : �
   have := Real.log_le_log (Real.rpow_pos_of_pos p _) h3
   rw [Real.log_rpow p] at this; linarith
 
-/-- **`β_d ≤ d² - 1`**, with the theorem of Alon as a hypothesis. -/
-theorem beta_upper (d : ℕ) (hd : 1 ≤ d) (alon : Alon_Theorem_5_1 d) : beta d ≤ (((d : ℝ) ^ 2 - 1 : ℝ) : EReal) := by
+/-- **`β_d ≤ d² - 1`** -/
+theorem beta_upper (d : ℕ) (hd : 1 ≤ d) : beta d ≤ (((d : ℝ) ^ 2 - 1 : ℝ) : EReal) := by
   refine EReal.le_of_forall_lt_iff_le.1 fun z hz => ?_
   have hz' := EReal.coe_lt_coe_iff.1 hz
-  obtain ⟨N0, h⟩ := unique_types_upper d alon _ (sub_pos.2 hz')
+  obtain ⟨N0, h⟩ := unique_types_upper d hd _ (sub_pos.2 hz')
   refine limsup_le_of_le (by isBoundedDefault) ?_
   filter_upwards [eventually_ge_atTop N0, eventually_ge_atTop 2] with N h1 h2
   have h3 := h N h1
@@ -103,8 +98,8 @@ theorem beta_upper (d : ℕ) (hd : 1 ≤ d) (alon : Alon_Theorem_5_1 d) : beta d
   rw [Real.log_rpow (by linarith)] at this; linarith
 
 /-- **Section 10.** `d(⌊d/2⌋ - 1) ≤ α_d ≤ β_d ≤ d² - 1` for `d ≥ 4`. -/
-theorem limits (d : ℕ) (hd : 4 ≤ d) (alon : Alon_Theorem_5_1 d) :
+theorem limits (d : ℕ) (hd : 4 ≤ d) :
     (((d : ℝ) * (((d / 2 : ℕ) : ℝ) - 1) : ℝ) : EReal) ≤ alpha d ∧ alpha d ≤ beta d ∧ beta d ≤ (((d : ℝ) ^ 2 - 1 : ℝ) : EReal) :=
-  ⟨alpha_lower d hd, liminf_le_limsup, beta_upper d (by omega) alon⟩
+  ⟨alpha_lower d hd, liminf_le_limsup, beta_upper d (by omega)⟩
 
 end CountingPolytopes.Limits

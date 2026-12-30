@@ -39,7 +39,7 @@ Theorem 1.2, Remark 1.3 and Propositions 7.3, 9.10 and 9.11 are for each `N` fro
 
 `⌊d/2⌋` is the integer part of `d/2`, `k = ⌊d/2⌋`, and `log` is the natural logarithm. "None" in the last column means that the Lean theorem has no published result as a hypothesis.
 
-If a row does not say otherwise, `d ≥ 4` and `ε > 0` are fixed, a bound with `N` in it holds for all sufficiently large `N` (Section 1), and `c` is a constant that the theorem says exists. Proposition 5.6 (a) is for each `d` and `N`, and Proposition 5.6 (c) is for each `d` for which the bound of Alon is assumed.
+If a row does not say otherwise, `d ≥ 4` and `ε > 0` are fixed, a bound with `N` in it holds for all sufficiently large `N` (Section 1), and `c` is a constant that the theorem says exists. Proposition 5.6 (a) is for each `d` and `N`, and Proposition 5.6 (c) is for each `d ≥ 1`.
 
 | In the paper | Lean name | What it says | Assumption |
 |---|---|---|---|
@@ -47,9 +47,9 @@ If a row does not say otherwise, `d ≥ 4` and `ε > 0` are fixed, a bound with 
 | Theorem 1.2 | `CountingPolytopes.Solution.theorem_1_2`, `CountingPolytopes.VertexNumbers.every_number` | For each `d ≥ 4` and `N ≥ d + 15` there is a projectively unique `d`-polytope with exactly `N` vertices. In dimension four this covers every `N ≥ 19`. | none |
 | Remark 1.3 | `CountingPolytopes.AllVertexNumbers.remark_1_3` | For `d ≥ 76` this is true for each `N ≥ d + 1`. | none |
 | Display (1.1) | the theorems for Theorems 5.9 and 5.11, and `CountingPolytopes.MovingVertices.not_unique` | The two bounds with a second term, for the projectively unique types and for the simplicial types. For `N > d + 2` no simplicial polytope is projectively unique. | none |
-| Display (1.2) | `CountingPolytopes.TypeBounds.display_1_2_printed`, `CountingPolytopes.TypeBounds.lower` | For large `N` the number `u(d,N)` is between `N^((d(⌊d/2⌋-1)-ε)N)` and `N^((d²-1+ε)N)`. | Alon. In `display_1_2_printed` this assumption stands before both bounds, but only the upper one needs it; `lower` is the lower bound with no assumption. |
+| Display (1.2) | `CountingPolytopes.TypeBounds.display_1_2_printed`, `CountingPolytopes.TypeBounds.lower` | For large `N` the number `u(d,N)` is between `N^((d(⌊d/2⌋-1)-ε)N)` and `N^((d²-1+ε)N)`. | none |
 | Theorem 4.1 | `CountingPolytopes.thm_rigid_even`, `CountingPolytopes.thm_rigid_odd` | Let `d ≥ 4`, and let `n ≥ 55` be the number of vertices of each polygon in the construction, with `n` not divisible by 3. The points that the construction makes from admissible vectors (Definition 3.2) are the vertices of a polytope, and it is projectively unique. The first theorem is for even `d`, the second one for odd `d`. | none |
-| Proposition 5.6 | `CountingPolytopes.Labelled.labelled_of_type`, `labelled_lower`, `types_upper` | (a) A type with `N` vertices has at least `N!/N^d` labelled types. (b) There are at least `N^((d(⌊d/2⌋-1)+1-ε)N)` labelled types of projectively unique polytopes. (c) There are at most `N^((d²-1+ε)N)` types of `d`-polytopes. | Alon, for (c) only |
+| Proposition 5.6 | `CountingPolytopes.Labelled.labelled_of_type`, `labelled_lower`, `types_upper` | (a) A type with `N` vertices has at least `N!/N^d` labelled types. (b) There are at least `N^((d(⌊d/2⌋-1)+1-ε)N)` labelled types of projectively unique polytopes. (c) There are at most `N^((d²-1+ε)N)` types of `d`-polytopes. | none |
 | Theorem 5.7 | `CountingPolytopes.OneLeast.count_one_field` | There is a number `c > 0` such that for each large `N` the bound of Theorem 1.1 holds for types that all have the least field `ℚ(cos(2π/n))`, with one prime number `n ≥ cN` for this `N`, and no realization of these types has all vertices on a sphere. | none |
 | Proposition 5.8 | `CountingPolytopes.CountLaws.count_same_flags` | The bound of Theorem 1.1 holds for types that all have the same flag vector. | none |
 | Theorem 5.9 | `CountingPolytopes.SecondOrder.count_second_order` | There are at least `exp(d(k-1) N log N - dk N log log N - cN)` projectively unique types. | none |
@@ -69,14 +69,13 @@ The file `Challenge.lean` states Theorems 1.1 and 1.2 from the definitions of Ma
 
 ## 3. Where results of other authors enter
 
-Two published theorems are not proved here. Each of them is a named hypothesis: the Lean theorem says "if this published bound is true, then ...". They are never axioms. They serve for an upper bound or for a comparison; no new lower bound of the paper needs them.
+No theorem of `CLAIMS.tsv` has a published theorem as a hypothesis. Two theorems that the paper cites have a proof here.
 
-- **Alon (1986), Theorem 5.1**, in the form that the paper cites: for fixed `d` and `ε > 0` there are at most `N^((d²+ε)N)` labelled types of `d`-polytopes with `N` vertices, for all large `N`. It is a hypothesis (`Alon_Theorem_5_1`) of the upper bound in display (1.2), of the last row of Table 1.1, of Proposition 5.6 (c), of the upper bound in the display on `α_d` and `β_d` in Section 10, and of the statement that `log u(d,N)` has the order `N log N`. In Proposition 5.6 (c) the bound is written out in the theorem as the argument `alon`, for one dimension `d`. For `α_d` and `β_d` the definition is `CountingPolytopes.Limits.Alon_Theorem_5_1 d`, also for one dimension `d`. The others use `UniquePolytopes.Remark13.Alon_Theorem_5_1`, for all `d ≥ 4` together.
-- **Padrol, Philippe and Santos (2024), Theorem 1.1**: for fixed `d > 3` there are at least `(N!)^(d-2-o(1))` labelled types of `d`-polytopes with `N` vertices. It is a hypothesis (`PadrolPhilippeSantos_Theorem_1_1`) of the first row of Table 1.1 and of the comparison with the published lower bound in Section 1.
+- **Alon (1986), Theorem 5.1**, in the form that the paper cites: for fixed `d ≥ 4` and `ε > 0` there are at most `N^((d²+ε)N)` labelled types of `d`-polytopes with `N` vertices, for all large `N`. The Lean statement is `UniquePolytopes.Remark13.Alon_Theorem_5_1`, and `SignPatterns.alon` proves it; `CountingPolytopes.Labelled.alon_bound` is the same bound for each `d ≥ 1`. It serves for the upper bound in display (1.2), the last row of Table 1.1, Proposition 5.6 (c), the upper bound in the display on `α_d` and `β_d` in Section 10, and the statement that `log u(d,N)` has the order `N log N`.
 
-Theorems 1.1, 1.2, 4.1, 5.7, 5.9, 5.11 and 6.2 have no such hypothesis. Proposition 6.1 and Theorem 6.2 use a proposition of the companion paper; this repository contains its Lean proof, so it is not a hypothesis.
+- **Padrol, Philippe and Santos (2024), Theorem 1.1**: for fixed `d > 3` there are at least `(N!)^(d-2-o(1))` labelled types of `d`-polytopes with `N` vertices. The first row of Table 1.1 and the comparison with the published lower bound in Section 1 come from it. In Lean this is not a hypothesis. `CountingPolytopes.TypeBounds.published_lower` proves the inequality from the larger count in Theorem 1.1 of the paper. Lean has no formal proof of the way in which these authors get their bound, by regular triangulations.
 
-If one of the two published theorems were false, the statements that assume it would say nothing. The others would not change.
+Proposition 6.1 and Theorem 6.2 use a proposition of the companion paper; this repository contains its Lean proof, so it is not a hypothesis.
 
 ## 4. What the statements do not say
 

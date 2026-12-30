@@ -8,7 +8,7 @@ One entry for each row of `CLAIMS.tsv` that Section 1 does not cover, in the ord
 
 A long statement can use many definitions. The entry names those that the statement mentions directly; Section 3 names, for each of them, the definitions that it uses in turn.
 
-The revised facet and small-dimension statements and the propositions for 19 and 20 vertices below are transcribed from source. Their axiom checks and independent readings remain to be done.
+The statements for facets, for dimensions four to seven and for 19 and 20 vertices are copied from the Lean files. `CountingPolytopes/AXIOMS.txt` has their axioms, and `CORRESPONDENCE.md` has the readings of 29 December 2026.
 
 ### 1.3, remark
 
@@ -154,31 +154,30 @@ Reader verdicts: the lines for these three theorems are in the entries of Theore
 Printed (introduction): "The constant $d(\lfloor d/2\rfloor-1)$ is $d(d-2)/2$ for even $d$ and $d(d-3)/2$ for odd $d$." The values for `d = 4, …, 11` are in Table 1.1.
 * constants : the values 4, 5, 12, 14, 24, 27, 40, 44, 60, 65 for d=4,…,13, and the two formulas for each even and each odd d.
 Printed (introduction): "$u(d,N)$ is the number of types of projectively unique $d$-polytopes with $N$ vertices." "For each $d\ge4$, each $\varepsilon>0$ and all large $N$ we have $N^{(d(\lfloor d/2\rfloor-1)-\varepsilon)N}\ \le\ u(d,N)\ \le\ N^{(d^2-1+\varepsilon)N} ,$ where the second inequality uses [Al, Theorem 5.1]." This is display (1.2).
-* display_1_2_printed (file `Remarks/Display12.lean`) : the two printed inequalities, for each d ≥ 4, each ε > 0 and all large N, in one theorem. The hypothesis Alon_Theorem_5_1 stands before both halves; the paper uses it only for the second one, and `lower` is the first one without it.
-* display_1_2 : these two inequalities with the larger number d² in the place of d² - 1, for each d ≥ 4, each ε > 0 and all large N. The published bound (N. Alon, The number of polytopes, configurations and real matroids, Mathematika 33 (1986), Theorem 5.1) is the named hypothesis Alon_Theorem_5_1.
+* display_1_2_printed (file `Remarks/Display12.lean`) : the two printed inequalities, for each d ≥ 4, each ε > 0 and all large N, in one theorem. It has no hypothesis: the bound of Alon, which the paper cites for the second one, is proved (`SignPatterns.alon`).
+* display_1_2 : these two inequalities with the larger number d² in the place of d² - 1, for each d ≥ 4, each ε > 0 and all large N. The published bound (N. Alon, The number of polytopes, configurations and real matroids, Mathematika 33 (1986), Theorem 5.1) is proved in the library (`SignPatterns.alon`).
 * lower : the left inequality alone, with no hypothesis.
 Printed (introduction): "Therefore $\log u(d,N)$ has the order $N\log N$ for each $d\ge4$." and "So the constant $d-3$ is replaced by $d(\lfloor d/2\rfloor-1)$, which is larger for each $d\ge4$. Like the constant $d^2-1$ in the upper bound, it grows quadratically with $d$ and not only linearly."
-* log_order : for d ≥ 4, log u(d, N) = Θ(N log N) for N → ∞, and the same for the number of all types. Hypothesis: Alon_Theorem_5_1.
+* log_order : for d ≥ 4, log u(d, N) = Θ(N log N) for N → ∞, and the same for the number of all types. No hypothesis.
 * constants_quadratic : d²/8 ≤ d(⌊d/2⌋-1) ≤ d²/2 for each d ≥ 4.
 Printed (introduction): "Each type has at most $N!$ labellings. So there are at least $N^{(d-3-\varepsilon)N}$ types without labels for all large $N$."
 Printed (abstract): "These types alone improve the best lower bound by other authors that we found in print for the number of all $d$-polytopes, which has the constant $d-3$ in place of $d(\lfloor d/2\rfloor-1)$." and "In high dimensions the new constant is about half of the constant $d^2-1$ in the known upper bound."
-* larger_bound : the comparison of the constants for each d ≥ 4, the two numbers for d = 4, the bound by N! labellings, and the bound N^{(d-3-ε)N} for the number of types without labels. The published bound (A. Padrol, E. Philippe, F. Santos, Many regular triangulations and many polytopes, Math. Ann. 389 (2024), Theorem 1.1) is the named hypothesis PadrolPhilippeSantos_Theorem_1_1.
+* larger_bound : the comparison of the constants for each d ≥ 4, the two numbers for d = 4, the bound by N! labellings, and the bound N^{(d-3-ε)N} for the number of types without labels. No hypothesis.
+Printed (introduction): "Padrol, Philippe and Santos proved that for each fixed $d>3$ there are at least $(N!)^{d-2-o(1)}$ labelled types [PPS, Theorem 1.1]."
+* published_lower : this lower bound (A. Padrol, E. Philippe, F. Santos, Many regular triangulations and many polytopes, Math. Ann. 389 (2024), Theorem 1.1), for each d > 3, each δ > 0 and all large N, in the form `PadrolPhilippeSantos_Theorem_1_1`. No hypothesis. The formal proof is not theirs: it takes the bound from the larger count in Theorem 1.1 of this paper. Their construction from regular triangulations is not formalized.
 * larger_number : for each d ≥ 4 and each ε with 0 < ε < 3/2, and all large N, N^{(d-3+ε)N} < u(d,N). No hypothesis.
 Differences: (1) "The best such bound by other authors that we know" and "Apart from this we know no better published lower bound" are statements about the literature and are not stated. (2) log u(d,N) is the natural logarithm.
 * unique_types_upper : the right half of (1.2), with `d² - 1`; see Proposition 5.6.
-* UniquePolytopes.Remark13.remark_1_3_comparison : (1.2) and the comparison, in a file that comes from the Lean proofs of the companion paper. The file `Remarks/TypeBounds.lean` imports it.
+* comparison : (1.2) with the older constant `d²`, and the comparison, in one theorem. No hypothesis. It applies a theorem that comes from the Lean proofs of the companion paper (`UniquePolytopes.Remark13.remark_1_3_comparison`), with `published_lower` and `SignPatterns.alon` in the place of its two assumptions.
 
-The verdicts under "Reader verdicts" compare the Lean theorems with an earlier version of the paper, which had some of these sentences in other words. The second reading below has the present text. It leaves out `display_1_2` and `remark_1_3_comparison`, the two theorems with the weaker constant `d²`.
+The verdicts under "Reader verdicts" compare the Lean theorems with an earlier version of the paper, which had some of these sentences in other words. The second reading below has the present text. It leaves out `display_1_2` and the comparison, the two theorems with the weaker constant `d²`. These two readings are older than `counting-polytopes-v1.3`. In that release the assumptions of the theorems of Alon and of Padrol, Philippe and Santos were removed from the theorems of this entry, because both are now proved. `unique_types_upper` has the condition `1 ≤ d` in the place of its assumption; the rest of the statements did not change. In the two older readings `published_lower` and `CountingPolytopes.Labelled.alon_bound` were not theorems; their statements were read as assumptions. The third reading below has the statements of `counting-polytopes-v1.3`. It has `alon_bound` in the entry of Proposition 5.6.
 
-**Status:** proved relative to a cited hypothesis.
-
-**Assumption of this entry** (from `CLAIMS.tsv`): lower, constants, constants_quadratic, larger_number: none; display_1_2_printed, display_1_2, log_order, unique_types_upper: Alon 1986, The number of polytopes, configurations and real matroids, Theorem 5.1; larger_bound: Padrol, Philippe and Santos 2024, Many regular triangulations and many polytopes, Theorem 1.1; remark_1_3_comparison: both
+**Status:** proved.
 
 **Lean theorem** `CountingPolytopes.TypeBounds.display_1_2_printed` (file `CountingPolytopes/Remarks/Display12.lean`):
 
 ```lean
-theorem CountingPolytopes.TypeBounds.display_1_2_printed (alon : UniquePolytopes.Remark13.Alon_Theorem_5_1) (d : ℕ)
-  (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) :
+theorem CountingPolytopes.TypeBounds.display_1_2_printed (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) :
   ∃ (N0 : ℕ),
     ∀ (N : ℕ),
       N0 ≤ N →
@@ -190,7 +189,7 @@ theorem CountingPolytopes.TypeBounds.display_1_2_printed (alon : UniquePolytopes
 'CountingPolytopes.TypeBounds.display_1_2_printed' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-- **Published theorem, assumed and not proved here:** `alon : UniquePolytopes.Remark13.Alon_Theorem_5_1`. Source: N. Alon, The number of polytopes, configurations and real matroids, Mathematika 33 (1986), Theorem 5.1, in the form in which the paper cites it: for each fixed `d` and each `ε > 0` there are at most `N^((d² + ε)N)` labelled types of `d`-polytopes with `N` vertices, for all large `N`.
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
 - Conditions of the statement itself:
   - `4 ≤ d` (named `hd`)
   - `0 < ε` (named `hε`)
@@ -198,8 +197,7 @@ theorem CountingPolytopes.TypeBounds.display_1_2_printed (alon : UniquePolytopes
 **Lean theorem** `CountingPolytopes.TypeBounds.display_1_2` (file `CountingPolytopes/Remarks/TypeBounds.lean`):
 
 ```lean
-theorem CountingPolytopes.TypeBounds.display_1_2 (alon : UniquePolytopes.Remark13.Alon_Theorem_5_1) (d : ℕ) (hd : 4 ≤ d)
-  (ε : ℝ) (hε : 0 < ε) :
+theorem CountingPolytopes.TypeBounds.display_1_2 (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) :
   ∃ (N0 : ℕ),
     ∀ (N : ℕ),
       N0 ≤ N →
@@ -211,7 +209,7 @@ theorem CountingPolytopes.TypeBounds.display_1_2 (alon : UniquePolytopes.Remark1
 'CountingPolytopes.TypeBounds.display_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-- **Published theorem, assumed and not proved here:** `alon : UniquePolytopes.Remark13.Alon_Theorem_5_1`. Source: N. Alon, The number of polytopes, configurations and real matroids, Mathematika 33 (1986), Theorem 5.1, in the form in which the paper cites it: for each fixed `d` and each `ε > 0` there are at most `N^((d² + ε)N)` labelled types of `d`-polytopes with `N` vertices, for all large `N`.
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
 - Conditions of the statement itself:
   - `4 ≤ d` (named `hd`)
   - `0 < ε` (named `hε`)
@@ -230,7 +228,7 @@ theorem CountingPolytopes.TypeBounds.lower (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (
 'CountingPolytopes.TypeBounds.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-- Cited theorems taken as hypotheses: **none** for this theorem. The assumption of this entry concerns another theorem of the entry.
+- Cited theorems taken as hypotheses: **none**.
 - Conditions of the statement itself:
   - `4 ≤ d` (named `hd`)
   - `0 < ε` (named `hε`)
@@ -238,18 +236,17 @@ theorem CountingPolytopes.TypeBounds.lower (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (
 **Lean theorem** `CountingPolytopes.TypeBounds.log_order` (file `CountingPolytopes/Remarks/TypeBounds.lean`):
 
 ```lean
-theorem CountingPolytopes.TypeBounds.log_order (alon : UniquePolytopes.Remark13.Alon_Theorem_5_1) (d : ℕ) (hd : 4 ≤ d) :
+theorem CountingPolytopes.TypeBounds.log_order (d : ℕ) (hd : 4 ≤ d) :
   ((fun (N : ℕ) ↦ Real.log ↑(UniquePolytopes.Remark13.uniqueNumber N d)) =Θ[Filter.atTop] fun (N : ℕ) ↦
       ↑N * Real.log ↑N) ∧
-    (fun (N : ℕ) ↦ Real.log ↑(UniquePolytopes.Remark13.typeNumber N d)) =Θ[Filter.atTop] fun (N : ℕ) ↦
-      ↑N * Real.log ↑N
+    (fun (N : ℕ) ↦ Real.log ↑(UniquePolytopes.Remark13.typeNumber N d)) =Θ[Filter.atTop] fun (N : ℕ) ↦ ↑N * Real.log ↑N
 ```
 
 ```text
 'CountingPolytopes.TypeBounds.log_order' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-- **Published theorem, assumed and not proved here:** `alon : UniquePolytopes.Remark13.Alon_Theorem_5_1`. Source: N. Alon, The number of polytopes, configurations and real matroids, Mathematika 33 (1986), Theorem 5.1, in the form in which the paper cites it: for each fixed `d` and each `ε > 0` there are at most `N^((d² + ε)N)` labelled types of `d`-polytopes with `N` vertices, for all large `N`.
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
 - Conditions of the statement itself:
   - `4 ≤ d` (named `hd`)
 
@@ -274,7 +271,7 @@ theorem CountingPolytopes.TypeBounds.constants :
 'CountingPolytopes.TypeBounds.constants' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-- Cited theorems taken as hypotheses: **none** for this theorem. The assumption of this entry concerns another theorem of the entry.
+- Cited theorems taken as hypotheses: **none**.
 - Conditions in front of the statement: none. Lean lists none.
 
 **Lean theorem** `CountingPolytopes.TypeBounds.constants_quadratic` (file `CountingPolytopes/Remarks/TypeBounds.lean`):
@@ -288,14 +285,14 @@ theorem CountingPolytopes.TypeBounds.constants_quadratic (d : ℕ) (hd : 4 ≤ d
 'CountingPolytopes.TypeBounds.constants_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-- Cited theorems taken as hypotheses: **none** for this theorem. The assumption of this entry concerns another theorem of the entry.
+- Cited theorems taken as hypotheses: **none**.
 - Conditions of the statement itself:
   - `4 ≤ d` (named `hd`)
 
 **Lean theorem** `CountingPolytopes.TypeBounds.larger_bound` (file `CountingPolytopes/Remarks/TypeBounds.lean`):
 
 ```lean
-theorem CountingPolytopes.TypeBounds.larger_bound (pps : UniquePolytopes.Remark13.PadrolPhilippeSantos_Theorem_1_1) :
+theorem CountingPolytopes.TypeBounds.larger_bound :
   (∀ (d : ℕ), 4 ≤ d → ↑d - 3 < CountingPolytopes.TypeBounds.constant d) ∧
     (CountingPolytopes.TypeBounds.constant 4 = 4 ∧ ↑4 - 3 = 1) ∧
       (∀ (N d : ℕ),
@@ -311,7 +308,20 @@ theorem CountingPolytopes.TypeBounds.larger_bound (pps : UniquePolytopes.Remark1
 'CountingPolytopes.TypeBounds.larger_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-- **Published theorem, assumed and not proved here:** `pps : UniquePolytopes.Remark13.PadrolPhilippeSantos_Theorem_1_1`. Source: A. Padrol, E. Philippe and F. Santos, Many regular triangulations and many polytopes, Math. Ann. 389 (2024), Theorem 1.1: for each fixed `d > 3` there are at least `(N!)^(d - 2 - o(1))` labelled types of `d`-polytopes with `N` vertices.
+- Cited theorems taken as hypotheses: **none**.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `CountingPolytopes.TypeBounds.published_lower` (file `CountingPolytopes/Remarks/TypeBounds.lean`):
+
+```lean
+theorem CountingPolytopes.TypeBounds.published_lower : UniquePolytopes.Remark13.PadrolPhilippeSantos_Theorem_1_1
+```
+
+```text
+'CountingPolytopes.TypeBounds.published_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. The name `PadrolPhilippeSantos_Theorem_1_1` stands for the inequality of the published theorem, which is proved here.
 - Conditions in front of the statement: none. Lean lists none.
 
 **Lean theorem** `CountingPolytopes.TypeBounds.larger_number` (file `CountingPolytopes/Remarks/TypeBounds.lean`):
@@ -325,7 +335,7 @@ theorem CountingPolytopes.TypeBounds.larger_number (d : ℕ) (hd : 4 ≤ d) (ε 
 'CountingPolytopes.TypeBounds.larger_number' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-- Cited theorems taken as hypotheses: **none** for this theorem. The assumption of this entry concerns another theorem of the entry.
+- Cited theorems taken as hypotheses: **none**.
 - Conditions of the statement itself:
   - `4 ≤ d` (named `hd`)
   - `0 < ε` (named `hε`)
@@ -334,35 +344,25 @@ theorem CountingPolytopes.TypeBounds.larger_number (d : ℕ) (hd : 4 ≤ d) (ε 
 **Lean theorem** `CountingPolytopes.Labelled.unique_types_upper` (file `CountingPolytopes/Remarks/LabelledTypes.lean`):
 
 ```lean
-theorem CountingPolytopes.Labelled.unique_types_upper (d : ℕ)
-  (alon :
-    ∀ (ε : ℝ),
-      0 < ε →
-        ∃ (N0 : ℕ),
-          ∀ (N : ℕ),
-            N0 ≤ N →
-              ↑(Nat.card (CountingPolytopes.Labelled.LabelledTypes d N fun (x : Fin N → Fin d → ℝ) ↦ True)) ≤
-                ↑N ^ ((↑d ^ 2 + ε) * ↑N))
-  (ε : ℝ) (hε : 0 < ε) :
+theorem CountingPolytopes.Labelled.unique_types_upper (d : ℕ) (hd : 1 ≤ d) (ε : ℝ) (hε : 0 < ε) :
   ∃ (N0 : ℕ),
     ∀ (N : ℕ),
-      N0 ≤ N →
-        ↑(Nat.card (CountingPolytopes.Labelled.Types d N PU6.ProjectivelyUnique)) ≤ ↑N ^ ((↑d ^ 2 - 1 + ε) * ↑N)
+      N0 ≤ N → ↑(Nat.card (CountingPolytopes.Labelled.Types d N PU6.ProjectivelyUnique)) ≤ ↑N ^ ((↑d ^ 2 - 1 + ε) * ↑N)
 ```
 
 ```text
 'CountingPolytopes.Labelled.unique_types_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-- **Published theorem, assumed and not proved here:** `alon : ∀ (ε : ℝ), 0 < ε → ∃ (N0 : ℕ), ∀ (N : ℕ), N0 ≤ N → ↑(Nat.card (CountingPolytopes.Labelled.LabelledTypes d N fun (x : Fin N → Fin d → ℝ) ↦ True)) ≤ ↑N ^ ((↑d ^ 2 + ε) * ↑N)`. Source: N. Alon, The number of polytopes, configurations and real matroids, Mathematika 33 (1986), Theorem 5.1, in the form in which the paper cites it: for each fixed `d` and each `ε > 0` there are at most `N^((d² + ε)N)` labelled types of `d`-polytopes with `N` vertices, for all large `N`.
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
 - Conditions of the statement itself:
+  - `1 ≤ d` (named `hd`)
   - `0 < ε` (named `hε`)
 
-**Lean theorem** `UniquePolytopes.Remark13.remark_1_3_comparison` (file `Library/CompanionPaper/TypeNumbers.lean`):
+**Lean theorem** `CountingPolytopes.TypeBounds.comparison` (file `CountingPolytopes/Remarks/TypeBounds.lean`):
 
 ```lean
-theorem UniquePolytopes.Remark13.remark_1_3_comparison (pps : UniquePolytopes.Remark13.PadrolPhilippeSantos_Theorem_1_1)
-  (alon : UniquePolytopes.Remark13.Alon_Theorem_5_1) :
+theorem CountingPolytopes.TypeBounds.comparison :
   ((4 * (4 / 2 - 1) = 4 ∧
         5 * (5 / 2 - 1) = 5 ∧
           6 * (6 / 2 - 1) = 12 ∧ 7 * (7 / 2 - 1) = 14 ∧ 8 * (8 / 2 - 1) = 24 ∧ 9 * (9 / 2 - 1) = 27) ∧
@@ -383,40 +383,49 @@ theorem UniquePolytopes.Remark13.remark_1_3_comparison (pps : UniquePolytopes.Re
 ```
 
 ```text
-'UniquePolytopes.Remark13.remark_1_3_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountingPolytopes.TypeBounds.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-- **Published theorem, assumed and not proved here:** `pps : UniquePolytopes.Remark13.PadrolPhilippeSantos_Theorem_1_1`. Source: A. Padrol, E. Philippe and F. Santos, Many regular triangulations and many polytopes, Math. Ann. 389 (2024), Theorem 1.1: for each fixed `d > 3` there are at least `(N!)^(d - 2 - o(1))` labelled types of `d`-polytopes with `N` vertices.
-- **Published theorem, assumed and not proved here:** `alon : UniquePolytopes.Remark13.Alon_Theorem_5_1`. Source: N. Alon, The number of polytopes, configurations and real matroids, Mathematika 33 (1986), Theorem 5.1, in the form in which the paper cites it: for each fixed `d` and each `ε > 0` there are at most `N^((d² + ε)N)` labelled types of `d`-polytopes with `N` vertices, for all large `N`.
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
 - Conditions in front of the statement: none. Lean lists none.
 
-**Definitions of the project:** [`UniquePolytopes.Remark13.Alon_Theorem_5_1`](VERIFY.md#def-uniquepolytopes-remark13-alon-theorem-5-1), [`UniquePolytopes.Remark13.uniqueNumber`](VERIFY.md#def-uniquepolytopes-remark13-uniquenumber), [`CountingPolytopes.TypeBounds.constant`](#def-countingpolytopes-typebounds-constant), [`UniquePolytopes.Remark13.typeNumber`](#def-uniquepolytopes-remark13-typenumber), [`UniquePolytopes.Remark13.PadrolPhilippeSantos_Theorem_1_1`](#def-uniquepolytopes-remark13-padrolphilippesantos-theorem-1-1), [`UniquePolytopes.Remark13.labelledNumber`](VERIFY.md#def-uniquepolytopes-remark13-labellednumber), [`CountingPolytopes.Labelled.LabelledTypes`](VERIFY.md#def-countingpolytopes-labelled-labelledtypes), [`CountingPolytopes.Labelled.Types`](VERIFY.md#def-countingpolytopes-labelled-types), [`PU6.ProjectivelyUnique`](VERIFY.md#def-pu6-projectivelyunique).
+**Definitions of the project:** [`UniquePolytopes.Remark13.uniqueNumber`](VERIFY.md#def-uniquepolytopes-remark13-uniquenumber), [`CountingPolytopes.TypeBounds.constant`](#def-countingpolytopes-typebounds-constant), [`UniquePolytopes.Remark13.typeNumber`](#def-uniquepolytopes-remark13-typenumber), [`UniquePolytopes.Remark13.PadrolPhilippeSantos_Theorem_1_1`](#def-uniquepolytopes-remark13-padrolphilippesantos-theorem-1-1), [`UniquePolytopes.Remark13.labelledNumber`](VERIFY.md#def-uniquepolytopes-remark13-labellednumber), [`CountingPolytopes.Labelled.LabelledTypes`](VERIFY.md#def-countingpolytopes-labelled-labelledtypes), [`CountingPolytopes.Labelled.Types`](VERIFY.md#def-countingpolytopes-labelled-types), [`PU6.ProjectivelyUnique`](VERIFY.md#def-pu6-projectivelyunique).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
 Reader verdicts:
 
-- `CountingPolytopes.TypeBounds.display_1_2_printed`: SAME, Section 1, display (1.2): Both inequalities with the printed constants. The theorem of Alon is a named hypothesis of the whole statement, so here the first inequality is also conditional on it; `TypeBounds.lower` has it without a hypothesis. A separate reader read the Lean statement and its definitions alone, without the proof, and then compared them with the printed text.
+- `CountingPolytopes.TypeBounds.display_1_2_printed`: SAME, Section 1, display (1.2): Both inequalities with the printed constants. When this verdict was given, the bound of Alon was a named hypothesis; now the library proves it, and nothing else in the statement changed. A separate reader read the Lean statement and its definitions alone, without the proof, and then compared them with the printed text.
 - `CountingPolytopes.TypeBounds.display_1_2`: WEAKER, Section 1, display (1.2): The lower half as printed, and the upper half with the constant d^2. Missing: the upper constant d^2-1. `CountingPolytopes.TypeBounds.display_1_2_printed` has this. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
 - `CountingPolytopes.TypeBounds.lower`: SAME, Section 1, display (1.2), lower half, no hypothesis: The lower half of (1.2), also the count of Theorem 1.1; no cited hypothesis. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.TypeBounds.log_order`: SAME, Abstract and Section 1, order N log N: Log of the number of types has order N log N, for projectively unique and for all polytopes; the Alon bound is a named hypothesis. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.TypeBounds.log_order`: SAME, Abstract and Section 1, order N log N: Log of the number of types has order N log N, for projectively unique and for all polytopes. When this verdict was given, the bound of Alon was a named hypothesis; now the library proves it, and nothing else in the statement changed. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 - `CountingPolytopes.TypeBounds.constants`: SAME, Section 1, constants for d = 4 to 13: The ten printed values and the two formulas for even and odd d. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 - `CountingPolytopes.TypeBounds.constants_quadratic`: SAME, Section 1 and the abstract, the constant is quadratic in d: "Quadratic in d" is given as d^2/8 <= constant <= d^2/2. The other constant of display (1.2) is d^2-1 itself. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-- `CountingPolytopes.TypeBounds.larger_bound`: SAME, Abstract and Section 1, comparison with the published bound: d-3 < constant, 4 and 1 for d=4, N! labellings, and N^((d-3-eps)N) types; the Padrol-Philippe-Santos bound is a named hypothesis. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.TypeBounds.larger_bound`: SAME, Abstract and Section 1, comparison with the published bound: d-3 < constant, 4 and 1 for d=4, N! labellings, and N^((d-3-eps)N) types; the Padrol-Philippe-Santos bound was a named hypothesis when this was read. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 - `CountingPolytopes.TypeBounds.larger_number`: WEAKER, Abstract and Section 1, comparison with the published bound (numbers): Compares the number of types with exponent d-3+eps (eps<3/2); missing: the comparison of the two bounds and their constants. `TypeBounds.larger_bound` has it. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.Labelled.unique_types_upper`: SAME, Section 1, display (1.2), upper half: The printed constant d^2-1 for u(d,N), with the bound of Alon as a named hypothesis; `TypeBounds.lower` is the lower half. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
-- `UniquePolytopes.Remark13.remark_1_3_comparison`: WEAKER, Section 1, display (1.2) and the comparison: The lower half of (1.2), the upper half with the constant d^2, and the comparison with the published lower bound, with both cited bounds as named hypotheses. Missing: the upper constant d^2-1. `CountingPolytopes.Labelled.unique_types_upper` has this. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `CountingPolytopes.Labelled.unique_types_upper`: SAME, Section 1, display (1.2), upper half: The printed constant d^2-1 for u(d,N); `TypeBounds.lower` is the lower half. When this verdict was given, the bound of Alon was a named hypothesis; now the library proves it, and the condition `1 ≤ d` of the print stands in its place; nothing else in the statement changed. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
+- `CountingPolytopes.TypeBounds.comparison`, read as `UniquePolytopes.Remark13.remark_1_3_comparison`: WEAKER, Section 1, display (1.2) and the comparison: The lower half of (1.2), the upper half with the constant d^2, and the comparison with the published lower bound, with both cited bounds as named hypotheses when this was read. Missing: the upper constant d^2-1. `CountingPolytopes.Labelled.unique_types_upper` has this. The Lean statement and its definitions were read without the proof, and then compared with the printed text.
 
 Second reading, 28 December 2026, with the present printed text: another AI reader had only the printed text and the Lean statements with their definitions, and no proof ([`CLAIM.md`](CountingPolytopes/Readings/CLAIM.md) and [`READING.md`](CountingPolytopes/Readings/READING.md) in `CountingPolytopes/Readings/`). FAITHFUL-ON-SCOPE means that the theorem covers a part of the printed text, or covers it under a cited theorem.
 
-- `CountingPolytopes.TypeBounds.display_1_2_printed` (item 6): FAITHFUL-ON-SCOPE: the theorem of Alon is assumed over both inequalities, and the print cites it for the second one only; `TypeBounds.lower` has the first one without it.
+- `CountingPolytopes.TypeBounds.display_1_2_printed` (item 6): FAITHFUL-ON-SCOPE when the theorem of Alon was assumed over both inequalities; it is now proved.
 - `CountingPolytopes.TypeBounds.lower` (item 7): FAITHFUL: the first inequality, with no cited hypothesis.
-- `CountingPolytopes.Labelled.unique_types_upper` (item 8): FAITHFUL-ON-SCOPE: it assumes the bound of Alon for the same `d`, as the print cites it.
-- `CountingPolytopes.TypeBounds.log_order` (item 9): FAITHFUL-ON-SCOPE: it assumes the theorem of Alon.
+- `CountingPolytopes.Labelled.unique_types_upper` (item 8): FAITHFUL-ON-SCOPE when it assumed the bound of Alon for the same `d`; it is now proved.
+- `CountingPolytopes.TypeBounds.log_order` (item 9): FAITHFUL-ON-SCOPE when it assumed the theorem of Alon; it is now proved.
 - `CountingPolytopes.TypeBounds.constants` (item 5): FAITHFUL: the two formulas; the values for `d = 4` to `13` are extra.
 - `CountingPolytopes.TypeBounds.constants_quadratic` (item 10): FAITHFUL: "larger than `d - 3`" is not written, but it follows at once.
-- `CountingPolytopes.TypeBounds.larger_bound` (item 11): FAITHFUL-ON-SCOPE: it assumes the theorem of Padrol, Philippe and Santos. Not stated: that Theorem 1.1 also bounds the number of all types from below. The `N!` labellings are stated as a total, not for each type.
+- `CountingPolytopes.TypeBounds.larger_bound` (item 11): FAITHFUL-ON-SCOPE: it assumed the theorem of Padrol, Philippe and Santos, which it no longer does. Not stated: that Theorem 1.1 also bounds the number of all types from below. The `N!` labellings are stated as a total, not for each type.
 - `CountingPolytopes.TypeBounds.larger_number` (item 12): FAITHFUL-ON-SCOPE: the projectively unique types alone exceed the published bound. Not stated: the constant `d(⌊d/2⌋-1)` itself, which `TypeBounds.lower` has, and that the number of all types is at least the number of the projectively unique ones.
+
+Third reading, 29 December 2026, of the statements of `counting-polytopes-v1.3`: an AI reader had the Lean statements without names and proofs, among altered statements that it had to find, wrote down what each one says, and only then compared it with the present printed text ([`READING.md`](CountingPolytopes/Readings/ChangedStatements/READING.md) in `CountingPolytopes/Readings/ChangedStatements/`). MATCH means that the statement says the compared text.
+
+- `CountingPolytopes.TypeBounds.published_lower`: MATCH with the sentence that cites the bound of Padrol, Philippe and Santos. The term `o(1)` is written with a number `δ > 0`.
+- `CountingPolytopes.TypeBounds.display_1_2_printed`: MATCH, both inequalities of (1.2).
+- `CountingPolytopes.Labelled.unique_types_upper`: MATCH, the second inequality of (1.2). It holds for each `d ≥ 1`.
+- `CountingPolytopes.TypeBounds.display_1_2`: MATCH with (1.2) when `d²` is in the place of `d² - 1`. So it stays WEAKER than the print.
+- `CountingPolytopes.TypeBounds.comparison`: MATCH with the constants, the comparison, the bound for the types without labels, and (1.2) with `d²` in the place of `d² - 1`. So it stays WEAKER than (1.2).
+- `CountingPolytopes.TypeBounds.log_order`: MATCH. The same order for the number of all types is extra.
+- `CountingPolytopes.TypeBounds.larger_bound`: MATCH. The `N!` labellings were compared as a total, not for each type.
 
 ### Section 1, text of the section: the images of at most 3k+2 vertices determine the map
 
@@ -515,9 +524,7 @@ Reader verdicts:
 >
 > [The rows are $d-3$, from [PPS]; $d(\lfloor d/2\rfloor-1)$, Theorem 1.1; and $d^2-1$, from [Al], for $d=4,\dots,11$.]
 
-**Status:** proved relative to a cited hypothesis.
-
-**Assumption of this entry** (from `CLAIMS.tsv`): table_1_1: none; table_1_1_bounds, bounds: first row: Padrol, Philippe and Santos 2024, Many regular triangulations and many polytopes, Theorem 1.1; second row: none; last row: Alon 1986, The number of polytopes, configurations and real matroids, Theorem 5.1
+**Status:** proved.
 
 **Lean theorem** `CountingPolytopes.SmallRemarks.table_1_1` (file `CountingPolytopes/Remarks/SmallRemarks.lean`):
 
@@ -533,7 +540,7 @@ theorem CountingPolytopes.SmallRemarks.table_1_1 :
 'CountingPolytopes.SmallRemarks.table_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-- Cited theorems taken as hypotheses: **none** for this theorem. The assumption of this entry concerns another theorem of the entry.
+- Cited theorems taken as hypotheses: **none**.
 - Conditions in front of the statement: none. Lean lists none.
 
 **Lean theorem** `CountingPolytopes.TableBounds.table_1_1_bounds` (file `CountingPolytopes/Remarks/TableBounds.lean`):
@@ -543,21 +550,17 @@ theorem CountingPolytopes.TableBounds.table_1_1_bounds (r : ℕ × ℕ × ℕ ×
   r ∈ CountingPolytopes.TableBounds.table →
     ∀ (ε : ℝ),
       0 < ε →
-        (UniquePolytopes.Remark13.PadrolPhilippeSantos_Theorem_1_1 →
-            ∃ (N0 : ℕ), ∀ (N : ℕ), N0 ≤ N → ↑N ^ ((↑r.2.1 - ε) * ↑N) ≤ ↑(UniquePolytopes.Remark13.typeNumber N r.1)) ∧
+        (∃ (N0 : ℕ), ∀ (N : ℕ), N0 ≤ N → ↑N ^ ((↑r.2.1 - ε) * ↑N) ≤ ↑(UniquePolytopes.Remark13.typeNumber N r.1)) ∧
           (∃ (N0 : ℕ),
               ∀ (N : ℕ), N0 ≤ N → ↑N ^ ((↑r.2.2.1 - ε) * ↑N) ≤ ↑(UniquePolytopes.Remark13.uniqueNumber N r.1)) ∧
-            (UniquePolytopes.Remark13.Alon_Theorem_5_1 →
-              ∃ (N0 : ℕ),
-                ∀ (N : ℕ), N0 ≤ N → ↑(UniquePolytopes.Remark13.typeNumber N r.1) ≤ ↑N ^ ((↑r.2.2.2 + ε) * ↑N))
+            ∃ (N0 : ℕ), ∀ (N : ℕ), N0 ≤ N → ↑(UniquePolytopes.Remark13.typeNumber N r.1) ≤ ↑N ^ ((↑r.2.2.2 + ε) * ↑N)
 ```
 
 ```text
 'CountingPolytopes.TableBounds.table_1_1_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-- **Published theorem, assumed inside the statement and not proved here:** `UniquePolytopes.Remark13.PadrolPhilippeSantos_Theorem_1_1`. Source: A. Padrol, E. Philippe and F. Santos, Many regular triangulations and many polytopes, Math. Ann. 389 (2024), Theorem 1.1: for each fixed `d > 3` there are at least `(N!)^(d - 2 - o(1))` labelled types of `d`-polytopes with `N` vertices.
-- **Published theorem, assumed inside the statement and not proved here:** `UniquePolytopes.Remark13.Alon_Theorem_5_1`. Source: N. Alon, The number of polytopes, configurations and real matroids, Mathematika 33 (1986), Theorem 5.1, in the form in which the paper cites it: for each fixed `d` and each `ε > 0` there are at most `N^((d² + ε)N)` labelled types of `d`-polytopes with `N` vertices, for all large `N`.
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
 - Conditions of the statement itself:
   - `r ∈ CountingPolytopes.TableBounds.table`
   - `0 < ε`
@@ -566,25 +569,22 @@ theorem CountingPolytopes.TableBounds.table_1_1_bounds (r : ℕ × ℕ × ℕ ×
 
 ```lean
 theorem CountingPolytopes.TableBounds.bounds (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) :
-  (UniquePolytopes.Remark13.PadrolPhilippeSantos_Theorem_1_1 →
-      ∃ (N0 : ℕ), ∀ (N : ℕ), N0 ≤ N → ↑N ^ ((↑d - 3 - ε) * ↑N) ≤ ↑(UniquePolytopes.Remark13.typeNumber N d)) ∧
+  (∃ (N0 : ℕ), ∀ (N : ℕ), N0 ≤ N → ↑N ^ ((↑d - 3 - ε) * ↑N) ≤ ↑(UniquePolytopes.Remark13.typeNumber N d)) ∧
     (∃ (N0 : ℕ),
         ∀ (N : ℕ), N0 ≤ N → ↑N ^ ((↑d * (↑(d / 2) - 1) - ε) * ↑N) ≤ ↑(UniquePolytopes.Remark13.uniqueNumber N d)) ∧
-      (UniquePolytopes.Remark13.Alon_Theorem_5_1 →
-        ∃ (N0 : ℕ), ∀ (N : ℕ), N0 ≤ N → ↑(UniquePolytopes.Remark13.typeNumber N d) ≤ ↑N ^ ((↑d ^ 2 - 1 + ε) * ↑N))
+      ∃ (N0 : ℕ), ∀ (N : ℕ), N0 ≤ N → ↑(UniquePolytopes.Remark13.typeNumber N d) ≤ ↑N ^ ((↑d ^ 2 - 1 + ε) * ↑N)
 ```
 
 ```text
 'CountingPolytopes.TableBounds.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-- **Published theorem, assumed inside the statement and not proved here:** `UniquePolytopes.Remark13.PadrolPhilippeSantos_Theorem_1_1`. Source: A. Padrol, E. Philippe and F. Santos, Many regular triangulations and many polytopes, Math. Ann. 389 (2024), Theorem 1.1: for each fixed `d > 3` there are at least `(N!)^(d - 2 - o(1))` labelled types of `d`-polytopes with `N` vertices.
-- **Published theorem, assumed inside the statement and not proved here:** `UniquePolytopes.Remark13.Alon_Theorem_5_1`. Source: N. Alon, The number of polytopes, configurations and real matroids, Mathematika 33 (1986), Theorem 5.1, in the form in which the paper cites it: for each fixed `d` and each `ε > 0` there are at most `N^((d² + ε)N)` labelled types of `d`-polytopes with `N` vertices, for all large `N`.
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
 - Conditions of the statement itself:
   - `4 ≤ d` (named `hd`)
   - `0 < ε` (named `hε`)
 
-**Definitions of the project:** [`CountingPolytopes.TypeBounds.constant`](#def-countingpolytopes-typebounds-constant), [`CountingPolytopes.TableBounds.table`](#def-countingpolytopes-tablebounds-table), [`UniquePolytopes.Remark13.PadrolPhilippeSantos_Theorem_1_1`](#def-uniquepolytopes-remark13-padrolphilippesantos-theorem-1-1), [`UniquePolytopes.Remark13.typeNumber`](#def-uniquepolytopes-remark13-typenumber), [`UniquePolytopes.Remark13.uniqueNumber`](VERIFY.md#def-uniquepolytopes-remark13-uniquenumber), [`UniquePolytopes.Remark13.Alon_Theorem_5_1`](VERIFY.md#def-uniquepolytopes-remark13-alon-theorem-5-1).
+**Definitions of the project:** [`CountingPolytopes.TypeBounds.constant`](#def-countingpolytopes-typebounds-constant), [`CountingPolytopes.TableBounds.table`](#def-countingpolytopes-tablebounds-table), [`UniquePolytopes.Remark13.typeNumber`](#def-uniquepolytopes-remark13-typenumber), [`UniquePolytopes.Remark13.uniqueNumber`](VERIFY.md#def-uniquepolytopes-remark13-uniquenumber).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -594,19 +594,24 @@ theorem CountingPolytopes.TableBounds.bounds (d : ℕ) (hd : 4 ≤ d) (ε : ℝ)
 
 The first sentence on the simplicial polytopes is Theorem 5.11; it is not a part of this Lean theorem. The verdicts under "Reader verdicts" compare the theorem with an earlier wording of the caption, which made the same claims on the three rows. The second reading below has the present caption.
 
-HYPOTHESES of `table_1_1_bounds` and `bounds`: the first row has the theorem of Padrol, Philippe and Santos (2024, Theorem 1.1) and the last row the theorem of Alon (1986, Theorem 5.1). The paper takes the rows from the same theorems. The second row has no hypothesis.
+HYPOTHESES of `table_1_1_bounds` and `bounds`: none. The paper takes the last row from the theorem of Alon (1986, Theorem 5.1), which the library proves (`SignPatterns.alon`). It takes the first row from the theorem of Padrol, Philippe and Santos (2024, Theorem 1.1); the formal proof gets the same bound from Theorem 1.1 of the paper (`CountingPolytopes.TypeBounds.published_lower`).
 
 Reader verdicts:
 
 - `CountingPolytopes.SmallRemarks.table_1_1`: WEAKER, Table 1.1: All 24 numbers agree. Missing: the claim of the caption that they are constants in bounds for numbers of types. `CountingPolytopes.TableBounds.table_1_1_bounds` has the bounds. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.TableBounds.table_1_1_bounds`: SAME, Table 1.1 with its caption: All 24 numbers agree and stand as constants in the bounds; the first and the last row count all d-polytopes, the second row the projectively unique ones. The first and the last row assume the two theorems that the paper cites for them. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.TableBounds.bounds`: SAME, Table 1.1, the three formulas: The three bounds for each d >= 4, with the same two cited theorems for the first and the last row and none for the second. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.TableBounds.table_1_1_bounds`: SAME, Table 1.1 with its caption: All 24 numbers agree and stand as constants in the bounds; the first and the last row count all d-polytopes, the second row the projectively unique ones. The first and the last row assumed the two theorems that the paper cites for them when this was read. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.TableBounds.bounds`: SAME, Table 1.1, the three formulas: The three bounds for each d >= 4, with the same two cited theorems for the first and the last row, when this was read, and none for the second. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 
 Second reading, 28 December 2026, with the present printed text: another AI reader had only the printed text and the Lean statements with their definitions, and no proof ([`CLAIM.md`](CountingPolytopes/Readings/CLAIM.md) and [`READING.md`](CountingPolytopes/Readings/READING.md) in `CountingPolytopes/Readings/`). FAITHFUL-ON-SCOPE means that the theorem covers a part of the printed text, or covers it under a cited theorem.
 
 - `CountingPolytopes.SmallRemarks.table_1_1` (item 14): FAITHFUL: the 24 numbers, for the label "the numbers".
-- `CountingPolytopes.TableBounds.table_1_1_bounds` (item 15): FAITHFUL-ON-SCOPE: the first and the last row assume the two cited theorems. Not stated: that the second row holds for the simplicial types; `CountingPolytopes.Simplicial.count_simplicial_eps` (Theorem 5.11) states this.
+- `CountingPolytopes.TableBounds.table_1_1_bounds` (item 15): FAITHFUL-ON-SCOPE: the first and the last row assumed the two cited theorems when this was read; now no row has an assumption. Not stated: that the second row holds for the simplicial types; `CountingPolytopes.Simplicial.count_simplicial_eps` (Theorem 5.11) states this.
 - `CountingPolytopes.TableBounds.bounds` (item 16): FAITHFUL-ON-SCOPE: the same scope as `table_1_1_bounds`.
+
+Third reading, 29 December 2026, of the statements of `counting-polytopes-v1.3`: an AI reader had the Lean statements without names and proofs, among altered statements that it had to find, wrote down what each one says, and only then compared it with the present printed text ([`READING.md`](CountingPolytopes/Readings/ChangedStatements/READING.md) in `CountingPolytopes/Readings/ChangedStatements/`). MATCH means that the statement says the compared text.
+
+- `CountingPolytopes.TableBounds.table_1_1_bounds`: MATCH, the 24 numbers as constants in the three bounds. The words of the caption on the simplicial types were not compared.
+- `CountingPolytopes.TableBounds.bounds`: MATCH, the three formulas, on the same scope.
 
 ### Section 1, text of the section and of the abstract: the quotient of the two constants tends to 1/2
 
@@ -2450,9 +2455,7 @@ Reader verdicts:
 >
 > (c) Let $d\ge1$ and $\varepsilon>0$. For all sufficiently large $N$ there are at most $N^{(d^2-1+\varepsilon)N}$ combinatorial types of $d$-polytopes with $N$ vertices.
 
-**Status:** proved relative to a cited hypothesis.
-
-**Assumption of this entry** (from `CLAIMS.tsv`): (a) and (b): none; (c), types_upper: Alon 1986, The number of polytopes, configurations and real matroids, Theorem 5.1
+**Status:** proved.
 
 **Lean theorem** `CountingPolytopes.Labelled.labelled_of_type` (file `CountingPolytopes/Remarks/LabelledTypes.lean`):
 
@@ -2466,7 +2469,7 @@ theorem CountingPolytopes.Labelled.labelled_of_type {N d : ℕ} {v : Fin N → F
 'CountingPolytopes.Labelled.labelled_of_type' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-- Cited theorems taken as hypotheses: **none** for this theorem. The assumption of this entry concerns another theorem of the entry.
+- Cited theorems taken as hypotheses: **none**.
 - Conditions of the statement itself:
   - `PU6.IsPolytope v` (named `hv`)
 
@@ -2485,7 +2488,7 @@ theorem CountingPolytopes.Labelled.labelled_lower (d : ℕ) (hd : 4 ≤ d) (ε :
 'CountingPolytopes.Labelled.labelled_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-- Cited theorems taken as hypotheses: **none** for this theorem. The assumption of this entry concerns another theorem of the entry.
+- Cited theorems taken as hypotheses: **none**.
 - Conditions of the statement itself:
   - `4 ≤ d` (named `hd`)
   - `0 < ε` (named `hε`)
@@ -2493,16 +2496,7 @@ theorem CountingPolytopes.Labelled.labelled_lower (d : ℕ) (hd : 4 ≤ d) (ε :
 **Lean theorem** `CountingPolytopes.Labelled.types_upper` (file `CountingPolytopes/Remarks/LabelledTypes.lean`):
 
 ```lean
-theorem CountingPolytopes.Labelled.types_upper (d : ℕ)
-  (alon :
-    ∀ (ε : ℝ),
-      0 < ε →
-        ∃ (N0 : ℕ),
-          ∀ (N : ℕ),
-            N0 ≤ N →
-              ↑(Nat.card (CountingPolytopes.Labelled.LabelledTypes d N fun (x : Fin N → Fin d → ℝ) ↦ True)) ≤
-                ↑N ^ ((↑d ^ 2 + ε) * ↑N))
-  (ε : ℝ) (hε : 0 < ε) :
+theorem CountingPolytopes.Labelled.types_upper (d : ℕ) (hd : 1 ≤ d) (ε : ℝ) (hε : 0 < ε) :
   ∃ (N0 : ℕ),
     ∀ (N : ℕ),
       N0 ≤ N →
@@ -2514,8 +2508,9 @@ theorem CountingPolytopes.Labelled.types_upper (d : ℕ)
 'CountingPolytopes.Labelled.types_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-- **Published theorem, assumed and not proved here:** `alon : ∀ (ε : ℝ), 0 < ε → ∃ (N0 : ℕ), ∀ (N : ℕ), N0 ≤ N → ↑(Nat.card (CountingPolytopes.Labelled.LabelledTypes d N fun (x : Fin N → Fin d → ℝ) ↦ True)) ≤ ↑N ^ ((↑d ^ 2 + ε) * ↑N)`. Source: N. Alon, The number of polytopes, configurations and real matroids, Mathematika 33 (1986), Theorem 5.1, in the form in which the paper cites it: for each fixed `d` and each `ε > 0` there are at most `N^((d² + ε)N)` labelled types of `d`-polytopes with `N` vertices, for all large `N`.
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
 - Conditions of the statement itself:
+  - `1 ≤ d` (named `hd`)
   - `0 < ε` (named `hε`)
 
 **Lean theorem** `CountingPolytopes.Labelled.card_aut_le` (file `CountingPolytopes/Remarks/LabelledTypes.lean`):
@@ -2529,9 +2524,29 @@ theorem CountingPolytopes.Labelled.card_aut_le {N d : ℕ} {v : Fin N → Fin d 
 'CountingPolytopes.Labelled.card_aut_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-- Cited theorems taken as hypotheses: **none** for this theorem. The assumption of this entry concerns another theorem of the entry.
+- Cited theorems taken as hypotheses: **none**.
 - Conditions of the statement itself:
   - `PU6.IsPolytope v` (named `hv`)
+
+**Lean theorem** `CountingPolytopes.Labelled.alon_bound` (file `CountingPolytopes/Remarks/LabelledTypes.lean`):
+
+```lean
+theorem CountingPolytopes.Labelled.alon_bound (d : ℕ) (hd : 1 ≤ d) (ε : ℝ) (hε : 0 < ε) :
+  ∃ (N0 : ℕ),
+    ∀ (N : ℕ),
+      N0 ≤ N →
+        ↑(Nat.card (CountingPolytopes.Labelled.LabelledTypes d N fun (x : Fin N → Fin d → ℝ) ↦ True)) ≤
+          ↑N ^ ((↑d ^ 2 + ε) * ↑N)
+```
+
+```text
+'CountingPolytopes.Labelled.alon_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `1 ≤ d` (named `hd`)
+  - `0 < ε` (named `hε`)
 
 **Definitions of the project:** [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`CountingPolytopes.Labelled.LabelledTypes`](VERIFY.md#def-countingpolytopes-labelled-labelledtypes), [`PU6.CombEquiv`](VERIFY.md#def-pu6-combequiv), [`PU6.ProjectivelyUnique`](VERIFY.md#def-pu6-projectivelyunique), [`CountingPolytopes.Labelled.Types`](VERIFY.md#def-countingpolytopes-labelled-types), [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso).
 
@@ -2542,16 +2557,22 @@ Printed display (1.2): "$u(d,N)$ is the number of types of projectively unique $
 * card_aut_le : a d-polytope with N vertices has at most N^d combinatorial automorphisms.
 * labelled_of_type : part (a). The labelled types of the type of v are those of the polytopes that are combinatorially equivalent to v.
 * labelled_lower : part (b), with no hypothesis.
-* types_upper : part (c). The hypothesis `alon` is N. Alon, The number of polytopes, configurations and real matroids (1986), Theorem 5.1, as the paper cites it: "the number of labelled types is at most $N^{(d^2+\varepsilon)N}$ for each $\varepsilon>0$ and all large $N$".
-* unique_types_upper : the same bound for u(d, N), with the same hypothesis. With Theorem 1.1 it is display (1.2) with d² - 1 in the place of d².
-Differences from the text: (1) The library counts a labelled type by its set of faces. (2) `alon` is assumed only for the given d. (3) In the proof the d vertices come from successive quotients by rays, not from a complete flag that is chosen first.
+* alon_bound : the bound of Alon (The number of polytopes, configurations and real matroids, 1986, Theorem 5.1), for each d ≥ 1, as the paper cites it: "the number of labelled types is at most $N^{(d^2+\varepsilon)N}$ for each $\varepsilon>0$ and all large $N$". No hypothesis.
+* types_upper : part (c), with no hypothesis.
+* unique_types_upper : the same bound for u(d, N). With Theorem 1.1 it is display (1.2) with d² - 1 in the place of d².
+Differences from the text: (1) The library counts a labelled type by its set of faces. (2) In the proof the d vertices come from successive quotients by rays, not from a complete flag that is chosen first.
 
 Reader verdicts:
 
 - `CountingPolytopes.Labelled.labelled_of_type`: SAME, Proposition 5.6 (a): Every d-polytope with N vertices, no hypothesis; at least N!/N^d labelled face systems are realized by polytopes of its type. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 - `CountingPolytopes.Labelled.labelled_lower`: SAME, Proposition 5.6 (b): The same exponent, labelled projectively unique types, the bound on N after epsilon; d >= 4 is the printed range. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.Labelled.types_upper`: SAME, Proposition 5.6 (c): The same exponent, all unlabelled types; conditional on the hypothesis `alon`, which is word for word the bound of Alon (Theorem 5.1) as the paper cites it. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.Labelled.types_upper`: SAME, Proposition 5.6 (c): The same exponent, all unlabelled types. When this verdict was given, the bound of Alon was a named hypothesis; now the library proves it, and the condition `1 ≤ d` of the print stands in its place; nothing else in the statement changed. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 - `CountingPolytopes.Labelled.card_aut_le`: SAME, the step |Aut| <= N^d in the proof of Proposition 5.6 (a): For all N and d, at most N^d permutations of the labels keep the faces. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+
+Third reading, 29 December 2026, of the statements of `counting-polytopes-v1.3`: an AI reader had the Lean statements without names and proofs, among altered statements that it had to find, wrote down what each one says, and only then compared it with the present printed text ([`READING.md`](CountingPolytopes/Readings/ChangedStatements/READING.md) in `CountingPolytopes/Readings/ChangedStatements/`). MATCH means that the statement says the compared text.
+
+- `CountingPolytopes.Labelled.alon_bound`: MATCH with the sentence of Section 1 that cites the bound of Alon. It holds for each `d ≥ 1`.
+- `CountingPolytopes.Labelled.types_upper`: MATCH, the whole of part (c).
 
 ### 5.7, theorem
 
@@ -2890,7 +2911,7 @@ Reader verdicts:
 
 > The dual of a projectively unique polytope is projectively unique [McMullen, Theorem 3.3]. So Theorem 1.1, and also Theorem 1.2, which is proved in Sections 7 to 9, are true with the number of facets in the place of the number of vertices.
 
-**To be checked** for the revised bound in `theorem_1_2_facets`.
+**Status:** proved.
 
 **Lean theorem** `CountingPolytopes.Duals.dual_unique` (file `CountingPolytopes/Remarks/Duals.lean`):
 
@@ -4191,7 +4212,7 @@ Reader verdicts:
 > Together with Theorem 1.2 this gives all $N\ge d+1$ except for the $21$ pairs $(d,N)$ given by
 > $d=4$: $10\le N\le18$, $d=5$: $13\le N\le19$, $d=6$: $17\le N\le20$, $d=7$: $N=21$. (7.2)
 
-**To be checked.** The formal statements use the revised list of 21 pairs.
+**Status:** proved.
 
 **Lean theorem** `CountingPolytopes.DimsFourToSeven.four_to_seven` (file `CountingPolytopes/Remarks/DimsFourToSeven.lean`):
 
@@ -6607,9 +6628,9 @@ theorem CountingPolytopes.VertexNumbers.nineteen_facets :
 
 The labels are 0 through 18. A facet is a face whose affine span has dimension three. The equivalence tests both directions against rows 0 through 25 of [`PT4.R19.Tab19`](Library/Nineteen/Table.lean).
 
-The three statements have no hypotheses. The build and independent readings of `CountingPolytopes.VertexNumbers.twenty`, `CountingPolytopes.VertexNumbers.nineteen` and `CountingPolytopes.VertexNumbers.nineteen_facets` remain to be done.
+The three statements have no hypotheses. They use only the axioms `propext`, `Classical.choice` and `Quot.sound` (`CountingPolytopes/AXIOMS.txt`). `CORRESPONDENCE.md` has the readings of 29 December 2026.
 
-**Definitions.** See [`IsPolytope`](VERIFY.md#def-countingpolytopes-challenge-ispolytope), [`ProjectivelyUnique`](VERIFY.md#def-countingpolytopes-challenge-projectivelyunique), [`IsFace`](VERIFY.md#def-countingpolytopes-challenge-isface) and [`Tab19`](#def-pt4-r19-tab19). The axiom lists are to be generated after the build.
+**Definitions.** See [`IsPolytope`](VERIFY.md#def-countingpolytopes-challenge-ispolytope), [`ProjectivelyUnique`](VERIFY.md#def-countingpolytopes-challenge-projectivelyunique), [`IsFace`](VERIFY.md#def-countingpolytopes-challenge-isface) and [`Tab19`](#def-pt4-r19-tab19).
 
 ### 9.9, proposition
 
@@ -7091,9 +7112,7 @@ Reader verdicts:
 
 > Let $\alpha_d=\liminf_{N\to\infty}\frac{\log u(d,N)}{N\log N},\qquad\beta_d=\limsup_{N\to\infty}\frac{\log u(d,N)}{N\log N}.$ By (1.2), $d(\lfloor d/2\rfloor-1)\le\alpha_d\le\beta_d\le d^2-1\qquad(d\ge4)$.
 
-**Status:** proved relative to a cited hypothesis.
-
-**Assumption of this entry** (from `CLAIMS.tsv`): alpha_lower: none; limits: Alon 1986, The number of polytopes, configurations and real matroids, Theorem 5.1
+**Status:** proved.
 
 **Lean theorem** `CountingPolytopes.Limits.alpha_lower` (file `CountingPolytopes/Remarks/Limits.lean`):
 
@@ -7105,37 +7124,41 @@ theorem CountingPolytopes.Limits.alpha_lower (d : ℕ) (hd : 4 ≤ d) : ↑(↑d
 'CountingPolytopes.Limits.alpha_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-- Cited theorems taken as hypotheses: **none** for this theorem. The assumption of this entry concerns another theorem of the entry.
+- Cited theorems taken as hypotheses: **none**.
 - Conditions of the statement itself:
   - `4 ≤ d` (named `hd`)
 
 **Lean theorem** `CountingPolytopes.Limits.limits` (file `CountingPolytopes/Remarks/Limits.lean`):
 
 ```lean
-theorem CountingPolytopes.Limits.limits (d : ℕ) (hd : 4 ≤ d) (alon : CountingPolytopes.Limits.Alon_Theorem_5_1 d) :
+theorem CountingPolytopes.Limits.limits (d : ℕ) (hd : 4 ≤ d) :
   ↑(↑d * (↑(d / 2) - 1)) ≤ CountingPolytopes.Limits.alpha d ∧
-    CountingPolytopes.Limits.alpha d ≤ CountingPolytopes.Limits.beta d ∧
-      CountingPolytopes.Limits.beta d ≤ ↑(↑d ^ 2 - 1)
+    CountingPolytopes.Limits.alpha d ≤ CountingPolytopes.Limits.beta d ∧ CountingPolytopes.Limits.beta d ≤ ↑(↑d ^ 2 - 1)
 ```
 
 ```text
 'CountingPolytopes.Limits.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-- **Published theorem, assumed and not proved here:** `alon : CountingPolytopes.Limits.Alon_Theorem_5_1 d`. Source: N. Alon, The number of polytopes, configurations and real matroids, Mathematika 33 (1986), Theorem 5.1, in the form in which the paper cites it: for each fixed `d` and each `ε > 0` there are at most `N^((d² + ε)N)` labelled types of `d`-polytopes with `N` vertices, for all large `N`.
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
 - Conditions of the statement itself:
   - `4 ≤ d` (named `hd`)
 
-**Definitions of the project:** [`CountingPolytopes.Limits.alpha`](#def-countingpolytopes-limits-alpha), [`CountingPolytopes.Limits.Alon_Theorem_5_1`](#def-countingpolytopes-limits-alon-theorem-5-1), [`CountingPolytopes.Limits.beta`](#def-countingpolytopes-limits-beta).
+**Definitions of the project:** [`CountingPolytopes.Limits.alpha`](#def-countingpolytopes-limits-alpha), [`CountingPolytopes.Limits.beta`](#def-countingpolytopes-limits-beta).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-`typeCount d N` is `u(d,N)`, and both limits are taken on the extended real line. HYPOTHESIS of `limits`: `Alon_Theorem_5_1 d` (Alon 1986, The number of polytopes, configurations and real matroids, Theorem 5.1), the theorem from which the paper has the upper bound in (1.2). `alpha_lower` has no hypothesis.
+`typeCount d N` is `u(d,N)`, and both limits are taken on the extended real line. Neither theorem has a hypothesis; the upper bound comes from `CountingPolytopes.Labelled.unique_types_upper`.
 
 Reader verdicts:
 
 - `CountingPolytopes.Limits.alpha_lower`: SAME, Section 10, the first inequality: d >= 4, no hypothesis. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `CountingPolytopes.Limits.limits`: SAME, Section 10, the whole display: All three inequalities for d >= 4, relative to the theorem of Alon as the paper quotes it; only the last inequality needs it. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `CountingPolytopes.Limits.limits`: SAME, Section 10, the whole display: All three inequalities for d >= 4. When this verdict was given, the bound of Alon was a named hypothesis, for the last inequality only; now the library proves it, and nothing else in the statement changed. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+
+Third reading, 29 December 2026, of the statements of `counting-polytopes-v1.3`: an AI reader had the Lean statements without names and proofs, among altered statements that it had to find, wrote down what each one says, and only then compared it with the present printed text ([`READING.md`](CountingPolytopes/Readings/ChangedStatements/READING.md) in `CountingPolytopes/Readings/ChangedStatements/`). MATCH means that the statement says the compared text.
+
+- `CountingPolytopes.Limits.limits`: MATCH, the two definitions and the three inequalities.
+- `CountingPolytopes.Limits.beta_upper` (the last inequality alone): MATCH. It holds for each `d ≥ 1`.
 
 ### Section 10, text of the section: positivity selects the eigenvector of the path
 
@@ -8670,23 +8693,6 @@ fun (d : ℕ) ↦ Filter.limsup (CountingPolytopes.Limits.ratio d) Filter.atTop
 
 Uses: [`CountingPolytopes.Limits.ratio`](#def-countingpolytopes-limits-ratio).
 
-<a id="def-countingpolytopes-limits-alon-theorem-5-1"></a>
-**`CountingPolytopes.Limits.Alon_Theorem_5_1`** (line 47). N.
-
-```lean
-def CountingPolytopes.Limits.Alon_Theorem_5_1 : ℕ → Prop :=
-fun (d : ℕ) ↦
-  ∀ (ε : ℝ),
-    0 < ε →
-      ∃ (N0 : ℕ),
-        ∀ (N : ℕ),
-          N0 ≤ N →
-            ↑(Nat.card (CountingPolytopes.Labelled.LabelledTypes d N fun (x : Fin N → Fin d → ℝ) ↦ True)) ≤
-              ↑N ^ ((↑d ^ 2 + ε) * ↑N)
-```
-
-Uses: [`CountingPolytopes.Labelled.LabelledTypes`](VERIFY.md#def-countingpolytopes-labelled-labelledtypes).
-
 ### File `CountingPolytopes/Remarks/MovingVertices.lean`
 
 <a id="def-countingpolytopes-movingvertices-issimplicial"></a>
@@ -10095,7 +10101,7 @@ def CountingPolytopes.SixPrinted.others : List (ℕ × ℕ) :=
 ### File `CountingPolytopes/Remarks/TypeBounds.lean`
 
 <a id="def-countingpolytopes-typebounds-constant"></a>
-**`CountingPolytopes.TypeBounds.constant`** (line 58). The constant `d (⌊d/2⌋ - 1)` of Theorem 1.1.
+**`CountingPolytopes.TypeBounds.constant`** (line 65). The constant `d (⌊d/2⌋ - 1)` of Theorem 1.1.
 
 ```lean
 def CountingPolytopes.TypeBounds.constant : ℕ → ℝ :=
@@ -10917,7 +10923,7 @@ fun (N d : ℕ) ↦ Nat.card (UniquePolytopes.Remark13.Types N d)
 Uses: [`UniquePolytopes.Remark13.Types`](VERIFY.md#def-uniquepolytopes-remark13-types).
 
 <a id="def-uniquepolytopes-remark13-padrolphilippesantos-theorem-1-1"></a>
-**`UniquePolytopes.Remark13.PadrolPhilippeSantos_Theorem_1_1`** (line 127). The statement of a published theorem, Padrol, Philippe and Santos 2024, Theorem 1.1: a lower bound for the number of the labelled types. It is assumed where it is used, and it is not proved here.
+**`UniquePolytopes.Remark13.PadrolPhilippeSantos_Theorem_1_1`** (line 127). The statement of a published theorem, Padrol, Philippe and Santos 2024, Theorem 1.1: a lower bound for the number of the labelled types. `CountingPolytopes.TypeBounds.published_lower` proves it. No theorem of `CLAIMS.tsv` assumes it; only the library theorem `UniquePolytopes.Remark13.remark_1_3_comparison` has it, and the bound of Alon, as assumptions.
 
 ```lean
 def UniquePolytopes.Remark13.PadrolPhilippeSantos_Theorem_1_1 : Prop :=

@@ -12,35 +12,27 @@ import CountingPolytopes.Remarks.LabelledTypes
 
 === HAND PROOF
 Let d ≥ 4, let t(d,N) be the number of the types without labels of all d-polytopes with N vertices, and u(d,N) the number of those that are projectively unique.
-Row 1. The theorem of Padrol, Philippe and Santos gives at least (N!)^(d-2-o(1)) labelled types. Each type has at most N! labellings. So t(d,N) ≥ N^((d-3-ε)N) for large N (`TypeBounds.larger_bound`).
+Row 1. There are at least (N!)^(d-2-o(1)) labelled types; this is the inequality of Padrol, Philippe and Santos, and `TypeBounds.published_lower` proves it from Theorem 1.1. Each type has at most N! labellings. So t(d,N) ≥ N^((d-3-ε)N) for large N (`TypeBounds.larger_bound`).
 Row 2. This is Theorem 1.1 (`TypeBounds.lower`).
-Row 3. The theorem of Alon gives at most N^((d²+ε)N) labelled types. Each type has at least N!/N^d labelled types. So t(d,N) ≤ N^((d²-1+ε)N) for large N (`Labelled.types_upper`). The two files count with two definitions; the counts are equal, because both take the sets of the vertex sets of the faces (`labelled_eq`) and the classes of combinatorial equivalence (`types_eq`).
+Row 3. The theorem of Alon gives at most N^((d²+ε)N) labelled types. Each type has at least N!/N^d labelled types. So t(d,N) ≤ N^((d²-1+ε)N) for large N (`Labelled.types_upper`). The two files count with two definitions; the counts are equal, because both take the sets of the vertex sets of the faces (`Labelled.labelled_card`) and the classes of combinatorial equivalence (`types_eq`).
 The table puts d = 4, …, 11 into d-3, d(⌊d/2⌋-1) and d²-1.
 
 === STATEMENTS AND FIDELITY
 Reader verdicts:
-- `CountingPolytopes.TableBounds.table_1_1_bounds`: SAME, Table 1.1 with its caption: All 24 numbers agree and stand as constants in the bounds; the first and the last row count all d-polytopes, the second row the projectively unique ones. The first and the last row assume the two theorems that the paper cites for them.
-- `CountingPolytopes.TableBounds.bounds`: SAME, Table 1.1, the three formulas: The three bounds for each d >= 4, with the same two cited theorems for the first and the last row and none for the second.
+- `CountingPolytopes.TableBounds.table_1_1_bounds`: SAME, Table 1.1 with its caption: All 24 numbers agree and stand as constants in the bounds; the first and the last row count all d-polytopes, the second row the projectively unique ones. When this verdict was given, the first and the last row assumed the two theorems that the paper cites for them. Both are now proved (`TypeBounds.published_lower`, `SignPatterns.alon`), and no row has an assumption.
+- `CountingPolytopes.TableBounds.bounds`: SAME, Table 1.1, the three formulas: The three bounds for each d >= 4. When this verdict was given, the first and the last row assumed the same two cited theorems. No row has an assumption now.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 Printed (caption of Table 1.1): "Constants c in bounds N^((c±ε)N) for types without labels. The first two rows are lower bounds and the last one is an upper bound. The first row counts all d-polytopes; it is the bound of [PPS] for labelled types, divided by N!. The second row holds for the projectively unique types and, by Theorem 5.11, also for the simplicial ones. The last row is an upper bound for all d-polytopes; it follows from the theorem of Alon and Proposition 5.6." Rows: "d-3, from [PPS]"; "d(⌊d/2⌋-1), Theorem 1.1"; "d²-1, from [Al]".
 * bounds : the three bounds for each d ≥ 4.
 * table : the eight printed columns (d, row 1, row 2, row 3).
 * table_1_1_bounds : for each printed column, each ε > 0 and all large N the three bounds with the printed numbers.
 `typeNumber N d` is the number of the types without labels of all d-polytopes with N vertices, and `uniqueNumber N d` the number of those that are projectively unique.
-Named hypotheses, as in the paper: row 1 has PadrolPhilippeSantos_Theorem_1_1 (Math. Ann. 389 (2024), Theorem 1.1), row 3 has Alon_Theorem_5_1 (Mathematika 33 (1986), Theorem 5.1), row 2 has none. Both are the statements of the repository. The two sources were not read again for this file.
+There is no hypothesis. Row 3 uses the theorem of Alon (Mathematika 33 (1986), Theorem 5.1), as in the paper; the library proves it. The paper takes row 1 from the theorem of Padrol, Philippe and Santos (Math. Ann. 389 (2024), Theorem 1.1); the formal proof gets the same bound from Theorem 1.1 of the paper.
 -/
 
 namespace CountingPolytopes.TableBounds
 
-open UniquePolytopes.Remark13 (typeNumber uniqueNumber labelledNumber Alon_Theorem_5_1 PadrolPhilippeSantos_Theorem_1_1 Pol)
-
-/-- the two counts of labelled types are equal -/
-theorem labelled_eq (d N : ℕ) : Nat.card (Labelled.LabelledTypes d N fun _ => True) = labelledNumber N d := by
-  rw [labelledNumber, ← Nat.card_coe_set_eq]
-  refine Nat.card_congr (Equiv.subtypeEquivRight fun S => ?_)
-  constructor
-  · rintro ⟨v, h1, -, rfl⟩; exact ⟨⟨v, h1⟩, rfl⟩
-  · rintro ⟨p, rfl⟩; exact ⟨p.1, p.2, trivial, rfl⟩
+open UniquePolytopes.Remark13 (typeNumber uniqueNumber Pol)
 
 /-- the two counts of types without labels are equal -/
 theorem types_eq (d N : ℕ) : Nat.card (Labelled.Types d N fun _ => True) = typeNumber N d := by
@@ -49,15 +41,13 @@ theorem types_eq (d N : ℕ) : Nat.card (Labelled.Types d N fun _ => True) = typ
     (Equiv.subtypeEquivRight fun v => and_iff_left trivial) fun a b => ?_)
   exact Iff.rfl
 
-/-- **The three bounds** for each `d ≥ 4`. The first one uses the theorem of Padrol, Philippe and Santos, the third one the theorem of Alon, and the second one no published theorem. -/
+/-- **The three bounds** for each `d ≥ 4`. None of them has a published theorem as a hypothesis. -/
 theorem bounds (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) :
-    (PadrolPhilippeSantos_Theorem_1_1 → ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (N : ℝ) ^ (((d : ℝ) - 3 - ε) * N) ≤ typeNumber N d) ∧
+    (∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (N : ℝ) ^ (((d : ℝ) - 3 - ε) * N) ≤ typeNumber N d) ∧
     (∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (N : ℝ) ^ (((d : ℝ) * (((d / 2 : ℕ) : ℝ) - 1) - ε) * N) ≤ uniqueNumber N d) ∧
-    (Alon_Theorem_5_1 → ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (typeNumber N d : ℝ) ≤ (N : ℝ) ^ (((d : ℝ) ^ 2 - 1 + ε) * N)) := by
-  refine ⟨fun pps => (TypeBounds.larger_bound pps).2.2.2 d hd ε hε, TypeBounds.lower d hd ε hε, fun alon => ?_⟩
-  obtain ⟨N0, h⟩ := Labelled.types_upper d (fun η hη => by
-    obtain ⟨N1, h1⟩ := alon d hd η hη
-    exact ⟨N1, fun N hN => by rw [labelled_eq]; exact h1 N hN⟩) ε hε
+    ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (typeNumber N d : ℝ) ≤ (N : ℝ) ^ (((d : ℝ) ^ 2 - 1 + ε) * N) := by
+  refine ⟨TypeBounds.larger_bound.2.2.2 d hd ε hε, TypeBounds.lower d hd ε hε, ?_⟩
+  obtain ⟨N0, h⟩ := Labelled.types_upper d (by omega) ε hε
   exact ⟨N0, fun N hN => by rw [← types_eq]; exact h N hN⟩
 
 /-- **Table 1.1** as it is printed: the columns `(d, row 1, row 2, row 3)`. -/
@@ -67,9 +57,9 @@ def table : List (ℕ × ℕ × ℕ × ℕ) :=
 /-- **Table 1.1 with its caption.** Let `(d, a, b, c)` be a column of the table and `ε > 0`. For all large `N` there are at least `N^((a - ε)N)` types of `d`-polytopes with `N`
 vertices, at least `N^((b - ε)N)` types of projectively unique ones, and at most `N^((c + ε)N)` types of `d`-polytopes with `N` vertices. -/
 theorem table_1_1_bounds : ∀ r ∈ table, ∀ ε : ℝ, 0 < ε →
-    (PadrolPhilippeSantos_Theorem_1_1 → ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (N : ℝ) ^ (((r.2.1 : ℝ) - ε) * N) ≤ typeNumber N r.1) ∧
+    (∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (N : ℝ) ^ (((r.2.1 : ℝ) - ε) * N) ≤ typeNumber N r.1) ∧
     (∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (N : ℝ) ^ (((r.2.2.1 : ℝ) - ε) * N) ≤ uniqueNumber N r.1) ∧
-    (Alon_Theorem_5_1 → ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (typeNumber N r.1 : ℝ) ≤ (N : ℝ) ^ (((r.2.2.2 : ℝ) + ε) * N)) := by
+    ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (typeNumber N r.1 : ℝ) ≤ (N : ℝ) ^ (((r.2.2.2 : ℝ) + ε) * N) := by
   have num : ∀ r ∈ table, 4 ≤ r.1 ∧ r.1 = r.2.1 + 3 ∧ r.2.2.1 = r.1 * (r.1 / 2 - 1) ∧ r.1 ^ 2 = r.2.2.2 + 1 := by decide
   rintro ⟨d, a, b, c⟩ hr ε hε
   obtain ⟨h4, h1, h2, h3⟩ := num _ hr
