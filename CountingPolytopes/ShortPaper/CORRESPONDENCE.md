@@ -1,6 +1,6 @@
 # The statements that were new in `counting-polytopes-v1.4`, and the printed text
 
-Paper: W. J. Cahill, *Lower bounds for the numbers of simplicial and of projectively unique polytopes*, December 2026. The numbers are those of this paper. `../CORRESPONDENCE.md` has the other statements, with the numbers of a longer text that is not published; `../../STATEMENT-MAP.tsv` joins the two.
+Paper: W. J. Cahill, *Lower bounds for the numbers of simplicial and of projectively unique polytopes*, January 2027. The numbers are those of this paper. `../CORRESPONDENCE.md` has the other statements, with the numbers of a longer text that is not published; `../../STATEMENT-MAP.tsv` joins the two.
 
 **No person has compared these statements with the paper.** An AI reader had the Lean statements and their definitions without the names of the theorems, the comments, the proofs and the paper, and wrote down what each one says. Another AI agent then compared this reading with the printed text. Both steps were made on 31 December 2026. SAME: the two say the same. STRONGER: the Lean statement implies the printed one and says more. WEAKER: a part is missing, and the entry names the theorem that has it.
 

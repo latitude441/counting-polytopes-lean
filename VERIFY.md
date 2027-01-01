@@ -1,6 +1,6 @@
 # How to check this release
 
-Lean proofs for the paper *Lower bounds for the numbers of simplicial and of projectively unique polytopes* by W. J. Cahill (December 2026). Release `counting-polytopes-v1.6`.
+Lean proofs for the paper *Lower bounds for the numbers of simplicial and of projectively unique polytopes* by W. J. Cahill (January 2027). Release `counting-polytopes-v1.6`.
 
 ## 1. What is proved, and what is compared
 
@@ -55,7 +55,7 @@ If a step fails, the script prints a line that starts with `FAIL:` and stops wit
 
 ## 4. What was run
 
-All runs are of 1 January 2027, on the files that section 5 lists. After them only this page changed, and `bash check.sh files` was run again.
+All runs are of 1 January 2027, on the Lean files, the settings and the `check.sh` that section 5 lists. After them only texts changed: this page, `README.md`, `CITATION.cff`, `formalization.yaml` and `CountingPolytopes/ShortPaper/CORRESPONDENCE.md` (the date of the paper). Then `bash check.sh files` was run again.
 
 | Command | Result |
 |---|---|
@@ -81,17 +81,17 @@ The list has every file and folder of the release except this page.
 ```text
 e057ff56bb7e4cb54ccb234ff1c3da9827f8e5f826a8007aaa101c6353fc3fd0  .gitignore
 a95642f8d10c9ff7e13d1f315c5b880615adad2cd43cf96f843616c6d1197c2d  AuditExtra/
-a16c71286ce189aaf033fec0232f87f5aefba20e946db3c9efc8f48b958b63f0  CITATION.cff
+6782a3b191c0e6d037a77210ccca4052ec7d21f8bec9b53539ff0f94be5ee167  CITATION.cff
 e597bc4fa483b837c8e2b100e2cc5bb2c6758d908cd98f5836f863522ed456a0  Challenge.lean
-abc9eaa09c2412387f452b0e25c4d52c8d868602a1b94cb0afeb885b948dba9e  CountingPolytopes/
+ab142f95f26131336f95f37769be43c58f9489431a05198bef2fead8fec386e6  CountingPolytopes/
 dc149098545d3c9aa61ff6662ea27f39f9d66f7dfc7f14ddf04a61829db38c00  LICENSE
 87f0b6a06996bf59c27b68203158882dcfc6ca8475cfeeb0fa78299de117de5d  Library/
-0f54847e15c51869240569316b9ee3f574e90d0d861d2e8055ca543546f5dc37  README.md
+269b1800dd1db1fda974e535f0b2d73ed070c97ca016e365499aae80901fd0b3  README.md
 c0c01fba07b1c2a1829db5d06ea9a8a2084462fd88f1ebf9df1060dd8c982a65  STATEMENT-MAP.tsv
 ec563e84b01cfe94560f4c8381094398250efdbb9dfc74889cc2fa006a5975ee  Solution.lean
 7f6746727879a5d904b37f7016ab34670a0cfff432a63dc3759a1ff36558d981  check.sh
 41a102b78d1a83d8117d75e204337b11c9fffe0aa919d6698999ae28161c4a94  comparator.json
-a5967321ccaf72093f0d8d84293b3295be3619a1aa7511053482092460b50e04  formalization.yaml
+4e3be5be3e630504d709756eaa256dc9992bce894d78b77908f813c6fec99311  formalization.yaml
 48d8f5fba882ea3137f18529b1f23ce9f13b5fcbbd89440893d62bf378001efb  lake-manifest.json
 a7a758f80fcfbb6d8178b115eb0f402c5fe735e5a2808bf38544ac244b05f5c7  lakefile.toml
 d581a24b57a4ae9e0b2132ca8ac7cc3ac336a9fc2751fe6b29414e2d434d54c4  lean-toolchain

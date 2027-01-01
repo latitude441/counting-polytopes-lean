@@ -19,7 +19,7 @@ sources:
       - "W. J. Cahill"
     type: "paper"
     relationship: "formalizes"
-    note: "Preprint, December 2026, by the author of this repository. Theorems 1.1, 1.2 and 7.3 are the compared statements. The paper had no public identifier when this file was written."
+    note: "Preprint, January 2027, by the author of this repository. Theorems 1.1, 1.2 and 7.3 are the compared statements. The paper had no public identifier when this file was written."
     author_endorsement: "participated"
   - title: "The number of polytopes, configurations and real matroids"
     authors:
