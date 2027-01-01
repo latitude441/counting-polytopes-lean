@@ -63,13 +63,13 @@ sources:
     type: "paper"
     location: "https://doi.org/10.5281/zenodo.25703394"
     relationship: "background"
-    note: "Preprint, version 1, 28 December 2026, by the author of this repository. It already has Theorem 1.2 for d = 4, with the same constant 4, and for d >= 5 only with the constant 1. Theorem 1.1 and the second term of the bounds are not in it."
+    note: "Preprint, version 1, 28 December 2026, by the author of this repository. Remark 1.3(b) there already states the bound of Theorem 1.2 for each d >= 4. The preprint proves it only for d = 4; for the other dimensions it cites a companion paper in preparation, and its own Theorem 1.2 has the constant 1. Theorem 1.1 and the second term of the bounds are not in it."
     author_endorsement: "participated"
 
 related_formalizations:
   - id: "https://github.com/latitude441/unique-polytopes-lean"
     relationship: "builds-on"
-    note: "Lean proofs by the same author for a paper on projectively unique polytopes. Library/CompanionPaper has 11 files from it, with definitions and auxiliary results. Lean checks them here again."
+    note: "Lean proofs by the same author for a paper on projectively unique polytopes. 199 of the 383 Lean files here have the same code as files of its release unique-polytopes-v2.11, without comments, import lines and white space (files without a declaration are not counted); among them are 43 of the 52 files that Solution.lean needs, and 7 of the 11 files of Library/CompanionPaper. The other 4 files of that folder come from there too, with other code. One of the 43 files, Library/CapsAllDims/Main.lean, proves Theorem 1.2; that repository has this theorem since its release unique-polytopes-v2 of 28 December 2026. It does not have Theorem 1.1 and Theorem 7.3. Lean checks all files here again."
 
 status:
   scope: "Compared: Theorem 1.1 (both bounds), Theorem 1.2 and Theorem 7.3. The other theorems, propositions and lemmas of the paper and its two examples have Lean proofs in the repository (STATEMENT-MAP.tsv), but they are not part of the comparison. Of Section 8 only the two counts for constructions of the same kind have a Lean proof, with the bound for the number of facets as a hypothesis; the repository proves this bound separately. The last remarks of Example 2.1, the open questions and the sentences on the history have no Lean statement. The proofs use only the axioms propext, Quot.sound and Classical.choice."

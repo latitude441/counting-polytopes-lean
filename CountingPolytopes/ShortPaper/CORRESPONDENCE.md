@@ -1,4 +1,4 @@
-# The statements that are new in this release, and the printed text
+# The statements that were new in `counting-polytopes-v1.4`, and the printed text
 
 Paper: W. J. Cahill, *Lower bounds for the numbers of simplicial and of projectively unique polytopes*, December 2026. The numbers are those of this paper. `../CORRESPONDENCE.md` has the other statements, with the numbers of a longer text that is not published; `../../STATEMENT-MAP.tsv` joins the two.
 

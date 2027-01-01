@@ -1,6 +1,6 @@
 # Correspondence between the paper and the Lean statements
 
-Paper: W. J. Cahill, *Projective uniqueness and the number of convex polytopes*, December 2026, a longer text that is not published. The paper of the present release is shorter and has other numbers: see `STATEMENT-MAP.tsv` in the root folder. The statements that are new in this release are not in this file; [`ShortPaper/CORRESPONDENCE.md`](ShortPaper/CORRESPONDENCE.md) has them.
+Paper: W. J. Cahill, *Projective uniqueness and the number of convex polytopes*, December 2026, a longer text that is not published. The paper of the present release is shorter and has other numbers: see `STATEMENT-MAP.tsv` in the root folder. The statements that were new in `counting-polytopes-v1.4` are not in this file; [`ShortPaper/CORRESPONDENCE.md`](ShortPaper/CORRESPONDENCE.md) has them.
 
 For each numbered statement: the printed text, the Lean statement, and every difference between them that a reading of the two texts found. The full files are `VertexNumbers.lean` (19 and 20 vertices and Theorem 1.2), `Statements.lean`
 (the numbered statements) and `Challenge.lean` (Theorems 1.1 and 1.2, stated from Mathlib definitions only; `Solution.lean` proves them). `SpecificationAudit.md` compares each
