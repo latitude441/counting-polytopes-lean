@@ -1,6 +1,6 @@
 # How to check this release
 
-Lean proofs for the paper *Lower bounds for the numbers of simplicial and of projectively unique polytopes* by W. J. Cahill (January 2027). Release `counting-polytopes-v1.6`.
+Lean proofs for the paper *Lower bounds for the numbers of simplicial and of projectively unique polytopes* by W. J. Cahill (January 2027). Release `counting-polytopes-v1.7`.
 
 ## 1. What is proved, and what is compared
 
@@ -55,7 +55,7 @@ If a step fails, the script prints a line that starts with `FAIL:` and stops wit
 
 ## 4. What was run
 
-All runs are of 1 January 2027, on the Lean files, the settings and the `check.sh` that section 5 lists. After them only texts changed: this page, `README.md`, `CITATION.cff`, `formalization.yaml` and `CountingPolytopes/ShortPaper/CORRESPONDENCE.md` (the date of the paper). Then `bash check.sh files` was run again.
+All runs are of 1 January 2027, on the Lean files, the settings and the `check.sh` that section 5 lists. After them only texts changed: this page, `README.md`, `CITATION.cff`, `formalization.yaml` and `CountingPolytopes/ShortPaper/CORRESPONDENCE.md` (the date of the paper, and the texts of this release that are named below). Then `bash check.sh files` was run again.
 
 | Command | Result |
 |---|---|
@@ -64,7 +64,7 @@ All runs are of 1 January 2027, on the Lean files, the settings and the `check.s
 | `lake comparator` with the kernels con-ron and NanoDa (both of this Lean version) added to a copy of `comparator.json` | both accept (con-ron counts 51122 declarations), and the Lean kernel accepts |
 | `lake comparator --config comparator.json` with a changed `Challenge.lean` (`N₀ < N` in place of `N₀ ≤ N` in Theorem 1.1) | refused, as it must be |
 
-The build covers the libraries `Library`, `CountingPolytopes`, `AuditExtra`, `Challenge` and `Solution`. The Lean files, the settings and `check.sh` are those of `counting-polytopes-v1.5`, byte for byte; only texts changed: this page, `README.md`, `STATEMENT-MAP.tsv`, `CITATION.cff`, `formalization.yaml`, and in `CountingPolytopes/` the licence of the text and the two pages `CORRESPONDENCE.md`. Since the release `counting-polytopes-v1.4` no statement, definition or proof has changed: the Lean files differ in comments, in option lines that were deleted, and in `#print axioms` lines that were deleted.
+The build covers the libraries `Library`, `CountingPolytopes`, `AuditExtra`, `Challenge` and `Solution`. This release differs from `counting-polytopes-v1.6` only in `README.md` and `CITATION.cff` (the release name), `formalization.yaml` (the words on projectively unique polytopes, and the relationship of one source) and this page. The Lean files, the settings and `check.sh` are those of `counting-polytopes-v1.6`, byte for byte. Those of `counting-polytopes-v1.6` are those of `counting-polytopes-v1.5`, byte for byte; only texts changed there: this page, `README.md`, `STATEMENT-MAP.tsv`, `CITATION.cff`, `formalization.yaml`, and in `CountingPolytopes/` the licence of the text and the two pages `CORRESPONDENCE.md`. Since the release `counting-polytopes-v1.4` no statement, definition or proof has changed: the Lean files differ in comments, in option lines that were deleted, and in `#print axioms` lines that were deleted.
 
 The machine was a rented Linux server. AI agents started the commands and wrote this page. `lake comparator` ran there through a small wrapper that changes some options of the sandbox program `bwrap`, because the server was itself a container. The build used the compiled Mathlib that `lake exe cache get` gives.
 
@@ -81,17 +81,17 @@ The list has every file and folder of the release except this page.
 ```text
 e057ff56bb7e4cb54ccb234ff1c3da9827f8e5f826a8007aaa101c6353fc3fd0  .gitignore
 a95642f8d10c9ff7e13d1f315c5b880615adad2cd43cf96f843616c6d1197c2d  AuditExtra/
-6782a3b191c0e6d037a77210ccca4052ec7d21f8bec9b53539ff0f94be5ee167  CITATION.cff
+7d98b1a88ab39a87f84c82a6dacc06dc687763c01ed0df0aaea510f8d154c7d3  CITATION.cff
 e597bc4fa483b837c8e2b100e2cc5bb2c6758d908cd98f5836f863522ed456a0  Challenge.lean
 ab142f95f26131336f95f37769be43c58f9489431a05198bef2fead8fec386e6  CountingPolytopes/
 dc149098545d3c9aa61ff6662ea27f39f9d66f7dfc7f14ddf04a61829db38c00  LICENSE
 87f0b6a06996bf59c27b68203158882dcfc6ca8475cfeeb0fa78299de117de5d  Library/
-269b1800dd1db1fda974e535f0b2d73ed070c97ca016e365499aae80901fd0b3  README.md
+4603d24c27cb449b4c642bd81e8e42105936bdf504e6bc3ef2a0e79467d7fcda  README.md
 c0c01fba07b1c2a1829db5d06ea9a8a2084462fd88f1ebf9df1060dd8c982a65  STATEMENT-MAP.tsv
 ec563e84b01cfe94560f4c8381094398250efdbb9dfc74889cc2fa006a5975ee  Solution.lean
 7f6746727879a5d904b37f7016ab34670a0cfff432a63dc3759a1ff36558d981  check.sh
 41a102b78d1a83d8117d75e204337b11c9fffe0aa919d6698999ae28161c4a94  comparator.json
-4e3be5be3e630504d709756eaa256dc9992bce894d78b77908f813c6fec99311  formalization.yaml
+85b9faa25f16e3782eebfaf4e320667f2b26510e788561c30359be26949e7ae4  formalization.yaml
 48d8f5fba882ea3137f18529b1f23ce9f13b5fcbbd89440893d62bf378001efb  lake-manifest.json
 a7a758f80fcfbb6d8178b115eb0f402c5fe735e5a2808bf38544ac244b05f5c7  lakefile.toml
 d581a24b57a4ae9e0b2132ca8ac7cc3ac336a9fc2751fe6b29414e2d434d54c4  lean-toolchain

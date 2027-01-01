@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use these Lean proofs, please cite the paper and this repository."
 type: software
 title: "Lean proofs for \"Lower bounds for the numbers of simplicial and of projectively unique polytopes\""
-version: counting-polytopes-v1.6
+version: counting-polytopes-v1.7
 date-released: "2027-01-01"
 license: Apache-2.0
 repository-code: "https://github.com/latitude441/counting-polytopes-lean"
