@@ -7,8 +7,6 @@ module
 public import Library.HubSix.Closure
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 8.3 of "Projective uniqueness and the number of convex polytopes": Steps 3 to 6 in each realization
@@ -29,7 +27,7 @@ Printed text (Section 8.3, Step 3): "The rows f_1 and J contain h_2,k_1,y_2,y_3,
 Lean: `steps_3_to_6`: in each realization of `H_n` (`n ≥ 6`) with the coordinates of the paper (`Fr x`: the chain vertices `A₀, Z₀, A₁, Z₁, A₂` are positive multiples of the printed vectors) there are such numbers, and the
 vertices and the form are positive multiples of the printed vectors (`Pm u P`: `u = r P` with `r > 0`). The library names are `s 0 = h₁`, `s 1 = h₂`, `s 2 = k₁`, `s 3 = k₂`, `s j = y_{j-2}` for `4 ≤ j ≤ 14`, `f 12 = G₂`.
 The coordinates `0, …, 4` are `α, p₀, p₁, q₀, q₁`. The number `c` is arbitrary, so the statement on `C` contains the one of Step 7.
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.HubStepsThreeToSix.steps_3_to_6`: WEAKER, Section 8.3, Steps 3 to 6; the form C at y_7 and y_8: Missing: the form Z of Step 3 (`HubSteps.normal_form` gives it) and in Step 4 the expression of y_4 by Z_2, Z_3 and y_3 (`HubSteps.steps_4_to_6` gives it). All other results of Steps 3 to 6 and the form C at y_7, y_8 are there, in the basis of Section 8.2.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
 -/
@@ -84,4 +82,3 @@ theorem steps_3_to_6 (R : HubS.Real n x h) (hn : 6 ≤ n) (B : Fr x) : ∃ H D E
 
 end CountingPolytopes.HubStepsThreeToSix
 
-#print axioms CountingPolytopes.HubStepsThreeToSix.steps_3_to_6

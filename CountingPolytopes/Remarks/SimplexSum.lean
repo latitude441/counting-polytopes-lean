@@ -8,8 +8,6 @@ public import CountingPolytopes.Remarks.VertexSum
 public import Mathlib.Analysis.Convex.Intrinsic
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 7 of "Projective uniqueness and the number of convex polytopes": the direct sum of two simplices is projectively unique
@@ -34,7 +32,7 @@ Lean: `direct_sum`, for simplices of dimensions `a ≥ 1` and `b ≥ 1`. The pap
 interior of both (`IsDirectSum`; `Inner` says that all barycentric coordinates are positive). `IsDirectSum.of_intrinsic` gives this from the relative interior of Mathlib (`intrinsicInterior`), and `IsDirectSum.hull` says that the points are the vertices of the convex hull of the two simplices.
 For `a = 0` the only point of the first simplex is the common point, which is not a vertex of the convex hull; so `a, b ≥ 1` is part of the notion. (1) Each direct sum in `ℝ^(a+b)` is a polytope with exactly the listed vertices, and it is projectively unique; (2) a direct sum exists; (3) it has the excess 1.
 `ProjectivelyUnique` is the notion of the main theorems. There is no hypothesis beyond the notion of the direct sum, and no theorem is cited.
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.SimplexSum.direct_sum`: SAME, Section 7, direct sum of two simplices: Each direct sum of a simplex of dimension a and one of dimension b is projectively unique, and one exists, for a, b >= 1. For a = 0 or b = 0 the direct sum is only a simplex. The paper prints no definition and no range.
 - `CountingPolytopes.SimplexSum.IsDirectSum.of_intrinsic`: SAME, Section 7, direct sum of two simplices: The link to the usual meaning: the affine spans meet in one point, and it is in the relative interior of both simplices. It has one direction only, and this is the one that is needed. The paper prints no definition.
 - `CountingPolytopes.SimplexSum.IsDirectSum.hull`: SAME, Section 7, direct sum of two simplices: The direct sum is the convex hull of the two simplices. The hypothesis is not used, so this theorem alone says nothing about direct sums.
@@ -416,7 +414,3 @@ end simplices
 
 end CountingPolytopes.SimplexSum
 
-#print axioms CountingPolytopes.SimplexSum.inner_of_intrinsic
-#print axioms CountingPolytopes.SimplexSum.IsDirectSum.of_intrinsic
-#print axioms CountingPolytopes.SimplexSum.IsDirectSum.hull
-#print axioms CountingPolytopes.SimplexSum.direct_sum

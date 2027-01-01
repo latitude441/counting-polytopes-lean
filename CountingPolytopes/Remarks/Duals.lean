@@ -9,8 +9,6 @@ public import Library.Polar.Gen
 public import Library.FacetAllDim.Pol
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -27,7 +25,7 @@ E = ℝ × ℝ^d, x_i = (1, v_i), and h_F is a form of the facet F: h_F ≥ 0 at
 6. Theorem 1.2: take the polar polytope of a projectively unique d-polytope with N vertices. Theorem 1.1: take the polar polytopes of the polytopes of the theorem. If two of them are combinatorially equivalent, then the face lattices of the first two are isomorphic, and by 2 they are combinatorially equivalent.
 
 === STATEMENTS AND FIDELITY
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.Duals.dual_unique`: SAME, Section 5.10, the first sentence of the last paragraph: Every combinatorial dual of a projectively unique d-polytope is projectively unique.
 - `CountingPolytopes.Duals.exists_dual`: WEAKER, Section 5.10, the first sentence of the last paragraph: Missing: the projective uniqueness of the dual, which `dual_unique` gives. Given: each d-polytope has a dual, with the numbers of vertices and facets exchanged.
 - `CountingPolytopes.Duals.theorem_1_2_facets` — WEAKER (second AI reader, 29 December 2026): the statement is the facet form of Theorem 1.2 alone. It does not state the facet form of the counting theorem or the duality of projective uniqueness in general.

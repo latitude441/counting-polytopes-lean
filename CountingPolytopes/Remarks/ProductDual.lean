@@ -7,8 +7,6 @@ module
 public import CountingPolytopes.Remarks.SecondConstruction
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 7 of "Projective uniqueness and the number of convex polytopes": the product of two simplices is the dual of their direct sum
@@ -32,7 +30,7 @@ Lean: a polytope of dimension `m` is given by the vectors of its vertices in a s
 is the set of the points at which all `f` are nonnegative. The direct sum of a simplex of dimension `a` and one of dimension `b` is the convex hull of copies whose affine spans meet in exactly one point that is a relative interior point of both. For vectors: the linear spans meet in the line of the vector
 `T`, and `T` is a combination with positive coefficients of the vertex vectors of each simplex. The product has the vertex vectors `(e_o, e_p, 1)`, `SimplexExcess.product a b`. The last clause gives the excess `ab = N - (a + b) - 1`. The projective uniqueness is proved for the product itself, so no theorem
 of McMullen is used.
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.ProductDual.product_is_dual`: SAME, Section 7, the product of two simplices is the dual of their direct sum: Duality of the cones both ways, the product is projectively unique, dimension a+b, a+b+1+ab vertices (excess ab), for all a, b >= 1. This is all of the two printed sentences.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
@@ -212,4 +210,3 @@ theorem product_is_dual (ha : 1 ≤ a) (hb : 1 ≤ b) :
 
 end CountingPolytopes.ProductDual
 
-#print axioms CountingPolytopes.ProductDual.product_is_dual

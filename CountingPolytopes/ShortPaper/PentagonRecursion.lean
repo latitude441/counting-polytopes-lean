@@ -7,8 +7,6 @@ module
 public import Mathlib
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Example 6.2 of the short counting paper (ex:pentagon): the recursion for a pentagon, and the star polygons

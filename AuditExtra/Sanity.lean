@@ -8,8 +8,6 @@ public import CountingPolytopes.Challenge
 public import Library.DimSix.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Boundary examples for the definitions of Theorems 1.1 and 1.2

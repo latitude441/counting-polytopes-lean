@@ -8,8 +8,6 @@ public import CountingPolytopes.Remarks.SimplicialCore
 public import CountingPolytopes.Remarks.SecondOrder
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -20,7 +18,7 @@ The number of simplicial polytopes
 Use the finite form of SimplicialCore with the numbers of SecondOrder, with k in the place of B. The class bound is N^(kn+a), and (kn + a) log N ≤ (k + a) N by the choice of A = ⌈log N⌉. So this factor costs only the constant c. The count with ε follows, because log log N and a constant are at most ε log N for large N.
 
 === STATEMENTS AND FIDELITY
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.Simplicial.count_simplicial`: SAME, Theorem 5.11, the first bound: The same exponential bound, simplicial, inequivalent, exactly N vertices, c depends on d only.
 - `CountingPolytopes.Simplicial.count_simplicial_eps`: SAME, Theorem 5.11, "In particular": The same epsilon bound for simplicial types; with `count_simplicial` it covers the whole theorem.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
@@ -184,5 +182,3 @@ theorem count_simplicial_eps (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) 
 
 end CountingPolytopes.Simplicial
 
-#print axioms CountingPolytopes.Simplicial.count_simplicial
-#print axioms CountingPolytopes.Simplicial.count_simplicial_eps

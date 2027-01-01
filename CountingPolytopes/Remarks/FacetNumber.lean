@@ -8,8 +8,6 @@ public import CountingPolytopes.Remarks.ManyFacets
 public import Library.FinitelyManyFacets.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -25,7 +23,7 @@ So the facets correspond to the n^k cells.
 4. The points are the vertices of a polytope of dimension 2k: a form that is 0 at all of them is a multiple of T_t and is 0; and the point (l, j) is the only common zero of T_t and T_t', where t_l = j, t'_l = j + 1, and t_i = 0, t'_i = 3 for the other i.
 
 === STATEMENTS AND FIDELITY
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.FacetNumber.sum_facets`: WEAKER, Section 3, the first paragraph: Missing: polygons that are not regular, and n < 7. `direct_sum` gives the whole sentence.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 Printed: "A direct sum of k polygons with n vertices each has kn vertices and n^k facets."

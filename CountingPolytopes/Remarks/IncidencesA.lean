@@ -7,8 +7,6 @@ module
 public import CountingPolytopes.Remarks.TableObjects
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 9.2: the incidences of the rows 0, 1, 2, 3, 4, 5, 6, 7, 8 are identities (part of the theorem `incidences`)

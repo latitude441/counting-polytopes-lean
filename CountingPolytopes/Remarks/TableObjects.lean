@@ -7,8 +7,6 @@ module
 public import CountingPolytopes.ShortProofs.SixNumbers
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 9.2: the table of the 46 printed vectors and forms (data only)
@@ -113,5 +111,3 @@ theorem fv {f v : Nat} {q z : H} (e : eqb (dotH (frm f) (vtx v)) (mul q z) = tru
 
 end CountingPolytopes.SixPrinted
 
-#print axioms CountingPolytopes.SixPrinted.value
-#print axioms CountingPolytopes.SixPrinted.fv

@@ -8,8 +8,6 @@ public import CountingPolytopes.Remarks.HubFieldDegree
 public import CountingPolytopes.Remarks.HubPrinted
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -28,7 +26,7 @@ Let Φ, Ψ be the polynomials (A1), (A2) (`N5`, `N6` in the library), and let H 
 4. The coefficients of R55 change their sign once. So R55 has at most one positive zero (`one_zero`, `IsOmega.eq`), and the solution (H, D, s) of Lemma 8.3 gives one (`existsUnique_omega`).
 
 === STATEMENTS AND FIDELITY
-Reader verdicts. `existsUnique_omega`: no printed statement corresponds to it; it gives the number for the other theorems.
+AI reader verdicts. `existsUnique_omega`: no printed statement corresponds to it; it gives the number for the other theorems.
 The statements and their definitions were read alone and then compared with the text of the proposition. The paper prints this text as Proposition 9.11.
 Source: Proposition 9.11, the least field of the polytopes `ℋ_n` of Section 8, part (a). The text uses the simple zero of the resultant for D ∈ ℚ(ω); the proof here gives D by a formula.
 * IsOmega w : w > 0 and w is a zero of `R55`.

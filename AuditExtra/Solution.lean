@@ -9,8 +9,6 @@ public import CountingPolytopes.Solution
 public import Library.AlgebraicReal.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The second pair of statements of Theorems 1.1 and 1.2 is proved

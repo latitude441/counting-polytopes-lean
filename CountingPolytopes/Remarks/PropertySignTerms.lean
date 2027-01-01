@@ -7,8 +7,6 @@ module
 public import CountingPolytopes.Remarks.PropertySign
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Proof of Lemma 8.3: the reason, term by term
@@ -20,7 +18,7 @@ The terms are those of `p(t)/t^m = ∑_i a_i t^(i-m)`, `t > 0`, where `p` has pr
 
 The hand proof and the fidelity statement of each theorem are in the comment before it.
 
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.PropertySign.term_antitoneOn`: SAME, Section 8.4, proof of Lemma 8.3, "no term increases".
 - `CountingPolytopes.PropertySign.constant_term_strictAntiOn`: SAME, Section 8.4, proof of Lemma 8.3, "the term that comes from the positive constant term of p decreases strictly": also states that the constant term is positive.
 - `CountingPolytopes.PropertySign.strictAnti_by_terms`: SAME, Section 8.4, proof of Lemma 8.3, "Then p(t)/t^m decreases strictly on t>0".
@@ -107,7 +105,3 @@ theorem strictAnti_by_terms {p : ℝ[X]} {m : ℕ} (h : HasS p m) :
 
 end CountingPolytopes.PropertySign
 
-#print axioms CountingPolytopes.PropertySign.div_pow_eq_sum_terms
-#print axioms CountingPolytopes.PropertySign.term_antitoneOn
-#print axioms CountingPolytopes.PropertySign.constant_term_strictAntiOn
-#print axioms CountingPolytopes.PropertySign.strictAnti_by_terms

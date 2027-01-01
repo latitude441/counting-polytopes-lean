@@ -7,8 +7,6 @@ module
 public import CountingPolytopes.Remarks.LabelledTypes
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -21,7 +19,7 @@ Lower half. Let z < c be real. By Theorem 1.1 with ε = c - z we have u(d,N) ≥
 Upper half. Let z > d²-1 be real. By the right half of (1.2) with ε = z - (d²-1) we have u(d,N) ≤ N^(zN) for all large N. So r(N) ≤ z for all large N, and the upper limit is at most z. This holds for each z > d²-1.
 
 === STATEMENTS AND FIDELITY
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.Limits.alpha_lower`: SAME, Section 10, the first inequality: d >= 4, no hypothesis.
 - `CountingPolytopes.Limits.limits`: SAME, Section 10, the whole display: All three inequalities for d >= 4. When this verdict was given, the theorem of Alon was a named hypothesis, for the last inequality only; it is now proved (`SignPatterns.labelled_upper`), and nothing else in the statement changed.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.

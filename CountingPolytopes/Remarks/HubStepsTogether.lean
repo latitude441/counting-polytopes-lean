@@ -7,8 +7,6 @@ module
 public import CountingPolytopes.Remarks.HubSteps
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 8.3 of "Projective uniqueness and the number of convex polytopes": Steps 1 to 14 in one theorem, with the same numbers
@@ -31,7 +29,7 @@ Lean: `steps_1_to_14`: for each realization of `H_n`, `n ≥ 6`, in the coordina
 of all steps. In Lean `V` is `W`, `Λ` is `L` and `Θ` is `Th`. `Pm u P` means `u = r P` with `r > 0`; the vertices and the rows are given up to a positive factor, as in the paper. `In3 v a b c` means that `v` is in the span of `a, b, c`.
 `PA T D k`, `PZ T D k` are the chain vectors of Section 8.2, and `z2, z3` are `Z₂, Z₃`. `pt i`, `fm i` are the polynomial vectors of Appendix A (`HubSteps.printed_points`, `printed_forms`), and `E1, E2, E3` are the printed `e₁, e₂, e₃` (`HubSteps.printed_equations`). That a row contains a vertex is a part of the hypothesis
 `HubS.Real n x h` (the table). The row `J` is `Om` in Lean. The form of Step 3 is written as `(0; T-E, K(T-E); -D, -DE)`; Step 7 has the same form with the first coordinate `c`.
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.HubStepsTogether.steps_1_to_14`: SAME, Section 8.3, Steps 1 to 14 with the same numbers: All displayed vectors, forms, identities, signs and e_1 = e_2 = e_3 = 0 of the fourteen steps, with one list of numbers. The coordinates of Section 8.2 are a hypothesis, as in the text. The sentence after Step 14 ("in each realization ... there are a basis ... and numbers ...") is not covered by this theorem alone; `HubSteps.normal_form` states it.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
@@ -339,4 +337,3 @@ theorem steps_1_to_14 (R : HubS.Real n x h) (hn : 6 ≤ n) (B : Fr x) : ∃ H D 
 
 end CountingPolytopes.HubStepsTogether
 
-#print axioms CountingPolytopes.HubStepsTogether.steps_1_to_14

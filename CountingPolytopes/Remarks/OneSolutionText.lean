@@ -7,8 +7,6 @@ module
 public import CountingPolytopes.Remarks.HubAppendix
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 8.4 of "Projective uniqueness and the number of convex polytopes": the sign of a₁, the equivalent system and the table of separators
@@ -28,7 +26,7 @@ and the second one is negative." "Rows preceding each block are positive and tho
 (A4), rows 0-15, -→+, 5/7,3/4,4/5,6/7,1,10/9,6/5,4/3,7/5,3/2,5/3,7/4,9/5,15/8,2.
 Lean: `E1, E2, E3` are `e₁, e₂, e₃`, and `F5 ω D = Φ`, `F6 ω D = Ψ`. The numbers `a₁, b₁, a₂, b₂` are given by the identities `eᵢ = aᵢs - bᵢ` for all `s`. `N5, N6, M5, M6` are the lists (A1) to (A4); a row is the list of its coefficients in ascending order, and `evZ r t` is its value at
 `t`. "The row is positive" for the rows before a block means that all coefficients are `≥ 0` and one is `> 0`; "negative" is the same with the other sign. The separators alone are also in `HubPrinted.separators`; `table` has also the column "Change" and the rows outside the blocks.
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.OneSolutionText.equivalent_system`: SAME, Section 8.4, proof of Lemma 8.3, a_1 > 0 and the equivalent system: a_1 = D^4(T^2+H+1) > 0, both identities in the form a_1 e_2 and a_1^2 e_3 at s = b_1/a_1, and the equivalence, for H > 1, D > 0, Theta > 0 as in the lemma.
 - `CountingPolytopes.OneSolutionText.table`: SAME, Section 8.4, the table in the proof of Lemma 8.3: All four lines (rows, change, separators) and the signs of the rows before and after each block; the four lists of integers are the printed ones. The rule of Descartes, property (S) and the link of the lists (A3), (A4) to Phi and Psi are not part of it.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
@@ -104,5 +102,3 @@ theorem table :
 
 end CountingPolytopes.OneSolutionText
 
-#print axioms CountingPolytopes.OneSolutionText.equivalent_system
-#print axioms CountingPolytopes.OneSolutionText.table

@@ -7,8 +7,6 @@ module
 public import CountingPolytopes.Remarks.ForcedVectors
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -255,5 +253,3 @@ theorem degree_ge {n : ℕ} (hn : n.Prime) (L : IntermediateField ℚ ℝ) [Fini
 
 end CountingPolytopes.LargeFields
 
-#print axioms CountingPolytopes.LargeFields.Has.cos_mem
-#print axioms CountingPolytopes.LargeFields.degree_ge

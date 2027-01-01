@@ -10,8 +10,6 @@ public import CountingPolytopes.Remarks.RuleOfFour
 public import CountingPolytopes.Remarks.LastTwoForms
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 9: the 46 objects of a realization, the rule of four, and the signs
@@ -35,7 +33,7 @@ four polynomials R_0,R_1,R_2,R_3 [...] F_19(v_2) and F_23(v_2) give R_0=0, F_19(
 real `x, u, P, Y`, which is the same as the polynomial 0), `five` (the products in factored form, for the printed `R0` to `R3` of Appendix B), `five_zero` (in each realization the factors are not 0 and `R0 = R1 = R2 = R3 = 0`).
 (3) Printed text (Section 9.3): "For vertices v,w and rows F,F' with v and w off both rows, the product F(v)F(w)F'(w)F'(v) does not depend on the signs of the factors. So it is positive by (7.1)." and
 Table 9.2 with its twelve lines. Lean, here and in RuleOfFour: `rule_of_four`, `table92` (the 48 printed values), `table92_conclusions` (all conclusions, from the twelve products alone), `signs21` (in each realization).
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.SixPrinted.objects46`: WEAKER, Section 9.2, the 46 objects: Missing: "We take the coordinates without common factor". The part "all 46 are polynomial vectors in x,u,P,Y", up to factors, is complete, and the 46 vectors are those of the file with the data of the paper. `CountingPolytopes.NoCommonFactor.no_common_factor` has this for the same 46 vectors.
 - `CountingPolytopes.SixPrinted.five_zero`: SAME, Section 9.2, display (9.1): R_0 = R_1 = R_2 = R_3 = 0 at (x,u,P,Y) in each realization, in the coordinates and with the numbers of Lemma 9.2.
 - `CountingPolytopes.SixPrinted.rule_of_four`: SAME, Section 9.3, the rule of four: For any representatives with nonzero factors of either sign.
@@ -209,7 +207,3 @@ theorem signs21 (R : Realization T21 4 x h) (hg : Frame g x) (hs : Shape g x h p
 
 end CountingPolytopes.SixPrinted
 
-#print axioms CountingPolytopes.SixPrinted.rule_of_four
-#print axioms CountingPolytopes.SixPrinted.objects46
-#print axioms CountingPolytopes.SixPrinted.five_zero
-#print axioms CountingPolytopes.SixPrinted.signs21

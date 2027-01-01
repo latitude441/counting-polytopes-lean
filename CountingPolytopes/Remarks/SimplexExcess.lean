@@ -8,8 +8,6 @@ public import CountingPolytopes.AllVertexNumbers
 public import Library.PaperForms.ProjectiveImages
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -47,7 +45,7 @@ Printed: "With (a,b)=(1,1),(1,2),(1,3),(2,2),(2,3),(2,4),(3,3),(2,5),(3,4) for t
 Printed: "Vertex sums of at most seven of these polytopes and pyramids give each excess from 0 to 83 in each dimension d≥49."
 * excess_0_to_83 : HasExcess d e for d ≥ 49 and e ≤ 83. The Lean proof uses Theorem 1.2 and prisms, not vertex sums.
 Differences: (1) The words "is the dual of their direct sum" and "take the vertex sum of their duals … and take its dual" are not in this file. `ProductDual.product_is_dual` states the first ones, and `SecondConstruction.second_construction` the second ones. Here the second polytope is given by its vertex vectors. (2) The product is given by the vertex vectors (e_o, e_p, 1).
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.SimplexExcess.excess_1_to_12`: SAME, Section 7, excesses 1 to 12 in dimension at most 7: Each excess 1 to 12 in some dimension at most 7.
 - `CountingPolytopes.SimplexExcess.product_hpoly_hpu`: STRONGER, Section 7, product of simplices: Product of simplices, all a,b >= 0; uniqueness holds under a one-way face condition, which is weaker than the printed hypothesis.
 - `CountingPolytopes.SimplexExcess.second_excess`: STRONGER, Section 7, excess ab-1: Existence with a+b+ab vertices in dimension a+b, also for a=1 or b=1 (printed: a,b >= 2). It does not name the printed construction.

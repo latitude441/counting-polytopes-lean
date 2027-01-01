@@ -8,8 +8,6 @@ public import CountingPolytopes.ShortProofs.UniqueState
 public import Library.Hub.Forms
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Appendix A of "Projective uniqueness and the number of convex polytopes": the other fixed forms, the lists (A1) to (A4), and property (S)
@@ -34,7 +32,7 @@ script from the source of the paper), and `rays`. The function `evL l t` is `∑
 c_2 b_1² - c_1 a_1 b_1 - c_0 a_1² = D³ Θ Ψ(ω,D)." Lean: `expansion`, with `ω = H - 1`, `T = H + D`.
 (4) Printed text (proof of Lemma 8.3): "Say p(t) has property (S) if its coefficients in ascending order are first positive (m ≥ 1 terms) and then nonpositive." and "Hence a nonpositive row forces every
 subsequent row to be negative. This gives (S) in all four lists except when the first coefficient of -Ψ on a ray is nonpositive, in which case -Ψ < 0 throughout that ray." Lean: `PropS`, `property_S`.
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.HubAppendix.printed_other_forms`: SAME, Appendix A, Z, Z', f_5 to f_7, X, O, E_3, Q: Z, Z', f_5, f_6, f_7, X, O, E_3, Q and chi_J as printed; tau, delta, mu, lambda as printed; the objects y_5, y_8, G_1, E_2, P that they use equal the printed data.
 - `CountingPolytopes.HubAppendix.list_A1`: SAME, Appendix A, list (A1): 9 rows, equal entry by entry. It is true by definition; the meaning of the list is in `rays`.
 - `CountingPolytopes.HubAppendix.list_A2`: SAME, Appendix A, list (A2): 14 rows, equal entry by entry. It is true by definition; the meaning of the list is in `rays`.
@@ -222,11 +220,3 @@ theorem property_S {w c : ℝ} (hw : 0 < w) (hc : 0 < c) :
 
 end CountingPolytopes.HubAppendix
 
-#print axioms CountingPolytopes.HubAppendix.printed_other_forms
-#print axioms CountingPolytopes.HubAppendix.list_A1
-#print axioms CountingPolytopes.HubAppendix.list_A2
-#print axioms CountingPolytopes.HubAppendix.list_A3
-#print axioms CountingPolytopes.HubAppendix.list_A4
-#print axioms CountingPolytopes.HubAppendix.rays
-#print axioms CountingPolytopes.HubAppendix.expansion
-#print axioms CountingPolytopes.HubAppendix.property_S

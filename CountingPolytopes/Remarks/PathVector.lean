@@ -7,8 +7,6 @@ module
 public import CountingPolytopes.Remarks.SmallRemarks
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -22,7 +20,7 @@ Let the path have the vertices 0, …, m-1, let A be its matrix, λ = 2cos(π/(m
 3. Conversely, each vector ch with c > 0 is positive, and A(ch) = λ(ch).
 
 === STATEMENTS AND FIDELITY
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.PathVector.positive_eigenvector_iff`: SAME, Section 10, "positivity selects this eigenvector": The positive eigenvectors are exactly the positive multiples of h, with the eigenvalue 2cos(pi/n).
 - `CountingPolytopes.PathVector.positive_eigenvector_iff`: WEAKER, Section 4.3, the proof of Lemma 4.4: Missing: 2cos(pi/n) is the largest eigenvalue. `CountingPolytopes.SmallRemarks.path_eigenvector` has it.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.

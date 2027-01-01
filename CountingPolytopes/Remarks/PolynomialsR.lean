@@ -7,8 +7,6 @@ module
 public import CountingPolytopes.Remarks.TableObjects
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Appendix B: the four printed polynomials R0, R1, R2, R3
@@ -18,7 +16,7 @@ Comparison of the coefficients with the polynomials of the library.
 
 === FIDELITY
 Printed text (Appendix B): the four polynomials. Lean: `R0`, `R1`, `R2`, `R3`, in parts of 40 terms in the printed order; `r0` to `r3` say that these are the polynomials that the library uses.
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.SixPrinted.r0`: SAME, Appendix B, the polynomial R_0: For all real x, u, P, Y the library polynomial equals `R0`, and `R0` is the printed polynomial, all 45 terms; no hypothesis. That it comes from the values in (9.1) is `CountingPolytopes.SixPrinted.five`.
 - `CountingPolytopes.SixPrinted.r1`: SAME, Appendix B, the polynomial R_1: For all real x, u, P, Y the library polynomial equals `R1`, and `R1` is the printed polynomial, all 121 terms; no hypothesis. That it comes from the values in (9.1) is `CountingPolytopes.SixPrinted.five`.
 - `CountingPolytopes.SixPrinted.r2`: SAME, Appendix B, the polynomial R_2: For all real x, u, P, Y the library polynomial equals `R2`, and `R2` is the printed polynomial, all 141 terms; no hypothesis. That it comes from the values in (9.1) is `CountingPolytopes.SixPrinted.five`.
@@ -95,7 +93,3 @@ theorem r3 (x u P Y : ℝ) : ev (at4 x u P Y) Cc.Z1 = R3 x u P Y := by simp [Cc.
 
 end CountingPolytopes.SixPrinted
 
-#print axioms CountingPolytopes.SixPrinted.r0
-#print axioms CountingPolytopes.SixPrinted.r1
-#print axioms CountingPolytopes.SixPrinted.r2
-#print axioms CountingPolytopes.SixPrinted.r3

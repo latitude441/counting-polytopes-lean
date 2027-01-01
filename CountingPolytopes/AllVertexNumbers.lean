@@ -7,8 +7,6 @@ module
 public import CountingPolytopes.Statements
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -30,11 +28,11 @@ The paper derives the remark from a theorem of Adiprasito and Ziegler and from c
 
 === STATEMENTS
 * remark_1_3 : the printed statement. The polytope is a list of N points of ℝ^d.
-  Reader verdict: SAME as the printed Remark 1.3; the attribution is not a mathematical claim. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+  AI reader verdict: SAME as the printed Remark 1.3; the attribution is not a mathematical claim. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 * all_vertex_numbers : the same for each d ≥ 16.
-  Reader verdict: STRONGER than the printed Remark 1.3: the same sentence for each d ≥ 16.
+  AI reader verdict: STRONGER than the printed Remark 1.3: the same sentence for each d ≥ 16.
 * few_vertices : for each d and each N with d + 1 ≤ N ≤ 2d.
-  Reader verdict: WEAKER than the printed Remark 1.3: it has only the numbers N ≤ 2d. It is a step of the proof, and the paper does not state it.
+  AI reader verdict: WEAKER than the printed Remark 1.3: it has only the numbers N ≤ 2d. It is a step of the proof, and the paper does not state it.
 Differences between the statement and the paper: (1) The statement is the printed one. The proof is not the printed proof, and it needs no cited theorem. (2) The attribution in the remark ("This follows from …") is not a mathematical claim, and it is not stated.
 -/
 

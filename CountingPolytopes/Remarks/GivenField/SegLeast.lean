@@ -8,8 +8,6 @@ public import CountingPolytopes.Remarks.GivenField.SegUnique
 public import CountingPolytopes.Remarks.GivenField.ProductLeast
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The least field of the product with a segment
@@ -177,6 +175,3 @@ end
 
 end UniquePolytopes.Seg
 
-#print axioms UniquePolytopes.Seg.frame
-#print axioms UniquePolytopes.Seg.cols_in
-#print axioms UniquePolytopes.Seg.chart_L

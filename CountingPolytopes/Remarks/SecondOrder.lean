@@ -7,8 +7,6 @@ module
 public import CountingPolytopes.Remarks.ForcedVectors
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -19,7 +17,7 @@ The count with its second term
 In Section 5 take the number A of the decomposition of N as ⌈log N⌉ and not as a constant. Then N = B n + a + M with a prime n, and A N ≤ (A + B)(M + a), so (log N)(N - M - a) ≤ B N. The number S of choices in a box satisfies N^E ≤ c₂ (log N)^(dk) S with k = ⌊d/2⌋ and E = d(k - 1). So log S ≥ E log N - dk log log N - log c₂. The number of types is at least S^M / Q^f, where Q ≤ N^(dk+2) is the number of all vectors and f depends only on d. The logarithm of this is at least E N log N - dk N log log N - c N, because (N - M) log N ≤ (B + a) N and f log Q ≤ f (dk + 2) N (`real_step`). Rounding costs at most a factor that the constant c absorbs.
 
 === STATEMENTS AND FIDELITY
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.SecondOrder.count_second_order`: SAME, Theorem 5.9: K inequivalent projectively unique polytopes with K >= the exponential is the bound for log u(d,N); c depends on d only.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
 Printed text (Theorem 5.9): "Let $d\ge4$ and $k=\lfloor d/2\rfloor$. There is a constant $c$ that depends only on $d$ such that for all sufficiently large $N$ $\log u(d,N)\ge d(k-1)\,N\log N-dk\,N\log\log N-c\,N$."
@@ -214,4 +212,3 @@ theorem count_second_order (d : ℕ) (hd : 4 ≤ d) : ∃ c : ℝ, ∃ N0 : ℕ,
 
 end CountingPolytopes.SecondOrder
 
-#print axioms CountingPolytopes.SecondOrder.count_second_order

@@ -2,7 +2,7 @@ version: "v0.4"
 
 project:
   name: "Lower bounds for the numbers of simplicial and of projectively unique polytopes"
-  description: "Lean 4 formalization of the main theorems of the paper of the same title. How many combinatorial types of convex d-polytopes with N vertices are there, if d is fixed and N is large? By a theorem of Alon there are at most N^(cN) for each constant c > d^2 - 1. For each d at least 4 and each c < d(floor(d/2) - 1), Theorem 1.1 gives at least N^(cN) types of simplicial d-polytopes with exactly N vertices, for all large N, and Theorem 1.2 gives the same bound for projectively unique d-polytopes, whose combinatorial type determines them up to projective transformations. With k = floor(d/2), Theorems 1.1 and 7.3 also give the more precise bound exp(d(k-1) N log N - dk N log log N - cN) for the two classes, with a constant c that depends only on d. In Lean, \"at least x types\" is a list of K >= x polytopes, no two of them combinatorially equivalent."
+  description: "Lean 4 formalization of the main theorems of the paper of the same title. How many combinatorial types of convex d-polytopes with N vertices are there, if d is fixed and N is large? By a theorem of Alon there are at most N^(cN) for each constant c > d^2 - 1, and the best earlier lower bound by other authors that the paper knows, from a theorem of Padrol, Philippe and Santos, is N^(cN) for each c < d - 3. For each d at least 4 and each c < d(floor(d/2) - 1), Theorem 1.1 gives at least N^(cN) types of simplicial d-polytopes with exactly N vertices, for all large N, and Theorem 1.2 gives the same bound for projectively unique d-polytopes, whose combinatorial type determines them up to projective transformations. With k = floor(d/2), Theorems 1.1 and 7.3 also give the more precise bound exp(d(k-1) N log N - dk N log log N - cN) for the two classes, with a constant c that depends only on d. In Lean, \"at least x types\" is a list of K >= x polytopes, no two of them combinatorially equivalent."
   authors:
     - "W. J. Cahill"
   license: "Apache-2.0"
@@ -28,7 +28,7 @@ sources:
     type: "paper"
     location: "https://doi.org/10.1112/S0025579300013875"
     relationship: "background"
-    note: "Theorem 5.1 gives the upper bound for the number of all types. No compared theorem uses it. The repository has a proof of it (Library/SignPatterns)."
+    note: "Theorem 5.1 bounds the number of types with numbered vertices; the upper bound for types without numbers, for each c > d^2 - 1, follows from it (Proposition 7.4 of the paper). No compared theorem uses it. The repository has a proof of it (Library/SignPatterns)."
   - title: "Many regular triangulations and many polytopes"
     authors:
       - "A. Padrol"
@@ -38,7 +38,33 @@ sources:
     type: "paper"
     location: "https://doi.org/10.1007/s00208-023-02652-4"
     relationship: "background"
-    note: "The best earlier lower bound that the paper knows. No compared theorem uses it."
+    note: "Theorem 1.1 there gives at least (N!)^(d-2-o(1)) types with numbered vertices for each fixed d > 3, and so N^(cN) types without numbers for each c < d - 3. It is the best earlier lower bound by other authors that the paper knows; the search of the author cannot exclude a better one. No compared theorem uses it."
+  - title: "Many projectively unique polytopes"
+    authors:
+      - "K. A. Adiprasito"
+      - "G. M. Ziegler"
+    id: "doi:10.1007/s00222-014-0519-y"
+    type: "paper"
+    location: "https://doi.org/10.1007/s00222-014-0519-y"
+    relationship: "background"
+    note: "Theorem II there: infinitely many types of projectively unique d-polytopes for each d >= 69. No compared theorem uses it."
+  - title: "Infinitely Many Projectively Unique Polytopes in Every Dimension at Least Four"
+    authors:
+      - "A. S. Ziegler"
+    id: "doi:10.5281/zenodo.25697872"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.25697872"
+    relationship: "background"
+    note: "Preprint, 27 December 2026. It proves that there are infinitely many types for each d >= 4 and does not treat the growth of their number. No compared theorem uses it."
+  - title: "Projectively unique polytopes in every dimension at least four: their number and their fields of realization"
+    authors:
+      - "W. J. Cahill"
+    id: "doi:10.5281/zenodo.25703394"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.25703394"
+    relationship: "background"
+    note: "Preprint, version 1, 28 December 2026, by the author of this repository. It already has Theorem 1.2 for d = 4, with the same constant 4, and for d >= 5 only with the constant 1. Theorem 1.1 and the second term of the bounds are not in it."
+    author_endorsement: "participated"
 
 related_formalizations:
   - id: "https://github.com/latitude441/unique-polytopes-lean"
@@ -46,7 +72,7 @@ related_formalizations:
     note: "Lean proofs by the same author for a paper on projectively unique polytopes. Library/CompanionPaper has 11 files from it, with definitions and auxiliary results. Lean checks them here again."
 
 status:
-  scope: "Compared: Theorem 1.1 (both bounds), Theorem 1.2 and Theorem 7.3. The other theorems, propositions and lemmas of the paper and its two examples have Lean proofs in the repository (STATEMENT-MAP.tsv), but they are not part of the comparison. Of Section 8 only the two counts for constructions of the same kind have a Lean proof, with the bound for the number of facets as a hypothesis; the repository proves this bound separately. The last remarks of Example 2.1, the open questions and the sentences on the history have no Lean statement."
+  scope: "Compared: Theorem 1.1 (both bounds), Theorem 1.2 and Theorem 7.3. The other theorems, propositions and lemmas of the paper and its two examples have Lean proofs in the repository (STATEMENT-MAP.tsv), but they are not part of the comparison. Of Section 8 only the two counts for constructions of the same kind have a Lean proof, with the bound for the number of facets as a hypothesis; the repository proves this bound separately. The last remarks of Example 2.1, the open questions and the sentences on the history have no Lean statement. The proofs use only the axioms propext, Quot.sound and Classical.choice."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -57,7 +83,7 @@ automation:
       models: ["Claude 5 models (Anthropic)", "GPT-6 models through Codex (OpenAI)", "Gemini (Google)", "Grok (xAI)"]
       framework: "Claude Code and Codex"
       tool_setup: "AI agents wrote the Lean statements and proofs, chiefly Claude and GPT models, with some use of Gemini and Grok in the project. Lean 4 and Mathlib check the proofs."
-  notes: "AI systems wrote the formal statements, the formal proofs and the proofs in words, under the direction of the author. The author chose the main questions and the standards of proof and directed the work. No person has compared the formal statements with the printed text."
+  notes: "Most of the mathematical work, in the paper and in this repository, was done by AI systems under the direction of the author: they searched the literature, found the proofs, wrote the formal statements and the formal proofs, and drafted the text. The author chose the questions, directed the work and takes full responsibility for it. No person has compared the formal statements with the printed text."
 
 fidelity:
   divergences: "A polytope is the list of its vertices, and a face is the set of its vertices. The number of types is given by a list of K polytopes, no two of them combinatorially equivalent, with K at least the printed number; for Theorem 7.3 the bound for log u(d,N) is stated as a bound for K. The two bounds of Theorem 1.1 are two theorems. CountingPolytopes/CORRESPONDENCE.md has the differences for the statements of the library, with the numbers of a longer version of the paper."
@@ -65,3 +91,24 @@ fidelity:
 review:
   status: "agent-reviewed"
   notes: "No person has compared the formal statements with the printed text. Two AI systems of different makers read the library form of Theorem 1.2 without names and proofs, among altered statements (CountingPolytopes/Readings/MainTheorems). One AI reader compared the library forms of Theorems 1.1 and 7.3 with the printed text of a longer version (CountingPolytopes/CORRESPONDENCE.md). On 31 December 2026 an AI reader read the statements of Challenge.lean without comments, proofs and the paper, and another AI agent compared this reading with the printed text: all 4 say the same. The statements for the two examples and for Section 8 were read in the same way and compared with drafts of the paper (CountingPolytopes/ShortPaper/CORRESPONDENCE.md)."
+
+alignment:
+  namespace: "PolytopeCounts"
+  statements:
+    - source: "Theorem 1.1, first bound"
+      lean: "PolytopeCounts.theorem_1_1"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 1.1, second bound"
+      lean: "PolytopeCounts.theorem_1_1_precise"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 1.2"
+      lean: "PolytopeCounts.theorem_1_2"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 7.3"
+      lean: "PolytopeCounts.theorem_7_3"
+      module: "Solution"
+      status: "proved"
+      note: "The print bounds log u(d,N) from below; the Lean statement bounds the number of types itself."

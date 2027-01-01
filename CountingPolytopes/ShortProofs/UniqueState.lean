@@ -8,8 +8,6 @@ public import CountingPolytopes.ShortProofs.OneSignChange
 public import Library.Hub.State
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -40,7 +38,7 @@ At each separator the two adjacent rows have the signs + and -. So the zeros of 
 * phi_ray, psi_ray : Φ and -Ψ on the ray D = c (2ω + 1), as polynomials in ω with the listed coefficients.
 * propS, propS.sep : part 2. fallsN5, fallsN6, fallsM5, fallsM6 : part 3, one theorem for each list. ray, agree : the two halves of part 4.
 Differences between the proof above and Lean: (1) Lean gets the zero of the first row and of the last row of a block between two more points (1/100 and 100, or 1 and 2 for the block with one row). The text uses the rule of Descartes for these zeros. (2) The definitions of the polynomials and of the coefficient lists come from the library file with the first proof. No theorem on them comes from that file.
-Reader verdicts:
+AI reader verdicts:
 - `Short.Hub.ray`: SAME, Section 8.4, proof of Lemma 8.3: Phi < 0 < Psi on the ray D = c(2 omega + 1) with c = D_1/(2 omega_1 + 1), for every omega > omega_1.
 - `Short.Hub.agree`: WEAKER, Section 8.4, proof of Lemma 8.3: It excludes only the signs Phi < 0 < Psi. Missing: equal signs for every D > 0; `CountingPolytopes.HubZeros.identical_signs` gives this.
 - `Short.Hub.Block.zeros`: WEAKER, Section 8.4, proof of Lemma 8.3: In a general list of rows with the change - to + the zeros increase strictly. Missing: the decreasing block with the change + to -, the place of the zeros between the separators, and the printed lists; `CountingPolytopes.HubZeros.printed_zeros` gives these.

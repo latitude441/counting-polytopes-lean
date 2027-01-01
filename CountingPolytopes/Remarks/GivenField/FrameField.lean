@@ -7,8 +7,6 @@ module
 public import CountingPolytopes.Remarks.GivenField.ProductUnique
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The frame and the field
@@ -268,5 +266,3 @@ end
 
 end UniquePolytopes.Product
 
-#print axioms UniquePolytopes.Product.frame_all
-#print axioms UniquePolytopes.Product.field_all

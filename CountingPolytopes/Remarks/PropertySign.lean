@@ -9,8 +9,6 @@ public import Mathlib.Data.Real.Basic
 public import Mathlib.Tactic
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 8 of "Projective uniqueness and the number of convex polytopes": property (S) in general
@@ -25,7 +23,7 @@ Printed text (proof of Lemma 8.3): "Say p(t) has property (S) if its coefficient
 from negative values."
 Lean: `HasS p m` is the printed property, with the number `m` of the positive terms. The coefficients after them are only `≤ 0`, so there can be more than one coefficient 0 between them. `strictAnti` is the second sentence with this same `m`, and
 `separates` is the last sentence.
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.PropertySign.strictAnti`: SAME, Section 8.4, proof of Lemma 8.3: Property (S) as printed, and p(t)/t^m decreases strictly on t > 0.
 - `CountingPolytopes.PropertySign.separates`: SAME, Section 8.4, proof of Lemma 8.3, "any positive zero separates positive from negative values": Positive before the zero and negative after it.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
@@ -85,5 +83,3 @@ theorem separates {p : ℝ[X]} {m : ℕ} (h : HasS p m) {z : ℝ} (hz : 0 < z) (
 
 end CountingPolytopes.PropertySign
 
-#print axioms CountingPolytopes.PropertySign.strictAnti
-#print axioms CountingPolytopes.PropertySign.separates

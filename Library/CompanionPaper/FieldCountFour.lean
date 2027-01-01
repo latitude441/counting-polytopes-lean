@@ -7,8 +7,6 @@ module
 public import Library.CompanionPaper.DenseSystem
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # N^((4-ε)N) types for each real number field
@@ -141,4 +139,3 @@ theorem field_count_four (K : Subfield ℝ) (hK : FiniteDimensional ℚ K) (ε :
 
 end UniquePolytopes.Strength
 
-#print axioms UniquePolytopes.Strength.field_count_four

@@ -9,8 +9,6 @@ public import Library.AlgebraicReal.Main
 public import Library.PaperForms.ProjectiveImages
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Introduction of "Projective uniqueness and the number of convex polytopes": the two numbers of parameters
@@ -31,7 +29,7 @@ Printed text: "A simplicial d-polytope with more than d+2 vertices is never proj
 Lean: `Realizations v` is the set of all families `w` of `N` points of `ℝ^d` that are the vertices of a polytope with the same faces as `v`, with the same names (labelled type). "Have `dN` parameters" is stated in the exact form: this set is open and not empty in the space `(ℝ^d)^N` of dimension `dN`, and its Hausdorff
 dimension is `dN`. "The projective transformations have `d(d+2)` parameters" is stated for the invertible matrices with `d + 1` rows, up to a factor: each chart is an open set that is not empty in a space of dimension `d(d+2)`, each matrix is in a chart, and its coordinates there are unique. `Images v` is the set of
 the images of `v` under admissible projective transformations (`PU6.IsProjIso`, with the same names). The last clause is the conclusion of the count. The first clause of the sentence is `MovingVertices.not_unique`.
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.ParameterCount.transformation_parameters`: SAME, Section 1, "the projective transformations have only d(d+2)" parameters: The invertible (d+1)x(d+1) matrices up to a factor are covered by charts, and each chart is in bijection with a nonempty open set of a space of dimension d(d+2). "Parameters" is an informal word in the paper.
 - `CountingPolytopes.ParameterCount.numbers_of_parameters`: SAME, Section 1, simplicial polytopes with more than d+2 vertices, the numbers dN and d(d+2): The realizations are an open set of dimension dN, the projective images have dimension at most d(d+2) < dN, and some realization is not an image. "Never projectively unique" follows in one step, but it is not written as a conclusion; `MovingVertices.not_unique` states it.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
@@ -220,5 +218,3 @@ theorem numbers_of_parameters (hd : 1 ≤ d) (hv : IsPolytope v) (hs : IsSimplic
 
 end CountingPolytopes.ParameterCount
 
-#print axioms CountingPolytopes.ParameterCount.transformation_parameters
-#print axioms CountingPolytopes.ParameterCount.numbers_of_parameters

@@ -8,8 +8,6 @@ public import CountingPolytopes.Remarks.SimplicialPolygons
 public import CountingPolytopes.ShortPaper.NewVertex
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The facets of the sum of two regular polygons with one more vertex (the end of Example 2.1 of the short counting paper)
@@ -213,4 +211,3 @@ theorem facets_sum (hn : 7 ≤ n) (w : Sp 2) (hw : ∀ c : Ce 2 n, TT c w ≠ 0)
 
 end CountingPolytopes.ShortPaper.NewVertex
 
-#print axioms CountingPolytopes.ShortPaper.NewVertex.facets_sum

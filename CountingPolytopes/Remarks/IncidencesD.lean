@@ -7,8 +7,6 @@ module
 public import CountingPolytopes.Remarks.TableObjects
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 9.2: the incidences of the rows 19 are identities (part of the theorem `incidences`)

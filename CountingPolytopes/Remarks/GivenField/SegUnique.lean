@@ -7,8 +7,6 @@ module
 public import CountingPolytopes.Remarks.GivenField.SegBase
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The product with a segment and two linking caps is projectively unique
@@ -422,4 +420,3 @@ end
 
 end UniquePolytopes.Seg
 
-#print axioms UniquePolytopes.Seg.hpu

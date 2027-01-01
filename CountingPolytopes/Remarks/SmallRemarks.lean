@@ -7,8 +7,6 @@ module
 public import CountingPolytopes.Remarks.TypeBounds
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -27,7 +25,7 @@ path_unique. Let A be the matrix, let Ah = λh with h > 0, and let Ax = κx with
 path_largest. Let Ax = κx with x ≠ 0. Let c be the largest of the numbers |x_i|/h_i, and let it be taken at i. Then |κ||x_i| ≤ Σ |x_j| ≤ c Σ h_j = cλh_i = λ|x_i|, where the sums are over the neighbours j of i. Since |x_i| > 0, we get |κ| ≤ λ.
 
 === STATEMENTS AND FIDELITY
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.SmallRemarks.table_1_1`: WEAKER, Table 1.1: All 24 numbers agree. Missing: the claim of the caption that they are constants in bounds for numbers of types. `CountingPolytopes.TableBounds.table_1_1_bounds` has the bounds.
 - `CountingPolytopes.SmallRemarks.about_one_half`: SAME, Section 1, "about one half": The quotient of the two constants tends to 1/2 as d grows, which is the exact form of the printed words.
 - `CountingPolytopes.SmallRemarks.path_eigenvector`: SAME, Section 4.3, the proof of Lemma 4.4: h is positive, it has the eigenvalue 2cos(pi/n), this is the largest eigenvalue, and only it has a positive eigenvector.

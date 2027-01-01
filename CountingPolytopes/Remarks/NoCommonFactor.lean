@@ -7,8 +7,6 @@ module
 public import CountingPolytopes.Remarks.TableObjects
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 9.2 of "Projective uniqueness and the number of convex polytopes": the coordinates of each of the 46 vectors have no common factor
@@ -23,7 +21,7 @@ is `1` or `-1`. The list `certs` has the integers and the polynomials `A_i` for 
 Printed text (Section 9.2): "all 46 vectors and forms are polynomial vectors in the four numbers x,u,P,Y. We take the coordinates without common factor. [...] The file table21.txt gives all of them."
 Lean: `W` (module `TableObjects`) is the table of that file. `pol p` is the polynomial with integer coefficients that the term `p` describes; `X 0, X 1, X 2, X 3` are `x, P, Y, u`, and `aeval_pol` says that the value of `pol p` is the value `ev r p` that the
 statements on the 46 objects use. `no_common_factor`: a polynomial with integer coefficients that divides the five coordinates of one of the 46 vectors is a unit, that is, `1` or `-1`. So there is no common factor of positive degree and no common integer factor.
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.NoCommonFactor.no_common_factor`: SAME, Section 9.2, "without common factor": All 46 vectors have only the common factors 1 and -1.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
@@ -295,5 +293,3 @@ theorem no_common_factor : W.length = 46 ∧ ∀ w ∈ W, ∀ g : MvPolynomial �
 
 end CountingPolytopes.NoCommonFactor
 
-#print axioms CountingPolytopes.NoCommonFactor.aeval_pol
-#print axioms CountingPolytopes.NoCommonFactor.no_common_factor

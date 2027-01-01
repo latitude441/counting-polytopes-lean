@@ -8,8 +8,6 @@ public import CountingPolytopes.Remarks.SimplicialPolygons
 public import CountingPolytopes.Remarks.ForcedVectors
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -220,4 +218,3 @@ theorem core_s (d : ℕ) (hd : 4 ≤ d) : ∃ a C : ℕ, 1 ≤ C ∧ CoreS (d / 
 
 end CountingPolytopes.Simplicial
 
-#print axioms CountingPolytopes.Simplicial.core_s

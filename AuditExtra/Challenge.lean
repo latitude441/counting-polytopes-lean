@@ -7,8 +7,6 @@ module
 public import Mathlib
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Theorems 1.1 and 1.2 of "Projective uniqueness and the number of convex polytopes", stated a second time

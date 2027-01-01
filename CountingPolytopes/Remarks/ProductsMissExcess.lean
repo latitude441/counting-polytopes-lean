@@ -8,8 +8,6 @@ public import CountingPolytopes.Remarks.SecondConstruction
 public import Mathlib.NumberTheory.Bertrand
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The products of two simplices do not give every small excess
@@ -29,7 +27,7 @@ and they have the other excesses from 1 to 12. The second construction has the e
 === FIDELITY
 Reading of "small": the next two paragraphs of the print treat the excesses 1 to 12 in dimensions at
 most 7. "The products" are the products of two simplices of the sentence before. No published theorem is assumed.
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.ProductsMissExcess.product_excesses_to_twelve`: STRONGER, Section 7, "In small dimensions the products do not give every small excess, and a second construction supplies the missing ones": Of the excesses 1 to 12, the products with a+b <= 7 give all but 7 and 11. The paper does not print the list 7, 11. The excess is written as the number ab, and no polytope is named.
 - `CountingPolytopes.ProductsMissExcess.products_miss_seven_eleven`: STRONGER, Section 7, "In small dimensions the products do not give every small excess, and a second construction supplies the missing ones": In dimension at most 7 the products, and the pyramids over them, do not have the excesses 7 and 11. Added: the two values, the bound 7 and the pyramids. It counts vertices and dimensions.
 - `CountingPolytopes.ProductsMissExcess.products_miss_an_excess`: STRONGER, Section 7, "In small dimensions the products do not give every small excess, and a second construction supplies the missing ones": The same for each bound D >= 1, with a missing number e, D < e <= 2D. For D <= 7 the number e = 2D is larger than each product, so for these D this theorem alone shows no gap; the two theorems above do.
@@ -210,9 +208,3 @@ theorem products_miss_an_excess (D : ℕ) (hD : 1 ≤ D) :
 
 end CountingPolytopes.ProductsMissExcess
 
-#print axioms CountingPolytopes.ProductsMissExcess.prime_ne_mul
-#print axioms CountingPolytopes.ProductsMissExcess.products_miss_seven_eleven
-#print axioms CountingPolytopes.ProductsMissExcess.product_excesses_to_twelve
-#print axioms CountingPolytopes.ProductsMissExcess.second_supplies_missing
-#print axioms CountingPolytopes.ProductsMissExcess.second_construction_supplies_missing
-#print axioms CountingPolytopes.ProductsMissExcess.products_miss_an_excess

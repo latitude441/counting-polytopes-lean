@@ -7,8 +7,6 @@ module
 public import CountingPolytopes.Remarks.LargeFields
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -311,4 +309,3 @@ theorem Has.not_inscribed (hm : 1 ≤ m) (hn : 55 ≤ n) {κ : Type} {d : ℕ} {
 
 end CountingPolytopes.NotInscribed
 
-#print axioms CountingPolytopes.NotInscribed.Has.not_inscribed

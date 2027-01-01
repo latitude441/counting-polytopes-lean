@@ -7,8 +7,6 @@ module
 public import CountingPolytopes.Remarks.GivenField.BoxCaps
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The box caps are admissible
@@ -276,5 +274,3 @@ end
 
 end UniquePolytopes.Product
 
-#print axioms UniquePolytopes.Product.BoxD.adm
-#print axioms UniquePolytopes.Product.BoxD.cap_L

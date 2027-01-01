@@ -8,8 +8,6 @@ public import CountingPolytopes.Remarks.GivenField.OddCount
 public import CountingPolytopes.Remarks.GivenField.GivenFieldCount
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Theorem 6.2: many types with a given least field
@@ -68,5 +66,3 @@ theorem every_dimension (d : ℕ) (hd : 4 ≤ d) (F : Subfield ℝ) (hF : Finite
 
 end UniquePolytopes.Seg
 
-#print axioms UniquePolytopes.Seg.odd_dimensions
-#print axioms UniquePolytopes.Seg.every_dimension

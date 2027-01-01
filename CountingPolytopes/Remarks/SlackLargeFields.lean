@@ -8,8 +8,6 @@ public import CountingPolytopes.Remarks.CountLaws
 public import CountingPolytopes.Remarks.ToricRational
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 5 of "Projective uniqueness and the number of convex polytopes": the slack ideals of the types of Theorem 5.7 are not toric
@@ -22,7 +20,7 @@ is not toric, by `ToricRational.not_toric_of_degree`.
 Printed text (after Theorem 5.7): "The slack ideals of these types are not toric, by [GMTW, Corollary 5.1]." A consequence, which is not printed: "If N>1/c, then no polytope of these types has rational coordinates, by (a) for L=ℚ."
 Lean: `large_types_not_toric`: for `d ≥ 4` and `ε > 0` there is `c > 0` such that for all large `N` there are at least `N^((d(⌊d/2⌋-1)-ε)N)` projectively unique `d`-polytopes with `N` vertices, no two of them equivalent, and for `N > 1/c` none of them has an equivalent
 polytope with rational coordinates and none of their slack ideals is toric. These are the types of `count_large_fields`. The cited corollary is not a hypothesis.
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.SlackLargeFields.large_types_not_toric`: WEAKER, after Theorem 5.7: Missing: that its types are those of Theorem 5.7. It gives a family of the same size with both conclusions, but without part (a) and part (b), so its c is not tied to the printed one. `LargeFieldTypes.large_field_types` has all of this for one family.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
@@ -48,4 +46,3 @@ theorem large_types_not_toric (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε)
 
 end CountingPolytopes.SlackLargeFields
 
-#print axioms CountingPolytopes.SlackLargeFields.large_types_not_toric

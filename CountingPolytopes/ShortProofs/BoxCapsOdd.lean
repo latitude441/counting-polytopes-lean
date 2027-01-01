@@ -7,8 +7,6 @@ module
 public import CountingPolytopes.ShortProofs.BoxCaps
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -171,4 +169,3 @@ theorem capRayO_props [NeZero n] (hk : 1 ≤ k) (hR : 1 ≤ R) (hr : (R : ℝ) *
 
 end Short.Box
 
-#print axioms Short.Box.box_odd_paper

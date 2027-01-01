@@ -7,8 +7,6 @@ module
 public import Library.GridLayout.Completion
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # A pair of polygons in a larger space
@@ -640,4 +638,3 @@ theorem pair_any (hs : System N1 M1 Y C₁) {E : Type} [AddCommGroup E] [Module 
 
 end PT4.PapLay
 
-#print axioms PT4.PapLay.pair_any

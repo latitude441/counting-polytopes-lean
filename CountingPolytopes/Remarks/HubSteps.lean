@@ -10,8 +10,6 @@ public import Library.Hub.Solution
 public import Library.Hub.State
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -46,7 +44,7 @@ Printed (Steps 11, 12): "Its value there is -s Lambda (T^2-D)^3D^5(Lambda e1+e2)
 Printed (Section 8.3): "in each realization of H_n there are a basis of R^5 and numbers H,D,s with (8.9) and e1=e2=e3=0 such that each vertex is a positive multiple of a vector that depends only on (H,D,s)."
 * normal_form : this sentence, for n >= 6, and also: each fixed row different from E3, and E3 if n >= 8, is a positive multiple of the form of Appendix A. The forms Z, Z', f5, f6, f7, X, O, E3, Q are the library forms fm2, fm3, fm8, fm9, fm10, fm14, fm18, fm17, fm20.
 Differences: (1) The labels of the displays can differ by one from those of the text. (2) The sentences of the steps that say why a vertex is determined are proof steps of the library theorem normal; here only their result is stated. (3) The printed text does not say that E3 is not determined by its own vertices for n = 6, 7; it does not claim the contrary.
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.HubSteps.step_7`: WEAKER, Section 8.3, Step 7, display (8.6): It gives the elimination behind the display of Step 7 and the identity for K(T-E)-D exactly. Missing: C(y6) = 0, hence "= 0", and the claim t = D^2+T; `normal_form` gives both results.
 - `CountingPolytopes.HubSteps.printed_points`: SAME, Appendix A, 7 printed vectors: The 7 printed vectors k2, y4 to y8, y10 agree with the theorem and with the definitions.
 - `CountingPolytopes.HubSteps.patterns_chain`: SAME, Appendix A, independent sets, chain vertices: The two printed patterns with an arbitrary chain vertex z.

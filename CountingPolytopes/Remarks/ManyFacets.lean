@@ -8,8 +8,6 @@ public import CountingPolytopes.Remarks.ForcedVectors
 public import CountingPolytopes.Remarks.SimplicialPolygons
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -23,7 +21,7 @@ The count for polytopes with many facets
 4. The arithmetic of Theorem 1.1 gives n > N/P with P that depends only on d and ε. So c = (1/(2P))^⌊d/2⌋.
 
 === STATEMENTS AND FIDELITY
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.ManyFacets.count_many_facets`: SAME, Proposition 5.10: The same count, each polytope has at least c N^floor(d/2) facets, c chosen before N.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
 Printed text (Proposition 5.10): "Let $d\ge4$ and $\varepsilon>0$. There is a number $c>0$ such that for all sufficiently large $N$ there are at least $N^{(d(\lfloor d/2\rfloor-1)-\varepsilon)N}$ projectively unique $d$-polytopes with exactly $N$ vertices and at least $c\,N^{\lfloor d/2\rfloor}$ facets, no two of them combinatorially equivalent."
@@ -523,4 +521,3 @@ theorem count_many_facets (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) : �
 
 end CountingPolytopes.ManyFacets
 
-#print axioms CountingPolytopes.ManyFacets.count_many_facets

@@ -9,8 +9,6 @@ public import CountingPolytopes.ShortProofs.FiveSpace
 public import CountingPolytopes.ShortProofs.LevelFunctions
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

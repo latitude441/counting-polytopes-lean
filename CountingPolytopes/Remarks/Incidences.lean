@@ -14,8 +14,6 @@ public import CountingPolytopes.Remarks.IncidencesG
 public import CountingPolytopes.Remarks.IncidencesH
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 9.2: the four printed examples and the 160 incidences
@@ -27,7 +25,7 @@ Expansion of each of the 160 values. 155 are the polynomial 0.
 Printed text: "Table 9.1 has 160 incidences. The value F_j(v) is 0 as a polynomial for 155 of them." Lean: `incidences` (the count; the five exceptions; the value 0 for all real x, u, P, Y, which is the same as
 the polynomial 0). That the five others are not the polynomial 0 is `others_not_zero`.
 Printed text: "For example, F_5=(-x, x^2-xu+x+u, x(u-x), 0, 0), F_14=(xu, 0, xu-x-u+P, -xu-P, x+u-xu), v_8=-(xu+P, xu+P, 0, xu, 0), v_10=(2xu-x-u, xu-x, xu-x-u, xu-x-u, xu-x-u)." Lean: `examples`.
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.SixPrinted.incidences`: SAME, Section 9.2, 160 incidences, 155 identities: 160 incidences, the value 0 for all but the five named ones, so 155; the rows equal Table 9.1.
 - `CountingPolytopes.SixPrinted.others_not_zero`: WEAKER, Section 9.2, the five other values are not the polynomial 0: Missing: the link from the encoded product to the value F(v); the statement is only on the encoded coefficients. The printed sentence itself is given by `incidences`, `five` and `factors_divide`.
 - `CountingPolytopes.SixPrinted.examples`: SAME, Section 9.2, the four printed examples: F_5, F_14, v_8, v_10 as printed.
@@ -76,6 +74,3 @@ theorem others_not_zero : ∀ e ∈ others, isZ (dotH (frm e.1) (vtx e.2)) = fal
 
 end CountingPolytopes.SixPrinted
 
-#print axioms CountingPolytopes.SixPrinted.examples
-#print axioms CountingPolytopes.SixPrinted.incidences
-#print axioms CountingPolytopes.SixPrinted.others_not_zero

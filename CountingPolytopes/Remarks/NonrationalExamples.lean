@@ -9,8 +9,6 @@ public import Library.AlgebraicReal.Main
 public import CountingPolytopes.Remarks.HubFieldAllDimensions
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Two small nonrational 4-polytopes are not projectively unique

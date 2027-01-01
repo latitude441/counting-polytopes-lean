@@ -19,8 +19,6 @@ public import Library.PaperForms.Pyramids
 public import Library.TwentyOne.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Projective uniqueness and the number of convex polytopes: the statements that have a Lean proof

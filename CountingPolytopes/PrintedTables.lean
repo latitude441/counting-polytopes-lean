@@ -8,8 +8,6 @@ public import CountingPolytopes.ShortProofs.TableCriterion
 public import CountingPolytopes.Statements
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -27,9 +25,9 @@ Definition 7.1 is in the imported file on the table criterion: `IncidenceTable`,
 
 === STATEMENTS
 * hub_table, table21_properties, table22_properties : the three tables are separating and rigid in ℝ⁵, and have a realization in ℝ⁵.
-  Reader verdict: SAME as the claims of the paper on the three tables, in the words of Definition 7.1. The tables are the printed ones: all rows of 𝒯_21 and 𝒯_22, and the rows of ℋ_n for n = 6, …, 60, were compared by a computation, and the rule for general n was read. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+  AI reader verdict: SAME as the claims of the paper on the three tables, in the words of Definition 7.1. The tables are the printed ones: all rows of 𝒯_21 and 𝒯_22, and the rows of ℋ_n for n = 6, …, 60, were compared by a computation, and the rule for general n was read. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 * hub_realization, realization21, realization22 : the relation of the proofs is Definition 7.1 for the three tables.
-  Reader verdict: equivalences that connect Definition 7.1 with the relation of the proofs; the paper has no such sentence
+  AI reader verdict: equivalences that connect Definition 7.1 with the relation of the proofs; the paper has no such sentence
 Differences between the statement and the paper: (1) A list of rows is a family of sets of vertices with a finite index set. (2) The vertices and the rows of ℋ_n are the names that are present for n. The vertices of 𝒯_21 and 𝒯_22 are the numbers 0, …, 20 and 0, …, 21, and the rows are the numbers of the lists.
 -/
 

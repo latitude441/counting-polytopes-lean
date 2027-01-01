@@ -9,8 +9,6 @@ public import Library.CompanionPaper.SlackMatrix
 public import Library.ComplexSolutions.NotToric
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 5 of "Projective uniqueness and the number of convex polytopes": a projectively unique polytope with a toric slack ideal has rational coordinates
@@ -30,7 +28,7 @@ Printed text (after Theorem 5.7): "If N>1/c, then no polytope of these types has
 Lean: `rational_of_toric` is the implication that both sentences use, for each projectively unique polytope and each dimension: if the slack ideal is toric, then there is a combinatorially equivalent polytope with rational coordinates. `not_toric_of_degree` is the
 printed deduction: if each combinatorially equivalent polytope with coordinates in a number field `L` has `c N ≤ [L:ℚ]`, which is part (a) of Theorem 5.7 in its Lean form `count_large_fields`, and `N > 1/c`, then the slack ideal is not toric.
 The cited corollary is not a hypothesis. We did not compare the text of [GMTW].
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.ToricRational.not_toric_of_degree`: SAME, after Theorem 5.7, the slack ideals are not toric: Its hypotheses are projective uniqueness, part (a) with the same c, and N > 1/c. The printed sentence on rational coordinates is not a conclusion.
 - `CountingPolytopes.ToricRational.rational_of_toric`: WEAKER, Sections 9 and 5, the cited step from a toric slack ideal to rational coordinates: Missing: polytopes that are not projectively unique. It is enough for both uses in the paper. `CountingPolytopes.SlackIdealsNotToric.slack_not_toric` and `CountingPolytopes.LargeFieldTypes.large_field_types` are the two uses.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
@@ -357,5 +355,3 @@ theorem not_toric_of_degree {N : ℕ} {v : Fin N → Fin d → ℝ} (hv : IsPoly
 
 end CountingPolytopes.ToricRational
 
-#print axioms CountingPolytopes.ToricRational.rational_of_toric
-#print axioms CountingPolytopes.ToricRational.not_toric_of_degree

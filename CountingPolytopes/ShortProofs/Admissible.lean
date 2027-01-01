@@ -9,8 +9,6 @@ public import Library.CapsAllDims.Base
 public import Library.CapsAllDims.CoreGen
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -166,5 +164,3 @@ theorem admO_iff (w : κ → Sp (m + 1) × ℝ) : AdmO n w ↔ AdmPO n w := by
 
 end Short.Adm
 
-#print axioms Short.Adm.admE_iff
-#print axioms Short.Adm.admO_iff

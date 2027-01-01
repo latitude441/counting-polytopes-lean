@@ -7,8 +7,6 @@ module
 public import CountingPolytopes.Remarks.GivenField.ProductBase
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # A pair of polygons that is known at a part of its cells
@@ -542,5 +540,3 @@ theorem part_any (hs : System N1 M1 Y C₁) {Q : ZMod (nn N1 Y) → ZMod (mm M1)
 
 end PT4.PapLay
 
-#print axioms PT4.PapLay.part_any
-#print axioms PT4.Cls.part_of

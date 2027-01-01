@@ -10,8 +10,6 @@ public import CountingPolytopes.Remarks.LeastField
 public import CountingPolytopes.Remarks.OneField
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -33,7 +31,7 @@ Let ω be the positive zero of R55, let n ≥ 6, let v be a polytope of the tabl
    factors. A rational form that is positive at all of them gives an affine chart over L (`LeastField.descend`).
 
 === STATEMENTS AND FIDELITY
-Reader verdicts. `hub_field`: STRONGER than part (a): each triple with the named properties is allowed. `least_field_hub`: STRONGER than part (b): it adds that the polytope exists and is projectively unique.
+AI reader verdicts. `hub_field`: STRONGER than part (a): each triple with the named properties is allowed. `least_field_hub`: STRONGER than part (b): it adds that the polytope exists and is projectively unique.
 The statements and their definitions were read alone and then compared with the text of the proposition. The paper prints this text as Proposition 9.11.
 Source: Proposition 9.11, the least field of the polytopes `ℋ_n` of Section 8, parts (a) and (b). The text finds H from the forms f₁ and h₁; the proof here uses seven chain vertices and no form.
 Printed text of part (b): "Let n ≥ 6, and let P be a 4-polytope that Lemma 7.2 gives for a realization of ℋ_n. Then ℚ(ω) is the least field of P." The least field is defined in Section 2: K is the least field of P if for each subfield L

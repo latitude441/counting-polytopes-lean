@@ -7,8 +7,6 @@ module
 public import CountingPolytopes.ShortProofs.SixNumbers
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Lemma 9.7: the four numbers, the bound, and the decimals
@@ -22,7 +20,7 @@ Decimals. The library has a zero `u*` of the polynomial with `40` known decimals
 Printed text (Lemma 9.7): "The numbers x,u,P,Y are the same in all realizations of T_21, and 1<u<5/4." and after it "The values are u=1.206892..., x=1.073790..., P=0.790858... and Y=0.333618...".
 Lean: `lem_end21`: there are four numbers with these decimals (and `1 < u < 5/4`, and the four equations of Lemma 9.6) such that in each realization, in all coordinates of Lemma 9.2, the numbers are these.
 `u_lt` is the printed argument for the bound: it uses only `1 < x < u` and the third equation of Lemma 9.6.
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.SixNumbersPrinted.lem_chain21`: SAME, Lemma 9.6, in the coordinates of Lemma 9.2: All four equations (9.2)-(9.5) with the printed P and Y; that such coordinates exist is a hypothesis here and comes from `CountingPolytopes.lem_chain21`.
 - `CountingPolytopes.SixNumbersPrinted.u_lt`: SAME, Lemma 9.7, the bound u<5/4: This bound only, from 1<x<u and (9.4), as in the printed proof; the bound u>1 is immediate from the hypotheses.
 - `CountingPolytopes.lem_chain21`: WEAKER, Lemma 9.5: All six inequalities, but only for one choice of coordinates. Missing: every choice; `SixNumbersPrinted.lem_end21` supplies it.
@@ -174,7 +172,3 @@ theorem lem_end21 : ∃ x₀ u₀ P₀ Y₀ : ℝ, (1 < u₀ ∧ u₀ < 5 / 4) �
 
 end CountingPolytopes.SixNumbersPrinted
 
-#print axioms CountingPolytopes.SixNumbersPrinted.u_lt
-#print axioms CountingPolytopes.SixNumbersPrinted.decimals
-#print axioms CountingPolytopes.SixNumbersPrinted.lem_chain21
-#print axioms CountingPolytopes.SixNumbersPrinted.lem_end21

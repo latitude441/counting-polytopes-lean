@@ -7,8 +7,6 @@ module
 public import Mathlib
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Triangular patterns and the span rules, in each dimension
@@ -32,7 +30,7 @@ case a value that is known to be positive gives the sign of the factor."
 Lean: `E` is a real vector space of dimension `d + 1`, `x` the vectors, `h` the forms, for each `d`. "On" is the value 0 and "off" is a value that is not 0 (in a realization it is positive, so
 the Lean hypothesis is weaker). `pattern` is the first statement, `pattern_forms` the same for the pattern `f_i / v_i` (the printed "in the other direction"). `vertex_of_rows`, `row_of_vertices`,
 `span_of_vertices`, `span_of_rows` are the three rules and the exchanged rule, and `factor_pos` is the sign. In `span_of_vertices` the number `d - 1` is `m` with `d = m + 1`.
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.PatternRules.pattern`: STRONGER, Section 7, triangular pattern v/f: Any real vector space and any vectors and forms with this zero pattern; both independence claims.
 - `CountingPolytopes.PatternRules.factor_pos`: SAME, Section 7, sign of the factor: A positive value at both vectors gives a positive factor.
 - `CountingPolytopes.PatternRules.span_of_rows`: SAME, Section 7, rule 3 with vertices and rows exchanged: Two independent vertices on d-1 independent rows and on one more row put that row in their span.
@@ -156,10 +154,3 @@ theorem factor_pos {f : Dual ℝ E} {x y : E} {c : ℝ} (e : y = c • x) (hx : 
 
 end CountingPolytopes.PatternRules
 
-#print axioms CountingPolytopes.PatternRules.pattern
-#print axioms CountingPolytopes.PatternRules.pattern_forms
-#print axioms CountingPolytopes.PatternRules.vertex_of_rows
-#print axioms CountingPolytopes.PatternRules.row_of_vertices
-#print axioms CountingPolytopes.PatternRules.span_of_vertices
-#print axioms CountingPolytopes.PatternRules.span_of_rows
-#print axioms CountingPolytopes.PatternRules.factor_pos

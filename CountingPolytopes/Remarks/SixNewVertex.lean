@@ -7,8 +7,6 @@ module
 public import CountingPolytopes.ShortProofs.SixNumbers
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 9.5: the new vertex
@@ -21,7 +19,7 @@ Printed text (Section 9.5): "In the polytope, we put a new vertex beyond the sim
 Interval arithmetic shows that, for the correct sign of z, the form of F_21 is negative at z and the forms of the other 20 rows are positive at z." Lean: `new_vertex`, for one realization of `𝒯₂₁` in the
 coordinates of Lemma 9.2 (the realization is unique up to the coordinates by the rigidity).
 
-Reader verdict:
+AI reader verdict:
 - `CountingPolytopes.SixNewVertex.new_vertex`: SAME, Section 9.5, the new vertex: One realization in the printed frame, z with the four printed decimals, zero on the four rows, negative on F21, positive on the other 20.
 The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
@@ -130,4 +128,3 @@ theorem new_vertex : ∃ (x : Fin 21 → E5) (h : Fin 25 → Dual ℝ E5) (z : E
 
 end CountingPolytopes.SixNewVertex
 
-#print axioms CountingPolytopes.SixNewVertex.new_vertex

@@ -7,8 +7,6 @@ module
 public import CountingPolytopes.Remarks.GivenField.BoxSystem
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Many caps for one box
@@ -217,5 +215,3 @@ end
 
 end UniquePolytopes.Product
 
-#print axioms UniquePolytopes.Product.many_caps
-#print axioms UniquePolytopes.Product.cap_sft

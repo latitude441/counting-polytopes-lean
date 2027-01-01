@@ -7,8 +7,6 @@ module
 public import CountingPolytopes.Statements
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -28,9 +26,9 @@ A definition has no proof. This file writes Definition 3.2 with the printed form
 
 === STATEMENTS
 * Admissible : the printed Definition 3.2, with `cellForm`, `hole`, `rowCap`, `place`, `freeRegion` and `Valid` for the words that it uses.
-  Reader verdict: SAME as the printed Definition 3.2. The Lean definition also makes sense for k = 1 and for each n ≥ 1. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+  AI reader verdict: SAME as the printed Definition 3.2. The Lean definition also makes sense for k = 1 and for each n ≥ 1. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 * admissible_even, admissible_odd : for n ≥ 7 the definition is equivalent to `AdmE` and to `AdmO`.
-  Reader verdict: equivalences that connect Definition 3.2 with the conditions of the proofs; the paper has no such sentence. They do not say that admissible vectors exist.
+  AI reader verdict: equivalences that connect Definition 3.2 with the conditions of the proofs; the paper has no such sentence. They do not say that admissible vectors exist.
 Differences between the statement and the paper: (1) k is written as m + 1. The paper has k ≥ 2, so m ≥ 1. The places 1, …, k have the numbers 0, …, m. (2) δ is a natural number, and u and σ are functions on a set with δ elements. For δ = 0 there is no u and no σ. For δ = 1 each of them is one number. "u ≠ 0" is then the statement that this function is not 0. (3) A residue t is represented by the integer from 0 to n - 1 in the formula a_t; the vector does not depend on this choice. (4) The assumptions of Section 3 that n ≥ 55 is prime to 3 and that k ≥ 2 are not part of the definition. They are hypotheses of the theorems that use it. (5) The classes in {52, …, n - 5} are the residues of the integers c with 52 ≤ c and c + 5 ≤ n.
 -/
 

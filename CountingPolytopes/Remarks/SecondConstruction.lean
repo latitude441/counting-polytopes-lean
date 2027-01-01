@@ -7,8 +7,6 @@ module
 public import CountingPolytopes.Remarks.SimplexExcess
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 7 of "Projective uniqueness and the number of convex polytopes": the pyramid, and the second construction is the dual of the printed vertex sum
@@ -30,7 +28,7 @@ and this point is the chosen vertex of both copies." Lean: `second_construction`
 Polytopes are given by vertex vectors and cones: `Cone v` is the set of the nonnegative combinations, and the dual of the polytope of the forms `f` is the set where all `f` are nonnegative. In this form "affine spans meet in exactly one
 point" is "linear spans meet in the line of the common vector".
 (2) Printed text (Section 7): "a pyramid over a projectively unique polytope is projectively unique (Lemma 2.1 [...]), and it has the same excess as its base." Lean: `pyramid_excess_printed`, for each pyramid `w` over `v`.
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.SecondConstruction.second_construction`: SAME, Section 7, the second construction: In the language of cones: prisms, duals joined in one common line, the dual cone, projectively unique, dimension a+b, a+b+ab vertices, excess ab-1, for a,b >= 2.
 - `CountingPolytopes.SecondConstruction.pyramid_excess_printed`: SAME, Section 7, a pyramid keeps the excess: Each pyramid over a projectively unique polytope is one again and has the same excess; a pyramid exists.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
@@ -192,5 +190,3 @@ theorem pyramid_excess_printed {I : Type} [Fintype I] {d e : ℕ} {v : I → Fin
 
 end CountingPolytopes.SecondConstruction
 
-#print axioms CountingPolytopes.SecondConstruction.second_construction
-#print axioms CountingPolytopes.SecondConstruction.pyramid_excess_printed

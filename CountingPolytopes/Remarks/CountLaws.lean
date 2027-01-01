@@ -8,8 +8,6 @@ public import CountingPolytopes.Remarks.NotInscribed
 public import CountingPolytopes.Remarks.SameFlags
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -21,7 +19,7 @@ Many projectively unique polytopes over large fields, and with one flag vector
 2. Take the K polytopes of Theorem 1.1 for ε/2. By SameFlags at least K / N^e of them have the same flag vector, where e depends only on d. For large N we have N^e ≤ N^(εN/2).
 
 === STATEMENTS AND FIDELITY
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.CountLaws.count_large_fields`: SAME, Theorem 5.7: c is chosen after d and epsilon and before N; the count, the degree >= cN and "not on a sphere" hold for every equivalent polytope.
 - `CountingPolytopes.CountLaws.count_same_flags`: SAME, Proposition 5.8: The same count, one flag vector for all listed polytopes, all sets S of dimensions.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
@@ -105,5 +103,3 @@ theorem count_same_flags (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) : �
 
 end CountingPolytopes.CountLaws
 
-#print axioms CountingPolytopes.CountLaws.count_large_fields
-#print axioms CountingPolytopes.CountLaws.count_same_flags

@@ -8,8 +8,6 @@ public import CountingPolytopes.Remarks.GivenField.PairPart
 public import CountingPolytopes.Remarks.GivenField.ProductUnique
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The product with a segment: the vertices and the cells
@@ -431,4 +429,3 @@ end
 
 end UniquePolytopes.Seg
 
-#print axioms UniquePolytopes.Seg.hpoly

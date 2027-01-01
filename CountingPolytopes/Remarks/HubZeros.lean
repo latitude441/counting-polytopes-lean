@@ -7,8 +7,6 @@ module
 public import CountingPolytopes.Remarks.OneSolutionText
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 8.4 of "Projective uniqueness and the number of convex polytopes": the zeros of the rows of the four printed lists, and the equal signs of Φ and Ψ
@@ -34,7 +32,7 @@ adjacent rows. "One positive zero" is stated as: exactly one positive number is 
 (2) Printed text: "But at any fixed ω admitting a common positive zero in D, property (S) in D gives Φ,Ψ identical signs everywhere on D>0." Also: "If ω is fixed and there is a common zero for this ω, then Φ and Ψ have the same sign for each D>0."
 Lean: `identical_signs`, with `F5 ω D = Φ(ω, D)`, `F6 ω D = Ψ(ω, D)` and `ω > 0`, as in the lemma. The sign is `-1`, `0` or `1`, so the zeros of `Φ` and `Ψ` on `D > 0` are also the same. The two other clauses say where the signs are positive and negative.
 Nothing in this file is a hypothesis beyond the printed ones, and no theorem is cited.
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.HubZeros.printed_zeros`: SAME, Section 8.4, the zeros of the rows: One positive zero in each row of the four printed blocks, all 29 printed separators strictly between the zeros of adjacent rows, and the increase and the decrease as printed.
 - `CountingPolytopes.HubZeros.descartes_up`: STRONGER, Section 8.4, the zeros of the rows: The rule of Descartes for the change - to +, for every list of integers, with the sign on each side of the zero. The paper uses it only for the printed rows.
 - `CountingPolytopes.HubZeros.descartes_down`: STRONGER, Section 8.4, the zeros of the rows: The rule of Descartes for the change + to -, for every list of integers, with the sign on each side of the zero. The paper uses it only for the printed rows.
@@ -281,7 +279,3 @@ theorem identical_signs {w D2 : ℝ} (hw : 0 < w) (hD2 : 0 < D2) (a2 : F5 w D2 =
 
 end CountingPolytopes.HubZeros
 
-#print axioms CountingPolytopes.HubZeros.descartes_up
-#print axioms CountingPolytopes.HubZeros.descartes_down
-#print axioms CountingPolytopes.HubZeros.printed_zeros
-#print axioms CountingPolytopes.HubZeros.identical_signs

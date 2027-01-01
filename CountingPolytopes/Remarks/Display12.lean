@@ -7,15 +7,13 @@ module
 public import CountingPolytopes.Remarks.TableBounds
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 1 of "Projective uniqueness and the number of convex polytopes": display (1.2) with both halves in one theorem
 
 The hand proof and the fidelity statement are in the comment before the theorem.
 
-Reader verdict:
+AI reader verdict:
 - `CountingPolytopes.TypeBounds.display_1_2_printed`: SAME, Section 1, display (1.2): Both inequalities with the printed constants. When this verdict was given, the theorem of Alon was a named hypothesis of the whole statement; it is now proved (`SignPatterns.alon`), and nothing else in the statement changed.
 A separate reader read the Lean statements and their definitions alone, without the proofs, and then compared them with the printed text.
 -/
@@ -53,4 +51,3 @@ theorem display_1_2_printed (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) :
 
 end CountingPolytopes.TypeBounds
 
-#print axioms CountingPolytopes.TypeBounds.display_1_2_printed

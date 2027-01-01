@@ -9,8 +9,6 @@ public import Library.DimSix.Main
 public import Library.OneField.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -29,9 +27,9 @@ Printed: Lemma 7.2. Let 𝒯 be separating and rigid, and let it have a realizat
 === STATEMENTS
 * IncidenceTable, Realization, Separating, Rigid : the printed Definition 7.1. V is the set of the vertices, F is the index set of the rows, and T f is the set of the vertices on the row f. A realization is a family x of vectors of ℝ^(d+1) and a family h of linear forms such that the x_v span the space, h_f(x_v) = 0 if v is on f, and h_f(x_v) > 0 if v is off f.
 * lem_criterion : the printed Lemma 7.2. The polytope is a list of points of ℝ^d with the index set {0, ..., N - 1}, where N is the number of the vertices of T.
-  Reader verdict: the same as the printed Lemma 7.2. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+  AI reader verdict: the same as the printed Lemma 7.2. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 * criterion_named : the same with more information. The vertices of the polytope have the vertices of the table as names, and the polytope is an affine chart of the given realization: x_v = a_v Θ(1, p_v) with a_v > 0.
-  Reader verdict: stronger than the printed Lemma 7.2: the given realization itself gives the polytope.
+  AI reader verdict: stronger than the printed Lemma 7.2: the given realization itself gives the polytope.
 Differences between the statement and the paper: (1) The finite list of rows is a family with a finite index set. Two rows can be equal, as in a list. (2) "A projectively unique d-polytope with N vertices" is written with the two definitions that all statements of this folder use: `PU6.IsPolytope v` says that the points span ℝ^d affinely and are in convex position, so they are different and they are the vertices of their convex hull; `PU6.ProjectivelyUnique v` says that each isomorphism from the face lattice to that of another polytope in ℝ^d comes from a linear bijection of ℝ × ℝ^d with positive factors.
 -/
 

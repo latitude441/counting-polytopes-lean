@@ -8,8 +8,6 @@ public import CountingPolytopes.Remarks.GivenField.SegLeast
 public import CountingPolytopes.Remarks.GivenField.BoxSystem
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The box caps and the linking caps are admissible
@@ -590,7 +588,3 @@ end
 
 end UniquePolytopes.Seg
 
-#print axioms UniquePolytopes.Seg.SegD.phantom
-#print axioms UniquePolytopes.Seg.SegD.adm
-#print axioms UniquePolytopes.Seg.SegD.link
-#print axioms UniquePolytopes.Seg.SegD.cap_L

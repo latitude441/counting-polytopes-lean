@@ -10,8 +10,6 @@ public import Library.PaperForms.ProjectiveImages
 public import Library.SignPatterns.AlonBound
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -29,7 +27,7 @@ Labelled types and types of `d`-polytopes: the exponents of Proposition 5.6 and 
 8. For large N there are at most N^((d²+ε)N) labelled types; this is the theorem of Alon, and `Library/SignPatterns/AlonBound.lean` has a formal proof (`alon_bound`). With steps 6 and 7 it gives the upper bounds.
 
 === STATEMENTS AND FIDELITY
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.Labelled.labelled_of_type`: SAME, Proposition 5.6 (a): Every d-polytope with N vertices, no hypothesis; at least N!/N^d labelled face systems are realized by polytopes of its type.
 - `CountingPolytopes.Labelled.card_aut_le`: SAME, the step |Aut| <= N^d in the proof of Proposition 5.6 (a): For all N and d, at most N^d permutations of the labels keep the faces.
 - `CountingPolytopes.Labelled.labelled_lower`: SAME, Proposition 5.6 (b): The same exponent, labelled projectively unique types, the bound on N after epsilon; d >= 4 is the printed range.

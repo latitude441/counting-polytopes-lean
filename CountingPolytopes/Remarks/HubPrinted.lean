@@ -7,8 +7,6 @@ module
 public import Library.Hub.Model
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 8: the identities (8.14), the separators, and Table 8.2
@@ -32,7 +30,7 @@ positive and the second one is negative." Lean: `separators`, for the four print
 Printed text (Table 8.2): the five differences with `i`, `a`, `b`, and "have the form a(Delta_i)_1+b(Delta_i)_2 with i=j or i=j+1 and 0<a<=b". Lean: `table_differences` gives the five equations for all
 `H, D, s`, and `table_coefficients` the inequalities `0 < a ≤ b` for `H > 1`, `D > 0`, `s > 0`, `Λ > 0`, which are part of (8.9). `chi`, `cw`, `cu` are `χ_J`, `χ_W`, `χ_U`; `PA`, `PZ` are `A_k`, `Z_k` of (8.3);
 `ck T D k` is `Δ_k`.
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.HubPrinted.table_differences`: SAME, Table 8.2, the differences (8.15): All five rows, with the printed i, a, b, for every j; Delta_k enters through the printed recursion Delta_{k+1}=M Delta_k.
 - `CountingPolytopes.HubPrinted.table_coefficients`: SAME, Table 8.2 and the text after (8.15), 0<a<=b: All pairs a, b of the five rows, under H>1, D>0, s>0, Lambda>0 from (8.9).
 - `CountingPolytopes.HubPrinted.separators`: SAME, Section 8.4, the separators: All 29 printed separators, with the printed rows and signs. The "Change" column is not part of it.
@@ -139,8 +137,3 @@ theorem table_coefficients {H D s : ℝ} (hH : 1 < H) (hD : 0 < D) (hs : 0 < s) 
 
 end CountingPolytopes.HubPrinted
 
-#print axioms CountingPolytopes.HubPrinted.identities
-#print axioms CountingPolytopes.HubPrinted.system_iff
-#print axioms CountingPolytopes.HubPrinted.separators
-#print axioms CountingPolytopes.HubPrinted.table_differences
-#print axioms CountingPolytopes.HubPrinted.table_coefficients

@@ -8,8 +8,6 @@ public import Library.FinitelyManyFacets.Main
 public import Mathlib
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Introduction of "Projective uniqueness and the number of convex polytopes": the vertices of a simplicial polytope move freely, so it is not projectively unique
@@ -29,7 +27,7 @@ Write `x_i = (1, v_i)`. The vectors `x_i` of a proper face `Z` of a simplicial p
 Printed text (Introduction): "A simplicial d-polytope with more than d+2 vertices is never projectively unique: each of its N vertices can move freely in a small open set, so its realizations have dN parameters, and the projective transformations have only d(d+2)."
 Lean: `move_freely` is the middle part: all families `w` in a neighbourhood of the family `v` (in the space `(ℝ^d)^N`, so all vertices move at the same time) are polytopes with the same faces, with the same names of the vertices. `not_unique` is the first part, for `d ≥ 2`;
 a polytope of dimension 0 or 1 has at most two vertices. `IsSimplicial`: the vertices of each proper face are affinely independent, that is, each proper face is a simplex; the text of this definition is the same as in the module on simplicial types of this paper.
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.MovingVertices.move_freely`: SAME, Section 1, "each of its N vertices can move freely": Every small motion of all vertices together keeps the labelled type. The count of dN parameters is not stated; `ParameterCount.numbers_of_parameters` states it.
 - `CountingPolytopes.MovingVertices.not_unique`: SAME, Section 1, "never projectively unique": The labelled notion is the printed definition. The condition d >= 2 loses nothing, because for d <= 1 no polytope has more than d+2 vertices.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
@@ -314,5 +312,3 @@ theorem not_unique (hd : 2 ≤ d) (hv : IsPolytope v) (hsimp : IsSimplicial v) (
 
 end CountingPolytopes.MovingVertices
 
-#print axioms CountingPolytopes.MovingVertices.move_freely
-#print axioms CountingPolytopes.MovingVertices.not_unique

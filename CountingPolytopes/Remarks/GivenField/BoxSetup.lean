@@ -8,8 +8,6 @@ public import CountingPolytopes.Remarks.GivenField.BoxPoly
 public import CountingPolytopes.Remarks.GivenField.DyadicColumns
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The choice of the columns
@@ -216,4 +214,3 @@ theorem setup (F : Subfield ℝ) (hF : FiniteDimensional ℚ F) (m : ℕ) : ∃ 
 
 end UniquePolytopes.Product
 
-#print axioms UniquePolytopes.Product.setup

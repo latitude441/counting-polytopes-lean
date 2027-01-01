@@ -8,8 +8,6 @@ public import CountingPolytopes.Remarks.TypeBounds
 public import CountingPolytopes.Remarks.LabelledTypes
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -24,7 +22,7 @@ Row 3. The theorem of Alon gives at most N^((d²+ε)N) labelled types. Each type
 The table puts d = 4, …, 11 into d-3, d(⌊d/2⌋-1) and d²-1.
 
 === STATEMENTS AND FIDELITY
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.TableBounds.table_1_1_bounds`: SAME, Table 1.1 with its caption: All 24 numbers agree and stand as constants in the bounds; the first and the last row count all d-polytopes, the second row the projectively unique ones. When this verdict was given, the first and the last row assumed the two theorems that the paper cites for them. Both are now proved (`TypeBounds.published_lower`, `SignPatterns.alon`), and no row has an assumption.
 - `CountingPolytopes.TableBounds.bounds`: SAME, Table 1.1, the three formulas: The three bounds for each d >= 4. When this verdict was given, the first and the last row assumed the same two cited theorems. No row has an assumption now.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.

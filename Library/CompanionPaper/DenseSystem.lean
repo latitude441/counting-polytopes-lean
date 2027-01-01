@@ -8,8 +8,6 @@ public import Library.CompanionPaper.ManyTypesPerField
 public import Library.CompanionPaper.CapPool
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Arithmetic systems with many caps in a square array
@@ -333,4 +331,3 @@ theorem dense (K : Subfield ℝ) (hK : FiniteDimensional ℚ K) : ∃ a : ℕ, �
 
 end UniquePolytopes.Strength.Dense
 
-#print axioms UniquePolytopes.Strength.Dense.dense

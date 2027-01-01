@@ -7,8 +7,6 @@ module
 public import Library.Hub.State
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -26,7 +24,7 @@ The field of the number `ω` of Section 8 has degree 55: the polynomial and its 
 5. By the lemma of Gauss S is irreducible over ℚ. If R55(ω) = 0, then S(3ω + 133) = 0. So ℚ(ω) = ℚ(3ω + 133) has degree 55 (`degree`).
 
 === STATEMENTS AND FIDELITY
-Reader verdicts. `degree`: STRONGER than part (a) on the degree: each real zero of the list is allowed.
+AI reader verdicts. `degree`: STRONGER than part (a) on the degree: each real zero of the list is allowed.
 The statements and their definitions were read alone and then compared with the text of the proposition. The paper prints this text as Proposition 9.11.
 Source: Proposition 9.11, the least field of the polytopes `ℋ_n` of Section 8, part (a), the degree; the polynomial is the list of coefficients in that proposition. The text proves the irreducibility modulo 283; the
 proof here uses a prime value.

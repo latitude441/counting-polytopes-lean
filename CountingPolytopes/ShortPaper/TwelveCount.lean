@@ -7,8 +7,6 @@ module
 public import CountingPolytopes.ShortPaper.NewVertexCount
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Example 2.1 of the short counting paper: the new polytope has 25 vertices and 143 facets

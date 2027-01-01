@@ -8,8 +8,6 @@ public import CountingPolytopes.ShortProofs.TableCriterion
 public import Library.TwentyOne.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -35,13 +33,13 @@ The sign arguments of the library give 1 < x < u, q > 1 and a < 1. So the coeffi
 === STATEMENTS
 * T21, Numbers, Frame, Shape : the table with the printed rows; six real numbers; the first and the second display of the printed Lemma 9.2. `Frame g x` says that x₁ = s g(e₁) with s ≠ 0, and so on, so g is the inverse of the printed change of coordinates. `Shape g x h p` says that h₇(g(y)) = s (1, -x, 0, 0, x-1)·y for all y with s ≠ 0, and so on.
 * lem_frame21 : the printed Lemma 9.2. For each realization a frame g exists. There are six numbers p such that for each frame g and for all six numbers p' the shapes hold for g and p' exactly if p' = p.
-  Reader verdict: stronger than the printed Lemma 9.2: the six numbers also do not depend on the coordinates. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+  AI reader verdict: stronger than the printed Lemma 9.2: the six numbers also do not depend on the coordinates. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 * lem_steps21 : the printed Lemma 9.3 for all 21 vectors and all 25 forms. If two realizations have frames g and g' with the same six numbers, then in these coordinates each vector and each form of the second one is a multiple of that of the first one, with a factor that is not 0.
-  Reader verdict: the same as the printed Lemma 9.3.
+  AI reader verdict: the same as the printed Lemma 9.3.
 * lem_two21 : the printed Lemma 9.4. In each realization C = u, and k is the quotient of two polynomials in x, q, a, u, which the statement writes out; the denominator x u q (u-1) is not 0.
-  Reader verdict: stronger than the printed Lemma 9.4: the formula for k is explicit, and its denominator is not 0.
+  AI reader verdict: stronger than the printed Lemma 9.4: the formula for k is explicit, and its denominator is not 0.
 * T21_separating, T21_rigid, T21_realization : the three properties of the table that the proof of Proposition 9.1 uses, in the words of Definition 7.1. They show that the hypotheses of the three lemmas can be satisfied. The last `example` is Proposition 9.1, by Lemma 7.2.
-  Reader verdict: each of the three says the same as the property in the words of the printed Definition 7.1.
+  AI reader verdict: each of the three says the same as the property in the words of the printed Definition 7.1.
 Differences between the statements and the paper: (1) Lemma 9.2 also says that the six numbers do not depend on the choice of the coordinates. (2) Lemma 9.3 is written for two realizations with the same numbers: this is what "determine" means. Lean does not state formulas for the vectors and the forms here; `CountingPolytopes.lem_steps21` gives them for 44 of the 46 objects. (3) Lemma 9.4 gives the formula for k, and the paper does not print it. (4) The order of the steps in the proof of Lemma 9.3 is not the order of the printed table: the library makes the two eliminations of Lemma 9.4 first and then finds all objects.
 -/
 

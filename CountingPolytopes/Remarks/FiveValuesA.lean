@@ -7,8 +7,6 @@ module
 public import CountingPolytopes.Remarks.PolynomialsR
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 9.2: the five values that are not identically 0

@@ -7,8 +7,6 @@ module
 public import CountingPolytopes.Remarks.GivenField.ProductMain
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The product is a projectively unique polytope
@@ -278,5 +276,3 @@ end
 
 end UniquePolytopes.Product
 
-#print axioms UniquePolytopes.Product.hpoly
-#print axioms UniquePolytopes.Product.hpu

@@ -7,8 +7,6 @@ module
 public import Mathlib
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The facets of a polytope with one more vertex (the end of Example 2.1 of the short counting paper)
@@ -193,4 +191,3 @@ theorem new_facets {D : ℕ} (hd : finrank ℝ E = D + 2) (x : I → E) (T : Cl 
 
 end CountingPolytopes.ShortPaper.NewVertex
 
-#print axioms CountingPolytopes.ShortPaper.NewVertex.new_facets

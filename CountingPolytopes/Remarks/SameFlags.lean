@@ -7,8 +7,6 @@ module
 public import CountingPolytopes.Statements
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -148,4 +146,3 @@ theorem same_flags {N K : ℕ} (hK : 0 < K) (v : Fin K → Fin N → Fin d → �
 
 end CountingPolytopes.SameFlags
 
-#print axioms CountingPolytopes.SameFlags.same_flags

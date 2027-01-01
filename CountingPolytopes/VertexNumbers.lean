@@ -9,8 +9,6 @@ public import Library.Nineteen.Facets
 public import Library.Twenty.EveryNumber
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The 19- and 20-vertex polytopes and Theorem 1.2

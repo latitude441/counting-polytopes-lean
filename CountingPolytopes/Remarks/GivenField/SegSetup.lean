@@ -8,8 +8,6 @@ public import CountingPolytopes.Remarks.GivenField.SegCount
 public import CountingPolytopes.Remarks.GivenField.BoxSetup
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The choice of the columns
@@ -195,4 +193,3 @@ theorem setup (F : Subfield ℝ) (hF : FiniteDimensional ℚ F) (m : ℕ) : ∃ 
 
 end UniquePolytopes.Seg
 
-#print axioms UniquePolytopes.Seg.setup

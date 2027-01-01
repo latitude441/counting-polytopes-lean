@@ -7,8 +7,6 @@ module
 public import Library.FinitelyManyFacets.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The forms of the facets separate the vectors
@@ -23,11 +21,11 @@ exists_forms. A facet is a face, and by definition a face is the zero set of an 
 
 === STATEMENTS
 * forms_separate : Let v be a finite family of points of R^d such that the vectors (1, v_i) span R x R^d. For each facet F (a face, given as a vertex set, whose vectors (1, v_i) span a space of dimension d) let h_F be a linear form whose zeros among the vectors (1, v_i) are exactly those with i in F. If y satisfies h_F(y) = 0 for every F, then y = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * exists_forms : For every family v of points in R^d (no further hypothesis) there are b and a that are facet forms of v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cf_cx : For points v_i of R^d, a real number b, a in R^d and an index i: the dot product of the complex vectors (b, a) and (1, v_i) is the real number b + sum_k a_k v_(i,k), read as a complex number.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module MvPolynomial

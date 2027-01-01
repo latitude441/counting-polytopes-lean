@@ -8,8 +8,6 @@ public import CountingPolytopes.Remarks.HubFieldAllDimensions
 public import Library.CompanionPaper.FieldCountFour
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Many types with one given least field, in each dimension `d ≥ 4`

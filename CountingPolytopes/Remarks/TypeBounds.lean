@@ -7,8 +7,6 @@ module
 public import Library.SignPatterns.AlonBound
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -53,7 +51,7 @@ Printed (introduction): "Padrol, Philippe and Santos proved that for each fixed 
 * comparison : for each d ≥ 4 and all large N, the lower bounds N^{(d-3-ε)N} for all types and N^{(d(⌊d/2⌋-1)-ε)N} for the projectively unique ones, and the upper bound N^{(d²+ε)N}, together with the values of the constant. No hypothesis.
 * larger_number : for each d ≥ 4 and each ε with 0 < ε < 3/2, and all large N, N^{(d-3+ε)N} < u(d,N). No hypothesis.
 Differences: (1) "the best such bound by other authors that we know" and "Apart from this we know no better published lower bound" are statements about the literature and are not stated. (2) log u(d,N) is the natural logarithm.
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.TypeBounds.constants_quadratic`: SAME, Section 1 and the abstract, the constant is quadratic in d: "Quadratic in d" is given as d^2/8 <= constant <= d^2/2. The other constant of display (1.2) is d^2-1 itself.
 - `CountingPolytopes.TypeBounds.constants`: SAME, Section 1, constants for d = 4 to 13: The ten printed values and the two formulas for even and odd d.
 - `CountingPolytopes.TypeBounds.lower`: SAME, Section 1, display (1.2), lower half, no hypothesis: The lower half of (1.2), also the count of Theorem 1.1; no cited hypothesis.

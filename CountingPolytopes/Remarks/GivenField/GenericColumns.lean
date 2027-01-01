@@ -7,8 +7,6 @@ module
 public import Mathlib
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Generic columns
@@ -300,5 +298,3 @@ end
 
 end UniquePolytopes.Generic
 
-#print axioms UniquePolytopes.Generic.generic_columns
-#print axioms UniquePolytopes.Generic.few_choices

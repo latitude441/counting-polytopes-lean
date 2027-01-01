@@ -8,8 +8,6 @@ public import Library.ComplexSolutions.SlackIdeal
 public import Library.ComplexSolutions.ToricIdeals
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -280,7 +278,4 @@ theorem graph_of_toric (hv : IsPolytope v) (hu : ProjectivelyUnique v) (hT : IsT
 end near
 
 end PL.F2
-
-#print axioms PL.F2.near_matrix
-#print axioms PL.F2.graph_of_toric
 

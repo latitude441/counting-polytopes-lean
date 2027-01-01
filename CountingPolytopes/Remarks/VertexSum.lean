@@ -8,8 +8,6 @@ public import CountingPolytopes.Remarks.SimplicialBase
 public import CountingPolytopes.Remarks.SimplexExcess
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 7 of "Projective uniqueness and the number of convex polytopes": the vertex sum of two projectively unique polytopes is projectively unique
@@ -42,7 +40,7 @@ Lean: `IsVertexSum v w i₀ j₀ A B u` is the printed definition. A copy is the
 lists the vertices of the two copies, the common one once; `IsVertexSum.hull` says that its convex hull is the convex hull of the two copies. `vertex_sum`: (1) each vertex sum in `ℝ^(d+e)` is a polytope with exactly these vertices, and it is projectively unique; (2) a vertex sum exists for each choice
 of the two vertices; (3) in each `ℝ^n` its dimension is `d + e`; (4) its excess is `e₁ + e₂`. `IsPolytope` and `ProjectivelyUnique` are the notions of the main theorems: each isomorphism of the face lattices onto a polytope in the same `ℝ^(d+e)` comes from a projective transformation. By 2 (c) above a polytope with
 the same face lattice always has the same dimension, so this is the printed notion. `excess_add` is the same statement for `SimplexExcess.HasExcess`. There is no hypothesis beyond the printed ones, and no theorem is cited.
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.VertexSum.vertex_sum`: SAME, Section 7, vertex sum: For every choice of the two vertices the vertex sum is projectively unique, has the dimension d+e and the excess e1+e2, and a vertex sum exists. This is all of the printed sentence.
 - `CountingPolytopes.VertexSum.IsVertexSum.hull`: SAME, Section 7, vertex sum: The vertex sum is the convex hull of the two copies, as in the printed definition. The clause that the affine spans meet in one point is in the definition `IsVertexSum`.
 - `CountingPolytopes.VertexSum.excess_add`: WEAKER, Section 7, vertex sum: There is a projectively unique polytope with the added dimension and the added excess. Missing: that it is the vertex sum of P and Q; `VertexSum.vertex_sum` gives this.
@@ -630,7 +628,3 @@ theorem excess_add {d e e1 e2 : ℕ} (h1 : SimplexExcess.HasExcess d e1) (h2 : S
 
 end CountingPolytopes.VertexSum
 
-#print axioms CountingPolytopes.VertexSum.rank_le
-#print axioms CountingPolytopes.VertexSum.IsVertexSum.hull
-#print axioms CountingPolytopes.VertexSum.vertex_sum
-#print axioms CountingPolytopes.VertexSum.excess_add

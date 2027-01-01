@@ -7,8 +7,6 @@ module
 public import CountingPolytopes.ShortProofs.SixNumbers
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -33,7 +31,7 @@ Printed (Appendix B): "In the third column there are three known objects whose s
 * table_B1 : if two realizations of T_21 agree up to factors different from 0 at the vertices 1, 7, 14, 3, 0, 15, 16 and at the rows F7, F10, F5, then they agree up to such factors at all 21 vertices and all 25 rows. The proof goes through the lines in the printed order.
 Remark: the paper says that two of the conditions can come from objects that are not yet known. The check has "at most two". In some lines with a third column (for example line 20) all four conditions are known, and in others (for example line 6) one of them is not known; a check with "exactly two for each triple" fails.
 Difference: the printed Lemma 9.3 says this with the six numbers x, q, a, u, k, C in place of the ten objects; by Lemma 9.2 the ten objects are determined by these numbers. The formulas of the lemma are not part of this module.
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.StepOrder.table_checked`: SAME, Appendix B, Table B.1, the 36 lines: All 36 printed lines in the printed order; patterns, spans of three known objects and the four incidences are tested.
 - `CountingPolytopes.StepOrder.table_B1`: SAME, Appendix B, Table B.1, conclusion: The ten start objects determine all 21 vectors and 25 forms up to nonzero factors; the six numbers x,q,a,u,k,C are exactly the coordinates of these ten.
 - `CountingPolytopes.StepOrder.two_spans`: SAME, Appendix B, Table B.1, lines with two spans: Exactly lines 26 and 34 have two spans.

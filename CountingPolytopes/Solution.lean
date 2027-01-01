@@ -8,8 +8,6 @@ public import CountingPolytopes.Challenge
 public import CountingPolytopes.Statements
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Proofs of the theorems of `Challenge.lean`

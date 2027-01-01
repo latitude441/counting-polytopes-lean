@@ -8,8 +8,6 @@ public import Library.Caps.Levels
 public import Library.Caps.Centre
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -87,7 +85,7 @@ theorem P_rec (κ : ℝ) (j : ℕ) : P κ (j + 3) - P κ j = (κ ^ 2 - 1) * (P �
     -- with J = j + 2 the middle index: h(J+1)+h(J-1) = κ h(J), h(J)+h(J-2) = κ h(J-1)
     have s1 : (P κ (j + 4) + P κ (j + 3)) - (P κ (j + 2) + P κ (j + 1)) = κ * (hs κ (j + 3) ^ 2 - hs κ (j + 1) ^ 2) := by
       show hs κ (j + 4) * hs κ (j + 3) + hs κ (j + 3) * hs κ (j + 2) - (hs κ (j + 2) * hs κ (j + 1) + hs κ (j + 1) * hs κ j) = _
-      linear_combination hs κ (j + 3) * e3 + hs κ (j + 1) * (-1 : ℝ) * e1 
+      linear_combination hs κ (j + 3) * e3 + hs κ (j + 1) * (-1 : ℝ) * e1
     have s2 : hs κ (j + 3) ^ 2 - hs κ (j + 1) ^ 2 = κ * (P κ (j + 3) - P κ (j + 2)) := by
       show _ = κ * (hs κ (j + 3) * hs κ (j + 2) - hs κ (j + 2) * hs κ (j + 1))
       linear_combination (hs κ (j + 3) - hs κ (j + 1)) * e2

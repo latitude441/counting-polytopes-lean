@@ -7,8 +7,6 @@ module
 public import CountingPolytopes.ShortProofs.Rigidity
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -169,7 +167,3 @@ theorem glue_odd_paper (hn : 55 ≤ n) (h3 : IsUnit (3 : ZMod n)) (hm : 1 ≤ m)
 end
 end Short.Glue
 
-#print axioms Short.Glue.maps_even
-#print axioms Short.Glue.maps_odd
-#print axioms Short.Glue.glue_even_paper
-#print axioms Short.Glue.glue_odd_paper

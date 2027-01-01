@@ -10,8 +10,6 @@ public import CountingPolytopes.ShortProofs.RaysInBox
 public import Library.CapsAllDims.Pack
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -274,5 +272,3 @@ theorem families_odd_paper [NeZero n] (hn : 200 ≤ n) (ho : Odd n) {R : ℕ} (h
 
 end Short.Fam
 
-#print axioms Short.Fam.families_even_paper
-#print axioms Short.Fam.families_odd_paper

@@ -9,8 +9,6 @@ public import Library.NumberFields.Main
 public import Library.NumberFields.Down
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The space of the product

@@ -1,6 +1,6 @@
 # Lean proofs for "Lower bounds for the numbers of simplicial and of projectively unique polytopes"
 
-Lean 4 proofs of the results of the paper *Lower bounds for the numbers of simplicial and of projectively unique polytopes* by W. J. Cahill (December 2026). This is the release `counting-polytopes-v1.4`.
+Lean 4 proofs of the results of the paper *Lower bounds for the numbers of simplicial and of projectively unique polytopes* by W. J. Cahill (December 2026). This is the release `counting-polytopes-v1.5`.
 
 **To judge the claims, read one file:** `Challenge.lean`. It states the main theorems of the paper from Mathlib definitions only, and it has no proofs. `Solution.lean` has the same statements with their proofs.
 
@@ -12,7 +12,7 @@ How many combinatorial types of `d`-polytopes with `N` vertices are there, if `d
 - **Theorem 1.2** (projectively unique polytopes). For each `ε > 0` and all large `N` there are at least `N^((d(k-1) - ε)N)` projectively unique `d`-polytopes with exactly `N` vertices, no two of them combinatorially equivalent.
 - **Theorem 7.3.** The second bound of Theorem 1.1 also holds for the number `u(d,N)` of the types of projectively unique `d`-polytopes with `N` vertices.
 
-By a theorem of N. Alon (1986) there are at most `N^(cN)` types of `d`-polytopes for each `c > d² - 1` and all large `N`. The theorems of the table below have no published result as a hypothesis, with one exception: the count in Section 8 (`open_count`) has the bound `O(N^k)` for the number of facets as a hypothesis. The repository proves this bound separately (`CountingPolytopes.FacetBound.facets_order`).
+By a theorem of N. Alon (1986) there are at most `N^(cN)` types of `d`-polytopes for each `c > d² - 1` and all large `N`. The best earlier lower bound by other authors that the paper knows follows from a theorem of A. Padrol, E. Philippe and F. Santos (2024): at least `N^(cN)` types for each `c < d - 3`. So the constant of the lower bound was linear in `d`, and here it is quadratic. For projectively unique polytopes and `d = 4`, version 1 of the author's preprint *Projectively unique polytopes in every dimension at least four: their number and their fields of realization* (28 December 2026) already has the constant 4. The theorems of the table below have no published result as a hypothesis, with one exception: the count in Section 8 (`open_count`) has the bound `O(N^k)` for the number of facets as a hypothesis. The repository proves this bound separately (`CountingPolytopes.FacetBound.facets_order`).
 
 **How Lean says it.** A `d`-polytope is the list of its vertices, `v : Fin N → Fin d → ℝ`. A face is the set of its vertices where an affine function that is `≥ 0` on the polytope is `0`. "There are at least `x` types" is: there is a list of `K ≥ x` such polytopes, no two of them combinatorially equivalent. "For all large `N`" is: there is an `N₀` such that for all `N ≥ N₀`. A polytope is projectively unique if each isomorphism from its face lattice to that of a `d`-polytope comes from a projective map, and it is simplicial if the vertices of each proper face are affinely independent.
 
@@ -63,7 +63,7 @@ lake comparator --config comparator.json
 
 The comparison uses 54 of the 383 Lean files: `Challenge.lean`, `Solution.lean` and the 52 files that `Solution.lean` needs. `VERIFY.md` has the expected output of each command and the file hashes. `bash check.sh` does all checks in one call.
 
-`lake build` without a name builds all files of `CountingPolytopes/`. This takes longer, and the largest file (`Library/TwentyOne/RunC.lean`) needed about 18 GB of memory in an earlier release. Lean gives the axioms of a theorem with `#print axioms`; each theorem of the table uses only `propext`, `Classical.choice` and `Quot.sound`.
+`lake build` without a name builds all 383 files. This takes longer, and the largest file (`Library/TwentyOne/RunC.lean`) needed about 18 GB of memory in an earlier release. Lean gives the axioms of a theorem with `#print axioms`; each theorem of the table uses only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Files
 

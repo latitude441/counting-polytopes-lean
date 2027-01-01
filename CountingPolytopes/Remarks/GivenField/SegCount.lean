@@ -8,8 +8,6 @@ public import CountingPolytopes.Remarks.GivenField.SegBox
 public import CountingPolytopes.Remarks.GivenField.BoxPoly
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Many caps for one box, and the finite count
@@ -308,6 +306,3 @@ end
 
 end UniquePolytopes.Seg
 
-#print axioms UniquePolytopes.Seg.many_caps
-#print axioms UniquePolytopes.Seg.cap_sft
-#print axioms UniquePolytopes.Seg.box_count

@@ -8,8 +8,6 @@ public import Library.ComplexSolutions.NearPoint
 public import Library.PaperForms.ProjectiveImages
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -25,7 +23,7 @@ cx_separate. The facet forms of a polytope have only the common zero 0 over R (f
 
 === STATEMENTS
 * eval_slackIdeal : Let v be a finite family of points of R^d with labels i (no polytope hypothesis), and let the facets F of v be the faces for which the vectors (1, v_i), i in F, span a space of dimension d. Let x'_i in C^(d+1) for each label and a'_F in C^(d+1) for each facet, with a'_F . x'_i = 0 if and only if i is in F, for all F and i. Then for every polynomial f in the slack ideal of v (over C, in the variables x_(F,i) for the pairs with i not in F; the saturation of the ideal of the (d+2)-minors of the symbolic slack matrix by the product of all variables) the value of f at x_(F,i) = a'_F . x'_i is 0. The pairing is the bilinear one, without complex conjugation.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # Slack ideals

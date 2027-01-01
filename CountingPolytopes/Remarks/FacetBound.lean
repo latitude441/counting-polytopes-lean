@@ -7,8 +7,6 @@ module
 public import Library.FinitelyManyFacets.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 5 of "Projective uniqueness and the number of convex polytopes": the number of facets of a polytope has at most the order N^⌊d/2⌋
@@ -26,7 +24,7 @@ Printed text (Section 5, "The number of facets"): "By the Upper Bound Theorem a 
 is the largest possible order for the number of facets".
 Lean: `facets_order` is this sentence, for each `d`, with no hypothesis: the constant is `2^(⌊d/2⌋+1)`. `facets_le` has the sharper number `2 ∑_{j ≤ ⌊d/2⌋} C(N, j)`. `IsFacet v Z`: `Z` is the vertex set of a maximal proper face.
 The Upper Bound Theorem of McMullen itself (the exact maximum) is not stated and not used.
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.FacetBound.facets_order`: SAME, Section 5.10, the first sentence: The constant depends only on d. That the order is reached is not stated.
 - `CountingPolytopes.FacetBound.facets_le`: STRONGER, Section 5.10, the first sentence: An explicit bound, 2 times the sum of C(N,j) for j <= floor(d/2).
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
@@ -240,5 +238,3 @@ theorem facets_order (d : ℕ) : ∃ c : ℕ, ∀ (N : ℕ) (v : Fin N → Fin d
 
 end CountingPolytopes.FacetBound
 
-#print axioms CountingPolytopes.FacetBound.facets_le
-#print axioms CountingPolytopes.FacetBound.facets_order

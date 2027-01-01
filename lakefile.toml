@@ -2,7 +2,7 @@
 # they come from, and the shared proofs that it needs. `lake build` builds all of them.
 # Toolchain: lean-toolchain. Mathlib: the revision below, also pinned in lake-manifest.json.
 name = "CountingPolytopesLean"
-defaultTargets = ["CountingPolytopes", "Challenge", "Solution"]
+defaultTargets = ["CountingPolytopes", "AuditExtra", "Challenge", "Solution"]
 
 [leanOptions]
 pp.unicode.fun = true

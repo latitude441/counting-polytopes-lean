@@ -7,8 +7,6 @@ module
 public import CountingPolytopes.Remarks.GivenField.SegSetup
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The count in odd dimensions
@@ -316,4 +314,3 @@ theorem odd_field_count (F : Subfield ℝ) (hF : FiniteDimensional ℚ F) (m : �
 
 end UniquePolytopes.Seg
 
-#print axioms UniquePolytopes.Seg.odd_field_count

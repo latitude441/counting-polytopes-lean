@@ -8,8 +8,6 @@ public import CountingPolytopes.Remarks.GivenField.EvenCount
 public import CountingPolytopes.Remarks.GivenLeastField
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Theorem 6.2 for even dimensions, and a weaker bound for odd dimensions
@@ -142,5 +140,3 @@ theorem odd_dimensions (d : ℕ) (hd : 5 ≤ d) (h2 : Odd d) (F : Subfield ℝ) 
 
 end UniquePolytopes.Product
 
-#print axioms UniquePolytopes.Product.even_dimensions
-#print axioms UniquePolytopes.Product.odd_dimensions

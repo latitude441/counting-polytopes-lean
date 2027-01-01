@@ -7,8 +7,6 @@ module
 public import Library.HubSix.Closure
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 8.3 of "Projective uniqueness and the number of convex polytopes": the form Z in Step 3 and the vector y₄ in Step 4 as it is printed
@@ -24,7 +22,7 @@ Printed text (Section 8.3, Step 3): "The form Z is 0 at all Z_k and at h_2 and i
 (Step 4): "With G=T²(t-T)+T²-D(t-T)-D+D³ this gives y_4=(HT²-2HD-D²) Z_2-(H²+HD-D) Z_3+(T²-D) y_3 = ((H-1)(T²-D); -G,0; -(G+HD²),D²)."
 Lean: `form_Z_and_y4`: in each realization of `H_n` (`n ≥ 6`) with the coordinates of the paper (`Fr x`) there are such numbers. `Pm u P` means `u = r P` with `r > 0`. The library names are `f 2 = Z`, `s 0 = h₁`, `s 1 = h₂`, `s 2 = k₁`,
 `s 5 = y₃`, `s 6 = y₄`; the coordinates `0, …, 4` are `α, p₀, p₁, q₀, q₁`. The coordinates of `Z₂` and `Z₃` are part of the statement.
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.HubStepsThreeFour.form_Z_and_y4`: SAME, Section 8.3, the form Z of Step 3 and y_4 of Step 4: The form Z, its two inequalities, G and both printed expressions of y_4 agree, up to positive factors. The frame is a hypothesis. E > H > K and the equation of Step 3 for t are not stated.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
@@ -73,4 +71,3 @@ theorem form_Z_and_y4 (R : HubS.Real n x h) (hn : 6 ≤ n) (B : Fr x) : ∃ H D 
 
 end CountingPolytopes.HubStepsThreeFour
 
-#print axioms CountingPolytopes.HubStepsThreeFour.form_Z_and_y4

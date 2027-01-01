@@ -9,8 +9,6 @@ public import CountingPolytopes.Remarks.GivenField.BoxCount
 public import Library.CompanionPaper.ManyTypesPerField
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The finite count
@@ -96,4 +94,3 @@ end
 
 end UniquePolytopes.Product
 
-#print axioms UniquePolytopes.Product.box_count

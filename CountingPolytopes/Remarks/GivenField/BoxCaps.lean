@@ -8,8 +8,6 @@ public import CountingPolytopes.Remarks.GivenField.ProductLeast
 public import CountingPolytopes.Remarks.GivenField.GenericColumns
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Forms near a sphere
@@ -165,6 +163,3 @@ theorem Phi_box {m : ℕ} (y : Sp m) (c x : Fin m → ℝ) (z0 z : ℝ) {ρ : �
 
 end UniquePolytopes.Product
 
-#print axioms UniquePolytopes.Product.near
-#print axioms UniquePolytopes.Product.region
-#print axioms UniquePolytopes.Product.Phi_box

@@ -8,8 +8,6 @@ public import CountingPolytopes.ShortPaper.NewVertexSum
 public import CountingPolytopes.ShortPaper.TwelveGons
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The number of facets and of vertices of the sum of two regular polygons with one more vertex (Example 2.1 of the short counting paper)

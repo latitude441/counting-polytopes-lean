@@ -7,8 +7,6 @@ module
 public import CountingPolytopes.Remarks.GivenField.BoxSetup
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The count in even dimensions
@@ -315,4 +313,3 @@ theorem even_field_count (F : Subfield ℝ) (hF : FiniteDimensional ℚ F) (m : 
 
 end UniquePolytopes.Product
 
-#print axioms UniquePolytopes.Product.even_field_count

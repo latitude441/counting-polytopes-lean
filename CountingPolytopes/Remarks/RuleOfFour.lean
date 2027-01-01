@@ -8,8 +8,6 @@ public import CountingPolytopes.Remarks.RuleOfFourA
 public import CountingPolytopes.Remarks.RuleOfFourB
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 9.3: Table 9.2 and its conclusions
@@ -20,7 +18,7 @@ Each line of Table 9.2: the product of the four values is A times the number of 
 === FIDELITY
 Printed text (Section 9.3): Table 9.2 with its twelve lines. Lean: `table92` (the 48 printed values, in the printed order), `lines` (the twelve lines v, F, w, F'), `table92_conclusions` (all conclusions, from the
 twelve products alone). That the products are positive in a realization is `rule_of_four` in the module ObjectsTwentyOne.
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.SixPrinted.table92`: SAME, Section 9.3, Table 9.2, the 48 values: All 48 printed values, line by line.
 - `CountingPolytopes.SixPrinted.table92_conclusions`: SAME, Section 9.3, Table 9.2, the conclusions: The 12 printed quadruples and all 12 conclusions; the lines are used together, not one by one.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
@@ -146,5 +144,3 @@ theorem table92_conclusions {x u P Y : ℝ} (h : ∀ l ∈ lines, 0 < prod4 l.1 
 
 end CountingPolytopes.SixPrinted
 
-#print axioms CountingPolytopes.SixPrinted.table92
-#print axioms CountingPolytopes.SixPrinted.table92_conclusions

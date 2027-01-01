@@ -9,8 +9,6 @@ public import Library.KFields.Conv
 public import Library.GridLayout.Completion
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The least field of a projectively unique polytope
@@ -340,4 +338,3 @@ theorem least_field {ι : Type} [Fintype ι] {d : ℕ} (v : ι → Fin d → ℝ
 
 end UniquePolytopes.Strength
 
-#print axioms UniquePolytopes.Strength.least_field

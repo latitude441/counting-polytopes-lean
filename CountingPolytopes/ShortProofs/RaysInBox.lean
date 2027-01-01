@@ -8,8 +8,6 @@ public import CountingPolytopes.ShortProofs.BoxCapsOdd
 public import Library.CapsAllDims.ManyOdd
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -198,5 +196,3 @@ theorem rays_odd_paper [Fact n.Prime] (hk : 1 ≤ k) (hn : (2 * k + 2).factorial
 
 end Short.Rays
 
-#print axioms Short.Rays.rays_even_paper
-#print axioms Short.Rays.rays_odd_paper

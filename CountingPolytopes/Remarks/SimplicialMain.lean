@@ -7,8 +7,6 @@ module
 public import CountingPolytopes.Remarks.SimplicialCount
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -285,4 +283,3 @@ theorem simp_count {d : ℕ} {E I Cl : Type} [NormedAddCommGroup E] [NormedSpace
 
 end CountingPolytopes.Simplicial
 
-#print axioms CountingPolytopes.Simplicial.simp_count

@@ -8,8 +8,6 @@ public import CountingPolytopes.Remarks.HubLeastField
 public import Library.PaperForms.Pyramids
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -26,7 +24,7 @@ The least fields for all dimensions `d ≥ 4` and all numbers of vertices `N ≥
 4. Take d - 4 pyramids over the 4-polytopes with N - (d - 4) ≥ 21 vertices: with 21 and 22 vertices from Proposition 9.9, with at least 23 vertices from `least_field_hub` (`good_dim`, `good_all`).
 
 === STATEMENTS AND FIDELITY
-Reader verdicts. `least_fields`: STRONGER than part (c): it adds N = d + 17 and d + 18. The existence of the number u is `existsUnique_u` in the module LeastField.
+AI reader verdicts. `least_fields`: STRONGER than part (c): it adds N = d + 17 and d + 18. The existence of the number u is `existsUnique_u` in the module LeastField.
 The statements and their definitions were read alone and then compared with the text of the proposition. The paper prints this text as Proposition 9.11.
 Source: Proposition 9.11, the least field of the polytopes `ℋ_n` of Section 8, part (c).
 Printed text of part (c): "For each d ≥ 4 and each N ≥ d + 19 there is a projectively unique d-polytope with exactly N vertices whose least field is ℚ(ω)." Section 2 defines the least field, and `IsLeastField` writes this definition out.

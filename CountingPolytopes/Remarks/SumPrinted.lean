@@ -8,8 +8,6 @@ public import Library.CapsAllDims.Odd
 public import Library.CapsAllDims.Pair
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 3: the cells as facets of the direct sum, and the printed classes (3.4)
@@ -34,7 +32,7 @@ B={-3,-2,-1,2,3,4,7,8,9,12,13,14,16,17,19,21,22,24,26,27,29,31,33,37,39,41,43,47
 disjoint. The sets H and B are disjoint, and |B|=30. [...] each row and each column of (Z/n)^2 contains exactly 30 rim pairs. (3.4)" Lean: `holeClasses`, `rimClasses` are the printed lists; `class_sets` has their
 lengths and that they are disjoint, also modulo `n`; `hole_iff` and `rim_iff` say that a pair is in a hole (a rim) of one of the caps exactly if its class is in the list; `holes_disjoint` says that the holes of
 different caps are disjoint; `thirty` is (3.4), for `n ≥ 55` and `3` a unit modulo `n`.
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.SumPrinted.facet_even`: SAME, Section 3.1, cells are facets, even d: Form >= 0 at the polygon vertices, zero at exactly the printed 2k ones, these independent, dimension 2k+1; also for n>=7. The word "facet" itself is not in the Lean text.
 - `CountingPolytopes.SumPrinted.facet_odd`: SAME, Section 3.1, cells are facets, odd d: As `SumPrinted.facet_even` with the two apexes: the form is zero at a_sigma, positive at the other apex, and the d zero vectors are independent; coordinates (h-u, 2u).
 - `CountingPolytopes.SumPrinted.thirty`: SAME, (3.4): Exactly 30 rim pairs in each row and in each column, n>=55 prime to 3.
@@ -250,10 +248,3 @@ theorem thirty (hn : 55 ≤ n) (h3 : IsUnit (3 : ZMod n)) : (∀ t : ZMod n, {r 
 
 end CountingPolytopes.SumPrinted
 
-#print axioms CountingPolytopes.SumPrinted.facet_even
-#print axioms CountingPolytopes.SumPrinted.facet_odd
-#print axioms CountingPolytopes.SumPrinted.hole_iff
-#print axioms CountingPolytopes.SumPrinted.rim_iff
-#print axioms CountingPolytopes.SumPrinted.class_sets
-#print axioms CountingPolytopes.SumPrinted.holes_disjoint
-#print axioms CountingPolytopes.SumPrinted.thirty

@@ -8,8 +8,6 @@ public import CountingPolytopes.ShortProofs.PairCaps
 public import Library.CapsAllDims.KernelOdd
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

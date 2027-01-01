@@ -7,8 +7,6 @@ module
 public import CountingPolytopes.AllVertexNumbers
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -23,7 +21,7 @@ Every number of vertices in dimension at least eight
 5. Let d ≥ 8 and e = N - d - 1. For e ≥ 14 use Theorem 1.2. For e < d use prisms over simplices and pyramids (`few_vertices` in AllVertexNumbers). Otherwise 8 ≤ e ≤ 13. The six rows of Table 7.1 for these excesses have a + b + c + f ≤ 8, so step 4 applies.
 
 === STATEMENTS AND FIDELITY
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.FromEight.all_from_eight`: SAME, Proposition 7.3: d >= 8, every N >= d+1, a projectively unique d-polytope with exactly N vertices.
 - `CountingPolytopes.FromEight.four_numbers`: SAME, Proposition 7.3, the first claim of the proof: a,c >= 0, b,e >= 1, d >= a+b+c+e, excess ab+ac+ce, so N = d+1+ab+ac+ce.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
@@ -407,5 +405,3 @@ theorem all_from_eight (d : ℕ) (hd : 8 ≤ d) (N : ℕ) (hN : d + 1 ≤ N) : �
 
 end CountingPolytopes.FromEight
 
-#print axioms CountingPolytopes.FromEight.all_from_eight
-#print axioms CountingPolytopes.FromEight.four_numbers

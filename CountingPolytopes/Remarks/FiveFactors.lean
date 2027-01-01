@@ -9,8 +9,6 @@ public import CountingPolytopes.Remarks.RuleOfFour
 public import CountingPolytopes.Remarks.LastTwoForms
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 9.2: the factors of the five values divide values off the table
@@ -22,7 +20,7 @@ and in each case the vertex is off the row.
 === FIDELITY
 Printed text (Section 9.2): "The other five values are products of polynomials that divide values off the table, times one of four polynomials R_0,R_1,R_2,R_3". Lean: `factors_divide`, for the eleven factors that occur in `five`. `IsP φ` says
 that the function `φ` of `x, u, P, Y` is given by a polynomial with integer coefficients (a term of the type `H` of the library).
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.SixPrinted.factors_divide`: SAME, Section 9.2, the factors divide values off the table: All 11 factors that occur in `five` divide a value off the table, as polynomials with integer coefficients.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
 -/
@@ -97,4 +95,3 @@ theorem factors_divide : DividesOff (fun _ u _ _ => u) ∧ DividesOff (fun x _ _
 
 end CountingPolytopes.SixPrinted
 
-#print axioms CountingPolytopes.SixPrinted.factors_divide

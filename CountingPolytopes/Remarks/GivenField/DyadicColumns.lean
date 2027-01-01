@@ -7,8 +7,6 @@ module
 public import Library.CompanionPaper.ManyTypesPerField
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Dyadic columns
@@ -337,5 +335,3 @@ theorem dyadic_polytope (K : Subfield ℝ) (hK : FiniteDimensional ℚ K) : ∃ 
 
 end UniquePolytopes.Strength
 
-#print axioms UniquePolytopes.Strength.dyadic_columns
-#print axioms UniquePolytopes.Strength.dyadic_polytope

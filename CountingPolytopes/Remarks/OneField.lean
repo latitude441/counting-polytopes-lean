@@ -12,8 +12,6 @@ public import Library.KFields.Conv
 public import Library.AlgebraicReal.Point
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -29,7 +27,7 @@ One number field for all numbers of vertices
 6. For d > 4 use pyramids: they add coordinates 0 and 1 only.
 
 === STATEMENTS AND FIDELITY
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.OneField.one_field`: SAME, Proposition 9.10: One number field in R, chosen before d and N, for all d >= 4 and N >= d+17.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
 Printed text (Proposition 9.10): "There is a number field $L\subset\RR$ such that for each $d\ge4$ and each $N\ge d+17$ there is a projectively unique $d$-polytope with exactly $N$ vertices and with all vertex coordinates in $L$."
@@ -301,4 +299,3 @@ theorem one_field : ∃ K : Subfield ℝ, FiniteDimensional ℚ K ∧ ∀ d : �
 
 end CountingPolytopes.OneField
 
-#print axioms CountingPolytopes.OneField.one_field

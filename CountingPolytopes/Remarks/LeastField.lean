@@ -25,7 +25,7 @@ The least field of the types with 21 and 22 vertices, Section 9 of "Projective u
 6. Conversely, let a polytope w over L be combinatorially equivalent to a polytope of the table. The polytope of the table is projectively unique (Lemma 7.2), so a linear bijection takes the vectors of the table to positive multiples of the vectors (1, w_i). So these are a realization of the table over L. If the table is 𝒯₂₂, its first 21 vectors and its forms satisfy all conditions of 𝒯₂₁ but those of the row F_21, which step 3 does not use. So u is in L by step 3.
 
 === STATEMENTS AND FIDELITY
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.LeastField.existsUnique_u`: SAME, the root u of (9.5) in Proposition 9.9: Exactly one root in (1,5/4); the polynomial agrees with (9.5) term by term.
 - `CountingPolytopes.LeastField.degree`: SAME, Proposition 9.9, the degree ten: Q(u) has the degree 10 over Q for this root u.
 - `CountingPolytopes.LeastField.least_field_21`: STRONGER, Proposition 9.9 for 21 vertices: Q(u) is the least field, with the definition of Section 2 written out, for every polytope of the table. It adds the existence and the projective uniqueness. The degree is in `LeastField.degree`.

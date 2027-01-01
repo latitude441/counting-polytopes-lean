@@ -96,8 +96,6 @@ public import CountingPolytopes.Remarks.TypeBounds
 public import CountingPolytopes.Remarks.VertexSum
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The remarks: all modules of the folder `Remarks/`

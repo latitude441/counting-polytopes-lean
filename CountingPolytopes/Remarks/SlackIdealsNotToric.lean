@@ -8,8 +8,6 @@ public import CountingPolytopes.Remarks.LeastField
 public import Library.CompanionPaper.SlackMatrix
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 9 of "Projective uniqueness and the number of convex polytopes": the slack ideals of the types T₂₁ and T₂₂ are not toric
@@ -27,7 +25,7 @@ Printed text (Section 9, after Proposition 9.9): "In particular, neither of the 
 Lean: `slack_not_toric`: for each polytope `v` of the table `T₂₁`, and for each polytope of the table `T₂₂`, the slack ideal is not toric. `slackIdeal v` is the saturation of the ideal of the `(d+2)`-minors of the symbolic slack matrix, over `ℂ`, and `IsToric I` says
 that `I` is the kernel of a map that sends each variable to a Laurent monomial; these are the definitions of the paper "Projectively unique polytopes in every dimension at least four: their number and their fields of realization". The cited corollary is not a hypothesis. `rational_realization` is the part of it
 that is necessary here: a toric slack ideal gives a realization of the table with rational coordinates, for each dimension.
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.SlackIdealsNotToric.slack_not_toric`: SAME, Section 9, after Proposition 9.9: For every polytope that realizes one of the two tables. That such polytopes exist is not in the theorem.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
@@ -210,5 +208,3 @@ theorem slack_not_toric : (∀ v, IsPolytopeOf table21 v → ¬ IsToric (slackId
 
 end CountingPolytopes.SlackIdealsNotToric
 
-#print axioms CountingPolytopes.SlackIdealsNotToric.rational_realization
-#print axioms CountingPolytopes.SlackIdealsNotToric.slack_not_toric

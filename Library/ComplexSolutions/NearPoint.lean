@@ -7,8 +7,6 @@ module
 public import Library.ComplexSolutions.FacetForms
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -28,11 +26,11 @@ near_comb. Let y be so near hom v that zeros_in_facet applies and that the first
 
 === STATEMENTS
 * lin_apply : For c and y in R x R^d, lin(c)(y) = c.1 y.1 + the sum over k of c.2(k) y.2(k).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lin_smul : For a real number r and c, y in R x R^d, lin(r c)(y) = r lin(c)(y).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * near_comb : Let v be a finite list of points of R^d that is the list of the vertices of a d-dimensional polytope (affine span R^d, convexly independent). Then for all lists y of vectors of R x R^d in some neighbourhood of the list ((1, v_i))_i the following holds for every family of linear forms q_F, F in the set of the facets of v: if the vectors y_i span R x R^d, and for all F and i, q_F(y_i) >= 0, and q_F(y_i) = 0 if and only if i is in F, then there are points w_i in R^d and real numbers k_i > 0 with y_i = k_i (1, w_i) such that w is the list of the vertices of a d-dimensional polytope and the identity on the indices is an isomorphism of the face lattices of v and w.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # Near a polytope the signs of the facet forms fix the face lattice
@@ -205,6 +203,4 @@ theorem near_comb {ι : Type} [Fintype ι] {d : ℕ} (v : ι → Fin d → ℝ) 
   rwa [show (Equiv.refl ι) '' {j} = {j} from Set.image_id _] at this
 
 end PL.F2
-
-#print axioms PL.F2.near_comb
 

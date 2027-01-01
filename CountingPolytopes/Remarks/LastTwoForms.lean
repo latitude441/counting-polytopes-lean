@@ -7,8 +7,6 @@ module
 public import CountingPolytopes.Remarks.TableObjects
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 9.2: two values that show F21 and F22 are not the form 0
@@ -35,4 +33,3 @@ theorem last_two (x u P Y : ℝ) : val 21 8 x u P Y = -(u * x * (x - 1) * (x - u
 
 end CountingPolytopes.SixPrinted
 
-#print axioms CountingPolytopes.SixPrinted.last_two

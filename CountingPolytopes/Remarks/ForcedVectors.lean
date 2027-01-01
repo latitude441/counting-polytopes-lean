@@ -7,8 +7,6 @@ module
 public import Library.CapsAllDims.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -383,4 +381,3 @@ theorem count_dim' (d : ℕ) (hd : 4 ≤ d) : ManyQ (d / 2 - 1) ((d : ℝ) * (((
 
 end PT4.Dim
 
-#print axioms PT4.Dim.count_dim'

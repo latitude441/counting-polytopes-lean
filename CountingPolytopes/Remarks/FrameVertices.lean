@@ -7,8 +7,6 @@ module
 public import Library.CapsAllDims.CoreOddGen
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Introduction of "Projective uniqueness and the number of convex polytopes": the images of at most 3k+2 vertices determine the map
@@ -23,7 +21,7 @@ Printed text (Introduction): "It holds because, by the first fact, an equivalenc
 determined, up to a positive factor, by the images of the 3k+2δ rays of v^l_0, v^l_1, v^l_2 (1 ≤ l ≤ k), a_+, a_- (if δ=1)."
 Lean: `determined_even` (d = 2k, 3k vertices) and `determined_odd` (d = 2k+1, 3k+2 vertices), with the count. `pv l j` is the vector of the vertex `v^l_j`, `ap k b` the two apexes, `Sp k` is `R^{2k+1}`. The hypothesis is that the rays of the
 images are equal (positive factors); the conclusion is one positive factor for the whole space. `n ≥ 7` is weaker than the condition of the paper.
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.FrameVertices.determined_even`: STRONGER, Section 1, 3k+2 vertices, even d: Even d, 3k rays: n >= 7 (paper: n >= 55), any injective linear map, any target.
 - `CountingPolytopes.FrameVertices.determined_odd`: STRONGER, Section 1, 3k+2 vertices, odd d: Odd d, 3k+2 rays: n >= 7 (paper: n >= 55), any injective linear map, any target. The two end points are the printed a_+, a_- after a linear change of coordinates and factors 2.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
@@ -53,5 +51,3 @@ theorem determined_odd {k n : ℕ} (hk : 2 ≤ k) (hn : 7 ≤ n) {W : Type} [Add
 
 end CountingPolytopes.FrameVertices
 
-#print axioms CountingPolytopes.FrameVertices.determined_even
-#print axioms CountingPolytopes.FrameVertices.determined_odd

@@ -8,8 +8,6 @@ public import CountingPolytopes.Remarks.GivenField.FrameField
 public import Library.Classes.Exist
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The least field of the product
@@ -249,6 +247,3 @@ end
 
 end UniquePolytopes.Product
 
-#print axioms UniquePolytopes.Product.frame
-#print axioms UniquePolytopes.Product.cols_in
-#print axioms UniquePolytopes.Product.chart_L

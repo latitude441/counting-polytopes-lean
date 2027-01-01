@@ -7,8 +7,6 @@ module
 public import CountingPolytopes.Remarks.Duals
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -26,7 +24,7 @@ So the facets of the sum are the choices of one edge in each polygon.
 So there are n^k facets.
 
 === STATEMENTS AND FIDELITY
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.DirectSum.direct_sum`: SAME, Section 3, the first paragraph: Any k polygons with n vertices each, with the origin in the interior of each one; k = 1 is also allowed.
 - `CountingPolytopes.DirectSum.polygon_edges`: WEAKER, Section 3, the first paragraph: Only the case k = 1. `direct_sum` gives the rest.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.

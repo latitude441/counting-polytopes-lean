@@ -9,8 +9,6 @@ public import CountingPolytopes.AllVertexNumbers
 public import Library.Caps.CountCore
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 7 of "Projective uniqueness and the number of convex polytopes", "The excess": vertex sums and pyramids
@@ -25,7 +23,7 @@ unique (`VertexSum.vertex_sum`); a pyramid keeps the excess. For the first sente
 === FIDELITY
 `excess_0_to_83_by_vertex_sums` is the first sentence, `family_exists` and `excess_from_83` are the other two. The comment before each theorem lists the differences. The main ones: the words that name the 69-dimensional polytopes as those of Adiprasito and Ziegler are
 a citation, and Lean does not state them: `family_exists` gives polytopes with these excesses, and `excess_from_83` holds for each family of projectively unique 69-polytopes with these excesses. No published theorem is assumed.
-Reader verdicts:
+AI reader verdicts:
 - `CountingPolytopes.ExcessSentences.excess_0_to_83_by_vertex_sums`: SAME, Section 7, at most seven of these polytopes, vertex sums and pyramids: Each excess 0 to 83 in each dimension d >= 49, with the printed pairs and with the number of the summands.
 - `CountingPolytopes.ExcessSentences.family_exists`: SAME, Section 7, the 69-dimensional polytopes, read as existence: For each j a projectively unique 69-polytope with the excess 83+12j. It does not identify them as the polytopes of the cited theorem.
 - `CountingPolytopes.ExcessSentences.excess_from_83`: SAME, Section 7, the vertex sums of these polytopes: Each excess from 83 on in a dimension at most 76, for every choice of the two vertices and every vertex sum; the 69-dimensional family is a premise, and `family_exists` gives one.
@@ -232,13 +230,3 @@ theorem family_exists : ∃ Z : (j : ℕ) → Fin (69 + 1 + (83 + 12 * j)) → F
 
 end CountingPolytopes.ExcessSentences
 
-#print axioms CountingPolytopes.ExcessSentences.excess_0_to_83_by_vertex_sums
-#print axioms CountingPolytopes.ExcessSentences.excess_from_83
-#print axioms CountingPolytopes.ExcessSentences.family_exists
-#print axioms CountingPolytopes.ExcessSentences.realize
-#print axioms CountingPolytopes.ExcessSentences.listed_product
-#print axioms CountingPolytopes.ExcessSentences.listed_second
-#print axioms CountingPolytopes.ExcessSentences.listed_1_to_12
-#print axioms CountingPolytopes.ExcessSentences.point_pu
-#print axioms CountingPolytopes.ExcessSentences.sums_exist
-#print axioms CountingPolytopes.ExcessSentences.pyramids_exist
