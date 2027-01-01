@@ -2,7 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import CountingPolytopes.Remarks.OneSolutionText
+module
+
+public import CountingPolytopes.Remarks.OneSolutionText
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Section 8.4 of "Projective uniqueness and the number of convex polytopes": the zeros of the rows of the four printed lists, and the equal signs of Φ and Ψ

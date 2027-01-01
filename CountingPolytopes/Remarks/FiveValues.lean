@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import CountingPolytopes.Remarks.FiveValuesA
-import CountingPolytopes.Remarks.FiveValuesB
-import CountingPolytopes.Remarks.FiveValuesC
-import CountingPolytopes.Remarks.FiveValuesD
-import CountingPolytopes.Remarks.FiveValuesE
+module
+
+public import CountingPolytopes.Remarks.FiveValuesA
+public import CountingPolytopes.Remarks.FiveValuesB
+public import CountingPolytopes.Remarks.FiveValuesC
+public import CountingPolytopes.Remarks.FiveValuesD
+public import CountingPolytopes.Remarks.FiveValuesE
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Section 9.2: the five values that are not identically 0

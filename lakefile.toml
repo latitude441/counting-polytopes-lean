@@ -1,7 +1,8 @@
-# The library of the paper and the shared proofs that it needs.
+# Lean proofs for "Lower bounds for the numbers of simplicial and of projectively unique polytopes" (Challenge, Solution), the library that
+# they come from, and the shared proofs that it needs. `lake build` builds all of them.
 # Toolchain: lean-toolchain. Mathlib: the revision below, also pinned in lake-manifest.json.
 name = "CountingPolytopesLean"
-defaultTargets = ["CountingPolytopes"]
+defaultTargets = ["CountingPolytopes", "Challenge", "Solution"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -21,7 +22,16 @@ globs = ["Library.+"]
 name = "CountingPolytopes"
 globs = ["CountingPolytopes.+"]
 
-# A second pair of statements of Theorems 1.1 and 1.2 with its proof, and examples for the definitions. `lake build AuditExtra` builds it.
+# A second pair of statements of Theorems 1.1 and 1.2 of the longer paper with its proof, and examples for the definitions. `lake build AuditExtra` builds it.
 [[lean_lib]]
 name = "AuditExtra"
 globs = ["AuditExtra.+"]
+
+# Statements and proofs for the Palomar registry (comparator.json).
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

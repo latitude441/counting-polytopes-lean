@@ -2,7 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.HubSix.Closure
+module
+
+public import Library.HubSix.Closure
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Section 8.3 of "Projective uniqueness and the number of convex polytopes": Steps 3 to 6 in each realization

@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import CountingPolytopes.Remarks.GivenField.SegLeast
-import CountingPolytopes.Remarks.GivenField.BoxSystem
+module
+
+public import CountingPolytopes.Remarks.GivenField.SegLeast
+public import CountingPolytopes.Remarks.GivenField.BoxSystem
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The box caps and the linking caps are admissible

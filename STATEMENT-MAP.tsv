@@ -1,0 +1,27 @@
+printed	label	kind	lean	file	compared	note
+1.1	thm:simplicial	theorem, first bound	PolytopeCounts.theorem_1_1 CountingPolytopes.Simplicial.count_simplicial_eps	Solution.lean CountingPolytopes/Remarks/SimplicialTypes.lean	yes	"at least x types" is a list of K >= x polytopes, no two of them combinatorially equivalent
+1.1	thm:simplicial	theorem, second bound	PolytopeCounts.theorem_1_1_precise CountingPolytopes.Simplicial.count_simplicial	Solution.lean CountingPolytopes/Remarks/SimplicialTypes.lean	yes	the same form; the constant c depends only on d
+1.2	thm:count	theorem	PolytopeCounts.theorem_1_2 CountingPolytopes.thm_count	Solution.lean CountingPolytopes/Statements.lean	yes	the same form
+7.3	thm:second	theorem	PolytopeCounts.theorem_7_3 CountingPolytopes.SecondOrder.count_second_order	Solution.lean CountingPolytopes/Remarks/SecondOrder.lean	yes	the number u(d,N) is given by a list of K types, and the bound is for K in place of log u(d,N)
+(1.1)	eq:both	display in Section 1	CountingPolytopes.TypeBounds.display_1_2_printed	CountingPolytopes/Remarks/Display12.lean	no	upper bound from the theorem of Alon, which is proved in Library/SignPatterns
+Table 1.1	tab:const	table	CountingPolytopes.TableBounds.table_1_1_bounds	CountingPolytopes/Remarks/TableBounds.lean	no	the second row for the projectively unique types; for the simplicial ones it is Theorem 1.1
+2.1	ex:twelve	example	CountingPolytopes.ShortPaper.TwelveGons.example_twelve CountingPolytopes.ShortPaper.TwelveGons.example_count CountingPolytopes.ShortPaper.TwelveGons.same_region CountingPolytopes.ShortPaper.NewVertex.facets_count	CountingPolytopes/ShortPaper/TwelveGons.lean CountingPolytopes/ShortPaper/TwelveCount.lean CountingPolytopes/ShortPaper/NewVertexCount.lean	no	new in this release; the cells 144, 21, 8 and 61 of 70, the 25 vertices and 143 facets, and that the facets determine the region
+3.1	lem:box4	lemma	CountingPolytopes.lem_box4	CountingPolytopes/Statements.lean	no	-
+3.2	lem:box5	lemma	CountingPolytopes.lem_box5	CountingPolytopes/Statements.lean	no	-
+3.3	lem:rays	lemma	CountingPolytopes.lem_rays_even CountingPolytopes.lem_rays_odd	CountingPolytopes/Statements.lean	no	one theorem for even d and one for odd d
+5.1	lem:holes	lemma	CountingPolytopes.lem_holes	CountingPolytopes/Statements.lean	no	-
+5.2	def:adm	definition	CountingPolytopes.GeneralCaps.Admissible Short.Adm.AdmPE Short.Adm.AdmPO PT4.Dim.AdmE PT4.Dim.AdmO	CountingPolytopes/AdmissibleCaps.lean CountingPolytopes/ShortProofs/Admissible.lean Library/CapsAllDims/Defs.lean	no	the printed form and the two forms that the proofs use
+5.3	lem:cross	lemma	CountingPolytopes.lem_cross_even CountingPolytopes.lem_cross_odd	CountingPolytopes/Statements.lean	no	even and odd d
+5.4	lem:kernel	lemma	CountingPolytopes.lem_kernel_even CountingPolytopes.lem_kernel_odd	CountingPolytopes/Statements.lean	no	even and odd d
+5.5	prop:vertices	proposition	CountingPolytopes.prop_vertices_even CountingPolytopes.prop_vertices_odd CountingPolytopes.prop_vertices_number	CountingPolytopes/Statements.lean	no	even and odd d, and the number of the vertices
+6.1	thm:rigid	theorem	CountingPolytopes.thm_rigid_even CountingPolytopes.thm_rigid_odd	CountingPolytopes/Statements.lean	no	even and odd d; for vectors in place of points
+6.2	ex:pentagon	example	CountingPolytopes.ShortPaper.PentagonRecursion.pentagon CountingPolytopes.ShortPaper.PentagonRecursion.star_polygon	CountingPolytopes/ShortPaper/PentagonRecursion.lean	no	new in this release
+6.3	lem:dim4	lemma	CountingPolytopes.lem_dim4_even CountingPolytopes.lem_dim4_odd	CountingPolytopes/Statements.lean	no	even and odd d
+6.4	lem:five	lemma	CountingPolytopes.lem_five	CountingPolytopes/Statements.lean	no	-
+6.5	lem:level	lemma	CountingPolytopes.lem_level	CountingPolytopes/Statements.lean	no	-
+6.6	lem:standard	lemma	CountingPolytopes.lem_standard	CountingPolytopes/Statements.lean	no	-
+6.7	lem:glue	lemma	CountingPolytopes.lem_glue_even CountingPolytopes.lem_glue_odd CountingPolytopes.lem_glue_maps_even CountingPolytopes.lem_glue_maps_odd	CountingPolytopes/Statements.lean	no	even and odd d
+7.1	lem:link	lemma	CountingPolytopes.lem_link	CountingPolytopes/Statements.lean	no	-
+7.2	lem:families	lemma	CountingPolytopes.lem_families_even CountingPolytopes.lem_families_odd	CountingPolytopes/Statements.lean	no	even and odd d
+7.4	prop:labels	proposition	CountingPolytopes.Labelled.labelled_of_type CountingPolytopes.Labelled.labelled_lower CountingPolytopes.Labelled.types_upper CountingPolytopes.Labelled.card_aut_le CountingPolytopes.Labelled.alon_bound	CountingPolytopes/Remarks/LabelledTypes.lean	no	(a), (b), (c); the last two are the step on automorphisms and the bound of Alon
+Section 8	sec:open	the two counts for constructions of this kind	CountingPolytopes.ShortPaper.ConstructionLimit.open_count	CountingPolytopes/ShortPaper/ConstructionLimit.lean	no	new in this release; that the number of facets is O(N^k) is a hypothesis; CountingPolytopes.FacetBound.facets_order proves it separately

@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import CountingPolytopes.Remarks.Incidences
-import CountingPolytopes.Remarks.FiveValues
-import CountingPolytopes.Remarks.RuleOfFour
-import CountingPolytopes.Remarks.LastTwoForms
+module
+
+public import CountingPolytopes.Remarks.Incidences
+public import CountingPolytopes.Remarks.FiveValues
+public import CountingPolytopes.Remarks.RuleOfFour
+public import CountingPolytopes.Remarks.LastTwoForms
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Section 9: the 46 objects of a realization, the rule of four, and the signs

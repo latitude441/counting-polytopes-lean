@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import CountingPolytopes.Remarks.GivenField.OddCount
-import CountingPolytopes.Remarks.GivenField.GivenFieldCount
+module
+
+public import CountingPolytopes.Remarks.GivenField.OddCount
+public import CountingPolytopes.Remarks.GivenField.GivenFieldCount
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Theorem 6.2: many types with a given least field

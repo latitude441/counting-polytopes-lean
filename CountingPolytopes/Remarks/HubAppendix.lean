@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import CountingPolytopes.ShortProofs.UniqueState
-import Library.Hub.Forms
+module
+
+public import CountingPolytopes.ShortProofs.UniqueState
+public import Library.Hub.Forms
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Appendix A of "Projective uniqueness and the number of convex polytopes": the other fixed forms, the lists (A1) to (A4), and property (S)

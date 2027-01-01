@@ -2,19 +2,25 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import CountingPolytopes.ShortProofs.BoxCaps
-import CountingPolytopes.ShortProofs.BoxFamilies
-import CountingPolytopes.ShortProofs.FiveSpace
-import CountingPolytopes.ShortProofs.GlueMap
-import CountingPolytopes.ShortProofs.LinkingCaps
-import CountingPolytopes.ShortProofs.PairCaps
-import CountingPolytopes.ShortProofs.SixNumbers
-import CountingPolytopes.ShortProofs.StandardForm
-import CountingPolytopes.ShortProofs.TableCriterion
-import CountingPolytopes.VertexNumbers
-import Library.CapsAllDims.Main
-import Library.PaperForms.Pyramids
-import Library.TwentyOne.Main
+module
+
+public import CountingPolytopes.ShortProofs.BoxCaps
+public import CountingPolytopes.ShortProofs.BoxFamilies
+public import CountingPolytopes.ShortProofs.FiveSpace
+public import CountingPolytopes.ShortProofs.GlueMap
+public import CountingPolytopes.ShortProofs.LinkingCaps
+public import CountingPolytopes.ShortProofs.PairCaps
+public import CountingPolytopes.ShortProofs.SixNumbers
+public import CountingPolytopes.ShortProofs.StandardForm
+public import CountingPolytopes.ShortProofs.TableCriterion
+public import CountingPolytopes.VertexNumbers
+public import Library.CapsAllDims.Main
+public import Library.PaperForms.Pyramids
+public import Library.TwentyOne.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Projective uniqueness and the number of convex polytopes: the statements that have a Lean proof

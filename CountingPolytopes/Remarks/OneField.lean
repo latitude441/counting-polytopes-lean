@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import CountingPolytopes.PrintedTables
-import CountingPolytopes.ShortProofs.TableCriterion
-import Library.PaperForms.ProjectiveImages
-import Library.PaperForms.Pyramids
-import Library.KFields.Conv
-import Library.AlgebraicReal.Point
+module
+
+public import CountingPolytopes.PrintedTables
+public import CountingPolytopes.ShortProofs.TableCriterion
+public import Library.PaperForms.ProjectiveImages
+public import Library.PaperForms.Pyramids
+public import Library.KFields.Conv
+public import Library.AlgebraicReal.Point
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

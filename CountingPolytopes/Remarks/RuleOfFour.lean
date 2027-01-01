@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import CountingPolytopes.Remarks.RuleOfFourA
-import CountingPolytopes.Remarks.RuleOfFourB
+module
+
+public import CountingPolytopes.Remarks.RuleOfFourA
+public import CountingPolytopes.Remarks.RuleOfFourB
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Section 9.3: Table 9.2 and its conclusions

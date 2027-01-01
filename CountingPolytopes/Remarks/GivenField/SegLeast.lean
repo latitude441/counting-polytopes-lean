@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import CountingPolytopes.Remarks.GivenField.SegUnique
-import CountingPolytopes.Remarks.GivenField.ProductLeast
+module
+
+public import CountingPolytopes.Remarks.GivenField.SegUnique
+public import CountingPolytopes.Remarks.GivenField.ProductLeast
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The least field of the product with a segment

@@ -1,143 +1,89 @@
-# Lean proofs for "Projective uniqueness and the number of convex polytopes"
+# Lean proofs for "Lower bounds for the numbers of simplicial and of projectively unique polytopes"
 
-Lean 4 proofs of the results of the paper *Projective uniqueness and the number of convex polytopes* by W. J. Cahill. The statements are in `CountingPolytopes/`. The proofs use `Library/`, including the constructions in `Nineteen/` and `Twenty/`.
+Lean 4 proofs of the results of the paper *Lower bounds for the numbers of simplicial and of projectively unique polytopes* by W. J. Cahill (December 2026). This is the release `counting-polytopes-v1.4`.
 
-**To judge the claims, read one file first:** `CountingPolytopes/Challenge.lean` (69 lines). It states Theorems 1.1 and 1.2 from Mathlib definitions only. `AuditExtra/Challenge.lean` states the same two theorems a second time, with other definitions; both forms are proved. `VERIFY.md` prints the statements of the other main results.
+**To judge the claims, read one file:** `Challenge.lean`. It states the main theorems of the paper from Mathlib definitions only, and it has no proofs. `Solution.lean` has the same statements with their proofs.
 
-**To read them in words,** see `CountingPolytopes/WhatTheStatementsMean.md`. It says what each main formal statement means: what is counted, what "projectively unique" and "for all large `N`" mean.
+## The main theorems
 
-**Paper.** W. J. Cahill, *Projective uniqueness and the number of convex polytopes*, December 2026, DOI [10.5281/zenodo.25704680](https://doi.org/10.5281/zenodo.25704680). The DOI is reserved. It answers "not found" until the paper is published; until then, `VERIFY.md` and `CORRESPONDENCE.md` have the printed text of the statements. **Release (a git tag):** `counting-polytopes-v1.3`. **Toolchain:** `leanprover/lean4:v4.36.0-rc1`, with Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+How many combinatorial types of `d`-polytopes with `N` vertices are there, if `d ≥ 4` is fixed and `N` is large? Let `k = ⌊d/2⌋`.
 
-## Statements and verification status
+- **Theorem 1.1** (simplicial polytopes). For each `ε > 0` and all large `N` there are at least `N^((d(k-1) - ε)N)` types of simplicial `d`-polytopes with exactly `N` vertices. More precisely, there is a constant `c` that depends only on `d` such that for all large `N` there are at least `exp(d(k-1) N log N - dk N log log N - cN)` of them.
+- **Theorem 1.2** (projectively unique polytopes). For each `ε > 0` and all large `N` there are at least `N^((d(k-1) - ε)N)` projectively unique `d`-polytopes with exactly `N` vertices, no two of them combinatorially equivalent.
+- **Theorem 7.3.** The second bound of Theorem 1.1 also holds for the number `u(d,N)` of the types of projectively unique `d`-polytopes with `N` vertices.
 
-`CountingPolytopes/CLAIMS.tsv` maps the paper’s statements to the Lean declarations. All of them were built and their axioms listed on 29 December 2026.
+By a theorem of N. Alon (1986) there are at most `N^(cN)` types of `d`-polytopes for each `c > d² - 1` and all large `N`. The theorems of the table below have no published result as a hypothesis, with one exception: the count in Section 8 (`open_count`) has the bound `O(N^k)` for the number of facets as a hypothesis. The repository proves this bound separately (`CountingPolytopes.FacetBound.facets_order`).
 
-- **Theorem 1.1.** For `d ≥ 4`, `ε > 0` and all large `N` there are at least `N^((d(⌊d/2⌋ - 1) - ε)N)` types of projectively unique `d`-polytopes with exactly `N` vertices.
-- **Theorem 1.2.** For each `d ≥ 4` and each `N ≥ d + 15` there is a projectively unique `d`-polytope with exactly `N` vertices. In dimension four this covers every `N ≥ 19`. Section 5.10 gives existence with exactly `N` facets under the same bound.
-- **Display (7.2).** For dimensions 4 through 7, the constructions cover every `N ≥ d + 1` outside 21 pairs. The excluded vertex counts are 10–18 in dimension 4, 13–19 in dimension 5, 17–20 in dimension 6 and 21 in dimension 7. The statement leaves existence for those pairs undecided.
-- **Theorem 6.2.** The bound of Theorem 1.1 also holds for the types with a given least field `F`, for each number field `F ⊂ ℝ`; for `F = ℚ` each of these types has a realization with rational coordinates.
-- **The other main results** (Table 1.2 of the paper): Theorem 4.1, Proposition 5.6, Theorem 5.7, Proposition 5.8, Theorem 5.9, Proposition 5.10, Theorem 5.11, and Propositions 6.1, 7.3, 9.9, 9.10 and 9.11.
+**How Lean says it.** A `d`-polytope is the list of its vertices, `v : Fin N → Fin d → ℝ`. A face is the set of its vertices where an affine function that is `≥ 0` on the polytope is `0`. "There are at least `x` types" is: there is a list of `K ≥ x` such polytopes, no two of them combinatorially equivalent. "For all large `N`" is: there is an `N₀` such that for all `N ≥ N₀`. A polytope is projectively unique if each isomorphism from its face lattice to that of a `d`-polytope comes from a projective map, and it is simplicial if the vertices of each proper face are affinely independent.
 
-**Published results.** No theorem of `CLAIMS.tsv` has a published result as a hypothesis. Up to `counting-polytopes-v1.2` two were hypotheses. Now both have a proof here, in the form that the paper cites:
+## Printed statements and Lean names
 
-- N. Alon (1986), Theorem 5.1, for the upper bounds of display (1.2), of Table 1.1, of Proposition 5.6 (c) and of the display in Section 10, and for the order `N log N`. The proof is in `Library/SignPatterns/`. It counts sign patterns of determinants and uses Mathlib only.
-- A. Padrol, E. Philippe and F. Santos (2024), Theorem 1.1, for the first row of Table 1.1 and for the comparison with the published lower bound. Lean takes the inequality from Theorem 1.1 of the paper. The construction of these authors is not formalized.
+"Compared" says that `lake comparator` checks the statement in `Challenge.lean` against the proof in `Solution.lean`. The other statements have Lean proofs too, but a reader must compare them with the paper in the files of the library. The same table with the file of each name and with notes is `STATEMENT-MAP.tsv`.
 
-**What has no Lean statement.** The sentences on published results and on the history, the open questions of Section 10, and a few remarks that the last section of `CORRESPONDENCE.md` names.
+| Printed | Lean | Compared |
+|---|---|---|
+| Theorem 1.1, first bound | `PolytopeCounts.theorem_1_1`, `CountingPolytopes.Simplicial.count_simplicial_eps` | yes |
+| Theorem 1.1, second bound | `PolytopeCounts.theorem_1_1_precise`, `CountingPolytopes.Simplicial.count_simplicial` | yes |
+| Theorem 1.2 | `PolytopeCounts.theorem_1_2`, `CountingPolytopes.thm_count` | yes |
+| Theorem 7.3 | `PolytopeCounts.theorem_7_3`, `CountingPolytopes.SecondOrder.count_second_order` | yes |
+| Display (1.1) | `CountingPolytopes.TypeBounds.display_1_2_printed` | no |
+| Table 1.1 | `CountingPolytopes.TableBounds.table_1_1_bounds` | no |
+| Example 2.1 | `CountingPolytopes.ShortPaper.TwelveGons.example_twelve`, `CountingPolytopes.ShortPaper.TwelveGons.example_count`, `CountingPolytopes.ShortPaper.TwelveGons.same_region`, `CountingPolytopes.ShortPaper.NewVertex.facets_count` | no |
+| Lemma 3.1 | `CountingPolytopes.lem_box4` | no |
+| Lemma 3.2 | `CountingPolytopes.lem_box5` | no |
+| Lemma 3.3 | `CountingPolytopes.lem_rays_even`, `CountingPolytopes.lem_rays_odd` | no |
+| Lemma 5.1 | `CountingPolytopes.lem_holes` | no |
+| Definition 5.2 | `CountingPolytopes.GeneralCaps.Admissible`, `Short.Adm.AdmPE`, `Short.Adm.AdmPO`, `PT4.Dim.AdmE`, `PT4.Dim.AdmO` | no |
+| Lemma 5.3 | `CountingPolytopes.lem_cross_even`, `CountingPolytopes.lem_cross_odd` | no |
+| Lemma 5.4 | `CountingPolytopes.lem_kernel_even`, `CountingPolytopes.lem_kernel_odd` | no |
+| Proposition 5.5 | `CountingPolytopes.prop_vertices_even`, `CountingPolytopes.prop_vertices_odd`, `CountingPolytopes.prop_vertices_number` | no |
+| Theorem 6.1 | `CountingPolytopes.thm_rigid_even`, `CountingPolytopes.thm_rigid_odd` | no |
+| Example 6.2 | `CountingPolytopes.ShortPaper.PentagonRecursion.pentagon`, `CountingPolytopes.ShortPaper.PentagonRecursion.star_polygon` | no |
+| Lemma 6.3 | `CountingPolytopes.lem_dim4_even`, `CountingPolytopes.lem_dim4_odd` | no |
+| Lemma 6.4 | `CountingPolytopes.lem_five` | no |
+| Lemma 6.5 | `CountingPolytopes.lem_level` | no |
+| Lemma 6.6 | `CountingPolytopes.lem_standard` | no |
+| Lemma 6.7 | `CountingPolytopes.lem_glue_even`, `CountingPolytopes.lem_glue_odd`, `CountingPolytopes.lem_glue_maps_even`, `CountingPolytopes.lem_glue_maps_odd` | no |
+| Lemma 7.1 | `CountingPolytopes.lem_link` | no |
+| Lemma 7.2 | `CountingPolytopes.lem_families_even`, `CountingPolytopes.lem_families_odd` | no |
+| Proposition 7.4 | `CountingPolytopes.Labelled.labelled_of_type`, `CountingPolytopes.Labelled.labelled_lower`, `CountingPolytopes.Labelled.types_upper`, `CountingPolytopes.Labelled.card_aut_le`, `CountingPolytopes.Labelled.alon_bound` | no |
+| Section 8: the two counts for constructions of this kind; the bound for the number of facets is a hypothesis | `CountingPolytopes.ShortPaper.ConstructionLimit.open_count` | no |
 
-AI systems wrote the Lean statements, the Lean proofs and the proofs in words, under the direction of the author. Other AI systems compared the statements with the printed text; `CORRESPONDENCE.md` records the comparisons. For Theorems 1.1 and 1.2 two AI systems of different makers read the formal statements without their names and proofs, among altered statements that they had to find (`CountingPolytopes/Readings/MainTheorems/`). One AI system read in the same way the thirteen statements that are new or changed in `counting-polytopes-v1.3` (`CountingPolytopes/Readings/ChangedStatements/`). No person has compared the statements.
-
-## Verification guide
-
-`VERIFY.md` gives the main statements, definitions, verification status and commands. `VERIFY-OTHER.md` covers the other statements, including the facet version, the 21 pairs and the examples on 19 and 20 vertices.
+These parts of the paper have no Lean statement here: the last remarks of Example 2.1, on the choice of the motion; in Section 8, that the construction of the paper is of the kind that is counted, and the open questions; and the sentences on the history. The list is not complete for text without a number.
 
 ## Check
 
-You need Linux or macOS, `git`, `curl` and `bash`. We ran the check on Linux only.
-
-First install [elan](https://github.com/leanprover/elan), if you do not have it. It is the installer of Lean, and it fetches the Lean version that `lean-toolchain` names. The second line makes `lake` known in the shell that is open.
+You need Linux with `git`, `curl` and [elan](https://github.com/leanprover/elan), and `bubblewrap` for the last command.
 
 ```bash
-curl -sSf https://elan.lean-lang.org/elan-init.sh | sh -s -- -y
-. "$HOME/.elan/env"
+lake exe cache get        # compiled Mathlib, for the commit in lake-manifest.json
+LEAN_NUM_THREADS=4 lake build Challenge Solution
+lake comparator --config comparator.json
 ```
 
-Then:
+The comparison uses 54 of the 383 Lean files: `Challenge.lean`, `Solution.lean` and the 52 files that `Solution.lean` needs. `VERIFY.md` has the expected output of each command and the file hashes. `bash check.sh` does all checks in one call.
 
-```bash
-git clone https://github.com/latitude441/counting-polytopes-lean
-cd counting-polytopes-lean
-git checkout counting-polytopes-v1.3
-# a good moment to compare the fingerprints: VERIFY.md, Section 4
-lake exe cache get    # compiled Mathlib, for the commit in lake-manifest.json
-LEAN_NUM_THREADS=4 bash check.sh CountingPolytopes
-```
-
-To follow the build in another terminal, use `tail -f .lake/build-CountingPolytopes.log`.
-
-`check.sh` stops at the first failure and ends with the line `CHECK PASS: CountingPolytopes`. It does three things:
-
-1. It builds `CountingPolytopes/` and the files of `Library/` that it imports.
-2. It asks Lean for the axioms of each theorem in `CLAIMS.tsv` and `Solution.lean`. Only the three standard axioms `propext`, `Classical.choice` and `Quot.sound` are allowed. A `sorry` or any other axiom is a failure.
-3. It compares the result with the committed file `AXIOMS.txt`.
-
-Read the statements alongside the paper and `VERIFY.md`. `check.sh` checks proofs and axiom dependencies. The directory fingerprints are in Section 4 of `VERIFY.md`.
-
-`lake build AuditExtra` builds the second pair of statements with its proof and the examples for the definitions. `check.sh` does not do this.
-
-**Other checkers.** On the files of `counting-polytopes-v1.3` two forms of the kernel of Lean and the programs `nanoda_bin`, `lean4lean`, `con-leche` and `con-ron` accept the proofs of Theorems 1.1 and 1.2. Section 5 of `VERIFY.md` has the details and the commands.
-
-**Earlier measurements.** These figures describe `counting-polytopes-v1.1`. On 29 December 2026 the check of `counting-polytopes-v1.2` took about 17 minutes with 8 threads on another rented server; its memory was not measured.
-
-| What | Measured |
-|---|---|
-| Memory, largest file | `Library/TwentyOne/RunC.lean`: 17.8 GB at its peak (resident memory; about 3 GB of it are shared files of Mathlib). The next one, `Library/TwentyOne/Elim4.lean`, needed 14 GB in one of our runs. |
-| Memory, whole build | with `LEAN_NUM_THREADS=4`: 20 GB at the peak for all Lean processes together, without the shared files |
-| Time, `check.sh` with `LEAN_NUM_THREADS=4` | 33 minutes (115 minutes of processor time) |
-| Time, `check.sh` with `LEAN_NUM_THREADS=8` | 11 minutes (66 minutes of processor time) |
-| Time, download of Lean and of the compiled Mathlib | 1 minute on a fast line |
-| Disk | 14 GB in total: 7.3 GB for Mathlib and its packages, 3.0 GB for the build folder, 3.1 GB for Lean (in `~/.elan`), 0.5 GB for the downloaded archives (in `~/.cache`) |
-
-Both times are for the 302 Lean files of `counting-polytopes-v1.1`, from an empty build folder with the compiled Mathlib in place, on 28 December 2026. The machine was a rented Linux server with 32 processors that did much other work at the same time (Ubuntu 22.04). We have no time for a laptop. The build was not tried on macOS.
-
-**Memory and threads.** `LEAN_NUM_THREADS` sets how many Lean processes run at one time. Without it Lean uses every processor, and on a machine with many processors this can take all the memory. With 16 GB the build fails, also with one thread, because one file alone needs more. If a process is "killed" or the machine stops to answer, use a smaller number; a second call of `check.sh` goes on with the files that are ready.
+`lake build` without a name builds all files of `CountingPolytopes/`. This takes longer, and the largest file (`Library/TwentyOne/RunC.lean`) needed about 18 GB of memory in an earlier release. Lean gives the axioms of a theorem with `#print axioms`; each theorem of the table uses only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Files
 
-In `CountingPolytopes/`:
-
-| File | Content |
+| Path | Content |
 |---|---|
-| `CLAIMS.tsv` | the numbered statements of the paper, and claims in the text without a number: printed number, label, Lean name, status, assumptions, the second Lean proof, if there is one in `ShortProofs/`, and the readings with a report in `Readings/` (`-`: none; `CORRESPONDENCE.md` has the other verdicts) |
-| `CORRESPONDENCE.md` | for each statement: the printed text, the Lean statement, and the differences |
-| `WhatTheStatementsMean.md` | what each main formal statement means, in words, for a reader who does not read Lean |
-| `SpecificationAudit.md` | for each definition of `Challenge.lean`: the comparison with the definition in the literature, and test examples |
-| `Challenge.lean` | Theorems 1.1 and 1.2 as propositions; the file imports Mathlib only and writes out every other definition |
-| `Solution.lean` | a proof of each proposition of `Challenge.lean` |
-| `Statements.lean` | the numbered statements that belong to the proofs of Theorems 1.1, 1.2 and 4.1 |
-| `VertexNumbers.lean` | the 19-vertex example with its 26 facets, the 20-vertex example and the proof of Theorem 1.2 from `N ≥ d + 15` |
-| `AllVertexNumbers.lean`, `AdmissibleCaps.lean`, `PrintedTables.lean` | Remark 1.3, the printed form of Definition 3.2, and the three incidence tables |
-| `Remarks/` | the other results: Propositions 5.6, 5.8, 5.10, 6.1, 7.3, 9.9 to 9.11 and 9.13, Lemma 9.12, Theorems 5.7, 5.9, 5.11 and 6.2 (the last one in `Remarks/GivenField/`), and claims of the text |
-| `ShortProofs/` | proofs that follow the printed ones; for some lemmas they are the only proof here |
-| `Readings/` | a blind reading of 28 December 2026 for twelve theorems on Section 1 and Table 1.1: the printed text (`CLAIM.md`), the Lean statements that the reader had (`STATEMENTS.lean.txt`), and the verdicts (`READING.md`): 5 FAITHFUL, 7 FAITHFUL-ON-SCOPE, with the scope of each |
-| `Readings/MainTheorems/` | the blind reading of Theorems 1.1 and 1.2 by two AI systems, 29 December 2026: what they had (`ITEMS.txt`), the test and the verdicts (`READING.md`), the comparison clause by clause (`CLAUSES.md`) |
-| `Readings/ChangedStatements/` | the blind reading by one AI system, 29 December 2026, of the thirteen statements that are new or changed in `counting-polytopes-v1.3`: the test and the result (`READING.md`), the formal statements (`ITEMS.txt`), the printed texts (`PRINTED.txt`), what the reader wrote before it saw them (`OWN-WORDS.tsv`), and the verdicts with reasons (`VERDICTS.tsv`) |
-| `AXIOMS.txt` | the axioms of each theorem, written by `check.sh` |
+| `Challenge.lean` | the main theorems and their definitions, from Mathlib only; each proof is `sorry` |
+| `Solution.lean` | the same statements with proofs |
+| `comparator.json`, `formalization.yaml` | the data for the comparison program and for the registry |
+| `STATEMENT-MAP.tsv` | the table above with files and notes |
+| `CountingPolytopes/ShortPaper/` | the definitions of `Challenge.lean`, the two examples, and the count in Section 8; `CORRESPONDENCE.md` and `AXIOMS.txt` there are for these newer statements |
+| `CountingPolytopes/Statements.lean`, `CountingPolytopes/Remarks/` | the other statements of the paper |
+| `CountingPolytopes/ShortProofs/`, `Library/` | the proofs |
+| `AuditExtra/` | examples for the definitions, and a second form of two theorems |
 
-In `AuditExtra/`:
+`CountingPolytopes/` was written for a longer version of the paper, which is not published. Its files `CLAIMS.tsv`, `CORRESPONDENCE.md`, `WhatTheStatementsMean.md` and `SpecificationAudit.md`, its `Challenge.lean` and `Solution.lean`, and the comments in the Lean files outside `CountingPolytopes/ShortPaper/` have the numbers of that version. `CLAIMS.tsv`, `CORRESPONDENCE.md` and `AXIOMS.txt` do not have the statements that are new in this release. The folder has further results that are not in this paper, among them projectively unique polytopes with few vertices, which use tables with long computations. The main theorems above do not use these files. Where these texts name `VERIFY.md`, `VERIFY-OTHER.md` or `check.sh`, they mean the files in the releases for the longer version, not the files of this release. `Library/CompanionPaper/` has files from <https://github.com/latitude441/unique-polytopes-lean>.
 
-| File | Content |
-|---|---|
-| `Challenge.lean` | Theorems 1.1 and 1.2, stated a second time from Mathlib only: polytopes as convex hulls, faces as exposed faces, isomorphisms as order isomorphisms of the faces |
-| `Solution.lean` | the proof of these two statements from those of `CountingPolytopes/Solution.lean` |
-| `Sanity.lean` | for each definition of `CountingPolytopes/Challenge.lean` an example where it holds and one where it fails, each with a proof |
-| `Witness.lean` | the hypotheses of the two theorems can hold |
+## How it was made
 
-`Library/CompanionPaper/` has 11 files from the Lean proofs of the companion paper, W. J. Cahill, *Projectively unique polytopes in every dimension at least four: their number and their fields of realization* (DOI [10.5281/zenodo.25703394](https://doi.org/10.5281/zenodo.25703394), <https://github.com/latitude441/unique-polytopes-lean>). They have the definitions and the auxiliary results that the proofs here use, among them Proposition 11.6 of that paper for Proposition 6.1 and Theorem 6.2. Lean proves them here again; nothing is taken from that repository as given.
+AI systems wrote the Lean statements, the Lean proofs and the proofs in words, under the direction of the author. Other AI systems compared the library statements with the printed text of the longer version (`CountingPolytopes/CORRESPONDENCE.md`, `CountingPolytopes/Readings/`). **No person has compared the formal statements with the printed text.** On 31 December 2026 AI readers also compared the statements of `Challenge.lean` with the text of this paper, and those for the two examples and for Section 8 with drafts of it; `CountingPolytopes/ShortPaper/CORRESPONDENCE.md` has the verdicts.
 
-The first comment of most Lean files has the proof in words and a statement of each theorem in words ("Hand proof" and "Fidelity"). Some of these comments quote sentences of the paper in the words of an earlier version; `CORRESPONDENCE.md` has the present text.
+## Versions and licence
 
-**Names in the Lean files.** `PT4`, `PT4Fin`, `PT4FlagP`, `PU6`, `PU8`, `PU8M`, `PL`, `Short`, `HubN`, `HubS`, `T21` and other short namespaces are working names; they have no meaning in the paper. The definitions that you need are in `PU6` (`PU6.IsPolytope`, `PU6.ProjectivelyUnique`), with the text of `Challenge.lean`. `UniquePolytopes` is the namespace of the companion paper, and `UniquePolytopes.Remark13` has the number of a remark there, not of Remark 1.3 here.
-
-Status words in `CLAIMS.tsv`: `proved` (a Lean theorem without `sorry`), `definition` (a definition of the paper and its Lean form).
-
-## Versions
-
-- Lean: `lean-toolchain`
-- Mathlib and its dependencies: `lake-manifest.json` (exact commits)
-- Release tag `counting-polytopes-v1.3`; the directory fingerprints are in Section 4 of `VERIFY.md`.
-
-## Changes
-
-- `counting-polytopes-v1.3` (29 December 2026): no theorem of `CLAIMS.tsv` has a published result as a hypothesis any more. `SignPatterns.alon` proves the bound of Alon (six new files in `Library/SignPatterns/`), and `CountingPolytopes.TypeBounds.published_lower` proves the inequality of Padrol, Philippe and Santos. Twelve theorems are stated without these hypotheses: `types_upper` and `unique_types_upper` (now for each `d ≥ 1`), `display_1_2`, `display_1_2_printed`, `log_order`, `larger_bound`, `comparison`, `bounds`, `table_1_1_bounds`, `beta_upper`, `limits` and the new `alon_bound`. The table lemma `PT4.R19.A.c443` for the polytope with 19 vertices, at which three of the other checkers stopped, is split into two lemmas (`Library/Nineteen/MainTree14.lean`). New: the folder `AuditExtra/` and the folders `MainTheorems/` and `ChangedStatements/` in `CountingPolytopes/Readings/`. Marks "to be checked" are removed from statements that were already checked, and `CITATION.cff` names the right release. The statements of Theorems 1.1 and 1.2 did not change.
-- `counting-polytopes-v1.2` (29 December 2026): the 19- and 20-vertex constructions lower the vertex and facet bounds to `d + 15` and leave 21 pairs in display (7.2). The common number field statement retains its original range.
-- `counting-polytopes-v1.1` (28 December 2026): no Lean file changed, so the statements, the proofs and `AXIOMS.txt` are those of `counting-polytopes-v1`. New: the folder `Readings/`, the Lean statement in each entry of `CORRESPONDENCE.md` for a numbered statement (some entries had only its name), a check of the proofs of Theorems 1.1 and 1.2 with two other checkers (`nanoda_bin` and `con-leche`), a new run of the comparison program on the files of that release, measured memory and times, the install lines for elan, and what to do about the comparison program in a container. `check.sh` tells where to follow the build and warns if the compiled Mathlib is missing.
-- `counting-polytopes-v1` (28 December 2026): the first release.
-
-## Citation
-
-W. J. Cahill, *Projective uniqueness and the number of convex polytopes*, 2026, https://doi.org/10.5281/zenodo.25704680. `CITATION.cff` has the data for a citation of the paper and of this release.
-
-## Licence
-
-The Lean code and the scripts have the Apache License 2.0 (`LICENSE`). The text has the Creative Commons Attribution 4.0 International licence (`LICENSE-TEXT.md`).
+Lean `leanprover/lean4:v4.36.0-rc1`; Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`; the other packages are in `lake-manifest.json`. The code is under the Apache License 2.0 (`LICENSE`), and the texts in `CountingPolytopes/` are under CC BY 4.0 (`CountingPolytopes/LICENSE-TEXT.md`).

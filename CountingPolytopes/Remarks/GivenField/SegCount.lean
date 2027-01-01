@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import CountingPolytopes.Remarks.GivenField.SegBox
-import CountingPolytopes.Remarks.GivenField.BoxPoly
+module
+
+public import CountingPolytopes.Remarks.GivenField.SegBox
+public import CountingPolytopes.Remarks.GivenField.BoxPoly
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Many caps for one box, and the finite count

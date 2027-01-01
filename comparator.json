@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PolytopeCounts.theorem_1_1",
+    "PolytopeCounts.theorem_1_1_precise",
+    "PolytopeCounts.theorem_1_2",
+    "PolytopeCounts.theorem_7_3"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

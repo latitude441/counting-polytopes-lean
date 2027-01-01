@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.CompanionPaper.Definitions
-import Library.KFields.Conv
-import Library.GridLayout.Completion
+module
+
+public import Library.CompanionPaper.Definitions
+public import Library.KFields.Conv
+public import Library.GridLayout.Completion
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The least field of a projectively unique polytope

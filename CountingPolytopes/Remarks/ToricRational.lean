@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import CountingPolytopes.Remarks.LeastField
-import Library.CompanionPaper.SlackMatrix
-import Library.ComplexSolutions.NotToric
+module
+
+public import CountingPolytopes.Remarks.LeastField
+public import Library.CompanionPaper.SlackMatrix
+public import Library.ComplexSolutions.NotToric
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Section 5 of "Projective uniqueness and the number of convex polytopes": a projectively unique polytope with a toric slack ideal has rational coordinates

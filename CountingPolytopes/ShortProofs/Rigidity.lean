@@ -2,13 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import CountingPolytopes.ShortProofs.CapFacets
-import CountingPolytopes.ShortProofs.FiveSpace
-import CountingPolytopes.ShortProofs.StandardForm
-import Library.CapsAllDims.Cross
-import Library.CapsAllDims.EndLibrary
-import Library.CapsAllDims.Even
-import Library.CapsAllDims.Odd
+module
+
+public import CountingPolytopes.ShortProofs.CapFacets
+public import CountingPolytopes.ShortProofs.FiveSpace
+public import CountingPolytopes.ShortProofs.StandardForm
+public import Library.CapsAllDims.Cross
+public import Library.CapsAllDims.EndLibrary
+public import Library.CapsAllDims.Even
+public import Library.CapsAllDims.Odd
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

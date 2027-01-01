@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.OneField.Main
-import Library.AlgebraicReal.Main
-import CountingPolytopes.Remarks.HubFieldAllDimensions
+module
+
+public import Library.OneField.Main
+public import Library.AlgebraicReal.Main
+public import CountingPolytopes.Remarks.HubFieldAllDimensions
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Two small nonrational 4-polytopes are not projectively unique

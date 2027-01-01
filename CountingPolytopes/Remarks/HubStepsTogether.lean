@@ -2,7 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import CountingPolytopes.Remarks.HubSteps
+module
+
+public import CountingPolytopes.Remarks.HubSteps
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Section 8.3 of "Projective uniqueness and the number of convex polytopes": Steps 1 to 14 in one theorem, with the same numbers

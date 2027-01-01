@@ -1,6 +1,6 @@
 # Correspondence between the paper and the Lean statements
 
-Paper: W. J. Cahill, *Projective uniqueness and the number of convex polytopes*, December 2026, doi:10.5281/zenodo.25704680.
+Paper: W. J. Cahill, *Projective uniqueness and the number of convex polytopes*, December 2026, a longer text that is not published. The paper of the present release is shorter and has other numbers: see `STATEMENT-MAP.tsv` in the root folder. The statements that are new in this release are not in this file; [`ShortPaper/CORRESPONDENCE.md`](ShortPaper/CORRESPONDENCE.md) has them.
 
 For each numbered statement: the printed text, the Lean statement, and every difference between them that a reading of the two texts found. The full files are `VertexNumbers.lean` (19 and 20 vertices and Theorem 1.2), `Statements.lean`
 (the numbered statements) and `Challenge.lean` (Theorems 1.1 and 1.2, stated from Mathlib definitions only; `Solution.lean` proves them). `SpecificationAudit.md` compares each
@@ -2818,7 +2818,7 @@ Reader verdicts:
 This list names claims that a reader could look for. It is not complete for text without a number.
 
 - Section 5, the paragraph "The count in short": a sketch of the count, before the proofs. Theorems 1.1 and 5.9 are the exact statements, and they have Lean proofs.
-- Section 10, the count for new vertices that are determined by facets from disjoint sets of facets of one fixed polytope. The paper gives it as a remark on this kind of construction. It has no Lean statement.
+- Section 10, the count for new vertices that are determined by facets from disjoint sets of facets of one fixed polytope. The paper gives it as a remark on this kind of construction. The count has a Lean statement in this release, `CountingPolytopes.ShortPaper.ConstructionLimit.open_count`, with the bound for the number of facets as a hypothesis; see [`ShortPaper/CORRESPONDENCE.md`](ShortPaper/CORRESPONDENCE.md).
 - Table B.4, the 25 products with positive integer coefficients in the proof of Lemma 9.6. The table itself has no Lean statement. Lemma 9.6 has a Lean proof.
 - Table B.3, the values that show that the first 15 factors in the proof of Lemma 9.6 are not 0. The table itself has no Lean statement. Lemma 9.6 has a Lean proof.
 - The open questions of Section 10, and the sentences on published results and on the history.

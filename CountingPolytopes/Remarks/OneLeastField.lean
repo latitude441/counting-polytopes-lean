@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import CountingPolytopes.Remarks.CountLaws
-import CountingPolytopes.Remarks.SecondOrder
-import CountingPolytopes.Remarks.HubFieldAllDimensions
-import Library.CompanionPaper.Multiples
-import Library.NumberFields.Down
+module
+
+public import CountingPolytopes.Remarks.CountLaws
+public import CountingPolytopes.Remarks.SecondOrder
+public import CountingPolytopes.Remarks.HubFieldAllDimensions
+public import Library.CompanionPaper.Multiples
+public import Library.NumberFields.Down
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # One least field for the types of the count

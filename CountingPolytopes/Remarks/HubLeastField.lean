@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import CountingPolytopes.Remarks.HubFieldElimination
-import CountingPolytopes.Remarks.HubSteps
-import CountingPolytopes.Remarks.LeastField
-import CountingPolytopes.Remarks.OneField
+module
+
+public import CountingPolytopes.Remarks.HubFieldElimination
+public import CountingPolytopes.Remarks.HubSteps
+public import CountingPolytopes.Remarks.LeastField
+public import CountingPolytopes.Remarks.OneField
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
