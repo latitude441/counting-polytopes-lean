@@ -1,6 +1,6 @@
 # Lean proofs for "Lower bounds for the numbers of simplicial and of projectively unique polytopes"
 
-Lean 4 proofs of the results of the paper *Lower bounds for the numbers of simplicial and of projectively unique polytopes* by W. J. Cahill (January 2027). This is the release `counting-polytopes-v1.7`.
+Lean 4 proofs of the results of the paper *Lower bounds for the numbers of simplicial and of projectively unique polytopes* by W. J. Cahill (January 2027). This is the release `counting-polytopes-v1.8` of 1 January 2027. It differs from `counting-polytopes-v1.7` only in texts: they now say that the author compared the formal statements of the main theorems with the printed ones.
 
 **To judge the claims, read one file:** `Challenge.lean`. It states the main theorems of the paper from Mathlib definitions only, and it has no proofs. `Solution.lean` has the same statements with their proofs.
 
