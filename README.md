@@ -82,7 +82,7 @@ The comparison uses 54 of the 383 Lean files: `Challenge.lean`, `Solution.lean` 
 
 ## How it was made
 
-AI systems wrote the Lean statements, the Lean proofs and the proofs in words, under the direction of the author. Other AI systems compared the library statements with the printed text of the longer version (`CountingPolytopes/CORRESPONDENCE.md`, `CountingPolytopes/Readings/`). **No person has compared the formal statements with the printed text.** On 31 December 2026 AI readers also compared the statements of `Challenge.lean` with the text of this paper, and those for the two examples and for Section 8 with drafts of it; `CountingPolytopes/ShortPaper/CORRESPONDENCE.md` has the verdicts.
+AI systems wrote the Lean statements, the Lean proofs and the proofs in words, under the direction of the author. Other AI systems compared the library statements with the printed text of the longer version (`CountingPolytopes/CORRESPONDENCE.md`, `CountingPolytopes/Readings/`). **The author compared the formal statements of the main theorems with the printed ones. No person has compared the other formal statements.** On 31 December 2026 AI readers also compared the statements of `Challenge.lean` with the text of this paper, and those for the two examples and for Section 8 with drafts of it; `CountingPolytopes/ShortPaper/CORRESPONDENCE.md` has the verdicts.
 
 ## Versions and licence
 

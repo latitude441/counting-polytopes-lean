@@ -2,7 +2,7 @@
 
 Paper: W. J. Cahill, *Lower bounds for the numbers of simplicial and of projectively unique polytopes*, January 2027. The numbers are those of this paper. `../CORRESPONDENCE.md` has the other statements, with the numbers of a longer text that is not published; `../../STATEMENT-MAP.tsv` joins the two.
 
-**No person has compared these statements with the paper.** An AI reader had the Lean statements and their definitions without the names of the theorems, the comments, the proofs and the paper, and wrote down what each one says. Another AI agent then compared this reading with the printed text. Both steps were made on 31 December 2026. SAME: the two say the same. STRONGER: the Lean statement implies the printed one and says more. WEAKER: a part is missing, and the entry names the theorem that has it.
+**The author compared the formal statements of the main theorems with the printed ones. No person has compared the other formal statements.** An AI reader had the Lean statements and their definitions without the names of the theorems, the comments, the proofs and the paper, and wrote down what each one says. Another AI agent then compared this reading with the printed text. Both steps were made on 31 December 2026. SAME: the two say the same. STRONGER: the Lean statement implies the printed one and says more. WEAKER: a part is missing, and the entry names the theorem that has it.
 
 `AXIOMS.txt` in this folder has the axioms of these 11 theorems: only `propext`, `Classical.choice` and `Quot.sound`. `bash check.sh axioms` in the root folder checks them again.
 

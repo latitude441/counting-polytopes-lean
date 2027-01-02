@@ -4,7 +4,7 @@ This page is for a reader who does not read Lean. It says in words what each mai
 The numbers are those of *Projective uniqueness and the number of convex polytopes* (December 2026). See [`VERIFY.md`](../VERIFY.md) for the main formal statements and [`VERIFY-OTHER.md`](../VERIFY-OTHER.md) for the other results, including the facet version and the list in dimensions four through seven.
 [`CORRESPONDENCE.md`](CORRESPONDENCE.md) has the printed text beside the Lean text, with every difference that we found.
 
-**Who compared the statements.** AI systems wrote the formal statements, and separate AI systems compared the earlier statements with the printed text. The revised vertex and facet bounds, display (7.2) and the statements of `VertexNumbers.lean` were read again on 29 December 2026; `CORRESPONDENCE.md` records the verdicts. No human auditor has compared them. Lean checks the proofs. It cannot check that a statement says what the paper says.
+**Who compared the statements.** AI systems wrote the formal statements, and separate AI systems compared the earlier statements with the printed text. The revised vertex and facet bounds, display (7.2) and the statements of `VertexNumbers.lean` were read again on 29 December 2026; `CORRESPONDENCE.md` records the verdicts. The author compared the formal statements of the main theorems of the shorter paper (`Challenge.lean` in the root folder) with the printed ones. No person has compared the other formal statements. Lean checks the proofs. It cannot check that a statement says what the paper says.
 
 ## 1. The words
 
